@@ -1,0 +1,204 @@
+{
+  "zh-CN": {
+    "ecosystem": "生态",
+    "providersTitle": "16 个内置 AI 提供商（含小红书与 Muse）",
+    "newBadge": "新增",
+    "previewEyebrow": "界面",
+    "faqEyebrow": "问答",
+    "footerTagline": "所有 AI，一个窗口，并排对比。",
+    "index": [
+      ["内置", "16 个 AI 服务（含小红书、Muse）"],
+      ["自定义", "任意 AI 网站 & OpenAI 兼容 API"],
+      ["API Key", "无需，复用网页登录"],
+      ["布局", "22 种，最多 12 面板"],
+      ["浏览器", "Chrome、Edge 及 Chromium"],
+      ["许可", "免费 · MIT 开源"]
+    ],
+    "facts": [["服务器", "无"], ["统计", "无"], ["追踪", "无"], ["许可", "MIT"]]
+  },
+  "en": {
+    "ecosystem": "Ecosystem",
+    "providersTitle": "16 built-in AI providers — including Xiaohongshu & Muse",
+    "newBadge": "New",
+    "previewEyebrow": "Preview",
+    "faqEyebrow": "Questions",
+    "footerTagline": "Every AI, side by side, in one window.",
+    "index": [
+      ["Built in", "16 AI services (incl. Xiaohongshu & Muse)"],
+      ["Custom", "Any AI site & OpenAI-compatible API"],
+      ["API keys", "Not required"],
+      ["Layouts", "22, up to 12 panels"],
+      ["Browsers", "Chrome, Edge & Chromium"],
+      ["License", "Free · Open source (MIT)"]
+    ],
+    "facts": [["Server", "None"], ["Analytics", "None"], ["Tracking", "None"], ["License", "MIT"]]
+  },
+  "zh-TW": {
+    "ecosystem": "生態",
+    "providersTitle": "16 個內建 AI 提供商（含小紅書與 Muse）",
+    "newBadge": "新增",
+    "previewEyebrow": "介面",
+    "faqEyebrow": "問答",
+    "footerTagline": "所有 AI，一個視窗，並排對比。",
+    "index": [
+      ["內建", "16 個 AI 服務（含小紅書、Muse）"],
+      ["自訂", "任意 AI 網站 & OpenAI 相容 API"],
+      ["API Key", "免申請，沿用網頁登入"],
+      ["版面", "22 種，最多 12 面板"],
+      ["瀏覽器", "Chrome、Edge 及 Chromium"],
+      ["授權", "免費 · MIT 開源"]
+    ],
+    "facts": [["伺服器", "無"], ["統計", "無"], ["追蹤", "無"], ["授權", "MIT"]],
+    "extraFeatures": [
+      { "title": "統一文件與圖片上傳", "desc": "一次附加 PDF、DOCX、TXT、Markdown、CSV、JSON、YAML、XML、TSV、LOG 和圖片，自動略過不支援的網站，純文字自動內聯給自訂 API。" },
+      { "title": "隱私優先，本機儲存", "desc": "沒有 Panelize 後端伺服器、沒有統計埋點、沒有遙測；API Key 僅存於本機 IndexedDB，Cookie 僅在本機用於保持登入，不會上傳。" }
+    ]
+  },
+  "ja": {
+    "ecosystem": "エコシステム",
+    "providersTitle": "16 個の内蔵 AI プロバイダー（小紅書・Muse を含む）",
+    "newBadge": "新規",
+    "previewEyebrow": "プレビュー",
+    "faqEyebrow": "質問",
+    "footerTagline": "すべての AI を 1 つのウィンドウで並べて比較。",
+    "index": [
+      ["内蔵", "16 個の AI サービス（小紅書・Muse を含む）"],
+      ["カスタム", "任意の AI サイト & OpenAI 互換 API"],
+      ["API キー", "不要（ログインを再利用）"],
+      ["レイアウト", "22 種類、最大 12 パネル"],
+      ["ブラウザ", "Chrome、Edge、Chromium"],
+      ["ライセンス", "無料 · MIT オープンソース"]
+    ],
+    "facts": [["サーバー", "なし"], ["分析", "なし"], ["追跡", "なし"], ["ライセンス", "MIT"]],
+    "extraFeatures": [
+      { "title": "ドキュメントと画像を一括アップロード", "desc": "PDF、DOCX、TXT、Markdown、CSV、JSON、YAML、XML、TSV、LOG、画像を一度に添付でき、非対応サイトは自動でスキップ。プレーンテキストはカスタム API に自動でインライン化されます。" },
+      { "title": "プライバシー優先・ローカル保存", "desc": "Panelize のバックエンドサーバー、統計、テレメトリは一切なし。API キーは端末の IndexedDB にのみ保存され、Cookie はログイン維持のため端末内でのみ使用されます。" }
+    ]
+  },
+  "ko": {
+    "ecosystem": "생태계",
+    "providersTitle": "16개 내장 AI 제공자(샤오홍슈·Muse 포함)",
+    "newBadge": "신규",
+    "previewEyebrow": "미리보기",
+    "faqEyebrow": "질문",
+    "footerTagline": "모든 AI를 한 창에서 나란히 비교.",
+    "index": [
+      ["내장", "16개 AI 서비스(샤오홍슈·Muse 포함)"],
+      ["사용자 지정", "모든 AI 사이트 & OpenAI 호환 API"],
+      ["API 키", "불필요(웹 로그인 재사용)"],
+      ["레이아웃", "22종, 최대 12개 패널"],
+      ["브라우저", "Chrome, Edge, Chromium"],
+      ["라이선스", "무료 · MIT 오픈소스"]
+    ],
+    "facts": [["서버", "없음"], ["분석", "없음"], ["추적", "없음"], ["라이선스", "MIT"]],
+    "extraFeatures": [
+      { "title": "문서 및 이미지 일괄 업로드", "desc": "PDF, DOCX, TXT, Markdown, CSV, JSON, YAML, XML, TSV, LOG 및 이미지를 한 번에 첨부하면 지원하지 않는 사이트는 자동으로 건너뛰고, 일반 텍스트는 사용자 지정 API에 자동 인라인됩니다." },
+      { "title": "개인정보 우선, 로컬 저장", "desc": "Panelize 백엔드 서버, 통계, 텔레메트리가 없습니다. API 키는 기기의 IndexedDB에만 저장되고 쿠키는 로그인 유지를 위해 로컬에서만 사용됩니다." }
+    ]
+  },
+  "ru": {
+    "ecosystem": "Экосистема",
+    "providersTitle": "16 встроенных AI-сервисов (включая Xiaohongshu и Muse)",
+    "newBadge": "Новое",
+    "previewEyebrow": "Превью",
+    "faqEyebrow": "Вопросы",
+    "footerTagline": "Все AI рядом в одном окне.",
+    "index": [
+      ["Встроено", "16 AI-сервисов (включая Xiaohongshu и Muse)"],
+      ["Свои", "Любой AI-сайт и OpenAI-совместимый API"],
+      ["API-ключи", "Не нужны"],
+      ["Макеты", "22, до 12 панелей"],
+      ["Браузеры", "Chrome, Edge и Chromium"],
+      ["Лицензия", "Бесплатно · MIT"]
+    ],
+    "facts": [["Сервер", "Нет"], ["Аналитика", "Нет"], ["Отслеживание", "Нет"], ["Лицензия", "MIT"]],
+    "extraFeatures": [
+      { "title": "Единая загрузка документов и изображений", "desc": "Прикрепите PDF, DOCX, TXT, Markdown, CSV, JSON, YAML, XML, TSV, LOG и изображения один раз — неподдерживаемые сайты пропускаются автоматически, а обычный текст вставляется в пользовательский API." },
+      { "title": "Приватность прежде всего, локальное хранение", "desc": "Нет серверов Panelize, статистики и телеметрии. API-ключи хранятся только в локальном IndexedDB, а cookie используются лишь локально для поддержания входа." }
+    ]
+  },
+  "de": {
+    "ecosystem": "Ökosystem",
+    "providersTitle": "16 integrierte KI-Anbieter – inkl. Xiaohongshu & Muse",
+    "newBadge": "Neu",
+    "previewEyebrow": "Vorschau",
+    "faqEyebrow": "Fragen",
+    "footerTagline": "Jede KI nebeneinander in einem Fenster.",
+    "index": [
+      ["Integriert", "16 KI-Dienste (inkl. Xiaohongshu & Muse)"],
+      ["Eigene", "Jede KI-Website & OpenAI-kompatible API"],
+      ["API-Schlüssel", "Nicht nötig"],
+      ["Layouts", "22, bis zu 12 Panels"],
+      ["Browser", "Chrome, Edge & Chromium"],
+      ["Lizenz", "Kostenlos · MIT"]
+    ],
+    "facts": [["Server", "Keiner"], ["Analytics", "Keine"], ["Tracking", "Keines"], ["Lizenz", "MIT"]],
+    "extraFeatures": [
+      { "title": "Dokumente & Bilder einheitlich hochladen", "desc": "PDF, DOCX, TXT, Markdown, CSV, JSON, YAML, XML, TSV, LOG und Bilder einmal anhängen — nicht unterstützte Websites werden automatisch übersprungen, Klartext wird automatisch in benutzerdefinierte APIs eingebettet." },
+      { "title": "Datenschutz zuerst, lokale Speicherung", "desc": "Kein Panelize-Backend, keine Statistik, keine Telemetrie. API-Schlüssel liegen nur im lokalen IndexedDB, Cookies werden nur lokal zur Anmeldung genutzt." }
+    ]
+  },
+  "es": {
+    "ecosystem": "Ecosistema",
+    "providersTitle": "16 proveedores de IA integrados (incl. Xiaohongshu y Muse)",
+    "newBadge": "Nuevo",
+    "previewEyebrow": "Vista previa",
+    "faqEyebrow": "Preguntas",
+    "footerTagline": "Todas las IA, lado a lado, en una ventana.",
+    "index": [
+      ["Integrado", "16 servicios de IA (incl. Xiaohongshu y Muse)"],
+      ["Personalizado", "Cualquier web de IA y API compatible con OpenAI"],
+      ["Claves API", "No necesarias"],
+      ["Diseños", "22, hasta 12 paneles"],
+      ["Navegadores", "Chrome, Edge y Chromium"],
+      ["Licencia", "Gratis · Código abierto (MIT)"]
+    ],
+    "facts": [["Servidor", "Ninguno"], ["Analítica", "Ninguna"], ["Rastreo", "Ninguno"], ["Licencia", "MIT"]],
+    "extraFeatures": [
+      { "title": "Carga unificada de documentos e imágenes", "desc": "Adjunta PDF, DOCX, TXT, Markdown, CSV, JSON, YAML, XML, TSV, LOG e imágenes una sola vez; los sitios no compatibles se omiten automáticamente y el texto plano se incrusta en la API personalizada." },
+      { "title": "Privacidad primero, almacenamiento local", "desc": "Sin servidor backend de Panelize, sin estadísticas ni telemetría. Las claves API solo se guardan en IndexedDB local y las cookies solo se usan localmente para mantener la sesión." }
+    ]
+  },
+  "fr": {
+    "ecosystem": "Écosystème",
+    "providersTitle": "16 fournisseurs d'IA intégrés (dont Xiaohongshu et Muse)",
+    "newBadge": "Nouveau",
+    "previewEyebrow": "Aperçu",
+    "faqEyebrow": "Questions",
+    "footerTagline": "Toutes les IA côte à côte, dans une seule fenêtre.",
+    "index": [
+      ["Intégré", "16 services d'IA (dont Xiaohongshu et Muse)"],
+      ["Personnalisé", "Tout site d'IA et API compatible OpenAI"],
+      ["Clés API", "Inutiles"],
+      ["Mises en page", "22, jusqu'à 12 panneaux"],
+      ["Navigateurs", "Chrome, Edge et Chromium"],
+      ["Licence", "Gratuit · Open source (MIT)"]
+    ],
+    "facts": [["Serveur", "Aucun"], ["Analyse", "Aucune"], ["Suivi", "Aucun"], ["Licence", "MIT"]],
+    "extraFeatures": [
+      { "title": "Import unifié de documents et d'images", "desc": "Joignez PDF, DOCX, TXT, Markdown, CSV, JSON, YAML, XML, TSV, LOG et images en une fois ; les sites non pris en charge sont ignorés automatiquement et le texte brut est intégré à l'API personnalisée." },
+      { "title": "Confidentialité d'abord, stockage local", "desc": "Aucun serveur Panelize, aucune statistique, aucune télémétrie. Les clés API restent dans IndexedDB local et les cookies ne servent qu'en local pour maintenir la connexion." }
+    ]
+  },
+  "it": {
+    "ecosystem": "Ecosistema",
+    "providersTitle": "16 provider IA integrati (inclusi Xiaohongshu e Muse)",
+    "newBadge": "Nuovo",
+    "previewEyebrow": "Anteprima",
+    "faqEyebrow": "Domande",
+    "footerTagline": "Tutte le IA, affiancate, in un'unica finestra.",
+    "index": [
+      ["Integrati", "16 servizi IA (inclusi Xiaohongshu e Muse)"],
+      ["Personalizzato", "Qualsiasi sito IA e API compatibile OpenAI"],
+      ["Chiavi API", "Non richieste"],
+      ["Layout", "22, fino a 12 pannelli"],
+      ["Browser", "Chrome, Edge e Chromium"],
+      ["Licenza", "Gratuita · Open source (MIT)"]
+    ],
+    "facts": [["Server", "Nessuno"], ["Analisi", "Nessuna"], ["Tracciamento", "Nessuno"], ["Licenza", "MIT"]],
+    "extraFeatures": [
+      { "title": "Caricamento unificato di documenti e immagini", "desc": "Allega PDF, DOCX, TXT, Markdown, CSV, JSON, YAML, XML, TSV, LOG e immagini una volta sola: i siti non supportati vengono saltati automaticamente e il testo semplice è incorporato nell'API personalizzata." },
+      { "title": "Privacy prima di tutto, archiviazione locale", "desc": "Nessun server Panelize, nessuna statistica, nessuna telemetria. Le chiavi API restano solo nell'IndexedDB locale e i cookie sono usati solo in locale per mantenere l'accesso." }
+    ]
+  }
+}
