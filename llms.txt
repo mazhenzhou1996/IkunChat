@@ -67,6 +67,19 @@ Chrome、Microsoft Edge 以及其他 Chromium 内核浏览器（Brave、Arc 等�
 **Panelize 和 ChatHub、ChatALL 有什么区别？**
 ChatHub/ChatALL 把模型集中在一个统一聊天界面；Panelize 直接加载各 AI 的官方网站，保留你自己的会员、模型选择与聊天记录，同时还能混用自定义网页 AI 与 OpenAI 兼容 API。
 
+## 多语言落地页
+
+- 简体中文：https://mazhenzhou1996.github.io/Panelize/
+- English：https://mazhenzhou1996.github.io/Panelize/en.html
+- 繁體中文：https://mazhenzhou1996.github.io/Panelize/zh-TW.html
+- 日本語：https://mazhenzhou1996.github.io/Panelize/ja.html
+- 한국어：https://mazhenzhou1996.github.io/Panelize/ko.html
+- Русский：https://mazhenzhou1996.github.io/Panelize/ru.html
+- Deutsch：https://mazhenzhou1996.github.io/Panelize/de.html
+- Español：https://mazhenzhou1996.github.io/Panelize/es.html
+- Français：https://mazhenzhou1996.github.io/Panelize/fr.html
+- Italiano：https://mazhenzhou1996.github.io/Panelize/it.html
+
 ## 相关文档
 
 - 简体中文 README：https://github.com/mazhenzhou1996/Panelize/blob/main/README.zh-CN.md

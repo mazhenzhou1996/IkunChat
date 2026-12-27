@@ -61,14 +61,7 @@ specs/
 AGENTS.md
 web-ext-artifacts/
 
-# Documentation (local reference only; published GitHub Pages files are tracked)
-docs/*
-!docs/index.html
-!docs/en.html
-!docs/robots.txt
-!docs/sitemap.xml
-!docs/llms.txt
-!docs/.nojekyll
+# Documentation (docs/ is the published GitHub Pages site and is tracked)
 
 # Auto Claude data directory
 .auto-claude/

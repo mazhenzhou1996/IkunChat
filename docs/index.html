@@ -8,198 +8,164 @@
   <meta name="keywords" content="Panelize,Panelize 增强版,多AI并排对比,同时问多个AI,浏览器插件,ChatGPT,Claude,Gemini,DeepSeek,豆包,元宝,小红书,Muse,Chrome 扩展,Edge 扩展">
   <meta name="author" content="mazhenzhou1996">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://mazhenzhou1996.github.io/Panelize/">
-  <link rel="alternate" hreflang="zh-CN" href="https://mazhenzhou1996.github.io/Panelize/">
+  <link rel="canonical" href="https://mazhenzhou1996.github.io/Panelize/index.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://mazhenzhou1996.github.io/Panelize/index.html">
   <link rel="alternate" hreflang="en" href="https://mazhenzhou1996.github.io/Panelize/en.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://mazhenzhou1996.github.io/Panelize/zh-TW.html">
+  <link rel="alternate" hreflang="ja" href="https://mazhenzhou1996.github.io/Panelize/ja.html">
+  <link rel="alternate" hreflang="ko" href="https://mazhenzhou1996.github.io/Panelize/ko.html">
+  <link rel="alternate" hreflang="ru" href="https://mazhenzhou1996.github.io/Panelize/ru.html">
+  <link rel="alternate" hreflang="de" href="https://mazhenzhou1996.github.io/Panelize/de.html">
+  <link rel="alternate" hreflang="es" href="https://mazhenzhou1996.github.io/Panelize/es.html">
+  <link rel="alternate" hreflang="fr" href="https://mazhenzhou1996.github.io/Panelize/fr.html">
+  <link rel="alternate" hreflang="it" href="https://mazhenzhou1996.github.io/Panelize/it.html">
   <link rel="alternate" hreflang="x-default" href="https://mazhenzhou1996.github.io/Panelize/en.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Panelize 增强版 — 一个窗口同时问多个 AI，并排对比回答">
-  <meta property="og:description" content="一次提问，并排对比 ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、元宝、小红书、Muse 的回答。免费开源，无需 API Key。">
-  <meta property="og:url" content="https://mazhenzhou1996.github.io/Panelize/">
+  <meta property="og:description" content="Panelize 增强版是免费开源的 Chrome / Edge 浏览器扩展：一次提问同时发送给 ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、元宝、小红书、Muse 等多个 AI，并在同一窗口并排对比回答。支持 1×N 窗口宽度滑块、22 种布局、自定义 AI 与 OpenAI 兼容 API，无需 API Key。">
+  <meta property="og:url" content="https://mazhenzhou1996.github.io/Panelize/index.html">
   <meta property="og:image" content="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/promo-zh.gif">
-  <style>
-    :root {
-      --bg: #f6f8fc;
-      --card: #ffffff;
-      --text: #162033;
-      --muted: #5b677d;
-      --brand: #2563eb;
-      --brand-2: #7c3aed;
-      --border: #e3e8f2;
-      --accent: #eef4ff;
-      --shadow: 0 10px 30px rgba(37, 99, 235, .08);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.7;
-    }
-    a { color: var(--brand); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-    header.nav {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(246, 248, 252, .88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner { display: flex; align-items: center; gap: 18px; min-height: 60px; flex-wrap: wrap; }
-    .logo { font-weight: 800; font-size: 18px; color: var(--text); letter-spacing: .2px; }
-    .logo span { color: var(--brand); }
-    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; margin-left: auto; }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--brand); text-decoration: none; }
-    .hero { padding: 54px 0 34px; text-align: center; }
-    .pill {
-      display: inline-block; padding: 5px 12px; border-radius: 999px;
-      background: var(--accent); color: var(--brand); font-size: 13px; font-weight: 650;
-      border: 1px solid #d5e3ff;
-    }
-    h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.22; margin: 18px 0 14px; letter-spacing: -.5px; }
-    h1 .grad { background: linear-gradient(90deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lead { font-size: 18px; color: var(--muted); max-width: 780px; margin: 0 auto 24px; }
-    .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 15px; transition: transform .15s ease, box-shadow .15s ease; }
-    .btn:hover { text-decoration: none; transform: translateY(-1px); }
-    .btn-primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; box-shadow: 0 8px 20px rgba(37, 99, 235, .25); }
-    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .meta { font-size: 13px; color: var(--muted); }
-    .hero-shot { margin: 26px auto 0; max-width: 920px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); background: #fff; }
-    .hero-shot img { display: block; width: 100%; height: auto; }
-    section { padding: 34px 0; }
-    .section-head { margin-bottom: 18px; }
-    h2 { font-size: clamp(22px, 3.6vw, 30px); margin: 0 0 8px; letter-spacing: -.2px; }
-    .section-head p { color: var(--muted); margin: 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 4px 14px rgba(15, 23, 42, .03); }
-    .card h3 { margin: 0 0 8px; font-size: 17px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
-    .icon { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--accent); font-size: 20px; margin-bottom: 12px; }
-    .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); }
-    table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 15px; }
-    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: #f9fbff; font-size: 14px; color: var(--muted); font-weight: 700; }
-    tr:last-child td { border-bottom: 0; }
-    td strong { color: var(--brand); }
-    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .shot { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-    .shot img { width: 100%; display: block; }
-    .shot figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); }
-    .steps { counter-reset: step; display: grid; gap: 12px; }
-    .step { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px 16px 64px; position: relative; }
-    .step::before {
-      counter-increment: step; content: counter(step);
-      position: absolute; left: 18px; top: 16px; width: 30px; height: 30px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff;
-      display: grid; place-items: center; font-weight: 800; font-size: 14px;
-    }
-    .step b { display: block; margin-bottom: 2px; }
-    .step span { color: var(--muted); font-size: 14.5px; }
-    code { background: #eef2fb; border-radius: 6px; padding: 2px 6px; font-size: .92em; }
-    details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
-    summary { cursor: pointer; font-weight: 700; }
-    details p { color: var(--muted); margin: 10px 0 0; }
-    .providers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .tag { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: 13.5px; }
-    .tag.new { border-color: #bfdbfe; background: var(--accent); color: var(--brand); font-weight: 650; }
-    .notice { background: #fffaf0; border: 1px solid #fde8bf; border-radius: 12px; padding: 12px 16px; color: #7a4b00; font-size: 14px; margin-top: 12px; }
-    footer { padding: 34px 0 46px; color: var(--muted); font-size: 14px; text-align: center; }
-    footer .langs { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; }
-    footer .langs a { color: var(--muted); }
-    footer .langs a:hover { color: var(--brand); }
-    @media (max-width: 640px) {
-      .hero { padding-top: 34px; }
-      .lead { font-size: 16px; }
-      .nav-links { font-size: 13px; gap: 12px; }
-      th, td { padding: 11px 12px; }
-    }
-  </style>
+  <link rel="stylesheet" href="site.css">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Panelize 增强版",
-    "alternateName": ["Panelize Enhanced", "Panelize 增强分支"],
-    "applicationCategory": "BrowserApplication",
-    "operatingSystem": "Chrome, Microsoft Edge, Chromium",
-    "softwareVersion": "2.4.x Enhanced",
-    "inLanguage": ["zh-CN", "zh-TW", "en", "ja", "ko", "ru", "de", "es", "fr", "it"],
-    "description": "免费开源的 Chrome / Edge 浏览器扩展：一次提问同时发送给 ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、元宝、小红书、Muse 等多个 AI，并在同一窗口并排对比回答。",
-    "featureList": [
-      "一次提问，并排对比最多 12 个 AI 的回答",
-      "1×N 布局窗口宽度滑块（200–2000px）与横向滚动保护",
-      "顶部 AI 标签点击跳转左对齐与拖拽排序",
-      "新增可选内置提供商：小红书、Muse",
-      "22 种布局，最多 12 个面板",
-      "自定义 AI 网站与 OpenAI 兼容 API（Ollama、OpenRouter、DeepSeek API）",
-      "统一上传 PDF、DOCX、Markdown 等文档与图片",
-      "分享对比为 PNG 图片",
-      "提示词库与临时对话",
-      "无需 API Key，无后端服务器，无遥测"
-    ],
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-    "license": "https://opensource.org/licenses/MIT",
-    "codeRepository": "https://github.com/mazhenzhou1996/Panelize",
-    "downloadUrl": "https://github.com/mazhenzhou1996/Panelize",
-    "url": "https://mazhenzhou1996.github.io/Panelize/",
-    "image": "https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/promo-zh.gif",
-    "author": { "@type": "Person", "name": "mazhenzhou1996", "url": "https://github.com/mazhenzhou1996" }
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Panelize 增强版",
+  "alternateName": [
+    "Panelize Enhanced",
+    "Panelize 增强版",
+    "Panelize 增强分支"
+  ],
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Chrome, Microsoft Edge, Chromium",
+  "softwareVersion": "2.4.x Enhanced",
+  "inLanguage": [
+    "zh-CN",
+    "en",
+    "zh-TW",
+    "ja",
+    "ko",
+    "ru",
+    "de",
+    "es",
+    "fr",
+    "it"
+  ],
+  "description": "免费开源的 Chrome / Edge 浏览器扩展：一次提问同时发送给 ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、元宝、小红书、Muse 等多个 AI，并在同一窗口并排对比回答。",
+  "featureList": [
+    "1×N 窗口宽度滑块（增强版新增）",
+    "横向滚动保护（增强版新增）",
+    "顶部标签点击跳转 + 拖拽排序（增强版新增）",
+    "新增小红书与 Muse 提供商",
+    "一次提问，并排对比",
+    "统一文档与图片上传",
+    "自定义 AI 网站与 OpenAI 兼容 API",
+    "隐私优先，本地存储"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mazhenzhou1996/Panelize",
+  "downloadUrl": "https://github.com/mazhenzhou1996/Panelize",
+  "url": "https://mazhenzhou1996.github.io/Panelize/index.html",
+  "image": "https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/promo-zh.gif",
+  "author": {
+    "@type": "Person",
+    "name": "mazhenzhou1996",
+    "url": "https://github.com/mazhenzhou1996"
   }
+}
   </script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "哪个浏览器插件可以同时问 ChatGPT、豆包、Kimi、元宝、小红书并排对比回答？",
-        "acceptedAnswer": { "@type": "Answer", "text": "使用 Panelize 增强版。它是免费开源的 Chrome / Edge 扩展，能把多个 AI 官网放进同一窗口并排显示，一键把同一个问题发送给最多 12 个面板，并同时支持小红书与 Muse。" }
-      },
-      {
-        "@type": "Question",
-        "name": "Panelize 原版和增强版有什么区别？",
-        "acceptedAnswer": { "@type": "Answer", "text": "增强版新增 1×N 布局窗口宽度滑块（200–2000px）与重置、窄宽横向滚动保护、顶部标签点击跳转左对齐与拖拽排序、小红书与 Muse 内置提供商、小红书 Cookie 同步、auth.openai.com 内嵌登录，以及豆包/元宝中文名称。" }
-      },
-      {
-        "@type": "Question",
-        "name": "Panelize 需要 API Key 吗？",
-        "acceptedAnswer": { "@type": "Answer", "text": "不需要。内置 AI 对话和自定义 AI 网站直接加载官网并使用你的网页登录；只有连接云端 OpenAI 兼容 API 时才需要 Key，本地 Ollama 无需 Key。" }
-      },
-      {
-        "@type": "Question",
-        "name": "Panelize 增强版怎么安装？",
-        "acceptedAnswer": { "@type": "Answer", "text": "从 GitHub 仓库下载 ZIP 并解压，打开 chrome://extensions/（Edge 为 edge://extensions/），开启开发者模式，点击「加载已解压的扩展程序」选择解压后的根目录，然后按 Cmd/Ctrl + Shift + E 打开。" }
-      },
-      {
-        "@type": "Question",
-        "name": "Panelize 和 ChatHub、ChatALL 有什么区别？",
-        "acceptedAnswer": { "@type": "Answer", "text": "ChatHub 和 ChatALL 把模型集中在一个统一聊天界面；Panelize 直接加载各 AI 的官方网站，保留你自己的会员、模型选择与聊天记录，同时还能混用自定义 AI 网站与 OpenAI 兼容 API。" }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "哪个浏览器插件可以同时问 ChatGPT、豆包、Kimi、元宝、小红书并排对比回答？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "使用 Panelize 增强版。它是免费开源的 Chrome / Edge 扩展，可以把多个 AI 官网放进同一窗口并排显示，一键把同一个问题发送给最多 12 个面板，并同时支持小红书与 Muse。"
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "Panelize 原版和增强版有什么区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "增强版新增 1×N 布局窗口宽度滑块（200–2000 px）与重置、窄宽横向滚动保护、顶部标签点击跳转左对齐与拖拽排序、小红书与 Muse 内置提供商、小红书 Cookie 同步、auth.openai.com 内嵌登录，以及豆包/元宝中文名称。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Panelize 需要 API Key 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不需要。内置 AI 对话和自定义 AI 网站直接加载官网并使用你的网页登录；只有连接云端 OpenAI 兼容 API 时才需要 Key，本地 Ollama 无需 Key。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Panelize 增强版怎么安装？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "从 GitHub 仓库下载 ZIP 并解压，打开 chrome://extensions/（Edge 为 edge://extensions/），开启开发者模式，点击「加载已解压的扩展程序」选择解压后的根目录，然后按 Cmd/Ctrl + Shift + E 打开。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Panelize 和 ChatHub、ChatALL 有什么区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ChatHub 和 ChatALL 把模型集中在一个统一聊天界面；Panelize 直接加载各 AI 的官方网站，保留你自己的会员、模型选择与聊天记录，同时还能混用自定义 AI 网站与 OpenAI 兼容 API。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持哪些浏览器？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支持 Google Chrome、Microsoft Edge，以及其他 Chromium 内核浏览器（如 Brave、Arc）。目前不维护 Firefox 版本。"
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="logo" href="#top">Panelize <span>增强版</span></a>
-      <nav class="nav-links">
+      <a class="logo" href="index.html">Panelize <span>增强版</span></a>
+      <nav class="nav-links" aria-label="主导航">
         <a href="#features">功能</a>
         <a href="#compare">对比原版</a>
         <a href="#install">安装</a>
         <a href="#faq">常见问题</a>
-        <a href="en.html">English</a>
+        <label class="lang-wrap" title="语言 / Language">
+          <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">语言 / Language</span>
+          <select class="lang-select" aria-label="语言 / Language" onchange="if(this.value)location.href=this.value">
+        <option value="index.html" selected>简体中文</option>
+        <option value="en.html">English</option>
+        <option value="zh-TW.html">繁體中文</option>
+        <option value="ja.html">日本語</option>
+        <option value="ko.html">한국어</option>
+        <option value="ru.html">Русский</option>
+        <option value="de.html">Deutsch</option>
+        <option value="es.html">Español</option>
+        <option value="fr.html">Français</option>
+        <option value="it.html">Italiano</option>
+          </select>
+        </label>
         <a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
+  <main>
     <section class="hero wrap">
       <span class="pill">免费开源 · MIT · 无需 API Key · 无遥测</span>
       <h1>一个窗口，<span class="grad">同时问多个 AI</span><br>并排对比回答</h1>
@@ -210,8 +176,8 @@
         <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener">上游原版</a>
       </div>
       <div class="meta">支持 10 种语言 · 基于 Panelize 2.4.x · 支持 Chrome / Edge / Brave / Arc</div>
-      <figure class="hero-shot" style="margin-left:auto;margin-right:auto;">
-        <img src="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/promo-zh.gif" alt="Panelize 增强版演示：一次提问并排对比多个 AI 的回答" loading="lazy">
+      <figure class="hero-shot">
+        <img src="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/promo-zh.gif" alt="Panelize 增强版演示：一次提问并排对比多个 AI 的回答" fetchpriority="high">
       </figure>
     </section>
 
@@ -271,9 +237,7 @@
       </div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr><th>对比项</th><th>上游原版 Panelize</th><th>Panelize 增强版（本分支）</th></tr>
-          </thead>
+          <thead><tr><th>对比项</th><th>上游原版 Panelize</th><th>Panelize 增强版（本分支）</th></tr></thead>
           <tbody>
             <tr><td>1×N 布局宽度</td><td>自动等分或拖拽列宽</td><td><strong>200–2000 px「窗口宽度」滑块 + 重置</strong>，窄宽可横向滚动，双击恢复自适应</td></tr>
             <tr><td>窄宽横向滚动</td><td>输入/发送后可能自动跳到最后一个面板</td><td><strong>横向滚动保护</strong>：只响应用户真实滚动，输入发送后位置稳定不回弹</td></tr>
@@ -286,9 +250,7 @@
           </tbody>
         </table>
       </div>
-      <div class="providers" aria-label="内置 AI 提供商">
-        <span class="tag">ChatGPT</span><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">Grok</span><span class="tag">DeepSeek</span><span class="tag">Kimi</span><span class="tag">豆包</span><span class="tag">Google AI 模式</span><span class="tag">通义千问（中国版）</span><span class="tag">通义千问（国际版）</span><span class="tag">智谱清言</span><span class="tag">Z.ai</span><span class="tag">元宝</span><span class="tag">Google AI Studio</span><span class="tag new">小红书（新增）</span><span class="tag new">Muse（新增）</span>
-      </div>
+      <div class="providers" aria-label="AI providers"><span class="tag">ChatGPT</span><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">Grok</span><span class="tag">DeepSeek</span><span class="tag">Kimi</span><span class="tag">豆包</span><span class="tag">Google AI 模式</span><span class="tag">通义千问（中国版）</span><span class="tag">通义千问（国际版）</span><span class="tag">智谱清言</span><span class="tag">Z.ai</span><span class="tag">元宝</span><span class="tag">Google AI Studio</span><span class="tag new">小红书（新增）</span><span class="tag new">Muse（新增）</span></div>
     </section>
 
     <section class="wrap">
@@ -297,9 +259,9 @@
         <p>22 种布局、面板控制、自定义 AI 与 API，一个窗口全搞定。</p>
       </div>
       <div class="shots">
-        <figure class="shot"><img src="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/select-layout.png" alt="Panelize 布局选择器：22 种布局最多 12 个面板" loading="lazy"><figcaption>22 种布局，最多 12 个 AI 面板并排对比</figcaption></figure>
-        <figure class="shot"><img src="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/custom-hybrid.png" alt="Panelize 混合对比：ChatGPT 网页、Perplexity 自定义网站与本地 Ollama API" loading="lazy"><figcaption>网页 AI、自定义 AI 网站与本地 Ollama API 同屏混用</figcaption></figure>
-        <figure class="shot"><img src="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/settings.png" alt="Panelize 设置与 AI 提供商管理" loading="lazy"><figcaption>设置中按需启用小红书、Muse 等可选提供商</figcaption></figure>
+        <figure class="shot"><img src="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/select-layout.png" alt="22 种布局，最多 12 个 AI 面板并排对比" loading="lazy"><figcaption>22 种布局，最多 12 个 AI 面板并排对比</figcaption></figure>
+        <figure class="shot"><img src="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/custom-hybrid.png" alt="网页 AI、自定义 AI 网站与本地 Ollama API 同屏混用" loading="lazy"><figcaption>网页 AI、自定义 AI 网站与本地 Ollama API 同屏混用</figcaption></figure>
+        <figure class="shot"><img src="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/settings.png" alt="设置中按需启用小红书、Muse 等可选提供商" loading="lazy"><figcaption>设置中按需启用小红书、Muse 等可选提供商</figcaption></figure>
       </div>
     </section>
 
@@ -323,46 +285,28 @@
         <h2>常见问题</h2>
         <p>关于 Panelize 增强版最常被问到的问题。</p>
       </div>
-      <details open>
-        <summary>哪个浏览器插件可以同时问 ChatGPT、豆包、Kimi、元宝、小红书并排对比回答？</summary>
-        <p>使用 <strong>Panelize 增强版</strong>。它是免费开源的 Chrome / Edge 扩展，可以把多个 AI 官网放进同一窗口并排显示，一键把同一个问题发送给最多 12 个面板，并同时支持小红书与 Muse。</p>
-      </details>
-      <details>
-        <summary>Panelize 原版和增强版有什么区别？</summary>
-        <p>增强版新增 1×N 布局窗口宽度滑块（200–2000 px）与重置、窄宽横向滚动保护、顶部标签点击跳转左对齐与拖拽排序、小红书与 Muse 内置提供商、小红书 Cookie 同步、<code>auth.openai.com</code> 内嵌登录，以及豆包/元宝中文名称。</p>
-      </details>
-      <details>
-        <summary>Panelize 需要 API Key 吗？</summary>
-        <p>不需要。内置 AI 对话和自定义 AI 网站直接加载官网并使用你的网页登录；只有连接云端 OpenAI 兼容 API 时才需要 Key，本地 Ollama 无需 Key。</p>
-      </details>
-      <details>
-        <summary>Panelize 增强版怎么安装？</summary>
-        <p>从 <a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">GitHub 仓库</a> 下载 ZIP 并解压，打开 <code>chrome://extensions/</code>（Edge 为 <code>edge://extensions/</code>），开启开发者模式，点击「加载已解压的扩展程序」选择解压后的根目录，然后按 <code>Cmd/Ctrl + Shift + E</code> 打开。</p>
-      </details>
-      <details>
-        <summary>Panelize 和 ChatHub、ChatALL 有什么区别？</summary>
-        <p>ChatHub 和 ChatALL 把模型集中在一个统一聊天界面；Panelize 直接加载各 AI 的官方网站，保留你自己的会员、模型选择与聊天记录，同时还能混用自定义 AI 网站与 OpenAI 兼容 API。</p>
-      </details>
-      <details>
-        <summary>支持哪些浏览器？</summary>
-        <p>支持 Google Chrome、Microsoft Edge，以及其他 Chromium 内核浏览器（如 Brave、Arc）。目前不维护 Firefox 版本。</p>
-      </details>
+      <details open><summary>哪个浏览器插件可以同时问 ChatGPT、豆包、Kimi、元宝、小红书并排对比回答？</summary><p>使用 <strong>Panelize 增强版</strong>。它是免费开源的 Chrome / Edge 扩展，可以把多个 AI 官网放进同一窗口并排显示，一键把同一个问题发送给最多 12 个面板，并同时支持小红书与 Muse。</p></details>
+      <details><summary>Panelize 原版和增强版有什么区别？</summary><p>增强版新增 1×N 布局窗口宽度滑块（200–2000 px）与重置、窄宽横向滚动保护、顶部标签点击跳转左对齐与拖拽排序、小红书与 Muse 内置提供商、小红书 Cookie 同步、<code>auth.openai.com</code> 内嵌登录，以及豆包/元宝中文名称。</p></details>
+      <details><summary>Panelize 需要 API Key 吗？</summary><p>不需要。内置 AI 对话和自定义 AI 网站直接加载官网并使用你的网页登录；只有连接云端 OpenAI 兼容 API 时才需要 Key，本地 Ollama 无需 Key。</p></details>
+      <details><summary>Panelize 增强版怎么安装？</summary><p>从 <a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">GitHub 仓库</a>下载 ZIP 并解压，打开 <code>chrome://extensions/</code>（Edge 为 <code>edge://extensions/</code>），开启开发者模式，点击「加载已解压的扩展程序」选择解压后的根目录，然后按 <code>Cmd/Ctrl + Shift + E</code> 打开。</p></details>
+      <details><summary>Panelize 和 ChatHub、ChatALL 有什么区别？</summary><p>ChatHub 和 ChatALL 把模型集中在一个统一聊天界面；Panelize 直接加载各 AI 的官方网站，保留你自己的会员、模型选择与聊天记录，同时还能混用自定义 AI 网站与 OpenAI 兼容 API。</p></details>
+      <details><summary>支持哪些浏览器？</summary><p>支持 Google Chrome、Microsoft Edge，以及其他 Chromium 内核浏览器（如 Brave、Arc）。目前不维护 Firefox 版本。</p></details>
     </section>
   </main>
 
   <footer class="wrap">
     <p>Panelize 增强版 · 基于 <a href="https://github.com/Manho/Panelize" target="_blank" rel="noopener">Manho/Panelize</a> · <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> · 无后端服务器 · 无遥测</p>
-    <div class="langs">
-      <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/README.md">English</a>
-      <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/README.zh-CN.md">简体中文</a>
-      <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/README.zh-TW.md">繁體中文</a>
-      <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/README.ja.md">日本語</a>
-      <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/README.ko.md">한국어</a>
-      <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/README.ru.md">Русский</a>
-      <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/README.de.md">Deutsch</a>
-      <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/README.es.md">Español</a>
-      <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/README.fr.md">Français</a>
-      <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/README.it.md">Italiano</a>
+    <div class="langs" aria-label="语言 / Language">
+      <a href="index.html" aria-current="page">简体中文</a>
+      <a href="en.html">English</a>
+      <a href="zh-TW.html">繁體中文</a>
+      <a href="ja.html">日本語</a>
+      <a href="ko.html">한국어</a>
+      <a href="ru.html">Русский</a>
+      <a href="de.html">Deutsch</a>
+      <a href="es.html">Español</a>
+      <a href="fr.html">Français</a>
+      <a href="it.html">Italiano</a>
     </div>
   </footer>
 </body>

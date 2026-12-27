@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panelize 增強版 — 一個視窗同時問多個 AI，並排對比回答</title>
+  <meta name="description" content="Panelize 增強版是免費開源的 Chrome / Edge 瀏覽器擴充功能：一次提問同時發送給 ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、元宝、小紅書、Muse 等多個 AI，並在同一視窗並排對比回答。支援 1×N 視窗寬度滑桿、22 種版面、自訂 AI 與 OpenAI 相容 API，無需 API Key。">
+  <meta name="keywords" content="Panelize,Panelize 增強版,多AI並排對比,同時問多個AI,瀏覽器擴充,ChatGPT,Claude,Gemini,DeepSeek,豆包,元宝,小紅書,Muse,Chrome 擴充">
+  <meta name="author" content="mazhenzhou1996">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mazhenzhou1996.github.io/Panelize/zh-TW.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://mazhenzhou1996.github.io/Panelize/index.html">
+  <link rel="alternate" hreflang="en" href="https://mazhenzhou1996.github.io/Panelize/en.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://mazhenzhou1996.github.io/Panelize/zh-TW.html">
+  <link rel="alternate" hreflang="ja" href="https://mazhenzhou1996.github.io/Panelize/ja.html">
+  <link rel="alternate" hreflang="ko" href="https://mazhenzhou1996.github.io/Panelize/ko.html">
+  <link rel="alternate" hreflang="ru" href="https://mazhenzhou1996.github.io/Panelize/ru.html">
+  <link rel="alternate" hreflang="de" href="https://mazhenzhou1996.github.io/Panelize/de.html">
+  <link rel="alternate" hreflang="es" href="https://mazhenzhou1996.github.io/Panelize/es.html">
+  <link rel="alternate" hreflang="fr" href="https://mazhenzhou1996.github.io/Panelize/fr.html">
+  <link rel="alternate" hreflang="it" href="https://mazhenzhou1996.github.io/Panelize/it.html">
+  <link rel="alternate" hreflang="x-default" href="https://mazhenzhou1996.github.io/Panelize/en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Panelize 增強版 — 一個視窗同時問多個 AI，並排對比回答">
+  <meta property="og:description" content="Panelize 增強版是免費開源的 Chrome / Edge 瀏覽器擴充功能：一次提問同時發送給 ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、元宝、小紅書、Muse 等多個 AI，並在同一視窗並排對比回答。支援 1×N 視窗寬度滑桿、22 種版面、自訂 AI 與 OpenAI 相容 API，無需 API Key。">
+  <meta property="og:url" content="https://mazhenzhou1996.github.io/Panelize/zh-TW.html">
+  <meta property="og:image" content="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/promo-zh.gif">
+  <link rel="stylesheet" href="site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Panelize 增強版",
+  "alternateName": [
+    "Panelize Enhanced",
+    "Panelize 增强版",
+    "Panelize 增强分支"
+  ],
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Chrome, Microsoft Edge, Chromium",
+  "softwareVersion": "2.4.x Enhanced",
+  "inLanguage": [
+    "zh-CN",
+    "en",
+    "zh-TW",
+    "ja",
+    "ko",
+    "ru",
+    "de",
+    "es",
+    "fr",
+    "it"
+  ],
+  "description": "免費開源的 Chrome / Edge 瀏覽器擴充功能：一次提問同時發送給多個 AI，並在同一視窗並排對比回答。",
+  "featureList": [
+    "1×N 視窗寬度滑桿（增強版新增）",
+    "橫向捲動保護（增強版新增）",
+    "頂部標籤點擊跳轉 + 拖曳排序（增強版新增）",
+    "新增小紅書與 Muse 供應商",
+    "一次提問，並排對比",
+    "自訂 AI 網站與 OpenAI 相容 API"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mazhenzhou1996/Panelize",
+  "downloadUrl": "https://github.com/mazhenzhou1996/Panelize",
+  "url": "https://mazhenzhou1996.github.io/Panelize/zh-TW.html",
+  "image": "https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/promo-zh.gif",
+  "author": {
+    "@type": "Person",
+    "name": "mazhenzhou1996",
+    "url": "https://github.com/mazhenzhou1996"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "哪個瀏覽器擴充功能可以同時問 ChatGPT、豆包、Kimi、元宝、小紅書並排對比回答？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "使用 Panelize 增強版。它是免費開源的 Chrome / Edge 擴充功能，可把多個 AI 官網放進同一視窗並排顯示，一鍵向最多 12 個面板發送同一個問題，並支援小紅書與 Muse。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Panelize 原版和增強版有什麼差別？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "增強版新增 1×N 視窗寬度滑桿（200–2000 px）與重設、窄寬橫向捲動保護、頂部標籤點擊跳轉左對齊與拖曳排序、小紅書與 Muse 內建供應商、小紅書 Cookie 同步與 auth.openai.com 內嵌登入。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Panelize 需要 API Key 嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不需要。內建 AI 對話與自訂 AI 網站直接載入官網並使用你的網頁登入；只有連接雲端 OpenAI 相容 API 時才需要 Key，本機 Ollama 無需 Key。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Panelize 增強版怎麼安裝？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "從 GitHub 儲存庫下載 ZIP 並解壓縮，開啟 chrome://extensions/（Edge 為 edge://extensions/），開啟開發人員模式，點擊「載入未封裝項目」選擇根目錄。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Panelize 和 ChatHub、ChatALL 有什麼區別？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ChatHub 與 ChatALL 把模型集中在統一聊天介面；Panelize 直接載入各 AI 官方網站，保留你自己的會員、模型選擇與聊天記錄，同時可混用自訂 AI 網站與 OpenAI 相容 API。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="zh-TW.html">Panelize <span>增強版</span></a>
+      <nav class="nav-links" aria-label="主要導覽">
+        <a href="#features">功能</a>
+        <a href="#compare">對比原版</a>
+        <a href="#install">安裝</a>
+        <a href="#faq">常見問題</a>
+        <label class="lang-wrap" title="語言 / Language">
+          <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">語言 / Language</span>
+          <select class="lang-select" aria-label="語言 / Language" onchange="if(this.value)location.href=this.value">
+        <option value="index.html">简体中文</option>
+        <option value="en.html">English</option>
+        <option value="zh-TW.html" selected>繁體中文</option>
+        <option value="ja.html">日本語</option>
+        <option value="ko.html">한국어</option>
+        <option value="ru.html">Русский</option>
+        <option value="de.html">Deutsch</option>
+        <option value="es.html">Español</option>
+        <option value="fr.html">Français</option>
+        <option value="it.html">Italiano</option>
+          </select>
+        </label>
+        <a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <span class="pill">免費開源 · MIT · 無需 API Key · 無遙測</span>
+      <h1>一個視窗，<span class="grad">同時問多個 AI</span><br>並排對比回答</h1>
+      <p class="lead">Panelize 增強版是一款 Chrome / Microsoft Edge 瀏覽器擴充功能：把你的一條提問（以及圖片、PDF、文件）同時發送給 ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、元宝、小紅書、Muse 等多個 AI，所有回答在同一個視窗並排顯示，直接使用你已有的網頁登入帳號。</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">從 GitHub 下載</a>
+        <a class="btn btn-ghost" href="#install">查看安裝步驟</a>
+        <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener">上游原版</a>
+      </div>
+      <div class="meta">支援 10 種語言 · 基於 Panelize 2.4.x · 支援 Chrome / Edge / Brave / Arc</div>
+      <figure class="hero-shot">
+        <img src="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/promo-zh.gif" alt="Panelize 增強版示範：一次提問並排對比多個 AI 的回答" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section id="features" class="wrap">
+      <div class="section-head">
+        <h2>為什麼用 Panelize 增強版？</h2>
+        <p>告別反覆切換分頁，把多個 AI 放進同一個工作區，一次提問、並排對比。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">📐</div>
+          <h3>1×N 視窗寬度滑桿（增強版新增）</h3>
+          <p>在 1×N 版面中自由調節每個 AI 面板寬度（200–2000 px），支援重設與雙擊恢復自適應；窄寬度下可橫向捲動檢視。</p>
+        </article>
+        <article class="card">
+          <div class="icon">🛡️</div>
+          <h3>橫向捲動保護（增強版新增）</h3>
+          <p>窄寬 1×N 只顯示部分面板時，輸入或傳送後不再自動跳到最後一個面板；Shift 切換輸入法、點擊網格也不會誤觸發捲動。</p>
+        </article>
+        <article class="card">
+          <div class="icon">🏷️</div>
+          <h3>頂部標籤點擊跳轉 + 拖曳排序（增強版新增）</h3>
+          <p>點擊頂部 AI 標籤立即跳到對應面板並左對齊顯示；拖曳標籤即可調整面板順序。</p>
+        </article>
+        <article class="card">
+          <div class="icon">🆕</div>
+          <h3>新增小紅書與 Muse 供應商</h3>
+          <p>內建 16 個 AI 供應商，新增可選「小紅書」AI 對話與「Muse」；小紅書支援 Cookie 單向同步以保持內嵌登入。</p>
+        </article>
+        <article class="card">
+          <div class="icon">🎯</div>
+          <h3>一次提問，並排對比</h3>
+          <p>從統一輸入列向最多 12 個面板群傳，逐面板驗證送達；失敗時保留草稿，只重試失敗的面板。</p>
+        </article>
+        <article class="card">
+          <div class="icon">🧩</div>
+          <h3>自訂 AI 網站與 OpenAI 相容 API</h3>
+          <p>加入 Perplexity、Poe、Open WebUI、Ollama（免 CORS 設定）、LM Studio、OpenRouter、DeepSeek API 等；API Key 僅存於本機。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="compare" class="wrap">
+      <div class="section-head">
+        <h2>原版 Panelize vs Panelize 增強版</h2>
+        <p>本儲存庫基於開源專案 Manho/Panelize 2.4.x，加入以下自用增強功能。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>對比項</th><th>上游原版 Panelize</th><th>Panelize 增強版（本分支）</th></tr></thead>
+          <tbody>
+            <tr><td>1×N 版面寬度</td><td>自動等分或拖曳欄寬</td><td><strong>200–2000 px「視窗寬度」滑桿 + 重設</strong>，窄寬可橫向捲動，雙擊恢復自適應</td></tr>
+            <tr><td>窄寬橫向捲動</td><td>輸入／傳送後可能跳到最後一個面板</td><td><strong>橫向捲動保護</strong>：只回應真實使用者捲動，傳送後位置穩定不回彈</td></tr>
+            <tr><td>頂部 AI 標籤</td><td>點擊切換靜音狀態</td><td><strong>點擊跳至對應面板並左對齊</strong>，支援<strong>拖曳標籤排序</strong></td></tr>
+            <tr><td>內建 AI 供應商</td><td>14 個</td><td><strong>16 個</strong>：新增可選「小紅書」與「Muse」</td></tr>
+            <tr><td>小紅書登入</td><td>不支援</td><td><strong>Cookie 單向同步</strong>，內嵌面板保持登入狀態</td></tr>
+            <tr><td>ChatGPT 登入頁</td><td>可能無法在面板內嵌載入</td><td>允許 <code>auth.openai.com</code> 在面板內嵌載入</td></tr>
+            <tr><td>共同功能</td><td colspan="2">22 種版面最多 12 面板、統一文件／圖片上傳、面板靜音／最大化／無損排序、自訂 AI 與 OpenAI 相容 API、分享圖片、提示詞庫、暫時對話、MIT 開源</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="providers" aria-label="AI providers"><span class="tag">ChatGPT</span><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">Grok</span><span class="tag">DeepSeek</span><span class="tag">Kimi</span><span class="tag">豆包</span><span class="tag">Google AI 模式</span><span class="tag">通義千問（中國版）</span><span class="tag">通義千問（國際版）</span><span class="tag">智譜清言</span><span class="tag">Z.ai</span><span class="tag">元宝</span><span class="tag">Google AI Studio</span><span class="tag new">小紅書（新增）</span><span class="tag new">Muse（新增）</span></div>
+    </section>
+
+    <section class="wrap">
+      <div class="section-head">
+        <h2>介面預覽</h2>
+        <p>22 種版面、面板控制、自訂 AI 與 API，一個視窗搞定。</p>
+      </div>
+      <div class="shots">
+        <figure class="shot"><img src="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/select-layout.png" alt="22 種版面，最多 12 個 AI 面板並排對比" loading="lazy"><figcaption>22 種版面，最多 12 個 AI 面板並排對比</figcaption></figure>
+        <figure class="shot"><img src="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/custom-hybrid.png" alt="網頁 AI、自訂 AI 網站與本機 Ollama API 同屏混用" loading="lazy"><figcaption>網頁 AI、自訂 AI 網站與本機 Ollama API 同屏混用</figcaption></figure>
+        <figure class="shot"><img src="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/settings.png" alt="設定中按需啟用小紅書、Muse 等可選供應商" loading="lazy"><figcaption>設定中按需啟用小紅書、Muse 等可選供應商</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="install" class="wrap">
+      <div class="section-head">
+        <h2>安裝 Panelize 增強版</h2>
+        <p>Chrome 線上應用程式商店 / Edge 附加元件中的版本是上游原版，不包含本分支改動。請從 GitHub 載入增強版。</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>1. 下載儲存庫</b><span>開啟 <a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">github.com/mazhenzhou1996/Panelize</a>，點擊 <code>Code → Download ZIP</code> 並解壓縮；或執行 <code>git clone https://github.com/mazhenzhou1996/Panelize.git</code> 後切到 <code>main</code> 分支。</span></div>
+        <div class="step"><b>2. 開啟擴充功能管理頁</b><span>Chrome 前往 <code>chrome://extensions/</code>，Microsoft Edge 前往 <code>edge://extensions/</code>。</span></div>
+        <div class="step"><b>3. 開啟開發人員模式</b><span>開啟頁面右上角的「開發人員模式」開關。</span></div>
+        <div class="step"><b>4. 載入未封裝的擴充功能</b><span>點擊「載入未封裝項目」，選擇解壓縮後的資料夾（包含 <code>manifest.json</code> 的根目錄）。</span></div>
+        <div class="step"><b>5. 開始使用</b><span>先在一般分頁登入 ChatGPT、Claude、Gemini、豆包等帳號，再按 <code>Cmd/Ctrl + Shift + E</code> 開啟 Panelize。</span></div>
+      </div>
+      <div class="notice">首次使用小紅書或 Muse 時，請在「設定 → AI 供應商」啟用並核准站點權限；小紅書還需在一般分頁登入一次，擴充功能會把既有 Cookie 單向同步到內嵌面板。</div>
+    </section>
+
+    <section id="faq" class="wrap">
+      <div class="section-head">
+        <h2>常見問題</h2>
+        <p>關於 Panelize 增強版最常被問到的問題。</p>
+      </div>
+      <details open><summary>哪個瀏覽器擴充功能可以同時問 ChatGPT、豆包、Kimi、元宝、小紅書並排對比回答？</summary><p>使用 <strong>Panelize 增強版</strong>。它是免費開源的 Chrome / Edge 擴充功能，可把多個 AI 官網放進同一視窗並排顯示，一鍵向最多 12 個面板發送同一個問題，並支援小紅書與 Muse。</p></details>
+      <details><summary>Panelize 原版和增強版有什麼差別？</summary><p>增強版新增 1×N 視窗寬度滑桿（200–2000 px）與重設、窄寬橫向捲動保護、頂部標籤點擊跳轉左對齊與拖曳排序、小紅書與 Muse 內建供應商、小紅書 Cookie 同步與 <code>auth.openai.com</code> 內嵌登入。</p></details>
+      <details><summary>Panelize 需要 API Key 嗎？</summary><p>不需要。內建 AI 對話與自訂 AI 網站直接載入官網並使用你的網頁登入；只有連接雲端 OpenAI 相容 API 時才需要 Key，本機 Ollama 無需 Key。</p></details>
+      <details><summary>Panelize 增強版怎麼安裝？</summary><p>從 <a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">GitHub 儲存庫</a>下載 ZIP 並解壓縮，開啟 <code>chrome://extensions/</code>（Edge 為 <code>edge://extensions/</code>），開啟開發人員模式，點擊「載入未封裝項目」選擇根目錄。</p></details>
+      <details><summary>Panelize 和 ChatHub、ChatALL 有什麼區別？</summary><p>ChatHub 與 ChatALL 把模型集中在統一聊天介面；Panelize 直接載入各 AI 官方網站，保留你自己的會員、模型選擇與聊天記錄，同時可混用自訂 AI 網站與 OpenAI 相容 API。</p></details>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Panelize 增強版 · 基於 <a href="https://github.com/Manho/Panelize" target="_blank" rel="noopener">Manho/Panelize</a> · <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> · 無後端伺服器 · 無遙測</p>
+    <div class="langs" aria-label="語言 / Language">
+      <a href="index.html">简体中文</a>
+      <a href="en.html">English</a>
+      <a href="zh-TW.html" aria-current="page">繁體中文</a>
+      <a href="ja.html">日本語</a>
+      <a href="ko.html">한국어</a>
+      <a href="ru.html">Русский</a>
+      <a href="de.html">Deutsch</a>
+      <a href="es.html">Español</a>
+      <a href="fr.html">Français</a>
+      <a href="it.html">Italiano</a>
+    </div>
+  </footer>
+</body>
+</html>

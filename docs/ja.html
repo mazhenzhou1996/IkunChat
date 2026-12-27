@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panelize 拡張版 — 1 つのウィンドウで複数 AI に同時質問し、回答を並べて比較</title>
+  <meta name="description" content="Panelize 拡張版は無料・オープンソースの Chrome / Edge 拡張機能です。1 つの質問を ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、元宝、小紅書、Muse など複数の AI に同時送信し、同じウィンドウで回答を並べて比較できます。1×N ウィンドウ幅スライダー、22 レイアウト、カスタム AI / OpenAI 互換 API に対応。API キー不要。">
+  <meta name="keywords" content="Panelize,Panelize 拡張版,複数 AI 比較,AI 並べて比較,ブラウザー拡張,ChatGPT,Claude,Gemini,DeepSeek,豆包,元宝,小紅書,Muse,Chrome 拡張">
+  <meta name="author" content="mazhenzhou1996">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mazhenzhou1996.github.io/Panelize/ja.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://mazhenzhou1996.github.io/Panelize/index.html">
+  <link rel="alternate" hreflang="en" href="https://mazhenzhou1996.github.io/Panelize/en.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://mazhenzhou1996.github.io/Panelize/zh-TW.html">
+  <link rel="alternate" hreflang="ja" href="https://mazhenzhou1996.github.io/Panelize/ja.html">
+  <link rel="alternate" hreflang="ko" href="https://mazhenzhou1996.github.io/Panelize/ko.html">
+  <link rel="alternate" hreflang="ru" href="https://mazhenzhou1996.github.io/Panelize/ru.html">
+  <link rel="alternate" hreflang="de" href="https://mazhenzhou1996.github.io/Panelize/de.html">
+  <link rel="alternate" hreflang="es" href="https://mazhenzhou1996.github.io/Panelize/es.html">
+  <link rel="alternate" hreflang="fr" href="https://mazhenzhou1996.github.io/Panelize/fr.html">
+  <link rel="alternate" hreflang="it" href="https://mazhenzhou1996.github.io/Panelize/it.html">
+  <link rel="alternate" hreflang="x-default" href="https://mazhenzhou1996.github.io/Panelize/en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Panelize 拡張版 — 1 つのウィンドウで複数 AI に同時質問し、回答を並べて比較">
+  <meta property="og:description" content="Panelize 拡張版は無料・オープンソースの Chrome / Edge 拡張機能です。1 つの質問を ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、元宝、小紅書、Muse など複数の AI に同時送信し、同じウィンドウで回答を並べて比較できます。1×N ウィンドウ幅スライダー、22 レイアウト、カスタム AI / OpenAI 互換 API に対応。API キー不要。">
+  <meta property="og:url" content="https://mazhenzhou1996.github.io/Panelize/ja.html">
+  <meta property="og:image" content="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/promo-en.gif">
+  <link rel="stylesheet" href="site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Panelize 拡張版",
+  "alternateName": [
+    "Panelize Enhanced",
+    "Panelize 增强版",
+    "Panelize 增强分支"
+  ],
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Chrome, Microsoft Edge, Chromium",
+  "softwareVersion": "2.4.x Enhanced",
+  "inLanguage": [
+    "zh-CN",
+    "en",
+    "zh-TW",
+    "ja",
+    "ko",
+    "ru",
+    "de",
+    "es",
+    "fr",
+    "it"
+  ],
+  "description": "無料・オープンソースの Chrome / Edge 拡張機能。1 つの質問を複数の AI に同時に送り、回答を 1 つのウィンドウで並べて比較できます。",
+  "featureList": [
+    "1×N ウィンドウ幅スライダー（拡張版の新機能）",
+    "横スクロール保護（拡張版の新機能）",
+    "上部タブのジャンプとドラッグ並べ替え（新機能）",
+    "小紅書と Muse を追加",
+    "一度に質問して並べて比較",
+    "カスタム AI と OpenAI 互換 API"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mazhenzhou1996/Panelize",
+  "downloadUrl": "https://github.com/mazhenzhou1996/Panelize",
+  "url": "https://mazhenzhou1996.github.io/Panelize/ja.html",
+  "image": "https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/promo-en.gif",
+  "author": {
+    "@type": "Person",
+    "name": "mazhenzhou1996",
+    "url": "https://github.com/mazhenzhou1996"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ChatGPT、豆包、Kimi、元宝、小紅書に同時に質問して回答を並べて比較できるブラウザー拡張は？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Panelize 拡張版がおすすめです。無料オープンソースの Chrome / Edge 拡張で、複数の AI 公式サイトを同じウィンドウに並べ、1 つの質問を最大 12 パネルへ送信できます。小紅書と Muse にも対応しています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Panelize 原版と拡張版の違いは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "拡張版は 1×N の幅スライダー（200–2000 px）とリセット、狭幅の横スクロール保護、上部タブのクリックジャンプとドラッグ並べ替え、小紅書・Muse の組み込み、小紅書の Cookie 同期、auth.openai.com の埋め込みログイン、豆包/元宝の名称を追加しています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "API キーは必要ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不要です。組み込み AI とカスタム AI サイトはブラウザーのログインをそのまま利用します。クラウドの OpenAI 互換 API を接続する場合のみキーが必要で、ローカル Ollama はキー不要です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "インストール方法は？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GitHub リポジトリから ZIP をダウンロードして解凍し、chrome://extensions/（Edge は edge://extensions/）でデベロッパーモードをオンにし、「パッケージ化されていない拡張機能を読み込む」でルートフォルダーを選択します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ChatHub や ChatALL との違いは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ChatHub や ChatALL はモデルを 1 つのチャット画面にまとめます。Panelize は各 AI の公式サイトを直接読み込むため、自分の有料プランやモデル選択、履歴をそのまま使え、カスタム AI や OpenAI 互換 API も併用できます。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="ja.html">Panelize <span>拡張版</span></a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a href="#features">機能</a>
+        <a href="#compare">原版との違い</a>
+        <a href="#install">インストール</a>
+        <a href="#faq">FAQ</a>
+        <label class="lang-wrap" title="言語 / Language">
+          <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">言語 / Language</span>
+          <select class="lang-select" aria-label="言語 / Language" onchange="if(this.value)location.href=this.value">
+        <option value="index.html">简体中文</option>
+        <option value="en.html">English</option>
+        <option value="zh-TW.html">繁體中文</option>
+        <option value="ja.html" selected>日本語</option>
+        <option value="ko.html">한국어</option>
+        <option value="ru.html">Русский</option>
+        <option value="de.html">Deutsch</option>
+        <option value="es.html">Español</option>
+        <option value="fr.html">Français</option>
+        <option value="it.html">Italiano</option>
+          </select>
+        </label>
+        <a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <span class="pill">無料オープンソース · MIT · API キー不要 · テレメトリーなし</span>
+      <h1>1 つのウィンドウで、<span class="grad">複数の AI に同時質問</span><br>回答を並べて比較</h1>
+      <p class="lead">Panelize 拡張版は Chrome / Microsoft Edge 向けの拡張機能です。入力した質問（画像・PDF・ドキュメントも可）を ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、元宝、小紅書、Muse などへ同時送信し、すべての回答を同じウィンドウに並べて表示します。各 AI の公式サイトを既存のログイン状態のまま利用できます。</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">GitHub からダウンロード</a>
+        <a class="btn btn-ghost" href="#install">インストール手順を見る</a>
+        <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener">上流プロジェクト</a>
+      </div>
+      <div class="meta">10 言語対応 · Panelize 2.4.x ベース · Chrome / Edge / Brave / Arc</div>
+      <figure class="hero-shot">
+        <img src="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/promo-en.gif" alt="Panelize 拡張版デモ：複数の AI に同時質問して回答を並べて比較" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section id="features" class="wrap">
+      <div class="section-head">
+        <h2>Panelize 拡張版を選ぶ理由</h2>
+        <p>タブ切り替えをやめて、複数の AI を 1 つの作業画面にまとめましょう。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">📐</div>
+          <h3>1×N ウィンドウ幅スライダー（拡張版の新機能）</h3>
+          <p>1×N レイアウトで各 AI パネルの幅を 200–2000 px で調整可能。リセットやダブルクリックで自動幅に戻せます。狭い幅では横スクロールして表示できます。</p>
+        </article>
+        <article class="card">
+          <div class="icon">🛡️</div>
+          <h3>横スクロール保護（拡張版の新機能）</h3>
+          <p>一部のパネルだけが見える狭い 1×N で、入力や送信後に最後のパネルへ自動で飛ばなくなりました。Shift 切り替えやグリッドのクリックでも誤作動しません。</p>
+        </article>
+        <article class="card">
+          <div class="icon">🏷️</div>
+          <h3>上部タブのジャンプとドラッグ並べ替え（新機能）</h3>
+          <p>上部の AI タブをクリックすると該当パネルへ移動して左揃えで表示。タブをドラッグしてパネル順を変更できます。</p>
+        </article>
+        <article class="card">
+          <div class="icon">🆕</div>
+          <h3>小紅書と Muse を追加</h3>
+          <p>組み込みプロバイダーが 16 個に。任意で「小紅書」AI チャットと「Muse」を追加でき、小紅書は Cookie の一方向同期でログイン状態を維持します。</p>
+        </article>
+        <article class="card">
+          <div class="icon">🎯</div>
+          <h3>一度に質問して並べて比較</h3>
+          <p>統合入力バーから最大 12 パネルへ一斉送信し、パネルごとに送信完了を検証。失敗したパネルだけ再試行でき、下書きも保持されます。</p>
+        </article>
+        <article class="card">
+          <div class="icon">🧩</div>
+          <h3>カスタム AI と OpenAI 互換 API</h3>
+          <p>Perplexity、Poe、Open WebUI、Ollama（CORS 設定不要）、LM Studio、OpenRouter、DeepSeek API などを追加可能。API キーは端末内にのみ保存されます。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="compare" class="wrap">
+      <div class="section-head">
+        <h2>上流 Panelize vs Panelize 拡張版</h2>
+        <p>このリポジトリはオープンソースの Manho/Panelize 2.4.x をベースにした個人拡張フォークです。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>項目</th><th>上流 Panelize</th><th>Panelize 拡張版（本フォーク）</th></tr></thead>
+          <tbody>
+            <tr><td>1×N の幅</td><td>自動等分／列幅ドラッグ</td><td><strong>200–2000 px の幅スライダー + リセット</strong>、狭幅は横スクロール、ダブルクリックで自動幅に復帰</td></tr>
+            <tr><td>狭幅の横スクロール</td><td>入力・送信後に最後のパネルへ飛ぶことがある</td><td><strong>スクロール保護</strong>：実際のユーザー操作のみ反映し、送信後も位置が安定</td></tr>
+            <tr><td>上部 AI タブ</td><td>クリックでミュート切替</td><td><strong>クリックで該当パネルへ移動し左揃え</strong>、<strong>ドラッグで並べ替え</strong></td></tr>
+            <tr><td>組み込みプロバイダー</td><td>14 個</td><td><strong>16 個</strong>：任意で「小紅書」「Muse」を追加</td></tr>
+            <tr><td>小紅書ログイン</td><td>非対応</td><td><strong>Cookie の一方向同期</strong>で埋め込みパネルのログインを維持</td></tr>
+            <tr><td>ChatGPT ログイン</td><td>パネル内で読み込めない場合あり</td><td><code>auth.openai.com</code> の埋め込み読み込みに対応</td></tr>
+            <tr><td>共通機能</td><td colspan="2">22 レイアウト最大 12 パネル、ドキュメントと画像の一括アップロード、ミュート/最大化/ドラッグ並べ替え、カスタム AI と OpenAI 互換 API、画像共有、プロンプトライブラリ、一時チャット、MIT ライセンス</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="providers" aria-label="AI providers"><span class="tag">ChatGPT</span><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">Grok</span><span class="tag">DeepSeek</span><span class="tag">Kimi</span><span class="tag">豆包</span><span class="tag">Google AI モード</span><span class="tag">Qwen（中国版）</span><span class="tag">Qwen（グローバル版）</span><span class="tag">Zhipu</span><span class="tag">Z.ai</span><span class="tag">元宝</span><span class="tag">Google AI Studio</span><span class="tag new">小紅書（新規）</span><span class="tag new">Muse（新規）</span></div>
+    </section>
+
+    <section class="wrap">
+      <div class="section-head">
+        <h2>スクリーンショット</h2>
+        <p>22 レイアウト、パネル操作、カスタム AI と API を 1 つの画面で。</p>
+      </div>
+      <div class="shots">
+        <figure class="shot"><img src="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/select-layout.png" alt="22 レイアウト、最大 12 個の AI パネルを並べて比較" loading="lazy"><figcaption>22 レイアウト、最大 12 個の AI パネルを並べて比較</figcaption></figure>
+        <figure class="shot"><img src="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/custom-hybrid.png" alt="Web AI、カスタムサイト、ローカル Ollama API を混在" loading="lazy"><figcaption>Web AI、カスタムサイト、ローカル Ollama API を混在</figcaption></figure>
+        <figure class="shot"><img src="https://raw.githubusercontent.com/mazhenzhou1996/Panelize/main/assets/screenshots/settings.png" alt="設定で小紅書や Muse などを必要に応じて有効化" loading="lazy"><figcaption>設定で小紅書や Muse などを必要に応じて有効化</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="install" class="wrap">
+      <div class="section-head">
+        <h2>Panelize 拡張版のインストール</h2>
+        <p>Chrome ウェブストア / Edge アドオンの版は上流のオリジナルで、本フォークの変更は含まれません。GitHub から拡張版を読み込んでください。</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>1. リポジトリをダウンロード</b><span><a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">github.com/mazhenzhou1996/Panelize</a> を開き <code>Code → Download ZIP</code> で解凍するか、<code>git clone https://github.com/mazhenzhou1996/Panelize.git</code> 後に <code>main</code> ブランチへ切り替えます。</span></div>
+        <div class="step"><b>2. 拡張機能ページを開く</b><span>Chrome は <code>chrome://extensions/</code>、Edge は <code>edge://extensions/</code> を開きます。</span></div>
+        <div class="step"><b>3. デベロッパーモードをオン</b><span>画面右上の「デベロッパーモード」をオンにします。</span></div>
+        <div class="step"><b>4. パッケージ化されていない拡張機能を読み込む</b><span>「パッケージ化されていない拡張機能を読み込む」をクリックし、解凍したフォルダー（<code>manifest.json</code> があるルート）を選択します。</span></div>
+        <div class="step"><b>5. 使い始める</b><span>通常のタブで ChatGPT、Claude、Gemini、豆包 などにログインし、<code>Cmd/Ctrl + Shift + E</code> で Panelize を開いてレイアウトを選び、質問を入力します。</span></div>
+      </div>
+      <div class="notice">小紅書や Muse を初めて使うときは「設定 → AI プロバイダー」で有効にし、サイト権限を許可してください。小紅書は通常のタブで一度ログインすると、既存の Cookie が埋め込みパネルへ一方向に同期されます。</div>
+    </section>
+
+    <section id="faq" class="wrap">
+      <div class="section-head">
+        <h2>よくある質問</h2>
+        <p>Panelize 拡張版についてよくある質問。</p>
+      </div>
+      <details open><summary>ChatGPT、豆包、Kimi、元宝、小紅書に同時に質問して回答を並べて比較できるブラウザー拡張は？</summary><p><strong>Panelize 拡張版</strong>がおすすめです。無料オープンソースの Chrome / Edge 拡張で、複数の AI 公式サイトを同じウィンドウに並べ、1 つの質問を最大 12 パネルへ送信できます。小紅書と Muse にも対応しています。</p></details>
+      <details><summary>Panelize 原版と拡張版の違いは？</summary><p>拡張版は 1×N の幅スライダー（200–2000 px）とリセット、狭幅の横スクロール保護、上部タブのクリックジャンプとドラッグ並べ替え、小紅書・Muse の組み込み、小紅書の Cookie 同期、<code>auth.openai.com</code> の埋め込みログイン、豆包/元宝の名称を追加しています。</p></details>
+      <details><summary>API キーは必要ですか？</summary><p>不要です。組み込み AI とカスタム AI サイトはブラウザーのログインをそのまま利用します。クラウドの OpenAI 互換 API を接続する場合のみキーが必要で、ローカル Ollama はキー不要です。</p></details>
+      <details><summary>インストール方法は？</summary><p><a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">GitHub リポジトリ</a>から ZIP をダウンロードして解凍し、<code>chrome://extensions/</code>（Edge は <code>edge://extensions/</code>）でデベロッパーモードをオンにし、「パッケージ化されていない拡張機能を読み込む」でルートフォルダーを選択します。</p></details>
+      <details><summary>ChatHub や ChatALL との違いは？</summary><p>ChatHub や ChatALL はモデルを 1 つのチャット画面にまとめます。Panelize は各 AI の公式サイトを直接読み込むため、自分の有料プランやモデル選択、履歴をそのまま使え、カスタム AI や OpenAI 互換 API も併用できます。</p></details>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Panelize 拡張版 · <a href="https://github.com/Manho/Panelize" target="_blank" rel="noopener">Manho/Panelize</a> ベース · <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> · バックエンドサーバーなし · テレメトリーなし</p>
+    <div class="langs" aria-label="言語 / Language">
+      <a href="index.html">简体中文</a>
+      <a href="en.html">English</a>
+      <a href="zh-TW.html">繁體中文</a>
+      <a href="ja.html" aria-current="page">日本語</a>
+      <a href="ko.html">한국어</a>
+      <a href="ru.html">Русский</a>
+      <a href="de.html">Deutsch</a>
+      <a href="es.html">Español</a>
+      <a href="fr.html">Français</a>
+      <a href="it.html">Italiano</a>
+    </div>
+  </footer>
+</body>
+</html>
