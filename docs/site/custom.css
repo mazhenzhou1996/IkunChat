@@ -64,13 +64,7 @@
 .nav .lang-select:hover { background: rgba(26, 26, 26, 0.05); }
 .nav .lang-select option { color: var(--ink); background: var(--paper); }
 
-/* Hero screenshot keeps its natural ratio instead of the 16:9 promo crop */
-.lp-stage__bezel img {
-  aspect-ratio: auto;
-  object-fit: cover;
-  object-position: top center;
-  max-height: 560px;
-}
+/* Hero demo video keeps the native 16:9 bezel from the showcase design */
 
 /* 16 providers = clean 4 x 4 grid */
 .lp-providers {

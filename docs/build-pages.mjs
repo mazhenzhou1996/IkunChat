@@ -103,6 +103,7 @@ function render(lang) {
   const lp = labels[lang.code];
   const url = BASE + lang.file;
   const ogImage = BASE + 'site/assets/hero-layout.jpg';
+  const promo = (lang.code === 'zh-CN' || lang.code === 'zh-TW') ? 'zh' : 'en';
   const alternates = LANGS.map((l) => `  <link rel="alternate" hreflang="${l.code}" href="${BASE + l.file}">`).join('\n');
   const options = LANGS.map((l) => `            <option value="${l.file}"${l.code === lang.code ? ' selected' : ''}>${l.label}</option>`).join('\n');
   const footerLangs = LANGS.map((l) => `<li><a href="${l.file}"${l.code === lang.code ? ' aria-current="page"' : ''}>${l.label}</a></li>`).join('\n              ');
@@ -194,7 +195,7 @@ ${alternates}
   <link rel="stylesheet" href="site/landing.css">
   <link rel="stylesheet" href="site/custom.css">
   <link rel="preload" href="site/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="site/assets/hero-layout.jpg" as="image" type="image/jpeg" fetchpriority="high">
+  <link rel="preload" href="site/assets/promo-${promo}-poster.webp" as="image" type="image/webp" fetchpriority="high">
   <script defer src="site/landing.js"></script>
   <script type="application/ld+json">
 ${jsonForScript(appLd)}
@@ -249,11 +250,20 @@ ${options}
         <figure class="lp-figure lp-stage">
           <div class="lp-stage__frame">
             <div class="lp-stage__bezel">
-              <img src="site/assets/hero-layout.jpg" width="1600" height="1166" fetchpriority="high" decoding="async" alt="${escAttr(t.heroAlt)}">
+              <img src="site/assets/promo-${promo}-poster.webp" width="1600" height="900" fetchpriority="high" decoding="async" alt="${escAttr(t.heroAlt)}">
+              <video hidden muted loop playsinline preload="none" poster="site/assets/promo-${promo}-poster.webp" width="1600" height="900" aria-label="${escAttr(t.heroAlt)}">
+                <source data-src="site/assets/promo-${promo}.mp4" type="video/mp4">
+              </video>
             </div>
           </div>
           <figcaption class="lp-caption">
-            <span><b>Fig. 01</b>${t.shotCaptions[0]}</span>
+            <span><b>Fig. 01</b>${t.heroAlt}</span>
+            <span class="lp-caption__ctl">
+              <button class="lp-play" type="button" data-video-toggle data-js-only hidden data-state="paused" aria-label="${escAttr(lp.videoPlay)}" data-label-pause="${escAttr(lp.videoPause)}" data-label-play="${escAttr(lp.videoPlay)}">
+                <svg class="i-pause" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg>
+                <svg class="i-play" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5l7 4.5-7 4.5z"/></svg>
+              </button>
+            </span>
           </figcaption>
         </figure>
 
