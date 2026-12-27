@@ -164,7 +164,7 @@
             <option value="it.html">Italiano</option>
           </select>
         </label>
-        <a class="btn btn-primary btn-small" href="#install">查看安裝步驟</a>
+        <a class="btn btn-primary btn-small" href="#start">查看安裝步驟</a>
       </nav>
     </div>
   </header>
@@ -186,7 +186,7 @@
           <p class="lp-lead">Panelize 增強版是一款 Chrome / Microsoft Edge 瀏覽器擴充功能：把你的一條提問（以及圖片、PDF、文件）同時發送給 ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、元宝、小紅書、Muse 等多個 AI，所有回答在同一個視窗並排顯示，直接使用你已有的網頁登入帳號。</p>
           <div class="lp-cta">
             <a class="btn btn-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><svg class="i-plus-tray" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.25L8 9.5l3.25-3.25"/><path d="M2.5 10.5v1.75c0 .69.56 1.25 1.25 1.25h8.5c.69 0 1.25-.56 1.25-1.25V10.5"/></svg>從 GitHub 下載</a>
-            <a class="btn btn-edge" href="#install"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>查看安裝步驟</a>
+            <a class="btn btn-edge" href="#start"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>查看安裝步驟</a>
             <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener"><svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>上游原版</a>
           </div>
           <p class="lp-proof">支援 10 種語言 · 基於 Panelize 2.4.x · 支援 Chrome / Edge / Brave / Arc</p>
@@ -231,6 +231,7 @@
           <p class="lp-head__sub">免費開源的 Chrome / Edge 瀏覽器擴充功能：一次提問同時發送給多個 AI，並在同一視窗並排對比回答。</p>
         </header>
 
+        <p class="lp-tier"><span class="lp-tier__key">A</span>內建：每個面板都是官方網頁本身</p>
         <ul class="lp-panels lp-providers" data-reveal>
           <li><span class="lp-prov__num" aria-hidden="true">01</span><span class="lp-prov__name">ChatGPT</span></li>
           <li><span class="lp-prov__num" aria-hidden="true">02</span><span class="lp-prov__name">Claude</span></li>
@@ -250,13 +251,14 @@
           <li class="is-new"><span class="lp-prov__num" aria-hidden="true">16</span><span class="lp-prov__name">Muse（新增）</span></li>
         </ul>
 
+        <p class="lp-tier"><span class="lp-tier__key">B</span>自行接入</p>
         <div class="lp-panels lp-byo" data-reveal>
-          <a class="lp-byo__cell" href="#features">
+          <a class="lp-byo__cell" href="#custom-ai">
             <span class="lp-byo__title">自訂 AI 網站與 OpenAI 相容 API</span>
             <span class="lp-byo__text">加入 Perplexity、Poe、Open WebUI、Ollama（免 CORS 設定）、LM Studio、OpenRouter、DeepSeek API 等；API Key 僅存於本機。</span>
             <span class="lp-field" aria-hidden="true"><span class="lp-field__dim">https://</span>www.perplexity.ai<span class="lp-field__tag">Web</span></span>
           </a>
-          <a class="lp-byo__cell" href="#install">
+          <a class="lp-byo__cell" href="#start">
             <span class="lp-byo__title">新增小紅書與 Muse 供應商</span>
             <span class="lp-byo__text">內建 16 個 AI 供應商，新增可選「小紅書」AI 對話與「Muse」；小紅書支援 Cookie 單向同步以保持內嵌登入。</span>
             <span class="lp-field" aria-hidden="true"><span class="lp-field__dim">https://</span>www.xiaohongshu.com/ai_chat<span class="lp-field__tag">新增</span></span>
@@ -267,10 +269,38 @@
       </div>
     </section>
 
-    <section id="features" class="lp-section lp-section--recessed">
+    <section id="custom-ai" class="lp-section lp-section--recessed">
+      <div class="wrap">
+        <header class="lp-head lp-head--compact" data-reveal>
+          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">02</span><span>自訂 AI · 網頁與 API</span></p>
+        </header>
+        <div class="lp-grid lp-dive" data-reveal-group>
+          <div class="lp-dive__text" data-reveal>
+            <h2 class="lp-h2 lp-h2--sm">自訂 AI 網站與 OpenAI 相容 API</h2>
+            <p class="lp-dive__intro">加入 Perplexity、Poe、Open WebUI、Ollama（免 CORS 設定）、LM Studio、OpenRouter、DeepSeek API 等；API Key 僅存於本機。</p>
+            <dl class="lp-specs">
+              <div><dt>網頁</dt><dd><strong>幾乎任意 AI 網站。</strong>貼上 <code class="lp-tag">Perplexity</code>、<code class="lp-tag">秘塔</code>、<code class="lp-tag">Poe</code> 或 <code class="lp-tag">Open WebUI</code>，直接沿用瀏覽器登入狀態。</dd></div>
+              <div><dt>API</dt><dd><strong>本地與雲端 API。</strong>連接 <code class="lp-tag">Ollama</code>（免配 CORS）、<code class="lp-tag">LM Studio</code>、<code class="lp-tag">OpenRouter</code>、<code class="lp-tag">DeepSeek API</code>，自動取得 <code class="lp-tag">/models</code>，金鑰僅存本機。</dd></div>
+              <div><dt>混排</dt><dd><strong>網頁會員與 API 混排。</strong>在同一視窗並排對比 ChatGPT Plus、Claude Pro、自訂網站與本地模型。</dd></div>
+            </dl>
+            <p class="lp-dive__more"><a class="lp-link" href="#start"><span>查看安裝步驟</span><svg class="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+          </div>
+          <figure class="lp-figure lp-dive__fig" data-reveal>
+            <div class="lp-plate">
+              <div class="lp-crop lp-crop--hybrid">
+                <img src="site/assets/custom-hybrid.webp" alt="自訂 AI 網站與 OpenAI 相容 API" width="1600" height="973" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <figcaption class="lp-caption"><span><b>Fig. 02</b>自訂 AI 網站與 OpenAI 相容 API</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="lp-section">
       <div class="wrap">
         <header class="lp-head" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">02</span><span>功能</span></p>
+          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">03</span><span>功能</span></p>
           <h2 class="lp-h2">為什麼用 Panelize 增強版？</h2>
           <p class="lp-head__sub">告別反覆切換分頁，把多個 AI 放進同一個工作區，一次提問、並排對比。</p>
         </header>
@@ -323,17 +353,14 @@
             <a class="lp-link lp-link--on-ink" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><span>GitHub ↗</span><svg class="i-arrow-ne" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="preview" class="lp-section">
-      <div class="wrap">
-        <header class="lp-head" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">03</span><span>介面</span></p>
-          <h2 class="lp-h2">介面預覽</h2>
-          <p class="lp-head__sub">22 種版面、面板控制、自訂 AI 與 API，一個視窗搞定。</p>
-        </header>
-        <div class="lp-gallery" data-reveal-group>
+        <div id="preview" class="lp-gallery-block">
+          <header class="lp-head lp-head--compact" data-reveal>
+            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span>介面</span></p>
+            <h2 class="lp-h2 lp-h2--sm">介面預覽</h2>
+            <p class="lp-head__sub">22 種版面、面板控制、自訂 AI 與 API，一個視窗搞定。</p>
+          </header>
+          <div class="lp-gallery" data-reveal-group>
           <figure class="lp-shot" data-reveal>
             <div class="lp-sheets"><img src="site/assets/preview-layout.jpg" alt="22 種版面，最多 12 個 AI 面板並排對比" width="1200" height="800" loading="lazy" decoding="async"></div>
             <figcaption class="lp-caption"><span><b>Fig. 01</b>22 種版面，最多 12 個 AI 面板並排對比</span></figcaption>
@@ -346,38 +373,85 @@
             <div class="lp-sheets"><img src="site/assets/preview-settings.jpg" alt="設定中按需啟用小紅書、Muse 等可選供應商" width="1200" height="800" loading="lazy" decoding="async"></div>
             <figcaption class="lp-caption"><span><b>Fig. 03</b>設定中按需啟用小紅書、Muse 等可選供應商</span></figcaption>
           </figure>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="compare" class="lp-section lp-section--recessed">
+    <section id="share" class="lp-section lp-section--recessed">
+      <div class="wrap">
+        <header class="lp-head lp-head--compact" data-reveal>
+          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">04</span><span>分享</span></p>
+        </header>
+        <div class="lp-grid lp-dive lp-dive--flip" data-reveal-group>
+          <figure class="lp-figure lp-dive__fig" data-reveal>
+            <div class="lp-sheets">
+              <img src="site/assets/share-zh.webp" alt="每個面板匯出成一張圖片，提問就是標題" width="1600" height="1067" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="lp-caption"><span><b>Fig. 03</b>每個面板匯出成一張圖片，提問就是標題</span></figcaption>
+          </figure>
+          <div class="lp-dive__text" data-reveal>
+            <h2 class="lp-h2 lp-h2--sm">把整組對比分享成一張圖</h2>
+            <p class="lp-dive__intro">點擊<strong>分享</strong>，Panelize 會把每個面板匯出成一張乾淨圖片，標題就是你的提問。發群組、發貼文或留存記錄都很方便。</p>
+            <dl class="lp-specs">
+              <div><dt>檢視</dt><dd><strong>目前畫面或完整回答。</strong>只截目前畫面，或匯出每個回答的完整內容。</dd></div>
+              <div><dt>標題</dt><dd><strong>自訂標題。</strong>預設使用你的提問，儲存前可以修改。</dd></div>
+              <div><dt>輸出</dt><dd><strong>下載或複製。</strong>儲存 PNG 或直接貼到貼文裡，圖片只留在本機。</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="lp-section">
       <div class="wrap">
         <header class="lp-head" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">04</span><span>對比原版</span></p>
-          <h2 class="lp-h2 lp-h2--sm">原版 Panelize vs Panelize 增強版</h2>
-          <p class="lp-head__sub">本儲存庫基於開源專案 Manho/Panelize 2.4.x，加入以下自用增強功能。</p>
+          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">05</span><span>為什麼對比</span></p>
+          <h2 class="lp-h2">為什麼要並排對比？</h2>
+          <p class="lp-head__sub">同一個問題，不同 AI 給出的答案差異很大。並排放在一起，差異一目了然。</p>
         </header>
-        <div class="lp-table-wrap" data-reveal>
-          <table class="lp-table">
-            <thead><tr><th>對比項</th><th>上游原版 Panelize</th><th>Panelize 增強版（本分支）</th></tr></thead>
-            <tbody>
+        <figure class="lp-figure" data-reveal>
+          <div class="lp-plate">
+            <div class="lp-crop lp-crop--panel">
+              <img src="site/assets/main-panel.webp" alt="主視窗：多個 AI，同一個提問" width="1600" height="975" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption class="lp-caption"><span><b>Fig. 04</b>主視窗：多個 AI，同一個提問</span></figcaption>
+        </figure>
+        <ul class="lp-panels lp-uses" data-reveal>
+          <li><span class="lp-uses__key">A</span><h3>寫作</h3><p>拿到三份草稿，挑出最好的那一份。</p></li>
+          <li><span class="lp-uses__key">B</span><h3>寫程式</h3><p>交叉驗證修正方案，找出在亂編的模型。</p></li>
+          <li><span class="lp-uses__key">C</span><h3>做研究</h3><p>答案一致時更可信，出現分歧的地方就是要核實的重點。</p></li>
+        </ul>
+
+        <div id="compare" class="lp-compare-block">
+          <header class="lp-head lp-head--compact" data-reveal>
+            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span>對比原版</span></p>
+            <h2 class="lp-h2 lp-h2--sm">原版 Panelize vs Panelize 增強版</h2>
+            <p class="lp-head__sub">本儲存庫基於開源專案 Manho/Panelize 2.4.x，加入以下自用增強功能。</p>
+          </header>
+          <div class="lp-table-wrap" data-reveal>
+            <table class="lp-table">
+              <thead><tr><th>對比項</th><th>上游原版 Panelize</th><th>Panelize 增強版（本分支）</th></tr></thead>
+              <tbody>
               <tr><td class="lp-table__key">1×N 版面寬度</td><td>自動等分或拖曳欄寬</td><td><strong>200–2000 px「視窗寬度」滑桿 + 重設</strong>，窄寬可橫向捲動，雙擊恢復自適應</td></tr>
               <tr><td class="lp-table__key">窄寬橫向捲動</td><td>輸入／傳送後可能跳到最後一個面板</td><td><strong>橫向捲動保護</strong>：只回應真實使用者捲動，傳送後位置穩定不回彈</td></tr>
               <tr><td class="lp-table__key">頂部 AI 標籤</td><td>點擊切換靜音狀態</td><td><strong>點擊跳至對應面板並左對齊</strong>，支援<strong>拖曳標籤排序</strong></td></tr>
               <tr><td class="lp-table__key">內建 AI 供應商</td><td>14 個</td><td><strong>16 個</strong>：新增可選「小紅書」與「Muse」</td></tr>
               <tr><td class="lp-table__key">小紅書登入</td><td>不支援</td><td><strong>Cookie 單向同步</strong>，內嵌面板保持登入狀態</td></tr>
               <tr><td class="lp-table__key">ChatGPT 登入頁</td><td>可能無法在面板內嵌載入</td><td>允許 <code>auth.openai.com</code> 在面板內嵌載入</td></tr>
-              <tr class="lp-table__shared"><td class="lp-table__key">共同功能</td><td colspan="2">22 種版面最多 12 面板、統一文件／圖片上傳、面板靜音／最大化／無損排序、自訂 AI 與 OpenAI 相容 API、分享圖片、提示詞庫、暫時對話、MIT 開源</td></tr>
-            </tbody>
-          </table>
+                <tr class="lp-table__shared"><td class="lp-table__key">共同功能</td><td colspan="2">22 種版面最多 12 面板、統一文件／圖片上傳、面板靜音／最大化／無損排序、自訂 AI 與 OpenAI 相容 API、分享圖片、提示詞庫、暫時對話、MIT 開源</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="install" class="lp-section lp-section--recessed">
+    <section id="start" class="lp-section lp-section--recessed">
       <div class="wrap">
         <header class="lp-head" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">05</span><span>安裝</span></p>
+          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">06</span><span>安裝</span></p>
           <h2 class="lp-h2">安裝 Panelize 增強版</h2>
           <p class="lp-head__sub">Chrome 線上應用程式商店 / Edge 附加元件中的版本是上游原版，不包含本分支改動。請從 GitHub 載入增強版。</p>
         </header>
@@ -396,7 +470,7 @@
       <div class="wrap">
         <div class="lp-grid lp-faq">
           <div class="lp-faq__aside">
-            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">06</span><span>問答</span></p>
+            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">07</span><span>問答</span></p>
             <h2 id="faq-heading" class="lp-h2 lp-h2--sm">常見問題</h2>
             <p class="lp-faq__contact">關於 Panelize 增強版最常被問到的問題。 <a href="https://github.com/mazhenzhou1996/Panelize/issues" target="_blank" rel="noopener">GitHub ↗</a></p>
           </div>
@@ -425,7 +499,6 @@
         </div>
       </div>
     </section>
-
     <section class="lp-final">
       <div class="wrap lp-final__inner">
         <div class="lp-final__copy" data-reveal>
@@ -433,7 +506,7 @@
           <p>支援 10 種語言 · 基於 Panelize 2.4.x · 支援 Chrome / Edge / Brave / Arc</p>
           <div class="lp-cta">
             <a class="btn btn-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><svg class="i-plus-tray" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.25L8 9.5l3.25-3.25"/><path d="M2.5 10.5v1.75c0 .69.56 1.25 1.25 1.25h8.5c.69 0 1.25-.56 1.25-1.25V10.5"/></svg>從 GitHub 下載</a>
-            <a class="btn btn-edge" href="#install"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>查看安裝步驟</a>
+            <a class="btn btn-edge" href="#start"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>查看安裝步驟</a>
             <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener"><svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>上游原版</a>
           </div>
         </div>
@@ -463,7 +536,7 @@
           <div>
             <h2 class="lp-footer__h">安裝</h2>
             <ul>
-              <li><a href="#install">安裝 Panelize 增強版</a></li>
+              <li><a href="#start">安裝 Panelize 增強版</a></li>
               <li><a href="#faq">常見問題</a></li>
               <li><a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">GitHub</a></li>
               <li><a href="https://github.com/mazhenzhou1996/Panelize/issues" target="_blank" rel="noopener">Issues</a></li>

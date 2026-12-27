@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 // Build the static multilingual GitHub Pages landing pages.
 // Layout follows the Panelize showcase design (panelize.dev) while every piece of
 // copy, screenshot, provider list and link is replaced with Panelize Enhanced content.
@@ -37,6 +37,11 @@ for (const lang of LANGS) {
   locales[lang.code] = JSON.parse(fs.readFileSync(p, 'utf8'));
 }
 const labels = JSON.parse(fs.readFileSync(path.join(__dirname, 'lp-labels.json'), 'utf8'));
+const extraLabels = JSON.parse(fs.readFileSync(path.join(__dirname, 'lp-extra.json'), 'utf8'));
+
+const CUSTOM_WORD = {'zh-CN':'自定义 AI · 网页与 API','en':'Custom AI · Web & API','zh-TW':'自訂 AI · 網頁與 API','ja':'カスタム AI · Web & API','ko':'사용자 지정 AI · 웹 & API','ru':'Свой AI · веб и API','de':'Eigene KI · Web & API','es':'IA propia · web y API','fr':'IA personnalisée · web et API','it':'IA personalizzata · web e API'};
+const SHARE_WORD = {'zh-CN':'分享','en':'Share','zh-TW':'分享','ja':'共有','ko':'공유','ru':'Поделиться','de':'Teilen','es':'Compartir','fr':'Partager','it':'Condividi'};
+const WHY_WORD = {'zh-CN':'为什么对比','en':'Why compare','zh-TW':'為什麼對比','ja':'比較する理由','ko':'비교하는 이유','ru':'Зачем сравнивать','de':'Warum vergleichen','es':'Por qué comparar','fr':'Pourquoi comparer','it':'Perché confrontare'};
 
 const ARROW = '<svg class="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const STAR = '<svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>';
@@ -100,10 +105,11 @@ function buildFeatures(code, t, lp) {
 
 function render(lang) {
   const t = locales[lang.code];
-  const lp = labels[lang.code];
+  const lp = { ...labels[lang.code], ...extraLabels[lang.code] };
   const url = BASE + lang.file;
   const ogImage = BASE + 'site/assets/hero-layout.jpg';
   const promo = (lang.code === 'zh-CN' || lang.code === 'zh-TW') ? 'zh' : 'en';
+  const shareImg = promo === 'zh' ? 'share-zh.webp' : 'share-en.webp';
   const alternates = LANGS.map((l) => `  <link rel="alternate" hreflang="${l.code}" href="${BASE + l.file}">`).join('\n');
   const options = LANGS.map((l) => `            <option value="${l.file}"${l.code === lang.code ? ' selected' : ''}>${l.label}</option>`).join('\n');
   const footerLangs = LANGS.map((l) => `<li><a href="${l.file}"${l.code === lang.code ? ' aria-current="page"' : ''}>${l.label}</a></li>`).join('\n              ');
@@ -219,7 +225,7 @@ ${jsonForScript(faqLd)}
 ${options}
           </select>
         </label>
-        <a class="btn btn-primary btn-small" href="#install">${t.ctaInstall}</a>
+        <a class="btn btn-primary btn-small" href="#start">${t.ctaInstall}</a>
       </nav>
     </div>
   </header>
@@ -241,7 +247,7 @@ ${options}
           <p class="lp-lead">${t.lead}</p>
           <div class="lp-cta">
             <a class="btn btn-primary" href="${REPO}" target="_blank" rel="noopener">${PLUS}${t.ctaDownload}</a>
-            <a class="btn btn-edge" href="#install">${DOWN}${t.ctaInstall}</a>
+            <a class="btn btn-edge" href="#start">${DOWN}${t.ctaInstall}</a>
             <a class="btn btn-ghost" href="${UPSTREAM}" target="_blank" rel="noopener">${STAR}${t.ctaUpstream}</a>
           </div>
           <p class="lp-proof">${t.meta}</p>
@@ -281,17 +287,19 @@ ${options}
           <p class="lp-head__sub">${t.plainDescription}</p>
         </header>
 
+        <p class="lp-tier"><span class="lp-tier__key">A</span>${lp.tierA}</p>
         <ul class="lp-panels lp-providers" data-reveal>
           ${providerItems}
         </ul>
 
+        <p class="lp-tier"><span class="lp-tier__key">B</span>${lp.tierB}</p>
         <div class="lp-panels lp-byo" data-reveal>
-          <a class="lp-byo__cell" href="#features">
+          <a class="lp-byo__cell" href="#custom-ai">
             <span class="lp-byo__title">${byo1.title}</span>
             <span class="lp-byo__text">${byo1.desc}</span>
             <span class="lp-field" aria-hidden="true"><span class="lp-field__dim">https://</span>www.perplexity.ai<span class="lp-field__tag">Web</span></span>
           </a>
-          <a class="lp-byo__cell" href="#install">
+          <a class="lp-byo__cell" href="#start">
             <span class="lp-byo__title">${byo2.title}</span>
             <span class="lp-byo__text">${byo2.desc}</span>
             <span class="lp-field" aria-hidden="true"><span class="lp-field__dim">https://</span>www.xiaohongshu.com/ai_chat<span class="lp-field__tag">${lp.newBadge}</span></span>
@@ -302,10 +310,36 @@ ${options}
       </div>
     </section>
 
-    <section id="features" class="lp-section lp-section--recessed">
+    <section id="custom-ai" class="lp-section lp-section--recessed">
+      <div class="wrap">
+        <header class="lp-head lp-head--compact" data-reveal>
+          <p class="lp-label">${MARK}<span class="lp-label__num">02</span><span>${CUSTOM_WORD[lang.code]}</span></p>
+        </header>
+        <div class="lp-grid lp-dive" data-reveal-group>
+          <div class="lp-dive__text" data-reveal>
+            <h2 class="lp-h2 lp-h2--sm">${feats[6].title}</h2>
+            <p class="lp-dive__intro">${feats[6].desc}</p>
+            <dl class="lp-specs">
+              ${lp.customSpecs.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join('\n              ')}
+            </dl>
+            <p class="lp-dive__more"><a class="lp-link" href="#start"><span>${t.ctaInstall}</span>${ARROW}</a></p>
+          </div>
+          <figure class="lp-figure lp-dive__fig" data-reveal>
+            <div class="lp-plate">
+              <div class="lp-crop lp-crop--hybrid">
+                <img src="site/assets/custom-hybrid.webp" alt="${escAttr(feats[6].title)}" width="1600" height="973" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <figcaption class="lp-caption"><span><b>Fig. 02</b>${feats[6].title}</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="lp-section">
       <div class="wrap">
         <header class="lp-head" data-reveal>
-          <p class="lp-label">${MARK}<span class="lp-label__num">02</span><span>${t.navFeatures}</span></p>
+          <p class="lp-label">${MARK}<span class="lp-label__num">03</span><span>${t.navFeatures}</span></p>
           <h2 class="lp-h2">${t.featuresTitle}</h2>
           <p class="lp-head__sub">${t.featuresSub}</p>
         </header>
@@ -313,45 +347,85 @@ ${options}
         <div class="lp-panels lp-bento" data-reveal-group>
 ${buildFeatures(lang.code, t, lp)}
         </div>
-      </div>
-    </section>
 
-    <section id="preview" class="lp-section">
-      <div class="wrap">
-        <header class="lp-head" data-reveal>
-          <p class="lp-label">${MARK}<span class="lp-label__num">03</span><span>${lp.previewEyebrow}</span></p>
-          <h2 class="lp-h2">${t.shotsTitle}</h2>
-          <p class="lp-head__sub">${t.shotsSub}</p>
-        </header>
-        <div class="lp-gallery" data-reveal-group>
+        <div id="preview" class="lp-gallery-block">
+          <header class="lp-head lp-head--compact" data-reveal>
+            <p class="lp-label">${MARK}<span>${lp.previewEyebrow}</span></p>
+            <h2 class="lp-h2 lp-h2--sm">${t.shotsTitle}</h2>
+            <p class="lp-head__sub">${t.shotsSub}</p>
+          </header>
+          <div class="lp-gallery" data-reveal-group>
 ${gallery}
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="compare" class="lp-section lp-section--recessed">
+    <section id="share" class="lp-section lp-section--recessed">
       <div class="wrap">
-        <header class="lp-head" data-reveal>
-          <p class="lp-label">${MARK}<span class="lp-label__num">04</span><span>${t.navCompare}</span></p>
-          <h2 class="lp-h2 lp-h2--sm">${t.compareTitle}</h2>
-          <p class="lp-head__sub">${t.compareSub}</p>
+        <header class="lp-head lp-head--compact" data-reveal>
+          <p class="lp-label">${MARK}<span class="lp-label__num">04</span><span>${SHARE_WORD[lang.code]}</span></p>
         </header>
-        <div class="lp-table-wrap" data-reveal>
-          <table class="lp-table">
-            <thead><tr>${t.tableHead.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
-            <tbody>
-${tableRows}
-              <tr class="lp-table__shared"><td class="lp-table__key">${t.sharedLabel}</td><td colspan="2">${t.sharedText}</td></tr>
-            </tbody>
-          </table>
+        <div class="lp-grid lp-dive lp-dive--flip" data-reveal-group>
+          <figure class="lp-figure lp-dive__fig" data-reveal>
+            <div class="lp-sheets">
+              <img src="site/assets/${shareImg}" alt="${escAttr(lp.shareCaption)}" width="1600" height="1067" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="lp-caption"><span><b>Fig. 03</b>${lp.shareCaption}</span></figcaption>
+          </figure>
+          <div class="lp-dive__text" data-reveal>
+            <h2 class="lp-h2 lp-h2--sm">${lp.shareTitle}</h2>
+            <p class="lp-dive__intro">${lp.shareIntro}</p>
+            <dl class="lp-specs">
+              ${lp.shareSpecs.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join('\n              ')}
+            </dl>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="install" class="lp-section lp-section--recessed">
+    <section id="why" class="lp-section">
       <div class="wrap">
         <header class="lp-head" data-reveal>
-          <p class="lp-label">${MARK}<span class="lp-label__num">05</span><span>${t.navInstall}</span></p>
+          <p class="lp-label">${MARK}<span class="lp-label__num">05</span><span>${WHY_WORD[lang.code]}</span></p>
+          <h2 class="lp-h2">${lp.whyTitle}</h2>
+          <p class="lp-head__sub">${lp.whySub}</p>
+        </header>
+        <figure class="lp-figure" data-reveal>
+          <div class="lp-plate">
+            <div class="lp-crop lp-crop--panel">
+              <img src="site/assets/main-panel.webp" alt="${escAttr(lp.whyCaption)}" width="1600" height="975" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption class="lp-caption"><span><b>Fig. 04</b>${lp.whyCaption}</span></figcaption>
+        </figure>
+        <ul class="lp-panels lp-uses" data-reveal>
+          ${lp.whyUses.map(([title, desc], i) => `<li><span class="lp-uses__key">${'ABC'[i]}</span><h3>${title}</h3><p>${desc}</p></li>`).join('\n          ')}
+        </ul>
+
+        <div id="compare" class="lp-compare-block">
+          <header class="lp-head lp-head--compact" data-reveal>
+            <p class="lp-label">${MARK}<span>${t.navCompare}</span></p>
+            <h2 class="lp-h2 lp-h2--sm">${t.compareTitle}</h2>
+            <p class="lp-head__sub">${t.compareSub}</p>
+          </header>
+          <div class="lp-table-wrap" data-reveal>
+            <table class="lp-table">
+              <thead><tr>${t.tableHead.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
+              <tbody>
+${tableRows}
+                <tr class="lp-table__shared"><td class="lp-table__key">${t.sharedLabel}</td><td colspan="2">${t.sharedText}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="lp-section lp-section--recessed">
+      <div class="wrap">
+        <header class="lp-head" data-reveal>
+          <p class="lp-label">${MARK}<span class="lp-label__num">06</span><span>${t.navInstall}</span></p>
           <h2 class="lp-h2">${t.installTitle}</h2>
           <p class="lp-head__sub">${t.installSub}</p>
         </header>
@@ -366,7 +440,7 @@ ${steps}
       <div class="wrap">
         <div class="lp-grid lp-faq">
           <div class="lp-faq__aside">
-            <p class="lp-label">${MARK}<span class="lp-label__num">06</span><span>${lp.faqEyebrow}</span></p>
+            <p class="lp-label">${MARK}<span class="lp-label__num">07</span><span>${lp.faqEyebrow}</span></p>
             <h2 id="faq-heading" class="lp-h2 lp-h2--sm">${t.faqTitle}</h2>
             <p class="lp-faq__contact">${t.faqSub} <a href="${REPO}/issues" target="_blank" rel="noopener">${t.navGithub}</a></p>
           </div>
@@ -376,7 +450,6 @@ ${faqs}
         </div>
       </div>
     </section>
-
     <section class="lp-final">
       <div class="wrap lp-final__inner">
         <div class="lp-final__copy" data-reveal>
@@ -384,7 +457,7 @@ ${faqs}
           <p>${t.meta}</p>
           <div class="lp-cta">
             <a class="btn btn-primary" href="${REPO}" target="_blank" rel="noopener">${PLUS}${t.ctaDownload}</a>
-            <a class="btn btn-edge" href="#install">${DOWN}${t.ctaInstall}</a>
+            <a class="btn btn-edge" href="#start">${DOWN}${t.ctaInstall}</a>
             <a class="btn btn-ghost" href="${UPSTREAM}" target="_blank" rel="noopener">${STAR}${t.ctaUpstream}</a>
           </div>
         </div>
@@ -414,7 +487,7 @@ ${faqs}
           <div>
             <h2 class="lp-footer__h">${t.navInstall}</h2>
             <ul>
-              <li><a href="#install">${t.installTitle}</a></li>
+              <li><a href="#start">${t.installTitle}</a></li>
               <li><a href="#faq">${t.faqTitle}</a></li>
               <li><a href="${REPO}" target="_blank" rel="noopener">GitHub</a></li>
               <li><a href="${REPO}/issues" target="_blank" rel="noopener">Issues</a></li>

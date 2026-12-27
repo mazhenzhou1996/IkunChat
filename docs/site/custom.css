@@ -66,9 +66,9 @@
 
 /* Hero demo video keeps the native 16:9 bezel from the showcase design */
 
-/* 16 providers = clean 4 x 4 grid */
+/* 16 providers = clean 8 x 2 grid like the showcase page */
 .lp-providers {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
 }
 .lp-providers li:last-child {
   grid-column: auto;
@@ -263,4 +263,13 @@
   .lp-providers li:last-child { grid-column: auto; }
   .lp-steps { grid-template-columns: 1fr; }
   .lp-stage__bezel img { max-height: none; }
+}
+/* Fork-specific deep blocks reuse the showcase section rhythm */
+.lp-gallery-block,
+.lp-compare-block {
+  margin-top: clamp(64px, 6vw, 104px);
+}
+.lp-gallery-block .lp-head,
+.lp-compare-block .lp-head {
+  margin-bottom: 0;
 }

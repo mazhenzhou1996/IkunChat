@@ -164,7 +164,7 @@
             <option value="it.html">Italiano</option>
           </select>
         </label>
-        <a class="btn btn-primary btn-small" href="#install">インストール手順を見る</a>
+        <a class="btn btn-primary btn-small" href="#start">インストール手順を見る</a>
       </nav>
     </div>
   </header>
@@ -186,7 +186,7 @@
           <p class="lp-lead">Panelize 拡張版は Chrome / Microsoft Edge 向けの拡張機能です。入力した質問（画像・PDF・ドキュメントも可）を ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、元宝、小紅書、Muse などへ同時送信し、すべての回答を同じウィンドウに並べて表示します。各 AI の公式サイトを既存のログイン状態のまま利用できます。</p>
           <div class="lp-cta">
             <a class="btn btn-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><svg class="i-plus-tray" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.25L8 9.5l3.25-3.25"/><path d="M2.5 10.5v1.75c0 .69.56 1.25 1.25 1.25h8.5c.69 0 1.25-.56 1.25-1.25V10.5"/></svg>GitHub からダウンロード</a>
-            <a class="btn btn-edge" href="#install"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>インストール手順を見る</a>
+            <a class="btn btn-edge" href="#start"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>インストール手順を見る</a>
             <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener"><svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>上流プロジェクト</a>
           </div>
           <p class="lp-proof">10 言語対応 · Panelize 2.4.x ベース · Chrome / Edge / Brave / Arc</p>
@@ -231,6 +231,7 @@
           <p class="lp-head__sub">無料・オープンソースの Chrome / Edge 拡張機能。1 つの質問を複数の AI に同時に送り、回答を 1 つのウィンドウで並べて比較できます。</p>
         </header>
 
+        <p class="lp-tier"><span class="lp-tier__key">A</span>内蔵 — 各パネルは公式サイトそのもの</p>
         <ul class="lp-panels lp-providers" data-reveal>
           <li><span class="lp-prov__num" aria-hidden="true">01</span><span class="lp-prov__name">ChatGPT</span></li>
           <li><span class="lp-prov__num" aria-hidden="true">02</span><span class="lp-prov__name">Claude</span></li>
@@ -250,13 +251,14 @@
           <li class="is-new"><span class="lp-prov__num" aria-hidden="true">16</span><span class="lp-prov__name">Muse（新規）</span></li>
         </ul>
 
+        <p class="lp-tier"><span class="lp-tier__key">B</span>自分で追加</p>
         <div class="lp-panels lp-byo" data-reveal>
-          <a class="lp-byo__cell" href="#features">
+          <a class="lp-byo__cell" href="#custom-ai">
             <span class="lp-byo__title">カスタム AI と OpenAI 互換 API</span>
             <span class="lp-byo__text">Perplexity、Poe、Open WebUI、Ollama（CORS 設定不要）、LM Studio、OpenRouter、DeepSeek API などを追加可能。API キーは端末内にのみ保存されます。</span>
             <span class="lp-field" aria-hidden="true"><span class="lp-field__dim">https://</span>www.perplexity.ai<span class="lp-field__tag">Web</span></span>
           </a>
-          <a class="lp-byo__cell" href="#install">
+          <a class="lp-byo__cell" href="#start">
             <span class="lp-byo__title">小紅書と Muse を追加</span>
             <span class="lp-byo__text">組み込みプロバイダーが 16 個に。任意で「小紅書」AI チャットと「Muse」を追加でき、小紅書は Cookie の一方向同期でログイン状態を維持します。</span>
             <span class="lp-field" aria-hidden="true"><span class="lp-field__dim">https://</span>www.xiaohongshu.com/ai_chat<span class="lp-field__tag">新規</span></span>
@@ -267,10 +269,38 @@
       </div>
     </section>
 
-    <section id="features" class="lp-section lp-section--recessed">
+    <section id="custom-ai" class="lp-section lp-section--recessed">
+      <div class="wrap">
+        <header class="lp-head lp-head--compact" data-reveal>
+          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">02</span><span>カスタム AI · Web & API</span></p>
+        </header>
+        <div class="lp-grid lp-dive" data-reveal-group>
+          <div class="lp-dive__text" data-reveal>
+            <h2 class="lp-h2 lp-h2--sm">カスタム AI と OpenAI 互換 API</h2>
+            <p class="lp-dive__intro">Perplexity、Poe、Open WebUI、Ollama（CORS 設定不要）、LM Studio、OpenRouter、DeepSeek API などを追加可能。API キーは端末内にのみ保存されます。</p>
+            <dl class="lp-specs">
+              <div><dt>Web サイト</dt><dd><strong>ほぼ任意の AI サイト。</strong><code class="lp-tag">Perplexity</code>、<code class="lp-tag">Mistral</code>、<code class="lp-tag">Poe</code>、<code class="lp-tag">Open WebUI</code> を貼り付けるだけで、通常のログインを再利用できます。</dd></div>
+              <div><dt>API</dt><dd><strong>ローカル＆クラウド API。</strong>CORS 設定不要の <code class="lp-tag">Ollama</code>、<code class="lp-tag">LM Studio</code>、<code class="lp-tag">OpenRouter</code>、<code class="lp-tag">DeepSeek API</code> に対応。<code class="lp-tag">/models</code> を自動取得し、キーは端末内のみに保存。</dd></div>
+              <div><dt>ハイブリッド</dt><dd><strong>公式会員と API を混在。</strong>ChatGPT Plus、Claude Pro、カスタムサイト、ローカルモデルを同じウィンドウで並べて比較。</dd></div>
+            </dl>
+            <p class="lp-dive__more"><a class="lp-link" href="#start"><span>インストール手順を見る</span><svg class="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+          </div>
+          <figure class="lp-figure lp-dive__fig" data-reveal>
+            <div class="lp-plate">
+              <div class="lp-crop lp-crop--hybrid">
+                <img src="site/assets/custom-hybrid.webp" alt="カスタム AI と OpenAI 互換 API" width="1600" height="973" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <figcaption class="lp-caption"><span><b>Fig. 02</b>カスタム AI と OpenAI 互換 API</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="lp-section">
       <div class="wrap">
         <header class="lp-head" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">02</span><span>機能</span></p>
+          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">03</span><span>機能</span></p>
           <h2 class="lp-h2">Panelize 拡張版を選ぶ理由</h2>
           <p class="lp-head__sub">タブ切り替えをやめて、複数の AI を 1 つの作業画面にまとめましょう。</p>
         </header>
@@ -323,17 +353,14 @@
             <a class="lp-link lp-link--on-ink" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><span>GitHub ↗</span><svg class="i-arrow-ne" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="preview" class="lp-section">
-      <div class="wrap">
-        <header class="lp-head" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">03</span><span>プレビュー</span></p>
-          <h2 class="lp-h2">スクリーンショット</h2>
-          <p class="lp-head__sub">22 レイアウト、パネル操作、カスタム AI と API を 1 つの画面で。</p>
-        </header>
-        <div class="lp-gallery" data-reveal-group>
+        <div id="preview" class="lp-gallery-block">
+          <header class="lp-head lp-head--compact" data-reveal>
+            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span>プレビュー</span></p>
+            <h2 class="lp-h2 lp-h2--sm">スクリーンショット</h2>
+            <p class="lp-head__sub">22 レイアウト、パネル操作、カスタム AI と API を 1 つの画面で。</p>
+          </header>
+          <div class="lp-gallery" data-reveal-group>
           <figure class="lp-shot" data-reveal>
             <div class="lp-sheets"><img src="site/assets/preview-layout.jpg" alt="22 レイアウト、最大 12 個の AI パネルを並べて比較" width="1200" height="800" loading="lazy" decoding="async"></div>
             <figcaption class="lp-caption"><span><b>Fig. 01</b>22 レイアウト、最大 12 個の AI パネルを並べて比較</span></figcaption>
@@ -346,38 +373,85 @@
             <div class="lp-sheets"><img src="site/assets/preview-settings.jpg" alt="設定で小紅書や Muse などを必要に応じて有効化" width="1200" height="800" loading="lazy" decoding="async"></div>
             <figcaption class="lp-caption"><span><b>Fig. 03</b>設定で小紅書や Muse などを必要に応じて有効化</span></figcaption>
           </figure>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="compare" class="lp-section lp-section--recessed">
+    <section id="share" class="lp-section lp-section--recessed">
+      <div class="wrap">
+        <header class="lp-head lp-head--compact" data-reveal>
+          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">04</span><span>共有</span></p>
+        </header>
+        <div class="lp-grid lp-dive lp-dive--flip" data-reveal-group>
+          <figure class="lp-figure lp-dive__fig" data-reveal>
+            <div class="lp-sheets">
+              <img src="site/assets/share-en.webp" alt="各パネルを 1 枚の画像に書き出し、質問を見出しに" width="1600" height="1067" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="lp-caption"><span><b>Fig. 03</b>各パネルを 1 枚の画像に書き出し、質問を見出しに</span></figcaption>
+          </figure>
+          <div class="lp-dive__text" data-reveal>
+            <h2 class="lp-h2 lp-h2--sm">比較結果を 1 枚の画像で共有</h2>
+            <p class="lp-dive__intro"><strong>共有</strong>をクリックすると、各パネルを 1 枚のきれいな画像に書き出します。見出しは質問文です。SNS やグループチャット、記録用にどうぞ。</p>
+            <dl class="lp-specs">
+              <div><dt>表示</dt><dd><strong>現在の表示または回答全体。</strong>画面に見えている範囲か、各回答の最後までを選んで書き出せます。</dd></div>
+              <div><dt>見出し</dt><dd><strong>見出しは編集可能。</strong>既定では質問文がタイトルになり、保存前に変更できます。</dd></div>
+              <div><dt>出力</dt><dd><strong>ダウンロードまたはコピー。</strong>PNG 保存や投稿への貼り付けが可能。画像は端末外に出ません。</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="lp-section">
       <div class="wrap">
         <header class="lp-head" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">04</span><span>原版との違い</span></p>
-          <h2 class="lp-h2 lp-h2--sm">上流 Panelize vs Panelize 拡張版</h2>
-          <p class="lp-head__sub">このリポジトリはオープンソースの Manho/Panelize 2.4.x をベースにした個人拡張フォークです。</p>
+          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">05</span><span>比較する理由</span></p>
+          <h2 class="lp-h2">なぜ並べて比較するのか？</h2>
+          <p class="lp-head__sub">同じ質問でも AI によって答えは驚くほど異なります。並べて見ることで違いがはっきりします。</p>
         </header>
-        <div class="lp-table-wrap" data-reveal>
-          <table class="lp-table">
-            <thead><tr><th>項目</th><th>上流 Panelize</th><th>Panelize 拡張版（本フォーク）</th></tr></thead>
-            <tbody>
+        <figure class="lp-figure" data-reveal>
+          <div class="lp-plate">
+            <div class="lp-crop lp-crop--panel">
+              <img src="site/assets/main-panel.webp" alt="メインウィンドウ：複数の AI に同じ質問" width="1600" height="975" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption class="lp-caption"><span><b>Fig. 04</b>メインウィンドウ：複数の AI に同じ質問</span></figcaption>
+        </figure>
+        <ul class="lp-panels lp-uses" data-reveal>
+          <li><span class="lp-uses__key">A</span><h3>文章作成</h3><p>3 つの下書きからベストを選ぶ。</p></li>
+          <li><span class="lp-uses__key">B</span><h3>コーディング</h3><p>修正案を照合し、嘘をつくモデルを見抜く。</p></li>
+          <li><span class="lp-uses__key">C</span><h3>リサーチ</h3><p>一致する答えは信頼度アップ、違う点を検証する。</p></li>
+        </ul>
+
+        <div id="compare" class="lp-compare-block">
+          <header class="lp-head lp-head--compact" data-reveal>
+            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span>原版との違い</span></p>
+            <h2 class="lp-h2 lp-h2--sm">上流 Panelize vs Panelize 拡張版</h2>
+            <p class="lp-head__sub">このリポジトリはオープンソースの Manho/Panelize 2.4.x をベースにした個人拡張フォークです。</p>
+          </header>
+          <div class="lp-table-wrap" data-reveal>
+            <table class="lp-table">
+              <thead><tr><th>項目</th><th>上流 Panelize</th><th>Panelize 拡張版（本フォーク）</th></tr></thead>
+              <tbody>
               <tr><td class="lp-table__key">1×N の幅</td><td>自動等分／列幅ドラッグ</td><td><strong>200–2000 px の幅スライダー + リセット</strong>、狭幅は横スクロール、ダブルクリックで自動幅に復帰</td></tr>
               <tr><td class="lp-table__key">狭幅の横スクロール</td><td>入力・送信後に最後のパネルへ飛ぶことがある</td><td><strong>スクロール保護</strong>：実際のユーザー操作のみ反映し、送信後も位置が安定</td></tr>
               <tr><td class="lp-table__key">上部 AI タブ</td><td>クリックでミュート切替</td><td><strong>クリックで該当パネルへ移動し左揃え</strong>、<strong>ドラッグで並べ替え</strong></td></tr>
               <tr><td class="lp-table__key">組み込みプロバイダー</td><td>14 個</td><td><strong>16 個</strong>：任意で「小紅書」「Muse」を追加</td></tr>
               <tr><td class="lp-table__key">小紅書ログイン</td><td>非対応</td><td><strong>Cookie の一方向同期</strong>で埋め込みパネルのログインを維持</td></tr>
               <tr><td class="lp-table__key">ChatGPT ログイン</td><td>パネル内で読み込めない場合あり</td><td><code>auth.openai.com</code> の埋め込み読み込みに対応</td></tr>
-              <tr class="lp-table__shared"><td class="lp-table__key">共通機能</td><td colspan="2">22 レイアウト最大 12 パネル、ドキュメントと画像の一括アップロード、ミュート/最大化/ドラッグ並べ替え、カスタム AI と OpenAI 互換 API、画像共有、プロンプトライブラリ、一時チャット、MIT ライセンス</td></tr>
-            </tbody>
-          </table>
+                <tr class="lp-table__shared"><td class="lp-table__key">共通機能</td><td colspan="2">22 レイアウト最大 12 パネル、ドキュメントと画像の一括アップロード、ミュート/最大化/ドラッグ並べ替え、カスタム AI と OpenAI 互換 API、画像共有、プロンプトライブラリ、一時チャット、MIT ライセンス</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="install" class="lp-section lp-section--recessed">
+    <section id="start" class="lp-section lp-section--recessed">
       <div class="wrap">
         <header class="lp-head" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">05</span><span>インストール</span></p>
+          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">06</span><span>インストール</span></p>
           <h2 class="lp-h2">Panelize 拡張版のインストール</h2>
           <p class="lp-head__sub">Chrome ウェブストア / Edge アドオンの版は上流のオリジナルで、本フォークの変更は含まれません。GitHub から拡張版を読み込んでください。</p>
         </header>
@@ -396,7 +470,7 @@
       <div class="wrap">
         <div class="lp-grid lp-faq">
           <div class="lp-faq__aside">
-            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">06</span><span>質問</span></p>
+            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">07</span><span>質問</span></p>
             <h2 id="faq-heading" class="lp-h2 lp-h2--sm">よくある質問</h2>
             <p class="lp-faq__contact">Panelize 拡張版についてよくある質問。 <a href="https://github.com/mazhenzhou1996/Panelize/issues" target="_blank" rel="noopener">GitHub ↗</a></p>
           </div>
@@ -425,7 +499,6 @@
         </div>
       </div>
     </section>
-
     <section class="lp-final">
       <div class="wrap lp-final__inner">
         <div class="lp-final__copy" data-reveal>
@@ -433,7 +506,7 @@
           <p>10 言語対応 · Panelize 2.4.x ベース · Chrome / Edge / Brave / Arc</p>
           <div class="lp-cta">
             <a class="btn btn-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><svg class="i-plus-tray" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.25L8 9.5l3.25-3.25"/><path d="M2.5 10.5v1.75c0 .69.56 1.25 1.25 1.25h8.5c.69 0 1.25-.56 1.25-1.25V10.5"/></svg>GitHub からダウンロード</a>
-            <a class="btn btn-edge" href="#install"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>インストール手順を見る</a>
+            <a class="btn btn-edge" href="#start"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>インストール手順を見る</a>
             <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener"><svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>上流プロジェクト</a>
           </div>
         </div>
@@ -463,7 +536,7 @@
           <div>
             <h2 class="lp-footer__h">インストール</h2>
             <ul>
-              <li><a href="#install">Panelize 拡張版のインストール</a></li>
+              <li><a href="#start">Panelize 拡張版のインストール</a></li>
               <li><a href="#faq">よくある質問</a></li>
               <li><a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">GitHub</a></li>
               <li><a href="https://github.com/mazhenzhou1996/Panelize/issues" target="_blank" rel="noopener">Issues</a></li>

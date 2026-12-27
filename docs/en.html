@@ -172,7 +172,7 @@
             <option value="it.html">Italiano</option>
           </select>
         </label>
-        <a class="btn btn-primary btn-small" href="#install">Installation steps</a>
+        <a class="btn btn-primary btn-small" href="#start">Installation steps</a>
       </nav>
     </div>
   </header>
@@ -194,7 +194,7 @@
           <p class="lp-lead">Panelize Enhanced is a Chrome / Microsoft Edge extension that sends one prompt — plus images, PDFs and documents — to ChatGPT, Claude, Gemini, DeepSeek, Doubao, Kimi, Yuanbao, Xiaohongshu, Muse and more, then shows every answer side by side in one window using your existing website logins.</p>
           <div class="lp-cta">
             <a class="btn btn-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><svg class="i-plus-tray" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.25L8 9.5l3.25-3.25"/><path d="M2.5 10.5v1.75c0 .69.56 1.25 1.25 1.25h8.5c.69 0 1.25-.56 1.25-1.25V10.5"/></svg>Download on GitHub</a>
-            <a class="btn btn-edge" href="#install"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>Installation steps</a>
+            <a class="btn btn-edge" href="#start"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>Installation steps</a>
             <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener"><svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>Upstream project</a>
           </div>
           <p class="lp-proof">Available in 10 languages · Based on Panelize 2.4.x · Chrome / Edge / Brave / Arc</p>
@@ -239,6 +239,7 @@
           <p class="lp-head__sub">A free, open-source Chrome / Edge extension that sends one prompt to multiple AI assistants and compares their answers side by side in one window.</p>
         </header>
 
+        <p class="lp-tier"><span class="lp-tier__key">A</span>Built in — each panel is the real website</p>
         <ul class="lp-panels lp-providers" data-reveal>
           <li><span class="lp-prov__num" aria-hidden="true">01</span><span class="lp-prov__name">ChatGPT</span></li>
           <li><span class="lp-prov__num" aria-hidden="true">02</span><span class="lp-prov__name">Claude</span></li>
@@ -258,13 +259,14 @@
           <li class="is-new"><span class="lp-prov__num" aria-hidden="true">16</span><span class="lp-prov__name">Muse (new)</span></li>
         </ul>
 
+        <p class="lp-tier"><span class="lp-tier__key">B</span>Bring your own</p>
         <div class="lp-panels lp-byo" data-reveal>
-          <a class="lp-byo__cell" href="#features">
+          <a class="lp-byo__cell" href="#custom-ai">
             <span class="lp-byo__title">Custom AI websites & OpenAI-compatible APIs</span>
             <span class="lp-byo__text">Add Perplexity, Poe, Open WebUI, LibreChat, LobeChat, or connect Ollama (zero CORS setup), LM Studio, vLLM, OpenRouter, DeepSeek API and any compatible endpoint.</span>
             <span class="lp-field" aria-hidden="true"><span class="lp-field__dim">https://</span>www.perplexity.ai<span class="lp-field__tag">Web</span></span>
           </a>
-          <a class="lp-byo__cell" href="#install">
+          <a class="lp-byo__cell" href="#start">
             <span class="lp-byo__title">New Xiaohongshu & Muse providers</span>
             <span class="lp-byo__text">16 built-in providers now include optional Xiaohongshu AI Chat and Muse, with one-way cookie sync for Xiaohongshu and on-demand host permissions.</span>
             <span class="lp-field" aria-hidden="true"><span class="lp-field__dim">https://</span>www.xiaohongshu.com/ai_chat<span class="lp-field__tag">New</span></span>
@@ -275,10 +277,38 @@
       </div>
     </section>
 
-    <section id="features" class="lp-section lp-section--recessed">
+    <section id="custom-ai" class="lp-section lp-section--recessed">
+      <div class="wrap">
+        <header class="lp-head lp-head--compact" data-reveal>
+          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">02</span><span>Custom AI · Web & API</span></p>
+        </header>
+        <div class="lp-grid lp-dive" data-reveal-group>
+          <div class="lp-dive__text" data-reveal>
+            <h2 class="lp-h2 lp-h2--sm">Custom AI websites & OpenAI-compatible APIs</h2>
+            <p class="lp-dive__intro">Add Perplexity, Poe, Open WebUI, LibreChat, LobeChat, or connect Ollama (zero CORS setup), LM Studio, vLLM, OpenRouter, DeepSeek API and any compatible endpoint.</p>
+            <dl class="lp-specs">
+              <div><dt>Websites</dt><dd><strong>Almost any AI website.</strong> Paste <code class="lp-tag">Perplexity</code>, <code class="lp-tag">Mistral</code>, <code class="lp-tag">Poe</code> or <code class="lp-tag">Open WebUI</code> and keep your normal login.</dd></div>
+              <div><dt>APIs</dt><dd><strong>Local &amp; cloud APIs.</strong> Connect <code class="lp-tag">Ollama</code> with zero CORS setup, <code class="lp-tag">LM Studio</code>, <code class="lp-tag">OpenRouter</code> or <code class="lp-tag">DeepSeek API</code>, with auto <code class="lp-tag">/models</code> discovery and local-only keys.</dd></div>
+              <div><dt>Hybrid</dt><dd><strong>Hybrid comparison.</strong> Run ChatGPT Plus, Claude Pro, custom sites and local models side by side in one window.</dd></div>
+            </dl>
+            <p class="lp-dive__more"><a class="lp-link" href="#start"><span>Installation steps</span><svg class="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+          </div>
+          <figure class="lp-figure lp-dive__fig" data-reveal>
+            <div class="lp-plate">
+              <div class="lp-crop lp-crop--hybrid">
+                <img src="site/assets/custom-hybrid.webp" alt="Custom AI websites &amp; OpenAI-compatible APIs" width="1600" height="973" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <figcaption class="lp-caption"><span><b>Fig. 02</b>Custom AI websites & OpenAI-compatible APIs</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="lp-section">
       <div class="wrap">
         <header class="lp-head" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">02</span><span>Features</span></p>
+          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">03</span><span>Features</span></p>
           <h2 class="lp-h2">Why Panelize Enhanced?</h2>
           <p class="lp-head__sub">Stop switching tabs. Put multiple AIs into one workspace and compare answers side by side.</p>
         </header>
@@ -331,17 +361,14 @@
             <a class="lp-link lp-link--on-ink" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><span>GitHub ↗</span><svg class="i-arrow-ne" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="preview" class="lp-section">
-      <div class="wrap">
-        <header class="lp-head" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">03</span><span>Preview</span></p>
-          <h2 class="lp-h2">Screenshots</h2>
-          <p class="lp-head__sub">22 layouts, in-window panel controls, custom AI and APIs — all in one workspace.</p>
-        </header>
-        <div class="lp-gallery" data-reveal-group>
+        <div id="preview" class="lp-gallery-block">
+          <header class="lp-head lp-head--compact" data-reveal>
+            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span>Preview</span></p>
+            <h2 class="lp-h2 lp-h2--sm">Screenshots</h2>
+            <p class="lp-head__sub">22 layouts, in-window panel controls, custom AI and APIs — all in one workspace.</p>
+          </header>
+          <div class="lp-gallery" data-reveal-group>
           <figure class="lp-shot" data-reveal>
             <div class="lp-sheets"><img src="site/assets/preview-layout.jpg" alt="22 layouts for up to 12 AI panels" width="1200" height="800" loading="lazy" decoding="async"></div>
             <figcaption class="lp-caption"><span><b>Fig. 01</b>22 layouts for up to 12 AI panels</span></figcaption>
@@ -354,21 +381,67 @@
             <div class="lp-sheets"><img src="site/assets/preview-settings.jpg" alt="Enable Xiaohongshu, Muse and other optional providers in Settings" width="1200" height="800" loading="lazy" decoding="async"></div>
             <figcaption class="lp-caption"><span><b>Fig. 03</b>Enable Xiaohongshu, Muse and other optional providers in Settings</span></figcaption>
           </figure>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="compare" class="lp-section lp-section--recessed">
+    <section id="share" class="lp-section lp-section--recessed">
+      <div class="wrap">
+        <header class="lp-head lp-head--compact" data-reveal>
+          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">04</span><span>Share</span></p>
+        </header>
+        <div class="lp-grid lp-dive lp-dive--flip" data-reveal-group>
+          <figure class="lp-figure lp-dive__fig" data-reveal>
+            <div class="lp-sheets">
+              <img src="site/assets/share-en.webp" alt="Every panel exported as one image, prompt as the headline" width="1600" height="1067" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="lp-caption"><span><b>Fig. 03</b>Every panel exported as one image, prompt as the headline</span></figcaption>
+          </figure>
+          <div class="lp-dive__text" data-reveal>
+            <h2 class="lp-h2 lp-h2--sm">Share the whole comparison as one image</h2>
+            <p class="lp-dive__intro">Click <strong>Share</strong> and Panelize turns every panel into one clean image, with your prompt as the headline. Post it, drop it in a group chat, or keep it as a record.</p>
+            <dl class="lp-specs">
+              <div><dt>View</dt><dd><strong>Current view or full answers.</strong> Capture what’s on screen, or every answer from top to bottom.</dd></div>
+              <div><dt>Headline</dt><dd><strong>Your headline.</strong> The prompt is the title by default, and you can edit it before saving.</dd></div>
+              <div><dt>Output</dt><dd><strong>Download or copy.</strong> Save a PNG or paste it straight into a post. The image stays on your device.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="lp-section">
       <div class="wrap">
         <header class="lp-head" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">04</span><span>vs Upstream</span></p>
-          <h2 class="lp-h2 lp-h2--sm">Upstream Panelize vs Panelize Enhanced</h2>
-          <p class="lp-head__sub">This repository is based on open-source Manho/Panelize 2.4.x with the following local enhancements.</p>
+          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">05</span><span>Why compare</span></p>
+          <h2 class="lp-h2">Why compare answers?</h2>
+          <p class="lp-head__sub">Different AIs give surprisingly different answers to the same question. Seeing them side by side makes the gaps obvious.</p>
         </header>
-        <div class="lp-table-wrap" data-reveal>
-          <table class="lp-table">
-            <thead><tr><th>Feature</th><th>Upstream Panelize</th><th>Panelize Enhanced (this fork)</th></tr></thead>
-            <tbody>
+        <figure class="lp-figure" data-reveal>
+          <div class="lp-plate">
+            <div class="lp-crop lp-crop--panel">
+              <img src="site/assets/main-panel.webp" alt="The main window: multiple AIs, one prompt" width="1600" height="975" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption class="lp-caption"><span><b>Fig. 04</b>The main window: multiple AIs, one prompt</span></figcaption>
+        </figure>
+        <ul class="lp-panels lp-uses" data-reveal>
+          <li><span class="lp-uses__key">A</span><h3>Writing</h3><p>Get three drafts, keep the best one.</p></li>
+          <li><span class="lp-uses__key">B</span><h3>Coding</h3><p>Cross-check a fix and spot the model that’s making things up.</p></li>
+          <li><span class="lp-uses__key">C</span><h3>Research</h3><p>Where the answers agree, trust goes up. Where they differ, that’s what you verify.</p></li>
+        </ul>
+
+        <div id="compare" class="lp-compare-block">
+          <header class="lp-head lp-head--compact" data-reveal>
+            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span>vs Upstream</span></p>
+            <h2 class="lp-h2 lp-h2--sm">Upstream Panelize vs Panelize Enhanced</h2>
+            <p class="lp-head__sub">This repository is based on open-source Manho/Panelize 2.4.x with the following local enhancements.</p>
+          </header>
+          <div class="lp-table-wrap" data-reveal>
+            <table class="lp-table">
+              <thead><tr><th>Feature</th><th>Upstream Panelize</th><th>Panelize Enhanced (this fork)</th></tr></thead>
+              <tbody>
               <tr><td class="lp-table__key">1×N layout width</td><td>Auto columns or drag-resize</td><td><strong>200–2000 px Window width slider + Reset</strong>; horizontal scroll at narrow widths; double-click restores auto-fit</td></tr>
               <tr><td class="lp-table__key">Narrow horizontal scrolling</td><td>May jump to the last panel after typing/sending</td><td><strong>Scroll guard</strong>: only real user scrolling moves the grid; stable position after send</td></tr>
               <tr><td class="lp-table__key">Top AI tabs</td><td>Click toggles mute state</td><td><strong>Click jumps to the panel and left-aligns it</strong>; <strong>drag tabs to reorder</strong></td></tr>
@@ -376,17 +449,18 @@
               <tr><td class="lp-table__key">Xiaohongshu login</td><td>Not supported</td><td><strong>One-way cookie sync</strong> keeps the embedded panel signed in</td></tr>
               <tr><td class="lp-table__key">ChatGPT login page</td><td>May not load inside the panel</td><td>Allows <code>auth.openai.com</code> to load inside the panel</td></tr>
               <tr><td class="lp-table__key">Provider naming</td><td>Doubao / Yuanbao</td><td>Displayed as 豆包 / 元宝</td></tr>
-              <tr class="lp-table__shared"><td class="lp-table__key">Shared features</td><td colspan="2">22 layouts up to 12 panels, unified document/image uploads, mute/maximize/lossless reorder, custom AI &amp; OpenAI-compatible APIs, image sharing, Prompt Library, Temporary Chat, MIT license</td></tr>
-            </tbody>
-          </table>
+                <tr class="lp-table__shared"><td class="lp-table__key">Shared features</td><td colspan="2">22 layouts up to 12 panels, unified document/image uploads, mute/maximize/lossless reorder, custom AI &amp; OpenAI-compatible APIs, image sharing, Prompt Library, Temporary Chat, MIT license</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="install" class="lp-section lp-section--recessed">
+    <section id="start" class="lp-section lp-section--recessed">
       <div class="wrap">
         <header class="lp-head" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">05</span><span>Install</span></p>
+          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">06</span><span>Install</span></p>
           <h2 class="lp-h2">Install Panelize Enhanced</h2>
           <p class="lp-head__sub">The Chrome Web Store / Edge Add-ons releases are the upstream original without fork changes. Load the enhanced version from GitHub.</p>
         </header>
@@ -405,7 +479,7 @@
       <div class="wrap">
         <div class="lp-grid lp-faq">
           <div class="lp-faq__aside">
-            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">06</span><span>Questions</span></p>
+            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">07</span><span>Questions</span></p>
             <h2 id="faq-heading" class="lp-h2 lp-h2--sm">FAQ</h2>
             <p class="lp-faq__contact">Frequently asked questions about Panelize Enhanced. <a href="https://github.com/mazhenzhou1996/Panelize/issues" target="_blank" rel="noopener">GitHub ↗</a></p>
           </div>
@@ -438,7 +512,6 @@
         </div>
       </div>
     </section>
-
     <section class="lp-final">
       <div class="wrap lp-final__inner">
         <div class="lp-final__copy" data-reveal>
@@ -446,7 +519,7 @@
           <p>Available in 10 languages · Based on Panelize 2.4.x · Chrome / Edge / Brave / Arc</p>
           <div class="lp-cta">
             <a class="btn btn-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><svg class="i-plus-tray" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.25L8 9.5l3.25-3.25"/><path d="M2.5 10.5v1.75c0 .69.56 1.25 1.25 1.25h8.5c.69 0 1.25-.56 1.25-1.25V10.5"/></svg>Download on GitHub</a>
-            <a class="btn btn-edge" href="#install"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>Installation steps</a>
+            <a class="btn btn-edge" href="#start"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>Installation steps</a>
             <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener"><svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>Upstream project</a>
           </div>
         </div>
@@ -476,7 +549,7 @@
           <div>
             <h2 class="lp-footer__h">Install</h2>
             <ul>
-              <li><a href="#install">Install Panelize Enhanced</a></li>
+              <li><a href="#start">Install Panelize Enhanced</a></li>
               <li><a href="#faq">FAQ</a></li>
               <li><a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">GitHub</a></li>
               <li><a href="https://github.com/mazhenzhou1996/Panelize/issues" target="_blank" rel="noopener">Issues</a></li>
