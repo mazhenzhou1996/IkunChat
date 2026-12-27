@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.2 Enhanced - 2026-12-28
+- Add the 1×N window-width slider (200–2000 px) with Reset and double-click auto-fit restore, plus a horizontal scroll guard for narrow layouts so typing or sending no longer jumps to the last panel.
+- Make top provider tabs jump to their panel and align it to the left edge, and support drag-to-reorder tabs with extra trailing scroll room.
+- Add optional built-in Xiaohongshu (小红书) and Muse providers, one-way Xiaohongshu cookie sync, in-panel `auth.openai.com` login support for ChatGPT, and 豆包 / 元宝 display names.
+- Add a 10-language landing page mirroring panelize.dev and update all 10 READMEs to mirror the upstream README layout.
+
 ## 2.4.2 - 2026-12-23
 - Fix silent first-turn Send All misses on zero-state Gemini panels by bounding cross-origin iframe `requestIdleCallback` starvation (including `timeout: 0` callbacks) during initial hydration (#154, #155).
 - Scope Gemini send-button discovery to the active composer, exclude localized stop-generation controls across supported languages (including Italian and Russian), and verify actual submission landing before reporting success (#154, #155).
