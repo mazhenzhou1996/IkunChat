@@ -1,243 +1,517 @@
 #!/usr/bin/env node
-// Build the multilingual personal homepage for silencesilme.
+// Build the static multilingual GitHub Pages landing pages.
+// Layout follows the Panelize showcase design (panelize.dev) while every piece of
+// copy, screenshot, provider list and link is replaced with Panelize Enhanced content.
 // Usage: node docs/build-pages.mjs
-import { writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import fs from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const DOCS = dirname(fileURLToPath(import.meta.url));
-import { BASE, GITHUB, LANGS, projectMeta, COPY } from './home-data.mjs';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const BASE = 'https://mazhenzhou1996.github.io/Panelize/';
+const REPO = 'https://github.com/mazhenzhou1996/Panelize';
+const UPSTREAM = 'https://github.com/Manho/Panelize';
 
-const ICONS = {
-  tablet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h5M12 17.5h.01"/></svg>',
-  library: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z"/><path d="M4 19a2 2 0 0 1 2-2h14M8 7h8M8 11h6"/></svg>',
-  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5M8 10.5h5M10.5 8v5"/></svg>',
-  columns: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 4v16M5.5 8h1M11.5 8h1M17.5 8h1"/></svg>',
-  external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8"/><path d="M18 13v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>',
-  github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8A11.2 11.2 0 0 0 8.46 22.63c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.29-5.11-1.25-5.11-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.25-5.13 5.53.4.35.76 1.04.76 2.1v3.11c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8z"/></svg>',
-  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5"/><path d="M4 19.5h16"/></svg>',
-  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-  sun: '<svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>',
-  moon: '<svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z"/></svg>',
-  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.3 3.8 5.4 3.8 9s-1.3 6.7-3.8 9c-2.5-2.3-3.8-5.4-3.8-9S9.5 5.3 12 3z"/></svg>',
-  spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4-5.5-1.8L10.2 9 12 3.5zM19 3v3M17.5 4.5h3"/></svg>'
-};
+export const LANGS = [
+  { code: 'zh-CN', file: 'index.html', label: '简体中文' },
+  { code: 'en', file: 'en.html', label: 'English' },
+  { code: 'zh-TW', file: 'zh-TW.html', label: '繁體中文' },
+  { code: 'ja', file: 'ja.html', label: '日本語' },
+  { code: 'ko', file: 'ko.html', label: '한국어' },
+  { code: 'ru', file: 'ru.html', label: 'Русский' },
+  { code: 'de', file: 'de.html', label: 'Deutsch' },
+  { code: 'es', file: 'es.html', label: 'Español' },
+  { code: 'fr', file: 'fr.html', label: 'Français' },
+  { code: 'it', file: 'it.html', label: 'Italiano' }
+];
 
-function esc(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const stripHtml = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const jsonForScript = (obj) => JSON.stringify(obj, null, 2).replace(/</g, '\\u003c');
+
+const LOCALES_DIR = path.join(__dirname, 'locales');
+const locales = {};
+for (const lang of LANGS) {
+  const p = path.join(LOCALES_DIR, `${lang.code}.json`);
+  if (!fs.existsSync(p)) throw new Error(`Missing locale file: ${p}`);
+  locales[lang.code] = JSON.parse(fs.readFileSync(p, 'utf8'));
+}
+const labels = JSON.parse(fs.readFileSync(path.join(__dirname, 'lp-labels.json'), 'utf8'));
+const extraLabels = JSON.parse(fs.readFileSync(path.join(__dirname, 'lp-extra.json'), 'utf8'));
+
+const CUSTOM_WORD = {'zh-CN':'自定义 AI · 网页与 API','en':'Custom AI · Web & API','zh-TW':'自訂 AI · 網頁與 API','ja':'カスタム AI · Web & API','ko':'사용자 지정 AI · 웹 & API','ru':'Свой AI · веб и API','de':'Eigene KI · Web & API','es':'IA propia · web y API','fr':'IA personnalisée · web et API','it':'IA personalizzata · web e API'};
+const SHARE_WORD = {'zh-CN':'分享','en':'Share','zh-TW':'分享','ja':'共有','ko':'공유','ru':'Поделиться','de':'Teilen','es':'Compartir','fr':'Partager','it':'Condividi'};
+const WHY_WORD = {'zh-CN':'为什么对比','en':'Why compare','zh-TW':'為什麼對比','ja':'比較する理由','ko':'비교하는 이유','ru':'Зачем сравнивать','de':'Warum vergleichen','es':'Por qué comparar','fr':'Pourquoi comparer','it':'Perché confrontare'};
+
+const ARROW = '<svg class="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const STAR = '<svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>';
+const PLUS = '<svg class="i-plus-tray" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.25L8 9.5l3.25-3.25"/><path d="M2.5 10.5v1.75c0 .69.56 1.25 1.25 1.25h8.5c.69 0 1.25-.56 1.25-1.25V10.5"/></svg>';
+const DOWN = '<svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>';
+const MARK = '<svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg>';
+const MARK_LARGE = '<svg class="lp-final__mark" viewBox="0 0 88 96" aria-hidden="true" focusable="false"><rect x="0" y="0" width="36" height="96" rx="6" fill="#1a1a1a"/><rect x="42" y="0" width="46" height="36" rx="8" fill="#ef4444"/><rect x="42" y="42" width="46" height="54" rx="8" fill="#3b82f6"/></svg>';
+
+const ICONS = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14M12 12h.01"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12l9-9h6a3 3 0 013 3v6l-9 9-9-9z"/><circle cx="15.5" cy="8.5" r="1.4"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h7"/><path d="M10 12l4-6h7"/><path d="M10 12h11"/><path d="M10 12l4 6h7"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12l-8.5 8.5a5 5 0 01-7-7L14 5a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 8"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/><path d="M12 14v2"/></svg>'
+];
+
+function featuresFor(code, t) {
+  const lp = labels[code];
+  let feats = [...t.features];
+  if (feats.length === 6 && lp.extraFeatures) {
+    // Older locales list: slider, scroll guard, tags, Xiaohongshu/Muse, ask once, custom AI.
+    // Normalize to the 8-item order used by zh-CN / en so icons and layout line up.
+    feats = [feats[0], feats[1], feats[2], feats[3], feats[4], lp.extraFeatures[0], feats[5], lp.extraFeatures[1]];
+  }
+  return feats;
 }
 
-function jsonLd(lang) {
-  const t = COPY[lang.code];
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    url: lang.code === 'zh-CN' ? `${BASE}/` : `${BASE}/${lang.file}`,
-    inLanguage: lang.code,
-    mainEntity: {
-      '@type': 'Person',
-      name: 'silencesilme',
-      alternateName: 'mazhenzhou1996',
-      url: BASE + '/',
-      sameAs: [GITHUB],
-      description: t.metaDesc,
-      knowsAbout: ['Android', 'Kotlin', 'Jetpack Compose', 'Browser Extensions', 'Chrome Extensions'],
-      subjectOf: projectMeta.map((p) => ({ '@type': 'SoftwareApplication', name: p.title }))
+function buildFeatures(code, t, lp) {
+  const feats = featuresFor(code, t).slice(0, 8);
+  return feats.map((f, i) => {
+    const icon = ICONS[i] || ICONS[4];
+    if (i === 7) {
+      const facts = lp.facts.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join('');
+      return `          <div class="lp-cell lp-cell--ink" data-reveal>
+            <span class="lp-ico">${icon}</span>
+            <div class="lp-cell__body">
+              <h3 class="lp-cell__title">${f.title}</h3>
+              <p class="lp-cell__text">${f.desc}</p>
+            </div>
+            <dl class="lp-facts">${facts}</dl>
+            <a class="lp-link lp-link--on-ink" href="${REPO}" target="_blank" rel="noopener"><span>${t.navGithub}</span><svg class="i-arrow-ne" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+          </div>`;
     }
-  };
-}
-
-function renderProject(lang, p, index) {
-  const t = COPY[lang.code];
-  const note = p.note ? (p.note[lang.code] || p.note.en || '') : '';
-  const links = p.links.map((l) => {
-    const label = l.labelKey === 'visitSite' ? t.visitSite : l.labelKey === 'releases' ? t.releases : t.viewCode;
-    return `<a class="project-link${l.primary ? ' is-primary' : ''}" href="${l.href}" target="_blank" rel="noopener">${ICONS[l.icon]}<span>${esc(label)}</span></a>`;
-  }).join('\n            ');
-  const tags = p.tags.map((tag) => `<span class="tag">${esc(tag)}</span>`).join('');
-  return `
-        <article class="project-card" data-reveal style="--delay:${index * 70}ms">
-          <div class="project-top">
-            <div class="project-icon">${ICONS[p.icon]}</div>
-            <span class="project-num">${String(index + 1).padStart(2, '0')} / 04</span>
-          </div>
-          <div class="project-meta">${esc(t.cats[index])}</div>
-          <h3>${esc(p.title)}${note ? `<small>${esc(note)}</small>` : ''}</h3>
-          <p class="project-desc">${esc(t.descs[index])}</p>
-          <div class="tags">${tags}</div>
-          <div class="project-links">
-            ${links}
-          </div>
-        </article>`;
-}
-
-function buildPage(lang) {
-  const t = COPY[lang.code];
-  const canonical = lang.code === 'zh-CN' ? `${BASE}/` : `${BASE}/${lang.file}`;
-  const alternates = LANGS.map((l) => {
-    const href = l.code === 'zh-CN' ? `${BASE}/` : `${BASE}/${l.file}`;
-    return `  <link rel="alternate" hreflang="${l.code}" href="${href}">`;
+    const cls = i === 0 ? 'lp-cell lp-cell--ask' : i === 1 ? 'lp-cell lp-cell--layouts' : 'lp-cell';
+    let mini = '';
+    if (i === 0) {
+      mini = '<div class="lp-mini lp-mini--slider" aria-hidden="true"><span class="lp-slider__track"><i></i></span><span class="lp-slider__val">50%</span></div>';
+    } else if (i === 1) {
+      mini = '<ul class="lp-mini lp-mini--rows" aria-hidden="true"><li><span>Shift</span><em>OK</em><svg class="i-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></li><li><span>Click grid</span><em>OK</em><svg class="i-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></li></ul>';
+    }
+    return `          <div class="${cls}" data-reveal>
+            <span class="lp-ico">${icon}</span>
+            <h3 class="lp-cell__title">${f.title}</h3>
+            <p class="lp-cell__text">${f.desc}</p>${mini ? '\n            ' + mini : ''}
+          </div>`;
   }).join('\n');
-  const langOptions = LANGS.map((l) => {
-    const value = l.code === 'zh-CN' ? './' : l.file;
-    const selected = l.code === lang.code ? ' selected' : '';
-    return `<option value="${value}"${selected}>${esc(l.name)}</option>`;
-  }).join('');
-  const projects = projectMeta.map((p, i) => renderProject(lang, p, i)).join('');
-  const principles = t.principles.map(([title, desc], i) => `
-          <div class="principle" data-reveal style="--delay:${i * 90}ms">
-            <strong>${esc(title)}</strong>
-            <p>${esc(desc)}</p>
-          </div>`).join('');
-  const codeLines = `<span class="c-punc">{</span>
-  <span class="c-key">"name"</span><span class="c-punc">:</span> <span class="c-str">"silencesilme"</span><span class="c-punc">,</span>
-  <span class="c-key">"focus"</span><span class="c-punc">:</span> <span class="c-punc">[</span><span class="c-str">"Android"</span><span class="c-punc">,</span> <span class="c-str">"Compose"</span><span class="c-punc">,</span>
-            <span class="c-str">"Extensions"</span><span class="c-punc">]</span><span class="c-punc">,</span>
-  <span class="c-key">"mode"</span><span class="c-punc">:</span> <span class="c-str">"local-first"</span>
-<span class="c-punc">}</span>`;
+}
+
+function render(lang) {
+  const t = locales[lang.code];
+  const lp = { ...labels[lang.code], ...extraLabels[lang.code] };
+  const url = BASE + lang.file;
+  const ogImage = BASE + 'site/assets/hero-layout.jpg';
+  const promo = (lang.code === 'zh-CN' || lang.code === 'zh-TW') ? 'zh' : 'en';
+  const shareImg = promo === 'zh' ? 'share-zh.webp' : 'share-en.webp';
+  const alternates = LANGS.map((l) => `  <link rel="alternate" hreflang="${l.code}" href="${BASE + l.file}">`).join('\n');
+  const options = LANGS.map((l) => `            <option value="${l.file}"${l.code === lang.code ? ' selected' : ''}>${l.label}</option>`).join('\n');
+  const footerLangs = LANGS.map((l) => `<li><a href="${l.file}"${l.code === lang.code ? ' aria-current="page"' : ''}>${l.label}</a></li>`).join('\n              ');
+
+  const indexItems = lp.index.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join('\n          ');
+
+  const allProviders = [
+    ...t.providers.map((name, i) => ({ name, isNew: false, num: i + 1 })),
+    ...t.newProviders.map((name, i) => ({ name, isNew: true, num: t.providers.length + i + 1 }))
+  ];
+  const providerItems = allProviders.map((p) =>
+    `<li${p.isNew ? ' class="is-new"' : ''}><span class="lp-prov__num" aria-hidden="true">${String(p.num).padStart(2, '0')}</span><span class="lp-prov__name">${p.name}</span></li>`
+  ).join('\n          ');
+
+  const feats = featuresFor(lang.code, t);
+  const byo1 = feats[6] || feats[feats.length - 1];
+  const byo2 = feats[3] || feats[0];
+
+  const shotFiles = ['preview-layout.jpg', 'preview-hybrid.jpg', 'preview-settings.jpg'];
+  const gallery = t.shotCaptions.map((cap, i) => `          <figure class="lp-shot" data-reveal>
+            <div class="lp-sheets"><img src="site/assets/${shotFiles[i]}" alt="${escAttr(stripHtml(cap))}" width="1200" height="800" loading="lazy" decoding="async"></div>
+            <figcaption class="lp-caption"><span><b>Fig. ${String(i + 1).padStart(2, '0')}</b>${cap}</span></figcaption>
+          </figure>`).join('\n');
+
+  const tableRows = t.rows.map((r) => `              <tr>${r.map((c, i) => `<td${i === 0 ? ' class="lp-table__key"' : ''}>${c}</td>`).join('')}</tr>`).join('\n');
+
+  const steps = t.steps.map((s, i) => `          <li data-reveal><span class="lp-steps__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3>${s.title}</h3><p>${s.text}</p></li>`).join('\n');
+
+  const faqs = t.faqs.map((f, i) => `            <details class="lp-qa"${i === 0 ? ' open' : ''}>
+              <summary><span>${f.q}</span><svg class="lp-qa__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10"/></svg></summary>
+              <div class="lp-qa__body"><p>${f.a}</p></div>
+            </details>`).join('\n');
+
+  const appLd = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: t.appName,
+    alternateName: ['Panelize Enhanced', 'Panelize 增强版', 'Panelize Enhanced fork'],
+    applicationCategory: 'BrowserApplication',
+    operatingSystem: 'Chrome, Microsoft Edge, Chromium',
+    softwareVersion: '2.4.x Enhanced',
+    inLanguage: LANGS.map((l) => l.code),
+    description: stripHtml(t.plainDescription),
+    featureList: feats.map((f) => stripHtml(f.title)),
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    license: 'https://opensource.org/licenses/MIT',
+    codeRepository: REPO,
+    downloadUrl: REPO,
+    url,
+    image: ogImage,
+    author: { '@type': 'Person', name: 'mazhenzhou1996', url: 'https://github.com/mazhenzhou1996' }
+  };
+  const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: t.faqs.map((f) => ({
+      '@type': 'Question',
+      name: stripHtml(f.q),
+      acceptedAnswer: { '@type': 'Answer', text: stripHtml(f.a) }
+    }))
+  };
 
   return `<!DOCTYPE html>
 <html lang="${lang.code}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(t.metaTitle)}</title>
-  <meta name="description" content="${esc(t.metaDesc)}">
-  <meta name="author" content="silencesilme">
+  <title>${t.title}</title>
+  <meta name="description" content="${escAttr(stripHtml(t.description))}">
+  <meta name="keywords" content="${escAttr(stripHtml(t.keywords))}">
+  <meta name="author" content="mazhenzhou1996">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="${canonical}">
+  <link rel="canonical" href="${url}">
 ${alternates}
-  <link rel="alternate" hreflang="x-default" href="${BASE}/">
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)">
+  <link rel="alternate" hreflang="x-default" href="${BASE}en.html">
+  <link rel="icon" href="site/assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="site/assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#f6f4f0">
+  <meta name="color-scheme" content="light">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="silencesilme">
-  <meta property="og:title" content="${esc(t.metaTitle)}">
-  <meta property="og:description" content="${esc(t.metaDesc)}">
-  <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${BASE}/assets/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:locale" content="${lang.og}">
+  <meta property="og:site_name" content="${escAttr(t.appName)}">
+  <meta property="og:title" content="${escAttr(t.title)}">
+  <meta property="og:description" content="${escAttr(stripHtml(t.description))}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${ogImage}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${esc(t.metaTitle)}">
-  <meta name="twitter:description" content="${esc(t.metaDesc)}">
-  <meta name="twitter:image" content="${BASE}/assets/og.png">
-  <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/home.css">
-  <script defer src="assets/home.js"></script>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="site/styles.css">
+  <link rel="stylesheet" href="site/landing.css">
+  <link rel="stylesheet" href="site/custom.css">
+  <link rel="preload" href="site/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="site/assets/promo-${promo}-poster.webp" as="image" type="image/webp" fetchpriority="high">
+  <script defer src="site/landing.js"></script>
   <script type="application/ld+json">
-${JSON.stringify(jsonLd(lang), null, 2)}
+${jsonForScript(appLd)}
+  </script>
+  <script type="application/ld+json">
+${jsonForScript(faqLd)}
   </script>
 </head>
-<body>
-  <a class="skip-link" href="#main">${esc(t.skip)}</a>
-
+<body class="lp">
   <header class="site-header">
-    <div class="wrap nav">
-      <a class="brand" href="./" aria-label="silencesilme">
-        <img class="brand-mark" src="assets/icon.svg" alt="" width="32" height="32">
-        <span class="brand-text">silencesilme<span class="brand-dot">.</span></span>
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#projects">${esc(t.navProjects)}</a>
-        <a href="#about">${esc(t.navAbout)}</a>
-        <a href="${GITHUB}" target="_blank" rel="noopener">${esc(t.navGithub)}</a>
-      </nav>
-      <div class="nav-actions">
-        <div class="lang-wrap">
-          ${ICONS.globe}
-          <select class="lang-select" data-lang-select aria-label="${esc(t.langAria)}">
-            ${langOptions}
+    <div class="wrap">
+      <a class="brand" href="${lang.file}"><img src="site/assets/icon.svg" alt="" width="30" height="30">${t.brandHtml}</a>
+      <nav class="nav" aria-label="${escAttr(t.navLabel || 'Navigation')}">
+        <a class="hide-sm" href="#providers">${lp.ecosystem}</a>
+        <a class="hide-sm" href="#features">${t.navFeatures}</a>
+        <a class="hide-sm" href="#compare">${t.navCompare}</a>
+        <a class="hide-sm" href="#faq">${t.navFaq}</a>
+        <label class="lang-wrap">
+          <span class="sr-only">${t.langLabel}</span>
+          <select class="lang-select" aria-label="${escAttr(t.langLabel)}" onchange="if(this.value)location.href=this.value">
+${options}
           </select>
-        </div>
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="${esc(t.toDark)}" title="${esc(t.toDark)}" data-label-to-dark="${esc(t.toDark)}" data-label-to-light="${esc(t.toLight)}">
-          ${ICONS.sun}${ICONS.moon}
-        </button>
-        <a class="icon-btn" href="${GITHUB}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-          ${ICONS.github}
-        </a>
-      </div>
+        </label>
+        <a class="btn btn-primary btn-small" href="#start">${t.ctaInstall}</a>
+      </nav>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy" data-reveal>
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>${esc(t.heroEyebrow)}</p>
-          <h1>${esc(t.heroHi)}<span class="grad">silencesilme</span>${esc(t.heroAfter)}</h1>
-          <p class="hero-tagline">${esc(t.heroTagline)}</p>
-          <p class="hero-intro">${esc(t.heroIntro)}</p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#projects"><span>${esc(t.ctaProjects)}</span>${ICONS.arrow}</a>
-            <a class="btn btn-ghost" href="${GITHUB}" target="_blank" rel="noopener">${ICONS.github}<span>${esc(t.ctaGithub)}</span></a>
-          </div>
+  <main>
+    <section class="lp-hero">
+      <div class="lp-hero__rules" aria-hidden="true"></div>
+      <div class="lp-hero__grid">
+        <div class="lp-hero__head">
+          <a class="lp-pill" href="#features">
+            <span class="lp-pill__tag">Enhanced</span>
+            <span class="lp-pill__text">${t.pill}</span>
+            ${ARROW}
+          </a>
+          <h1 class="lp-display"><span class="lp-display__1">${t.h1a}${t.h1b}</span><span class="lp-display__2">${t.h1c}</span></h1>
         </div>
 
-        <div class="hero-side" data-reveal style="--delay:120ms">
-          <div class="hero-orbit" aria-hidden="true"></div>
-          <aside class="profile-card" aria-label="${esc(t.cardName)}">
-            <div class="profile-head">
-              <div class="profile-id">
-                <img class="avatar" src="assets/icon.svg" alt="" width="46" height="46">
-                <div>
-                  <div class="profile-name">${esc(t.cardName)}</div>
-                  <div class="profile-role">${esc(t.cardRole)}</div>
-                </div>
+        <div class="lp-hero__copy">
+          <p class="lp-lead">${t.lead}</p>
+          <div class="lp-cta">
+            <a class="btn btn-primary" href="${REPO}" target="_blank" rel="noopener">${PLUS}${t.ctaDownload}</a>
+            <a class="btn btn-edge" href="#start">${DOWN}${t.ctaInstall}</a>
+            <a class="btn btn-ghost" href="${UPSTREAM}" target="_blank" rel="noopener">${STAR}${t.ctaUpstream}</a>
+          </div>
+          <p class="lp-proof">${t.meta}</p>
+        </div>
+
+        <figure class="lp-figure lp-stage">
+          <div class="lp-stage__frame">
+            <div class="lp-stage__bezel">
+              <img src="site/assets/promo-${promo}-poster.webp" width="1600" height="900" fetchpriority="high" decoding="async" alt="${escAttr(t.heroAlt)}">
+              <video hidden muted loop playsinline preload="none" poster="site/assets/promo-${promo}-poster.webp" width="1600" height="900" aria-label="${escAttr(t.heroAlt)}">
+                <source data-src="site/assets/promo-${promo}.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <figcaption class="lp-caption">
+            <span><b>Fig. 01</b>${t.heroAlt}</span>
+            <span class="lp-caption__ctl">
+              <button class="lp-play" type="button" data-video-toggle data-js-only hidden data-state="paused" aria-label="${escAttr(lp.videoPlay)}" data-label-pause="${escAttr(lp.videoPause)}" data-label-play="${escAttr(lp.videoPlay)}">
+                <svg class="i-pause" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg>
+                <svg class="i-play" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5l7 4.5-7 4.5z"/></svg>
+              </button>
+            </span>
+          </figcaption>
+        </figure>
+
+        <dl class="lp-index" aria-label="${escAttr(t.appName)}">
+          ${indexItems}
+        </dl>
+      </div>
+    </section>
+
+    <section id="providers" class="lp-section">
+      <div class="wrap">
+        <header class="lp-head" data-reveal>
+          <p class="lp-label">${MARK}<span class="lp-label__num">01</span><span>${lp.ecosystem}</span></p>
+          <h2 class="lp-h2">${lp.providersTitle}</h2>
+          <p class="lp-head__sub">${t.plainDescription}</p>
+        </header>
+
+        <p class="lp-tier"><span class="lp-tier__key">A</span>${lp.tierA}</p>
+        <ul class="lp-panels lp-providers" data-reveal>
+          ${providerItems}
+        </ul>
+
+        <p class="lp-tier"><span class="lp-tier__key">B</span>${lp.tierB}</p>
+        <div class="lp-panels lp-byo" data-reveal>
+          <a class="lp-byo__cell" href="#custom-ai">
+            <span class="lp-byo__title">${byo1.title}</span>
+            <span class="lp-byo__text">${byo1.desc}</span>
+            <span class="lp-field" aria-hidden="true"><span class="lp-field__dim">https://</span>www.perplexity.ai<span class="lp-field__tag">Web</span></span>
+          </a>
+          <a class="lp-byo__cell" href="#start">
+            <span class="lp-byo__title">${byo2.title}</span>
+            <span class="lp-byo__text">${byo2.desc}</span>
+            <span class="lp-field" aria-hidden="true"><span class="lp-field__dim">https://</span>www.xiaohongshu.com/ai_chat<span class="lp-field__tag">${lp.newBadge}</span></span>
+          </a>
+        </div>
+
+        <p class="lp-providers-note">${t.notice}</p>
+      </div>
+    </section>
+
+    <section id="custom-ai" class="lp-section lp-section--recessed">
+      <div class="wrap">
+        <header class="lp-head lp-head--compact" data-reveal>
+          <p class="lp-label">${MARK}<span class="lp-label__num">02</span><span>${CUSTOM_WORD[lang.code]}</span></p>
+        </header>
+        <div class="lp-grid lp-dive" data-reveal-group>
+          <div class="lp-dive__text" data-reveal>
+            <h2 class="lp-h2 lp-h2--sm">${feats[6].title}</h2>
+            <p class="lp-dive__intro">${feats[6].desc}</p>
+            <dl class="lp-specs">
+              ${lp.customSpecs.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join('\n              ')}
+            </dl>
+            <p class="lp-dive__more"><a class="lp-link" href="#start"><span>${t.ctaInstall}</span>${ARROW}</a></p>
+          </div>
+          <figure class="lp-figure lp-dive__fig" data-reveal>
+            <div class="lp-plate">
+              <div class="lp-crop lp-crop--hybrid">
+                <img src="site/assets/custom-hybrid.webp" alt="${escAttr(feats[6].title)}" width="1600" height="973" loading="lazy" decoding="async">
               </div>
-              <span class="live-badge"><i aria-hidden="true"></i>${esc(t.cardStatus)}</span>
             </div>
-            <pre class="code-block" aria-label="profile.json"><code>${codeLines}</code></pre>
-            <div class="profile-stats">
-              <div class="stat"><strong>04</strong><span>${esc(t.statProjects)}</span></div>
-              <div class="stat"><strong>02</strong><span>${esc(t.statPlatforms)}</span></div>
-              <div class="stat"><strong>10</strong><span>${esc(t.statLanguages)}</span></div>
-            </div>
-          </aside>
+            <figcaption class="lp-caption"><span><b>Fig. 02</b>${feats[6].title}</span></figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="section" id="projects">
+    <section id="features" class="lp-section">
       <div class="wrap">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="section-label">${esc(t.projectsLabel)}</p>
-            <h2>${esc(t.projectsTitle)}</h2>
-            <p>${esc(t.projectsSub)}</p>
-          </div>
-          <span class="section-index" aria-hidden="true">01 — 04</span>
+        <header class="lp-head" data-reveal>
+          <p class="lp-label">${MARK}<span class="lp-label__num">03</span><span>${t.navFeatures}</span></p>
+          <h2 class="lp-h2">${t.featuresTitle}</h2>
+          <p class="lp-head__sub">${t.featuresSub}</p>
+        </header>
+
+        <div class="lp-panels lp-bento" data-reveal-group>
+${buildFeatures(lang.code, t, lp)}
         </div>
-        <div class="projects-grid">${projects}
+
+        <div id="preview" class="lp-gallery-block">
+          <header class="lp-head lp-head--compact" data-reveal>
+            <p class="lp-label">${MARK}<span>${lp.previewEyebrow}</span></p>
+            <h2 class="lp-h2 lp-h2--sm">${t.shotsTitle}</h2>
+            <p class="lp-head__sub">${t.shotsSub}</p>
+          </header>
+          <div class="lp-gallery" data-reveal-group>
+${gallery}
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section about" id="about">
+    <section id="share" class="lp-section lp-section--recessed">
       <div class="wrap">
-        <div class="about-panel" data-reveal>
-          <p class="section-label">${esc(t.aboutLabel)}</p>
-          <h2 style="margin:0 0 18px;font-size:clamp(1.7rem,3.2vw,2.3rem);letter-spacing:-.03em;line-height:1.15;">${esc(t.aboutTitle)}</h2>
-          <p class="about-intro">${esc(t.aboutIntro)}</p>
-          <div class="principles">${principles}
+        <header class="lp-head lp-head--compact" data-reveal>
+          <p class="lp-label">${MARK}<span class="lp-label__num">04</span><span>${SHARE_WORD[lang.code]}</span></p>
+        </header>
+        <div class="lp-grid lp-dive lp-dive--flip" data-reveal-group>
+          <figure class="lp-figure lp-dive__fig" data-reveal>
+            <div class="lp-sheets">
+              <img src="site/assets/${shareImg}" alt="${escAttr(lp.shareCaption)}" width="1600" height="1067" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="lp-caption"><span><b>Fig. 03</b>${lp.shareCaption}</span></figcaption>
+          </figure>
+          <div class="lp-dive__text" data-reveal>
+            <h2 class="lp-h2 lp-h2--sm">${lp.shareTitle}</h2>
+            <p class="lp-dive__intro">${lp.shareIntro}</p>
+            <dl class="lp-specs">
+              ${lp.shareSpecs.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join('\n              ')}
+            </dl>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="why" class="lp-section">
+      <div class="wrap">
+        <header class="lp-head" data-reveal>
+          <p class="lp-label">${MARK}<span class="lp-label__num">05</span><span>${WHY_WORD[lang.code]}</span></p>
+          <h2 class="lp-h2">${lp.whyTitle}</h2>
+          <p class="lp-head__sub">${lp.whySub}</p>
+        </header>
+        <figure class="lp-figure" data-reveal>
+          <div class="lp-plate">
+            <div class="lp-crop lp-crop--panel">
+              <img src="site/assets/main-panel.webp" alt="${escAttr(lp.whyCaption)}" width="1600" height="975" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption class="lp-caption"><span><b>Fig. 04</b>${lp.whyCaption}</span></figcaption>
+        </figure>
+        <ul class="lp-panels lp-uses" data-reveal>
+          ${lp.whyUses.map(([title, desc], i) => `<li><span class="lp-uses__key">${'ABC'[i]}</span><h3>${title}</h3><p>${desc}</p></li>`).join('\n          ')}
+        </ul>
+
+        <div id="compare" class="lp-compare-block">
+          <header class="lp-head lp-head--compact" data-reveal>
+            <p class="lp-label">${MARK}<span>${t.navCompare}</span></p>
+            <h2 class="lp-h2 lp-h2--sm">${t.compareTitle}</h2>
+            <p class="lp-head__sub">${t.compareSub}</p>
+          </header>
+          <div class="lp-table-wrap" data-reveal>
+            <table class="lp-table">
+              <thead><tr>${t.tableHead.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
+              <tbody>
+${tableRows}
+                <tr class="lp-table__shared"><td class="lp-table__key">${t.sharedLabel}</td><td colspan="2">${t.sharedText}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="lp-section lp-section--recessed">
+      <div class="wrap">
+        <header class="lp-head" data-reveal>
+          <p class="lp-label">${MARK}<span class="lp-label__num">06</span><span>${t.navInstall}</span></p>
+          <h2 class="lp-h2">${t.installTitle}</h2>
+          <p class="lp-head__sub">${t.installSub}</p>
+        </header>
+        <ol class="lp-panels lp-steps" data-reveal-group>
+${steps}
+        </ol>
+        <p class="lp-providers-note">${t.notice}</p>
+      </div>
+    </section>
+
+    <section id="faq" class="lp-section" aria-labelledby="faq-heading">
+      <div class="wrap">
+        <div class="lp-grid lp-faq">
+          <div class="lp-faq__aside">
+            <p class="lp-label">${MARK}<span class="lp-label__num">07</span><span>${lp.faqEyebrow}</span></p>
+            <h2 id="faq-heading" class="lp-h2 lp-h2--sm">${t.faqTitle}</h2>
+            <p class="lp-faq__contact">${t.faqSub} <a href="${REPO}/issues" target="_blank" rel="noopener">${t.navGithub}</a></p>
+          </div>
+          <div class="lp-faq__list" data-reveal>
+${faqs}
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="lp-final">
+      <div class="wrap lp-final__inner">
+        <div class="lp-final__copy" data-reveal>
+          <h2>${t.h1c}</h2>
+          <p>${t.meta}</p>
+          <div class="lp-cta">
+            <a class="btn btn-primary" href="${REPO}" target="_blank" rel="noopener">${PLUS}${t.ctaDownload}</a>
+            <a class="btn btn-edge" href="#start">${DOWN}${t.ctaInstall}</a>
+            <a class="btn btn-ghost" href="${UPSTREAM}" target="_blank" rel="noopener">${STAR}${t.ctaUpstream}</a>
+          </div>
+        </div>
+        ${MARK_LARGE}
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <img src="assets/icon.svg" alt="" width="22" height="22">
-        <span>© 2026 silencesilme · ${esc(t.footerNote)}</span>
+  <footer class="site-footer lp-footer">
+    <div class="wrap">
+      <div class="lp-footer__top">
+        <div class="lp-footer__brand">
+          <a class="brand" href="${lang.file}"><img src="site/assets/icon.svg" alt="" width="30" height="30">${t.brandHtml}</a>
+          <p>${lp.footerTagline}</p>
+          <p>${t.footer}</p>
+        </div>
+        <nav class="lp-footer__cols" aria-label="${escAttr(t.navLabel || 'Footer')}">
+          <div>
+            <h2 class="lp-footer__h">${t.navFeatures}</h2>
+            <ul>
+              <li><a href="#providers">${lp.ecosystem}</a></li>
+              <li><a href="#features">${t.featuresTitle}</a></li>
+              <li><a href="#preview">${t.shotsTitle}</a></li>
+              <li><a href="#compare">${t.navCompare}</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="lp-footer__h">${t.navInstall}</h2>
+            <ul>
+              <li><a href="#start">${t.installTitle}</a></li>
+              <li><a href="#faq">${t.faqTitle}</a></li>
+              <li><a href="${REPO}" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="${REPO}/issues" target="_blank" rel="noopener">Issues</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="lp-footer__h">${t.ctaUpstream}</h2>
+            <ul>
+              <li><a href="${UPSTREAM}" target="_blank" rel="noopener">Manho/Panelize</a></li>
+              <li><a href="${REPO}/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></li>
+              <li><a href="${REPO}/blob/main/PRIVACY.md" target="_blank" rel="noopener">PRIVACY.md</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="lp-footer__h">${t.langLabel}</h2>
+            <ul class="lp-footer__langs">
+              ${footerLangs}
+            </ul>
+          </div>
+        </nav>
       </div>
-      <div class="footer-meta">
-        <span>${esc(t.footerBuilt)}</span>
-        <a href="${GITHUB}" target="_blank" rel="noopener">GitHub</a>
-        <a href="#main">${esc(t.backTop)} ↑</a>
+      <div class="lp-footer__base">
+        <span>© 2026 ${escAttr(t.appName)} · MIT License</span>
+        <a href="${lang.file}">${lang.label}</a>
       </div>
     </div>
   </footer>
@@ -246,34 +520,10 @@ ${JSON.stringify(jsonLd(lang), null, 2)}
 `;
 }
 
-function buildSitemap() {
-  const today = new Date().toISOString().slice(0, 10);
-  const alternates = LANGS.map((l) => {
-    const href = l.code === 'zh-CN' ? `${BASE}/` : `${BASE}/${l.file}`;
-    return `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${href}"/>`;
-  }).join('\n');
-  const entries = LANGS.map((l) => {
-    const loc = l.code === 'zh-CN' ? `${BASE}/` : `${BASE}/${l.file}`;
-    return `  <url>
-    <loc>${loc}</loc>
-${alternates}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE}/"/>
-    <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>${l.code === 'zh-CN' ? '1.0' : '0.8'}</priority>
-  </url>`;
-  }).join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${entries}
-</urlset>
-`;
-}
-
+let count = 0;
 for (const lang of LANGS) {
-  writeFileSync(join(DOCS, lang.file), buildPage(lang), 'utf8');
-  console.log(`built ${lang.file}`);
+  const html = render(lang);
+  fs.writeFileSync(path.join(__dirname, lang.file), html, 'utf8');
+  count++;
 }
-writeFileSync(join(DOCS, 'sitemap.xml'), buildSitemap(), 'utf8');
-console.log('built sitemap.xml');
+console.log(`Built ${count} language pages: ${LANGS.map((l) => l.file).join(', ')}`);
