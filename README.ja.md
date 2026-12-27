@@ -16,7 +16,7 @@
 <p align="center">
   <img src="assets/screenshots/promo-en.gif" alt="Panelize デモ：ChatGPT、Claude、Gemini、DeepSeek に一度に質問して回答を並べて比較" width="800">
   <br>
-  <a href="https://youtu.be/kCRXBVeXbrA">▶ HD 動画を見る</a> · <a href="https://panelize.dev">🌐 panelize.dev</a> · <a href="https://mazhenzhou1996.github.io/Panelize/ja.html">🌐 拡張フォークの紹介ページ</a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/">🌐 マイページ</a>
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
 
 <p align="center">
   <a href="https://github.com/mazhenzhou1996/Panelize"><img src="https://img.shields.io/badge/ソースを取得-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub でソースを取得"></a>
-  <a href="https://mazhenzhou1996.github.io/Panelize/ja.html"><img src="https://img.shields.io/badge/紹介ページを開く-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="拡張フォークの紹介ページを開く"></a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/"><img src="https://img.shields.io/badge/紹介ページを開く-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="拡張フォークの紹介ページを開く"></a>
 </p>
 
 <p align="center">

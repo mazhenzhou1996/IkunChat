@@ -16,7 +16,7 @@
 <p align="center">
   <img src="assets/screenshots/promo-zh.gif" alt="Panelize 展示：一次向 ChatGPT、Claude、Gemini、DeepSeek 提問並排比較回答" width="800">
   <br>
-  <a href="https://youtu.be/kCRXBVeXbrA">▶ 觀看高畫質影片</a> · <a href="https://panelize.dev">🌐 panelize.dev</a> · <a href="https://mazhenzhou1996.github.io/Panelize/zh-TW.html">🌐 增強版展示頁</a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/">🌐 我的頁面</a>
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
 
 <p align="center">
   <a href="https://github.com/mazhenzhou1996/Panelize"><img src="https://img.shields.io/badge/取得原始碼-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="在 GitHub 取得原始碼"></a>
-  <a href="https://mazhenzhou1996.github.io/Panelize/zh-TW.html"><img src="https://img.shields.io/badge/開啟展示頁-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="開啟增強版展示頁"></a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/"><img src="https://img.shields.io/badge/開啟展示頁-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="開啟增強版展示頁"></a>
 </p>
 
 <p align="center">

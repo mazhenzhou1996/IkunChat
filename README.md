@@ -16,7 +16,7 @@
 <p align="center">
   <img src="assets/screenshots/promo-en.gif" alt="Panelize demo: ask ChatGPT, Claude, Gemini and DeepSeek at once and compare answers side by side" width="800">
   <br>
-  <a href="https://youtu.be/kCRXBVeXbrA">▶ Watch the HD video</a> · <a href="https://panelize.dev">🌐 panelize.dev</a> · <a href="https://mazhenzhou1996.github.io/Panelize/en.html">🌐 Enhanced fork showcase</a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/">🌐 My page</a>
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
 
 <p align="center">
   <a href="https://github.com/mazhenzhou1996/Panelize"><img src="https://img.shields.io/badge/Get%20the%20source-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="Get the source on GitHub"></a>
-  <a href="https://mazhenzhou1996.github.io/Panelize/en.html"><img src="https://img.shields.io/badge/Open%20the%20showcase-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open the enhanced fork showcase"></a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/"><img src="https://img.shields.io/badge/Open%20the%20showcase-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open the enhanced fork showcase"></a>
 </p>
 
 <p align="center">

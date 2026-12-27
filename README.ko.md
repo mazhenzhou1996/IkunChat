@@ -16,7 +16,7 @@
 <p align="center">
   <img src="assets/screenshots/promo-en.gif" alt="Panelize 데모: ChatGPT, Claude, Gemini, DeepSeek에 한 번에 질문하고 답변을 나란히 비교" width="800">
   <br>
-  <a href="https://youtu.be/kCRXBVeXbrA">▶ HD 영상 보기</a> · <a href="https://panelize.dev">🌐 panelize.dev</a> · <a href="https://mazhenzhou1996.github.io/Panelize/ko.html">🌐 강화 포크 소개 페이지</a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/">🌐 내 페이지</a>
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
 
 <p align="center">
   <a href="https://github.com/mazhenzhou1996/Panelize"><img src="https://img.shields.io/badge/소스%20받기-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub에서 소스 받기"></a>
-  <a href="https://mazhenzhou1996.github.io/Panelize/ko.html"><img src="https://img.shields.io/badge/소개%20페이지%20열기-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="강화 포크 소개 페이지 열기"></a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/"><img src="https://img.shields.io/badge/소개%20페이지%20열기-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="강화 포크 소개 페이지 열기"></a>
 </p>
 
 <p align="center">

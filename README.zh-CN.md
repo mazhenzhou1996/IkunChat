@@ -16,7 +16,7 @@
 <p align="center">
   <img src="assets/screenshots/promo-zh.gif" alt="Panelize 演示：一次向 ChatGPT、Claude、Gemini、DeepSeek 提问并并排对比回答" width="800">
   <br>
-  <a href="https://youtu.be/kCRXBVeXbrA">▶ 观看高清视频</a> · <a href="https://panelize.dev">🌐 panelize.dev</a> · <a href="https://mazhenzhou1996.github.io/Panelize/">🌐 增强版展示页</a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/">🌐 我的页面</a>
 </p>
 
 <p align="center">
