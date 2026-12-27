@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="site/landing.css">
   <link rel="stylesheet" href="site/custom.css">
   <link rel="preload" href="site/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="site/assets/hero-layout.jpg" as="image" type="image/jpeg" fetchpriority="high">
+  <link rel="preload" href="site/assets/promo-zh-poster.webp" as="image" type="image/webp" fetchpriority="high">
   <script defer src="site/landing.js"></script>
   <script type="application/ld+json">
 {
@@ -203,11 +203,20 @@
         <figure class="lp-figure lp-stage">
           <div class="lp-stage__frame">
             <div class="lp-stage__bezel">
-              <img src="site/assets/hero-layout.jpg" width="1600" height="1166" fetchpriority="high" decoding="async" alt="Panelize 增强版演示：一次提问并排对比多个 AI 的回答">
+              <img src="site/assets/promo-zh-poster.webp" width="1600" height="900" fetchpriority="high" decoding="async" alt="Panelize 增强版演示：一次提问并排对比多个 AI 的回答">
+              <video hidden muted loop playsinline preload="none" poster="site/assets/promo-zh-poster.webp" width="1600" height="900" aria-label="Panelize 增强版演示：一次提问并排对比多个 AI 的回答">
+                <source data-src="site/assets/promo-zh.mp4" type="video/mp4">
+              </video>
             </div>
           </div>
           <figcaption class="lp-caption">
-            <span><b>Fig. 01</b>22 种布局，最多 12 个 AI 面板并排对比</span>
+            <span><b>Fig. 01</b>Panelize 增强版演示：一次提问并排对比多个 AI 的回答</span>
+            <span class="lp-caption__ctl">
+              <button class="lp-play" type="button" data-video-toggle data-js-only hidden data-state="paused" aria-label="播放演示视频" data-label-pause="暂停演示视频" data-label-play="播放演示视频">
+                <svg class="i-pause" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg>
+                <svg class="i-play" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5l7 4.5-7 4.5z"/></svg>
+              </button>
+            </span>
           </figcaption>
         </figure>
 

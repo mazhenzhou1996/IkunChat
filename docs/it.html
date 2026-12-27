@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="site/landing.css">
   <link rel="stylesheet" href="site/custom.css">
   <link rel="preload" href="site/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="site/assets/hero-layout.jpg" as="image" type="image/jpeg" fetchpriority="high">
+  <link rel="preload" href="site/assets/promo-en-poster.webp" as="image" type="image/webp" fetchpriority="high">
   <script defer src="site/landing.js"></script>
   <script type="application/ld+json">
 {
@@ -195,11 +195,20 @@
         <figure class="lp-figure lp-stage">
           <div class="lp-stage__frame">
             <div class="lp-stage__bezel">
-              <img src="site/assets/hero-layout.jpg" width="1600" height="1166" fetchpriority="high" decoding="async" alt="Demo di Panelize Enhanced: chiedi a più IA e confronta le risposte affiancate">
+              <img src="site/assets/promo-en-poster.webp" width="1600" height="900" fetchpriority="high" decoding="async" alt="Demo di Panelize Enhanced: chiedi a più IA e confronta le risposte affiancate">
+              <video hidden muted loop playsinline preload="none" poster="site/assets/promo-en-poster.webp" width="1600" height="900" aria-label="Demo di Panelize Enhanced: chiedi a più IA e confronta le risposte affiancate">
+                <source data-src="site/assets/promo-en.mp4" type="video/mp4">
+              </video>
             </div>
           </div>
           <figcaption class="lp-caption">
-            <span><b>Fig. 01</b>22 layout fino a 12 pannelli IA affiancati</span>
+            <span><b>Fig. 01</b>Demo di Panelize Enhanced: chiedi a più IA e confronta le risposte affiancate</span>
+            <span class="lp-caption__ctl">
+              <button class="lp-play" type="button" data-video-toggle data-js-only hidden data-state="paused" aria-label="Riproduci video demo" data-label-pause="Metti in pausa il video demo" data-label-play="Riproduci video demo">
+                <svg class="i-pause" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg>
+                <svg class="i-play" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5l7 4.5-7 4.5z"/></svg>
+              </button>
+            </span>
           </figcaption>
         </figure>
 
