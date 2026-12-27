@@ -3,13 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Panelize Enhanced — posez une question à plusieurs IA et comparez les réponses côte à côte</title>
-  <meta name="description" content="Panelize Enhanced est une extension gratuite et open source pour Chrome / Edge. Envoyez une question à ChatGPT, Claude, Gemini, DeepSeek, 豆包, Kimi, 元宝, Xiaohongshu, Muse et plus, puis comparez toutes les réponses côte à côte dans une seule fenêtre. Nouveautés : curseur de largeur 1×N, protection du défilement, glisser-déposer des onglets, 22 dispositions et API compatibles OpenAI. Aucune clé API requise.">
-  <meta name="keywords" content="Panelize,Panelize Enhanced,comparer plusieurs IA,IA côte à côte,extension navigateur,ChatGPT,Claude,Gemini,DeepSeek,豆包,元宝,Xiaohongshu,Muse,extension Chrome">
-  <meta name="author" content="mazhenzhou1996">
+  <title>silencesilme · Page personnelle de développeur indépendant</title>
+  <meta name="description" content="Page personnelle de silencesilme (mazhenzhou1996) : Android, Jetpack Compose et extensions de navigateur pour des outils discrets, pratiques et local-first.">
+  <meta name="author" content="silencesilme">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://mazhenzhou1996.github.io/Panelize/fr.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://mazhenzhou1996.github.io/Panelize/index.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://mazhenzhou1996.github.io/Panelize/">
   <link rel="alternate" hreflang="en" href="https://mazhenzhou1996.github.io/Panelize/en.html">
   <link rel="alternate" hreflang="zh-TW" href="https://mazhenzhou1996.github.io/Panelize/zh-TW.html">
   <link rel="alternate" hreflang="ja" href="https://mazhenzhou1996.github.io/Panelize/ja.html">
@@ -19,557 +18,248 @@
   <link rel="alternate" hreflang="es" href="https://mazhenzhou1996.github.io/Panelize/es.html">
   <link rel="alternate" hreflang="fr" href="https://mazhenzhou1996.github.io/Panelize/fr.html">
   <link rel="alternate" hreflang="it" href="https://mazhenzhou1996.github.io/Panelize/it.html">
-  <link rel="alternate" hreflang="x-default" href="https://mazhenzhou1996.github.io/Panelize/en.html">
-  <link rel="icon" href="site/assets/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="site/assets/apple-touch-icon.png">
-  <meta name="theme-color" content="#f6f4f0">
-  <meta name="color-scheme" content="light">
+  <link rel="alternate" hreflang="x-default" href="https://mazhenzhou1996.github.io/Panelize/">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Panelize Enhanced (Français)">
-  <meta property="og:title" content="Panelize Enhanced — posez une question à plusieurs IA et comparez les réponses côte à côte">
-  <meta property="og:description" content="Panelize Enhanced est une extension gratuite et open source pour Chrome / Edge. Envoyez une question à ChatGPT, Claude, Gemini, DeepSeek, 豆包, Kimi, 元宝, Xiaohongshu, Muse et plus, puis comparez toutes les réponses côte à côte dans une seule fenêtre. Nouveautés : curseur de largeur 1×N, protection du défilement, glisser-déposer des onglets, 22 dispositions et API compatibles OpenAI. Aucune clé API requise.">
+  <meta property="og:site_name" content="silencesilme">
+  <meta property="og:title" content="silencesilme · Page personnelle de développeur indépendant">
+  <meta property="og:description" content="Page personnelle de silencesilme (mazhenzhou1996) : Android, Jetpack Compose et extensions de navigateur pour des outils discrets, pratiques et local-first.">
   <meta property="og:url" content="https://mazhenzhou1996.github.io/Panelize/fr.html">
-  <meta property="og:image" content="https://mazhenzhou1996.github.io/Panelize/site/assets/hero-layout.jpg">
+  <meta property="og:image" content="https://mazhenzhou1996.github.io/Panelize/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="fr_FR">
   <meta name="twitter:card" content="summary_large_image">
-  <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="site/styles.css">
-  <link rel="stylesheet" href="site/landing.css">
-  <link rel="stylesheet" href="site/custom.css">
-  <link rel="preload" href="site/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="site/assets/promo-en-poster.webp" as="image" type="image/webp" fetchpriority="high">
-  <script defer src="site/landing.js"></script>
+  <meta name="twitter:title" content="silencesilme · Page personnelle de développeur indépendant">
+  <meta name="twitter:description" content="Page personnelle de silencesilme (mazhenzhou1996) : Android, Jetpack Compose et extensions de navigateur pour des outils discrets, pratiques et local-first.">
+  <meta name="twitter:image" content="https://mazhenzhou1996.github.io/Panelize/assets/og.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/home.css">
+  <script defer src="assets/home.js"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Panelize Enhanced (Français)",
-  "alternateName": [
-    "Panelize Enhanced",
-    "Panelize 增强版",
-    "Panelize Enhanced fork"
-  ],
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Chrome, Microsoft Edge, Chromium",
-  "softwareVersion": "2.4.x Enhanced",
-  "inLanguage": [
-    "zh-CN",
-    "en",
-    "zh-TW",
-    "ja",
-    "ko",
-    "ru",
-    "de",
-    "es",
-    "fr",
-    "it"
-  ],
-  "description": "Extension gratuite et open source pour Chrome / Edge : une question à plusieurs IA et toutes les réponses côte à côte dans une fenêtre.",
-  "featureList": [
-    "Curseur de largeur 1×N (nouveau)",
-    "Protection du défilement horizontal (nouveau)",
-    "Onglets : saut + glisser-déposer (nouveau)",
-    "Nouveaux fournisseurs Xiaohongshu et Muse",
-    "Une question, toutes les réponses",
-    "Import unifié de documents et d'images",
-    "Sites IA personnalisés et API compatibles OpenAI",
-    "Confidentialité d'abord, stockage local"
-  ],
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "license": "https://opensource.org/licenses/MIT",
-  "codeRepository": "https://github.com/mazhenzhou1996/Panelize",
-  "downloadUrl": "https://github.com/mazhenzhou1996/Panelize",
+  "@type": "ProfilePage",
   "url": "https://mazhenzhou1996.github.io/Panelize/fr.html",
-  "image": "https://mazhenzhou1996.github.io/Panelize/site/assets/hero-layout.jpg",
-  "author": {
+  "inLanguage": "fr",
+  "mainEntity": {
     "@type": "Person",
-    "name": "mazhenzhou1996",
-    "url": "https://github.com/mazhenzhou1996"
+    "name": "silencesilme",
+    "alternateName": "mazhenzhou1996",
+    "url": "https://mazhenzhou1996.github.io/Panelize/",
+    "sameAs": [
+      "https://github.com/mazhenzhou1996"
+    ],
+    "description": "Page personnelle de silencesilme (mazhenzhou1996) : Android, Jetpack Compose et extensions de navigateur pour des outils discrets, pratiques et local-first.",
+    "knowsAbout": [
+      "Android",
+      "Kotlin",
+      "Jetpack Compose",
+      "Browser Extensions",
+      "Chrome Extensions"
+    ],
+    "subjectOf": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Guatiao"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Mediary"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SourceHub"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Panelize Enhanced"
+      }
+    ]
   }
 }
   </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Quelle extension permet de demander à ChatGPT, 豆包, Kimi, 元宝 et Xiaohongshu en même temps et de comparer les réponses côte à côte ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Panelize Enhanced : extension gratuite et open source pour Chrome / Edge qui ouvre plusieurs sites IA dans une fenêtre, envoie un prompt jusqu'à 12 panneaux et prend en charge Xiaohongshu et Muse."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Quelle différence entre Panelize et Panelize Enhanced ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Enhanced ajoute un curseur de largeur 1×N (200–2000 px) avec réinitialisation, la protection du défilement horizontal, le saut et le glisser-déposer des onglets, les fournisseurs Xiaohongshu et Muse, la synchro des cookies Xiaohongshu et la connexion intégrée auth.openai.com."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Faut-il des clés API ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Non. Les chats intégrés et les sites IA personnalisés utilisent votre connexion du navigateur. Une clé n'est nécessaire que pour une API cloud compatible OpenAI ; Ollama local n'en demande pas."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Comment installer Panelize Enhanced ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Téléchargez le ZIP du dépôt GitHub et décompressez-le, ouvrez chrome://extensions/ (Edge : edge://extensions/), activez le mode développeur, cliquez sur « Charger l'extension non empaquetée » et choisissez le dossier racine."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Quelle différence avec ChatHub ou ChatALL ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "ChatHub et ChatALL regroupent les modèles dans une interface de chat unique. Panelize charge les vrais sites de chaque fournisseur, conserve vos abonnements, choix de modèles et historiques, et mélange sites IA personnalisés et API compatibles OpenAI."
-      }
-    }
-  ]
-}
-  </script>
 </head>
-<body class="lp">
+<body>
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
   <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="fr.html"><img src="site/assets/icon.svg" alt="" width="30" height="30">Panelize <span>Enhanced</span></a>
-      <nav class="nav" aria-label="Navigation principale">
-        <a class="hide-sm" href="#providers">Écosystème</a>
-        <a class="hide-sm" href="#features">Fonctionnalités</a>
-        <a class="hide-sm" href="#compare">vs original</a>
-        <a class="hide-sm" href="#faq">FAQ</a>
-        <label class="lang-wrap">
-          <span class="sr-only">Langue / Language</span>
-          <select class="lang-select" aria-label="Langue / Language" onchange="if(this.value)location.href=this.value">
-            <option value="index.html">简体中文</option>
-            <option value="en.html">English</option>
-            <option value="zh-TW.html">繁體中文</option>
-            <option value="ja.html">日本語</option>
-            <option value="ko.html">한국어</option>
-            <option value="ru.html">Русский</option>
-            <option value="de.html">Deutsch</option>
-            <option value="es.html">Español</option>
-            <option value="fr.html" selected>Français</option>
-            <option value="it.html">Italiano</option>
-          </select>
-        </label>
-        <a class="btn btn-primary btn-small" href="#start">Étapes d'installation</a>
+    <div class="wrap nav">
+      <a class="brand" href="./" aria-label="silencesilme">
+        <img class="brand-mark" src="assets/icon.svg" alt="" width="32" height="32">
+        <span class="brand-text">silencesilme<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#projects">Projets</a>
+        <a href="#about">À propos</a>
+        <a href="https://github.com/mazhenzhou1996" target="_blank" rel="noopener">GitHub</a>
       </nav>
+      <div class="nav-actions">
+        <div class="lang-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.3 3.8 5.4 3.8 9s-1.3 6.7-3.8 9c-2.5-2.3-3.8-5.4-3.8-9S9.5 5.3 12 3z"/></svg>
+          <select class="lang-select" data-lang-select aria-label="Choisir la langue">
+            <option value="./">简体中文</option><option value="en.html">English</option><option value="zh-TW.html">繁體中文</option><option value="ja.html">日本語</option><option value="ko.html">한국어</option><option value="ru.html">Русский</option><option value="de.html">Deutsch</option><option value="es.html">Español</option><option value="fr.html" selected>Français</option><option value="it.html">Italiano</option>
+          </select>
+        </div>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Passer au thème sombre" title="Passer au thème sombre" data-label-to-dark="Passer au thème sombre" data-label-to-light="Passer au thème clair">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg><svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/mazhenzhou1996" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8A11.2 11.2 0 0 0 8.46 22.63c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.29-5.11-1.25-5.11-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.25-5.13 5.53.4.35.76 1.04.76 2.1v3.11c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8z"/></svg>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="lp-hero">
-      <div class="lp-hero__rules" aria-hidden="true"></div>
-      <div class="lp-hero__grid">
-        <div class="lp-hero__head">
-          <a class="lp-pill" href="#features">
-            <span class="lp-pill__tag">Enhanced</span>
-            <span class="lp-pill__text">Gratuit et open source · MIT · Sans clé API · Sans télémétrie</span>
-            <svg class="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-          </a>
-          <h1 class="lp-display"><span class="lp-display__1">Une fenêtre. Posez la question à plusieurs IA</span><span class="lp-display__2">Comparez les réponses côte à côte.</span></h1>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Développeur indépendant · Android et extensions de navigateur</p>
+          <h1>Bonjour, je suis <span class="grad">silencesilme</span></h1>
+          <p class="hero-tagline">Des outils discrets, pratiques et local-first.</p>
+          <p class="hero-intro">Je travaille avec Android, Jetpack Compose et les extensions de navigateur. J'aime transformer des parcours complexes en interfaces simples et rendre les outils du quotidien plus légers, plus rapides et plus agréables.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects"><span>Voir les projets</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost" href="https://github.com/mazhenzhou1996" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8A11.2 11.2 0 0 0 8.46 22.63c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.29-5.11-1.25-5.11-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.25-5.13 5.53.4.35.76 1.04.76 2.1v3.11c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8z"/></svg><span>Profil GitHub</span></a>
+          </div>
         </div>
 
-        <div class="lp-hero__copy">
-          <p class="lp-lead">Panelize Enhanced est une extension pour Chrome / Microsoft Edge. Elle envoie une question — avec images, PDF et documents — à ChatGPT, Claude, Gemini, DeepSeek, 豆包, Kimi, 元宝, Xiaohongshu, Muse et plus, puis affiche toutes les réponses côte à côte dans une fenêtre avec vos connexions existantes.</p>
-          <div class="lp-cta">
-            <a class="btn btn-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><svg class="i-plus-tray" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.25L8 9.5l3.25-3.25"/><path d="M2.5 10.5v1.75c0 .69.56 1.25 1.25 1.25h8.5c.69 0 1.25-.56 1.25-1.25V10.5"/></svg>Télécharger sur GitHub</a>
-            <a class="btn btn-edge" href="#start"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>Étapes d'installation</a>
-            <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener"><svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>Projet original</a>
-          </div>
-          <p class="lp-proof">Disponible en 10 langues · Basé sur Panelize 2.4.x · Chrome / Edge / Brave / Arc</p>
-        </div>
-
-        <figure class="lp-figure lp-stage">
-          <div class="lp-stage__frame">
-            <div class="lp-stage__bezel">
-              <img src="site/assets/promo-en-poster.webp" width="1600" height="900" fetchpriority="high" decoding="async" alt="Démo Panelize Enhanced : posez une question à plusieurs IA et comparez les réponses côte à côte">
-              <video hidden muted loop playsinline preload="none" poster="site/assets/promo-en-poster.webp" width="1600" height="900" aria-label="Démo Panelize Enhanced : posez une question à plusieurs IA et comparez les réponses côte à côte">
-                <source data-src="site/assets/promo-en.mp4" type="video/mp4">
-              </video>
-            </div>
-          </div>
-          <figcaption class="lp-caption">
-            <span><b>Fig. 01</b>Démo Panelize Enhanced : posez une question à plusieurs IA et comparez les réponses côte à côte</span>
-            <span class="lp-caption__ctl">
-              <button class="lp-play" type="button" data-video-toggle data-js-only hidden data-state="paused" aria-label="Lire la démo vidéo" data-label-pause="Mettre en pause la démo" data-label-play="Lire la démo vidéo">
-                <svg class="i-pause" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg>
-                <svg class="i-play" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5l7 4.5-7 4.5z"/></svg>
-              </button>
-            </span>
-          </figcaption>
-        </figure>
-
-        <dl class="lp-index" aria-label="Panelize Enhanced (Français)">
-          <div><dt>Intégré</dt><dd>16 services d'IA (dont Xiaohongshu et Muse)</dd></div>
-          <div><dt>Personnalisé</dt><dd>Tout site d'IA et API compatible OpenAI</dd></div>
-          <div><dt>Clés API</dt><dd>Inutiles</dd></div>
-          <div><dt>Mises en page</dt><dd>22, jusqu'à 12 panneaux</dd></div>
-          <div><dt>Navigateurs</dt><dd>Chrome, Edge et Chromium</dd></div>
-          <div><dt>Licence</dt><dd>Gratuit · Open source (MIT)</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section id="providers" class="lp-section">
-      <div class="wrap">
-        <header class="lp-head" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">01</span><span>Écosystème</span></p>
-          <h2 class="lp-h2">16 fournisseurs d'IA intégrés (dont Xiaohongshu et Muse)</h2>
-          <p class="lp-head__sub">Extension gratuite et open source pour Chrome / Edge : une question à plusieurs IA et toutes les réponses côte à côte dans une fenêtre.</p>
-        </header>
-
-        <p class="lp-tier"><span class="lp-tier__key">A</span>Intégrés — chaque panneau est le vrai site</p>
-        <ul class="lp-panels lp-providers" data-reveal>
-          <li><span class="lp-prov__num" aria-hidden="true">01</span><span class="lp-prov__name">ChatGPT</span></li>
-          <li><span class="lp-prov__num" aria-hidden="true">02</span><span class="lp-prov__name">Claude</span></li>
-          <li><span class="lp-prov__num" aria-hidden="true">03</span><span class="lp-prov__name">Gemini</span></li>
-          <li><span class="lp-prov__num" aria-hidden="true">04</span><span class="lp-prov__name">Grok</span></li>
-          <li><span class="lp-prov__num" aria-hidden="true">05</span><span class="lp-prov__name">DeepSeek</span></li>
-          <li><span class="lp-prov__num" aria-hidden="true">06</span><span class="lp-prov__name">Kimi</span></li>
-          <li><span class="lp-prov__num" aria-hidden="true">07</span><span class="lp-prov__name">豆包</span></li>
-          <li><span class="lp-prov__num" aria-hidden="true">08</span><span class="lp-prov__name">Google AI Mode</span></li>
-          <li><span class="lp-prov__num" aria-hidden="true">09</span><span class="lp-prov__name">Qwen (Chine)</span></li>
-          <li><span class="lp-prov__num" aria-hidden="true">10</span><span class="lp-prov__name">Qwen (Global)</span></li>
-          <li><span class="lp-prov__num" aria-hidden="true">11</span><span class="lp-prov__name">Zhipu</span></li>
-          <li><span class="lp-prov__num" aria-hidden="true">12</span><span class="lp-prov__name">Z.ai</span></li>
-          <li><span class="lp-prov__num" aria-hidden="true">13</span><span class="lp-prov__name">元宝</span></li>
-          <li><span class="lp-prov__num" aria-hidden="true">14</span><span class="lp-prov__name">Google AI Studio</span></li>
-          <li class="is-new"><span class="lp-prov__num" aria-hidden="true">15</span><span class="lp-prov__name">Xiaohongshu (nouveau)</span></li>
-          <li class="is-new"><span class="lp-prov__num" aria-hidden="true">16</span><span class="lp-prov__name">Muse (nouveau)</span></li>
-        </ul>
-
-        <p class="lp-tier"><span class="lp-tier__key">B</span>Vos propres services</p>
-        <div class="lp-panels lp-byo" data-reveal>
-          <a class="lp-byo__cell" href="#custom-ai">
-            <span class="lp-byo__title">Sites IA personnalisés et API compatibles OpenAI</span>
-            <span class="lp-byo__text">Ajoutez Perplexity, Poe, Open WebUI, Ollama (sans configuration CORS), LM Studio, OpenRouter, DeepSeek API, etc. Les clés restent stockées localement.</span>
-            <span class="lp-field" aria-hidden="true"><span class="lp-field__dim">https://</span>www.perplexity.ai<span class="lp-field__tag">Web</span></span>
-          </a>
-          <a class="lp-byo__cell" href="#start">
-            <span class="lp-byo__title">Nouveaux fournisseurs Xiaohongshu et Muse</span>
-            <span class="lp-byo__text">16 fournisseurs intégrés, dont Xiaohongshu AI Chat et Muse en option. Xiaohongshu utilise une synchronisation unidirectionnelle des cookies.</span>
-            <span class="lp-field" aria-hidden="true"><span class="lp-field__dim">https://</span>www.xiaohongshu.com/ai_chat<span class="lp-field__tag">Nouveau</span></span>
-          </a>
-        </div>
-
-        <p class="lp-providers-note">Pour Xiaohongshu ou Muse, activez le fournisseur dans « Paramètres → Fournisseurs d'IA » et approuvez l'autorisation du site. Connectez-vous une fois à Xiaohongshu dans un onglet normal pour que ses cookies soient copiés dans le panneau intégré.</p>
-      </div>
-    </section>
-
-    <section id="custom-ai" class="lp-section lp-section--recessed">
-      <div class="wrap">
-        <header class="lp-head lp-head--compact" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">02</span><span>IA personnalisée · web et API</span></p>
-        </header>
-        <div class="lp-grid lp-dive" data-reveal-group>
-          <div class="lp-dive__text" data-reveal>
-            <h2 class="lp-h2 lp-h2--sm">Sites IA personnalisés et API compatibles OpenAI</h2>
-            <p class="lp-dive__intro">Ajoutez Perplexity, Poe, Open WebUI, Ollama (sans configuration CORS), LM Studio, OpenRouter, DeepSeek API, etc. Les clés restent stockées localement.</p>
-            <dl class="lp-specs">
-              <div><dt>Sites</dt><dd><strong>Presque n'importe quel site d'IA.</strong> Collez <code class="lp-tag">Perplexity</code>, <code class="lp-tag">Mistral</code>, <code class="lp-tag">Poe</code> ou <code class="lp-tag">Open WebUI</code> et gardez votre connexion habituelle.</dd></div>
-              <div><dt>API</dt><dd><strong>API locales et cloud.</strong> Connectez <code class="lp-tag">Ollama</code> sans configurer CORS, <code class="lp-tag">LM Studio</code>, <code class="lp-tag">OpenRouter</code> ou <code class="lp-tag">DeepSeek API</code>, avec découverte auto de <code class="lp-tag">/models</code> et clés stockées en local.</dd></div>
-              <div><dt>Hybride</dt><dd><strong>Comparaison hybride.</strong> ChatGPT Plus, Claude Pro, sites personnalisés et modèles locaux côte à côte dans une même fenêtre.</dd></div>
-            </dl>
-            <p class="lp-dive__more"><a class="lp-link" href="#start"><span>Étapes d'installation</span><svg class="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
-          </div>
-          <figure class="lp-figure lp-dive__fig" data-reveal>
-            <div class="lp-plate">
-              <div class="lp-crop lp-crop--hybrid">
-                <img src="site/assets/custom-hybrid.webp" alt="Sites IA personnalisés et API compatibles OpenAI" width="1600" height="973" loading="lazy" decoding="async">
+        <div class="hero-side" data-reveal style="--delay:120ms">
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <aside class="profile-card" aria-label="silencesilme">
+            <div class="profile-head">
+              <div class="profile-id">
+                <img class="avatar" src="assets/icon.svg" alt="" width="46" height="46">
+                <div>
+                  <div class="profile-name">silencesilme</div>
+                  <div class="profile-role">Développeur indépendant</div>
+                </div>
               </div>
+              <span class="live-badge"><i aria-hidden="true"></i>EN COURS</span>
             </div>
-            <figcaption class="lp-caption"><span><b>Fig. 02</b>Sites IA personnalisés et API compatibles OpenAI</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" class="lp-section">
-      <div class="wrap">
-        <header class="lp-head" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">03</span><span>Fonctionnalités</span></p>
-          <h2 class="lp-h2">Pourquoi Panelize Enhanced ?</h2>
-          <p class="lp-head__sub">Fini les onglets. Réunissez plusieurs IA dans un seul espace et comparez côte à côte.</p>
-        </header>
-
-        <div class="lp-panels lp-bento" data-reveal-group>
-          <div class="lp-cell lp-cell--ask" data-reveal>
-            <span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14M12 12h.01"/></svg></span>
-            <h3 class="lp-cell__title">Curseur de largeur 1×N (nouveau)</h3>
-            <p class="lp-cell__text">Réglez la largeur de chaque panneau IA entre 200 et 2000 px, avec Réinitialiser et double-clic pour revenir à la largeur automatique ; défilement horizontal en largeur réduite.</p>
-            <div class="lp-mini lp-mini--slider" aria-hidden="true"><span class="lp-slider__track"><i></i></span><span class="lp-slider__val">50%</span></div>
-          </div>
-          <div class="lp-cell lp-cell--layouts" data-reveal>
-            <span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-            <h3 class="lp-cell__title">Protection du défilement horizontal (nouveau)</h3>
-            <p class="lp-cell__text">La saisie ou l'envoi ne saute plus au dernier panneau dans les dispositions 1×N étroites. Le changement de méthode de saisie via Maj et les clics sur la grille ne débloquent plus le défilement.</p>
-            <ul class="lp-mini lp-mini--rows" aria-hidden="true"><li><span>Shift</span><em>OK</em><svg class="i-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></li><li><span>Click grid</span><em>OK</em><svg class="i-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></li></ul>
-          </div>
-          <div class="lp-cell" data-reveal>
-            <span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12l9-9h6a3 3 0 013 3v6l-9 9-9-9z"/><circle cx="15.5" cy="8.5" r="1.4"/></svg></span>
-            <h3 class="lp-cell__title">Onglets : saut + glisser-déposer (nouveau)</h3>
-            <p class="lp-cell__text">Un clic sur un onglet saute au panneau et l'aligne à gauche. Glissez les onglets pour réordonner les panneaux.</p>
-          </div>
-          <div class="lp-cell" data-reveal>
-            <span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></span>
-            <h3 class="lp-cell__title">Nouveaux fournisseurs Xiaohongshu et Muse</h3>
-            <p class="lp-cell__text">16 fournisseurs intégrés, dont Xiaohongshu AI Chat et Muse en option. Xiaohongshu utilise une synchronisation unidirectionnelle des cookies.</p>
-          </div>
-          <div class="lp-cell" data-reveal>
-            <span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h7"/><path d="M10 12l4-6h7"/><path d="M10 12h11"/><path d="M10 12l4 6h7"/></svg></span>
-            <h3 class="lp-cell__title">Une question, toutes les réponses</h3>
-            <p class="lp-cell__text">Envoi jusqu'à 12 panneaux avec vérification par panneau. Les panneaux en échec se relancent séparément et le brouillon est conservé.</p>
-          </div>
-          <div class="lp-cell" data-reveal>
-            <span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12l-8.5 8.5a5 5 0 01-7-7L14 5a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 8"/></svg></span>
-            <h3 class="lp-cell__title">Import unifié de documents et d'images</h3>
-            <p class="lp-cell__text">Joignez PDF, DOCX, TXT, Markdown, CSV, JSON, YAML, XML, TSV, LOG et images en une fois ; les sites non pris en charge sont ignorés automatiquement et le texte brut est intégré à l'API personnalisée.</p>
-          </div>
-          <div class="lp-cell" data-reveal>
-            <span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg></span>
-            <h3 class="lp-cell__title">Sites IA personnalisés et API compatibles OpenAI</h3>
-            <p class="lp-cell__text">Ajoutez Perplexity, Poe, Open WebUI, Ollama (sans configuration CORS), LM Studio, OpenRouter, DeepSeek API, etc. Les clés restent stockées localement.</p>
-          </div>
-          <div class="lp-cell lp-cell--ink" data-reveal>
-            <span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/><path d="M12 14v2"/></svg></span>
-            <div class="lp-cell__body">
-              <h3 class="lp-cell__title">Confidentialité d'abord, stockage local</h3>
-              <p class="lp-cell__text">Aucun serveur Panelize, aucune statistique, aucune télémétrie. Les clés API restent dans IndexedDB local et les cookies ne servent qu'en local pour maintenir la connexion.</p>
+            <pre class="code-block" aria-label="profile.json"><code><span class="c-punc">{</span>
+  <span class="c-key">"name"</span><span class="c-punc">:</span> <span class="c-str">"silencesilme"</span><span class="c-punc">,</span>
+  <span class="c-key">"focus"</span><span class="c-punc">:</span> <span class="c-punc">[</span><span class="c-str">"Android"</span><span class="c-punc">,</span> <span class="c-str">"Compose"</span><span class="c-punc">,</span>
+            <span class="c-str">"Extensions"</span><span class="c-punc">]</span><span class="c-punc">,</span>
+  <span class="c-key">"mode"</span><span class="c-punc">:</span> <span class="c-str">"local-first"</span>
+<span class="c-punc">}</span></code></pre>
+            <div class="profile-stats">
+              <div class="stat"><strong>04</strong><span>Projets publics</span></div>
+              <div class="stat"><strong>02</strong><span>Plateformes</span></div>
+              <div class="stat"><strong>10</strong><span>Langues</span></div>
             </div>
-            <dl class="lp-facts"><div><dt>Serveur</dt><dd>Aucun</dd></div><div><dt>Analyse</dt><dd>Aucune</dd></div><div><dt>Suivi</dt><dd>Aucun</dd></div><div><dt>Licence</dt><dd>MIT</dd></div></dl>
-            <a class="lp-link lp-link--on-ink" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><span>GitHub ↗</span><svg class="i-arrow-ne" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-          </div>
-        </div>
-
-        <div id="preview" class="lp-gallery-block">
-          <header class="lp-head lp-head--compact" data-reveal>
-            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span>Aperçu</span></p>
-            <h2 class="lp-h2 lp-h2--sm">Captures d'écran</h2>
-            <p class="lp-head__sub">22 dispositions, contrôles de panneaux, IA perso et API dans une seule fenêtre.</p>
-          </header>
-          <div class="lp-gallery" data-reveal-group>
-          <figure class="lp-shot" data-reveal>
-            <div class="lp-sheets"><img src="site/assets/preview-layout.jpg" alt="22 dispositions jusqu'à 12 panneaux IA côte à côte" width="1200" height="800" loading="lazy" decoding="async"></div>
-            <figcaption class="lp-caption"><span><b>Fig. 01</b>22 dispositions jusqu'à 12 panneaux IA côte à côte</span></figcaption>
-          </figure>
-          <figure class="lp-shot" data-reveal>
-            <div class="lp-sheets"><img src="site/assets/preview-hybrid.jpg" alt="Mélangez IA web, sites personnalisés et API Ollama locales" width="1200" height="800" loading="lazy" decoding="async"></div>
-            <figcaption class="lp-caption"><span><b>Fig. 02</b>Mélangez IA web, sites personnalisés et API Ollama locales</span></figcaption>
-          </figure>
-          <figure class="lp-shot" data-reveal>
-            <div class="lp-sheets"><img src="site/assets/preview-settings.jpg" alt="Activez Xiaohongshu, Muse et d'autres fournisseurs dans les paramètres" width="1200" height="800" loading="lazy" decoding="async"></div>
-            <figcaption class="lp-caption"><span><b>Fig. 03</b>Activez Xiaohongshu, Muse et d'autres fournisseurs dans les paramètres</span></figcaption>
-          </figure>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <section id="share" class="lp-section lp-section--recessed">
+    <section class="section" id="projects">
       <div class="wrap">
-        <header class="lp-head lp-head--compact" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">04</span><span>Partager</span></p>
-        </header>
-        <div class="lp-grid lp-dive lp-dive--flip" data-reveal-group>
-          <figure class="lp-figure lp-dive__fig" data-reveal>
-            <div class="lp-sheets">
-              <img src="site/assets/share-en.webp" alt="Chaque panneau exporté en une image, la question en titre" width="1600" height="1067" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="lp-caption"><span><b>Fig. 03</b>Chaque panneau exporté en une image, la question en titre</span></figcaption>
-          </figure>
-          <div class="lp-dive__text" data-reveal>
-            <h2 class="lp-h2 lp-h2--sm">Partagez toute la comparaison en une image</h2>
-            <p class="lp-dive__intro">Cliquez sur <strong>Partager</strong> : Panelize exporte chaque panneau dans une image propre, avec votre question en titre. À poster, envoyer en groupe ou archiver.</p>
-            <dl class="lp-specs">
-              <div><dt>Vue</dt><dd><strong>Vue actuelle ou réponses complètes.</strong> Capturez ce qui est affiché ou chaque réponse de haut en bas.</dd></div>
-              <div><dt>Titre</dt><dd><strong>Votre titre.</strong> La question sert de titre par défaut et reste modifiable avant l'enregistrement.</dd></div>
-              <div><dt>Sortie</dt><dd><strong>Télécharger ou copier.</strong> Enregistrez un PNG ou collez-le dans un post. L'image reste sur votre appareil.</dd></div>
-            </dl>
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-label">SELECTED WORK</p>
+            <h2>Ce que je construis</h2>
+            <p>Quatre outils travaillés avec soin, entre applications Android et extensions de navigateur.</p>
           </div>
+          <span class="section-index" aria-hidden="true">01 — 04</span>
+        </div>
+        <div class="projects-grid">
+        <article class="project-card" data-reveal style="--delay:0ms">
+          <div class="project-top">
+            <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h5M12 17.5h.01"/></svg></div>
+            <span class="project-num">01 / 04</span>
+          </div>
+          <div class="project-meta">App communautaire pour tablette</div>
+          <h3>Guatiao</h3>
+          <p class="project-desc">Une app communautaire pensée d'abord pour les grands écrans de tablette, construite avec Jetpack Compose et optimisée pour la navigation et les interactions.</p>
+          <div class="tags"><span class="tag">Android</span><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span></div>
+          <div class="project-links">
+            <a class="project-link is-primary" href="https://mazhenzhou1996.github.io/guatiao/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8"/><path d="M18 13v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><span>Voir le site</span></a>
+            <a class="project-link" href="https://github.com/mazhenzhou1996/guatiao" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8A11.2 11.2 0 0 0 8.46 22.63c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.29-5.11-1.25-5.11-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.25-5.13 5.53.4.35.76 1.04.76 2.1v3.11c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8z"/></svg><span>Code source</span></a>
+          </div>
+        </article>
+        <article class="project-card" data-reveal style="--delay:70ms">
+          <div class="project-top">
+            <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z"/><path d="M4 19a2 2 0 0 1 2-2h14M8 7h8M8 11h6"/></svg></div>
+            <span class="project-num">02 / 04</span>
+          </div>
+          <div class="project-meta">Bibliothèque multimédia locale</div>
+          <h3>Mediary<small>MediaHub</small></h3>
+          <p class="project-desc">Une bibliothèque multimédia locale pour Android : BD, vidéos, romans et musique réunis sur une seule étagère, accessibles hors ligne à tout moment.</p>
+          <div class="tags"><span class="tag">Android</span><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span></div>
+          <div class="project-links">
+            <a class="project-link is-primary" href="https://github.com/mazhenzhou1996/MediaHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8A11.2 11.2 0 0 0 8.46 22.63c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.29-5.11-1.25-5.11-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.25-5.13 5.53.4.35.76 1.04.76 2.1v3.11c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8z"/></svg><span>Code source</span></a>
+          </div>
+        </article>
+        <article class="project-card" data-reveal style="--delay:140ms">
+          <div class="project-top">
+            <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5M8 10.5h5M10.5 8v5"/></svg></div>
+            <span class="project-num">03 / 04</span>
+          </div>
+          <div class="project-meta">Recherche et téléchargement</div>
+          <h3>SourceHub</h3>
+          <p class="project-desc">Un outil Android pour la recherche et le téléchargement agrégés depuis des sources, des torrents et des liens cloud, construit avec Jetpack Compose.</p>
+          <div class="tags"><span class="tag">Android</span><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span></div>
+          <div class="project-links">
+            <a class="project-link is-primary" href="https://github.com/mazhenzhou1996/SourceHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8A11.2 11.2 0 0 0 8.46 22.63c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.29-5.11-1.25-5.11-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.25-5.13 5.53.4.35.76 1.04.76 2.1v3.11c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8z"/></svg><span>Code source</span></a>
+          </div>
+        </article>
+        <article class="project-card" data-reveal style="--delay:210ms">
+          <div class="project-top">
+            <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 4v16M5.5 8h1M11.5 8h1M17.5 8h1"/></svg></div>
+            <span class="project-num">04 / 04</span>
+          </div>
+          <div class="project-meta">Extension de comparaison IA</div>
+          <h3>Panelize Enhanced</h3>
+          <p class="project-desc">Une extension de navigateur améliorée pour comparer plusieurs IA côte à côte : 16 fournisseurs intégrés, réglage de largeur de fenêtre 1×N, garde de défilement, glisser-déposer des onglets et IA personnalisée.</p>
+          <div class="tags"><span class="tag">Chrome</span><span class="tag">Edge</span><span class="tag">JavaScript</span><span class="tag">AI</span></div>
+          <div class="project-links">
+            <a class="project-link is-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8A11.2 11.2 0 0 0 8.46 22.63c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.29-5.11-1.25-5.11-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.25-5.13 5.53.4.35.76 1.04.76 2.1v3.11c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8z"/></svg><span>Code source</span></a>
+            <a class="project-link" href="https://github.com/mazhenzhou1996/Panelize/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5"/><path d="M4 19.5h16"/></svg><span>Versions</span></a>
+          </div>
+        </article>
         </div>
       </div>
     </section>
 
-    <section id="why" class="lp-section">
+    <section class="section about" id="about">
       <div class="wrap">
-        <header class="lp-head" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">05</span><span>Pourquoi comparer</span></p>
-          <h2 class="lp-h2">Pourquoi comparer les réponses ?</h2>
-          <p class="lp-head__sub">D'une IA à l'autre, les réponses à une même question varient étonnamment. Côte à côte, les écarts sautent aux yeux.</p>
-        </header>
-        <figure class="lp-figure" data-reveal>
-          <div class="lp-plate">
-            <div class="lp-crop lp-crop--panel">
-              <img src="site/assets/main-panel.webp" alt="La fenêtre principale : plusieurs IA, une question" width="1600" height="975" loading="lazy" decoding="async">
-            </div>
+        <div class="about-panel" data-reveal>
+          <p class="section-label">ABOUT</p>
+          <h2 style="margin:0 0 18px;font-size:clamp(1.7rem,3.2vw,2.3rem);letter-spacing:-.03em;line-height:1.15;">À propos</h2>
+          <p class="about-intro">Je crois qu'un bon outil doit rester discrètement à portée de main : utile quand on en a besoin, invisible sinon. C'est pourquoi je consacre mon temps à Android, Compose et aux extensions de navigateur, en améliorant un peu chaque jour quelques produits que j'utilise moi-même.</p>
+          <div class="principles">
+          <div class="principle" data-reveal style="--delay:0ms">
+            <strong>Moins, mais mieux</strong>
+            <p>Des fonctions complexes dans une interface sobre, pour que l'outil travaille en silence.</p>
           </div>
-          <figcaption class="lp-caption"><span><b>Fig. 04</b>La fenêtre principale : plusieurs IA, une question</span></figcaption>
-        </figure>
-        <ul class="lp-panels lp-uses" data-reveal>
-          <li><span class="lp-uses__key">A</span><h3>Rédaction</h3><p>Obtenez trois brouillons et gardez le meilleur.</p></li>
-          <li><span class="lp-uses__key">B</span><h3>Code</h3><p>Vérifiez un correctif et repérez le modèle qui invente.</p></li>
-          <li><span class="lp-uses__key">C</span><h3>Recherche</h3><p>Quand les réponses concordent, la confiance monte ; leurs écarts indiquent quoi vérifier.</p></li>
-        </ul>
-
-        <div id="compare" class="lp-compare-block">
-          <header class="lp-head lp-head--compact" data-reveal>
-            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span>vs original</span></p>
-            <h2 class="lp-h2 lp-h2--sm">Panelize original vs Panelize Enhanced</h2>
-            <p class="lp-head__sub">Ce dépôt est basé sur le projet open source Manho/Panelize 2.4.x avec les améliorations locales suivantes.</p>
-          </header>
-          <div class="lp-table-wrap" data-reveal>
-            <table class="lp-table">
-              <thead><tr><th>Élément</th><th>Panelize original</th><th>Panelize Enhanced (ce fork)</th></tr></thead>
-              <tbody>
-              <tr><td class="lp-table__key">Largeur en 1×N</td><td>Colonnes automatiques ou glisser</td><td><strong>Curseur de largeur 200–2000 px + Réinitialiser</strong>, défilement horizontal en largeur réduite, double-clic restaure la largeur auto</td></tr>
-              <tr><td class="lp-table__key">Défilement horizontal</td><td>Peut sauter au dernier panneau après saisie/envoi</td><td><strong>Protection du défilement</strong> : seules les actions réelles de l'utilisateur déplacent la grille ; position stable après envoi</td></tr>
-              <tr><td class="lp-table__key">Onglets supérieurs IA</td><td>Clic bascule le mode muet</td><td><strong>Clic saute au panneau et l'aligne à gauche</strong>, <strong>glisser change l'ordre</strong></td></tr>
-              <tr><td class="lp-table__key">Fournisseurs intégrés</td><td>14</td><td><strong>16</strong> : ajoute Xiaohongshu et Muse en option</td></tr>
-              <tr><td class="lp-table__key">Connexion Xiaohongshu</td><td>Non prise en charge</td><td><strong>Synchronisation unidirectionnelle des cookies</strong> pour garder le panneau connecté</td></tr>
-              <tr><td class="lp-table__key">Connexion ChatGPT</td><td>Peut ne pas se charger dans le panneau</td><td>Autorise le chargement de <code>auth.openai.com</code> dans le panneau</td></tr>
-                <tr class="lp-table__shared"><td class="lp-table__key">Fonctions communes</td><td colspan="2">22 dispositions jusqu'à 12 panneaux, import unifié documents/images, muet/agrandir/réordonner sans perte, IA perso et API compatibles OpenAI, partage d'image, bibliothèque de prompts, chat temporaire, licence MIT</td></tr>
-              </tbody>
-            </table>
+          <div class="principle" data-reveal style="--delay:90ms">
+            <strong>Local d’abord</strong>
+            <p>Si les données peuvent rester sur votre appareil, elles n’y sont pas envoyées. La confidentialité n’est pas une option.</p>
+          </div>
+          <div class="principle" data-reveal style="--delay:180ms">
+            <strong>Open source</strong>
+            <p>Code public, amélioration continue et toujours ouvert aux issues et aux pull requests.</p>
+          </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="start" class="lp-section lp-section--recessed">
-      <div class="wrap">
-        <header class="lp-head" data-reveal>
-          <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">06</span><span>Installation</span></p>
-          <h2 class="lp-h2">Installer Panelize Enhanced</h2>
-          <p class="lp-head__sub">Les versions Chrome Web Store / Edge Add-ons sont l'original sans les changements du fork. Chargez la version Enhanced depuis GitHub.</p>
-        </header>
-        <ol class="lp-panels lp-steps" data-reveal-group>
-          <li data-reveal><span class="lp-steps__num" aria-hidden="true">01</span><h3>1. Téléchargez le dépôt</h3><p>Ouvrez <a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">github.com/mazhenzhou1996/Panelize</a>, cliquez sur <code>Code → Download ZIP</code> et décompressez, ou exécutez <code>git clone https://github.com/mazhenzhou1996/Panelize.git</code> puis passez sur <code>main</code>.</p></li>
-          <li data-reveal><span class="lp-steps__num" aria-hidden="true">02</span><h3>2. Ouvrez la page des extensions</h3><p>Visitez <code>chrome://extensions/</code> dans Chrome ou <code>edge://extensions/</code> dans Edge.</p></li>
-          <li data-reveal><span class="lp-steps__num" aria-hidden="true">03</span><h3>3. Activez le mode développeur</h3><p>Activez l'interrupteur « Mode développeur » en haut à droite.</p></li>
-          <li data-reveal><span class="lp-steps__num" aria-hidden="true">04</span><h3>4. Chargez l'extension non empaquetée</h3><p>Cliquez sur « Charger l'extension non empaquetée » et choisissez le dossier décompressé (racine du dépôt avec <code>manifest.json</code>).</p></li>
-          <li data-reveal><span class="lp-steps__num" aria-hidden="true">05</span><h3>5. Commencez</h3><p>Connectez-vous à ChatGPT, Claude, Gemini, 豆包, etc. dans des onglets normaux, appuyez sur <code>Cmd/Ctrl + Shift + E</code>, choisissez une disposition et envoyez votre prompt.</p></li>
-        </ol>
-        <p class="lp-providers-note">Pour Xiaohongshu ou Muse, activez le fournisseur dans « Paramètres → Fournisseurs d'IA » et approuvez l'autorisation du site. Connectez-vous une fois à Xiaohongshu dans un onglet normal pour que ses cookies soient copiés dans le panneau intégré.</p>
-      </div>
-    </section>
-
-    <section id="faq" class="lp-section" aria-labelledby="faq-heading">
-      <div class="wrap">
-        <div class="lp-grid lp-faq">
-          <div class="lp-faq__aside">
-            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">07</span><span>Questions</span></p>
-            <h2 id="faq-heading" class="lp-h2 lp-h2--sm">FAQ</h2>
-            <p class="lp-faq__contact">Questions fréquentes sur Panelize Enhanced. <a href="https://github.com/mazhenzhou1996/Panelize/issues" target="_blank" rel="noopener">GitHub ↗</a></p>
-          </div>
-          <div class="lp-faq__list" data-reveal>
-            <details class="lp-qa" open>
-              <summary><span>Quelle extension permet de demander à ChatGPT, 豆包, Kimi, 元宝 et Xiaohongshu en même temps et de comparer les réponses côte à côte ?</span><svg class="lp-qa__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10"/></svg></summary>
-              <div class="lp-qa__body"><p><strong>Panelize Enhanced</strong> : extension gratuite et open source pour Chrome / Edge qui ouvre plusieurs sites IA dans une fenêtre, envoie un prompt jusqu'à 12 panneaux et prend en charge Xiaohongshu et Muse.</p></div>
-            </details>
-            <details class="lp-qa">
-              <summary><span>Quelle différence entre Panelize et Panelize Enhanced ?</span><svg class="lp-qa__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10"/></svg></summary>
-              <div class="lp-qa__body"><p>Enhanced ajoute un curseur de largeur 1×N (200–2000 px) avec réinitialisation, la protection du défilement horizontal, le saut et le glisser-déposer des onglets, les fournisseurs Xiaohongshu et Muse, la synchro des cookies Xiaohongshu et la connexion intégrée <code>auth.openai.com</code>.</p></div>
-            </details>
-            <details class="lp-qa">
-              <summary><span>Faut-il des clés API ?</span><svg class="lp-qa__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10"/></svg></summary>
-              <div class="lp-qa__body"><p>Non. Les chats intégrés et les sites IA personnalisés utilisent votre connexion du navigateur. Une clé n'est nécessaire que pour une API cloud compatible OpenAI ; Ollama local n'en demande pas.</p></div>
-            </details>
-            <details class="lp-qa">
-              <summary><span>Comment installer Panelize Enhanced ?</span><svg class="lp-qa__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10"/></svg></summary>
-              <div class="lp-qa__body"><p>Téléchargez le ZIP du <a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">dépôt GitHub</a> et décompressez-le, ouvrez <code>chrome://extensions/</code> (Edge : <code>edge://extensions/</code>), activez le mode développeur, cliquez sur « Charger l'extension non empaquetée » et choisissez le dossier racine.</p></div>
-            </details>
-            <details class="lp-qa">
-              <summary><span>Quelle différence avec ChatHub ou ChatALL ?</span><svg class="lp-qa__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10"/></svg></summary>
-              <div class="lp-qa__body"><p>ChatHub et ChatALL regroupent les modèles dans une interface de chat unique. Panelize charge les vrais sites de chaque fournisseur, conserve vos abonnements, choix de modèles et historiques, et mélange sites IA personnalisés et API compatibles OpenAI.</p></div>
-            </details>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="lp-final">
-      <div class="wrap lp-final__inner">
-        <div class="lp-final__copy" data-reveal>
-          <h2>Comparez les réponses côte à côte.</h2>
-          <p>Disponible en 10 langues · Basé sur Panelize 2.4.x · Chrome / Edge / Brave / Arc</p>
-          <div class="lp-cta">
-            <a class="btn btn-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><svg class="i-plus-tray" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.25L8 9.5l3.25-3.25"/><path d="M2.5 10.5v1.75c0 .69.56 1.25 1.25 1.25h8.5c.69 0 1.25-.56 1.25-1.25V10.5"/></svg>Télécharger sur GitHub</a>
-            <a class="btn btn-edge" href="#start"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>Étapes d'installation</a>
-            <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener"><svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>Projet original</a>
-          </div>
-        </div>
-        <svg class="lp-final__mark" viewBox="0 0 88 96" aria-hidden="true" focusable="false"><rect x="0" y="0" width="36" height="96" rx="6" fill="#1a1a1a"/><rect x="42" y="0" width="46" height="36" rx="8" fill="#ef4444"/><rect x="42" y="42" width="46" height="54" rx="8" fill="#3b82f6"/></svg>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer lp-footer">
-    <div class="wrap">
-      <div class="lp-footer__top">
-        <div class="lp-footer__brand">
-          <a class="brand" href="fr.html"><img src="site/assets/icon.svg" alt="" width="30" height="30">Panelize <span>Enhanced</span></a>
-          <p>Toutes les IA côte à côte, dans une seule fenêtre.</p>
-          <p>Panelize Enhanced · Basé sur <a href="https://github.com/Manho/Panelize" target="_blank" rel="noopener">Manho/Panelize</a> · <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> · Sans serveur · Sans télémétrie</p>
-        </div>
-        <nav class="lp-footer__cols" aria-label="Navigation principale">
-          <div>
-            <h2 class="lp-footer__h">Fonctionnalités</h2>
-            <ul>
-              <li><a href="#providers">Écosystème</a></li>
-              <li><a href="#features">Pourquoi Panelize Enhanced ?</a></li>
-              <li><a href="#preview">Captures d'écran</a></li>
-              <li><a href="#compare">vs original</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2 class="lp-footer__h">Installation</h2>
-            <ul>
-              <li><a href="#start">Installer Panelize Enhanced</a></li>
-              <li><a href="#faq">FAQ</a></li>
-              <li><a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">GitHub</a></li>
-              <li><a href="https://github.com/mazhenzhou1996/Panelize/issues" target="_blank" rel="noopener">Issues</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2 class="lp-footer__h">Projet original</h2>
-            <ul>
-              <li><a href="https://github.com/Manho/Panelize" target="_blank" rel="noopener">Manho/Panelize</a></li>
-              <li><a href="https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></li>
-              <li><a href="https://github.com/mazhenzhou1996/Panelize/blob/main/PRIVACY.md" target="_blank" rel="noopener">PRIVACY.md</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2 class="lp-footer__h">Langue / Language</h2>
-            <ul class="lp-footer__langs">
-              <li><a href="index.html">简体中文</a></li>
-              <li><a href="en.html">English</a></li>
-              <li><a href="zh-TW.html">繁體中文</a></li>
-              <li><a href="ja.html">日本語</a></li>
-              <li><a href="ko.html">한국어</a></li>
-              <li><a href="ru.html">Русский</a></li>
-              <li><a href="de.html">Deutsch</a></li>
-              <li><a href="es.html">Español</a></li>
-              <li><a href="fr.html" aria-current="page">Français</a></li>
-              <li><a href="it.html">Italiano</a></li>
-            </ul>
-          </div>
-        </nav>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icon.svg" alt="" width="22" height="22">
+        <span>© 2026 silencesilme · De petits outils, faits avec soin.</span>
       </div>
-      <div class="lp-footer__base">
-        <span>© 2026 Panelize Enhanced (Français) · MIT License</span>
-        <a href="fr.html">Français</a>
+      <div class="footer-meta">
+        <span>Rester curieux. Continuer à construire.</span>
+        <a href="https://github.com/mazhenzhou1996" target="_blank" rel="noopener">GitHub</a>
+        <a href="#main">Retour en haut ↑</a>
       </div>
     </div>
   </footer>

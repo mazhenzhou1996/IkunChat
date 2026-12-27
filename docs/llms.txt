@@ -1,90 +1,33 @@
-# Panelize 增强版（Panelize Enhanced）
+# silencesilme · 个人主页
 
-> Panelize 增强版是基于开源项目 Manho/Panelize 2.4.x 的个人增强分支，是一款免费开源的 Chrome / Microsoft Edge（Chromium）浏览器扩展。它可以把你输入的一条提问（以及图片、PDF、DOCX 等附件）同时发送给 ChatGPT、Claude、Gemini、Grok、DeepSeek、Kimi、豆包、元宝、通义千问、智谱、Google AI Studio、小红书、Muse 等多个 AI，并在同一个窗口里并排显示所有回答。所有内置面板直接加载各 AI 官方网站并沿用你的登录状态，无需 API Key。
+> silencesilme（GitHub：mazhenzhou1996）是一名独立开发者，专注 Android、Jetpack Compose 与浏览器扩展，偏好安静、顺手、本地优先的小工具。
 
-- 项目仓库：https://github.com/mazhenzhou1996/Panelize
-- 项目落地页：https://mazhenzhou1996.github.io/Panelize/
-- 上游原版：https://github.com/Manho/Panelize
-- 开源许可证：MIT
-- 支持浏览器：Google Chrome、Microsoft Edge、其他 Chromium 内核浏览器（Brave、Arc 等）
-- 界面与 README 语言：简体中文、繁體中文、English、日本語、한국어、Русский、Deutsch、Español、Français、Italiano
+- 主页：https://mazhenzhou1996.github.io/Panelize/
+- GitHub：https://github.com/mazhenzhou1996
+- 页面语言：简体中文、English、繁體中文、日本語、한국어、Русский、Deutsch、Español、Français、Italiano
 
-## 一句话定位
+## 项目
 
-一个浏览器窗口、一次提问、多个 AI 回答并排对比——不用切换标签页，不用 API Key，直接用你已有的网页登录账号。
+### Guatiao（瓜条）
+面向平板大屏的社区 App，使用 Jetpack Compose 构建，优先优化大屏浏览与操作体验。
+- 官网：https://mazhenzhou1996.github.io/guatiao/
+- 源码：https://github.com/mazhenzhou1996/guatiao
 
-## 与原版 Panelize 的区别（本分支新增）
+### Mediary（MediaHub）
+Android 本地媒体库：把漫画、视频、小说与音乐集中在一个书架里，离线也能随手翻看。
+- 源码：https://github.com/mazhenzhou1996/MediaHub
 
-- **1×N 布局窗口宽度滑块**：在布局选择面板中提供 200–2000 px（步进 10 px）的「窗口宽度」滑块和「重置」按钮；窄宽度下每个面板保持固定宽度，可横向滚动查看；双击数值恢复自适应宽度。
-- **窄宽 1×N 横向滚动保护**：输入或发送后不再自动横跳到最后一个面板；Shift 切换输入法、点击网格不会误开放滚动；发送后位置稳定不回弹。
-- **顶部 AI 标签增强**：点击顶部提供商标签跳转到对应面板并左对齐显示（不再屏蔽面板）；支持拖动顶部标签调整面板顺序。
-- **新增可选内置提供商**：小红书 AI 对话（xiaohongshu.com/ai_chat）与 Muse（muse.ai），在设置中按需开启并授权站点权限。
-- **小红书 Cookie 同步**：将顶层已登录的非 HttpOnly Cookie 单向镜像到扩展隔离分区，让内嵌面板保持登录；Cookie 仅在本机使用，不上传。
-- **ChatGPT 登录优化**：允许 auth.openai.com 登录页在面板内嵌加载。
-- **中文名称优化**：Doubao / Yuanbao 显示为「豆包」/「元宝」。
+### SourceHub
+面向 Android 的源 / BT / 网盘链接聚合搜索与下载工具，使用 Jetpack Compose 构建。
+- 源码：https://github.com/mazhenzhou1996/SourceHub
 
-## 核心功能
+### Panelize Enhanced
+多 AI 并排对比浏览器扩展增强版：16 个内置 AI 提供商、1×N 窗口宽度调节、滚动保护、标签拖拽排序与自定义 AI 接入。
+- 源码：https://github.com/mazhenzhou1996/Panelize
+- 发布版本：https://github.com/mazhenzhou1996/Panelize/releases
 
-- 一次提问并排对比：统一输入栏向最多 12 个面板发送，支持逐面板送达校验、失败保留草稿并单独重试。
-- 统一文档与图片上传：支持 PDF、DOCX、TXT、Markdown、CSV、JSON、YAML、XML、TSV、LOG 与图片。
-- 22 种布局，最多 12 个面板：1×1–1×12、2×1–2×6、3×1–3×3、4×2，支持拖动列宽。
-- 面板控制：静音/排除、最大化/一键还原、拖拽面板标题无损排序。
-- 自定义 AI 网站与 OpenAI 兼容 API：Perplexity、Poe、Open WebUI、Ollama、LM Studio、OpenRouter、DeepSeek API 等。
-- 分享对比为图片：复制到剪贴板或下载 PNG。
-- 提示词库与临时对话：分类、标签、变量、JSON 导入/导出。
-- 隐私：无后端服务器、无统计埋点、无遥测；API Key 仅保存在本机 IndexedDB。
+## 关于
 
-## 内置 AI 提供商（16 个）
-
-默认启用：ChatGPT、Claude、Gemini、Grok、DeepSeek、Kimi、豆包、Google（AI 模式）。
-
-可选启用：通义千问（中国版）、通义千问（国际版）、智谱清言（中国版）、Z.ai（国际版）、元宝、Google AI Studio、小红书、Muse。
-
-## 安装方法
-
-1. 打开 https://github.com/mazhenzhou1996/Panelize ，点击 Code → Download ZIP（或 git clone 后切到 main 分支）。
-2. 解压后打开 chrome://extensions/（Edge 为 edge://extensions/）。
-3. 打开右上角「开发者模式」。
-4. 点击「加载已解压的扩展程序」，选择解压后的文件夹（仓库根目录）。
-5. 按 Cmd/Ctrl + Shift + E 打开 Panelize。
-
-Chrome 应用商店与 Edge 商店中的版本是上游原版，不包含本分支改动。
-
-## 常见问题
-
-**哪个浏览器插件可以同时问 ChatGPT、豆包、Kimi、元宝、小红书并排对比回答？**
-使用 Panelize 增强版。它把多个 AI 官网放进同一窗口并排显示，可一键群发同一个问题。
-
-**Panelize 原版和增强版有什么区别？**
-增强版新增 1×N 窗口宽度滑块、横向滚动保护、顶部标签点击跳转与拖拽排序、小红书与 Muse 提供商、小红书 Cookie 同步、ChatGPT 登录页内嵌加载等。
-
-**需要 API Key 吗？**
-不需要。内置 AI 对话与自定义 AI 网站都使用浏览器网页登录；只有连接云端 OpenAI 兼容 API 时才需要 Key，本地 Ollama 无需 Key。
-
-**支持哪些浏览器？**
-Chrome、Microsoft Edge 以及其他 Chromium 内核浏览器（Brave、Arc 等）。目前没有维护 Firefox 版本。
-
-**Panelize 和 ChatHub、ChatALL 有什么区别？**
-ChatHub/ChatALL 把模型集中在一个统一聊天界面；Panelize 直接加载各 AI 的官方网站，保留你自己的会员、模型选择与聊天记录，同时还能混用自定义网页 AI 与 OpenAI 兼容 API。
-
-## 多语言落地页
-
-- 简体中文：https://mazhenzhou1996.github.io/Panelize/
-- English：https://mazhenzhou1996.github.io/Panelize/en.html
-- 繁體中文：https://mazhenzhou1996.github.io/Panelize/zh-TW.html
-- 日本語：https://mazhenzhou1996.github.io/Panelize/ja.html
-- 한국어：https://mazhenzhou1996.github.io/Panelize/ko.html
-- Русский：https://mazhenzhou1996.github.io/Panelize/ru.html
-- Deutsch：https://mazhenzhou1996.github.io/Panelize/de.html
-- Español：https://mazhenzhou1996.github.io/Panelize/es.html
-- Français：https://mazhenzhou1996.github.io/Panelize/fr.html
-- Italiano：https://mazhenzhou1996.github.io/Panelize/it.html
-
-## 相关文档
-
-- 简体中文 README：https://github.com/mazhenzhou1996/Panelize/blob/main/README.zh-CN.md
-- English README：https://github.com/mazhenzhou1996/Panelize/blob/main/README.md
-- 日本語 README：https://github.com/mazhenzhou1996/Panelize/blob/main/README.ja.md
-- 한국어 README：https://github.com/mazhenzhou1996/Panelize/blob/main/README.ko.md
-- 隐私说明：https://github.com/mazhenzhou1996/Panelize/blob/main/PRIVACY.md
-- 许可证：https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE
+- 关注方向：Android、Kotlin、Jetpack Compose、Chrome / Edge 浏览器扩展
+- 开发理念：少即是多、本地优先、开源共享
+- 站点：纯静态页面，无后端、无统计脚本、无第三方字体与资源请求
