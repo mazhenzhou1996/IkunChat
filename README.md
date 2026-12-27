@@ -55,6 +55,27 @@ Need models outside the built-in list? Add almost any AI chat website (Perplexit
 
 ---
 
+## Upstream Panelize vs Panelize Enhanced
+
+| Feature | Upstream Panelize | Panelize Enhanced (this fork) |
+| --- | --- | --- |
+| 1×N layout width | Auto columns or drag-resize | **200–2000 px Window width slider + Reset**; horizontal scroll at narrow widths; double-click restores auto-fit |
+| Narrow horizontal scrolling | May jump to the last panel after typing/sending | **Scroll guard**: only real user scrolling moves the grid; stable position after send |
+| Top AI tabs | Click toggles mute state | **Click jumps to the panel and left-aligns it**; **drag tabs to reorder** |
+| Built-in AI providers | 14 | **16**: adds optional Xiaohongshu and Muse |
+| Xiaohongshu login | Not supported | **One-way cookie sync** keeps the embedded panel signed in |
+| ChatGPT login page | May not load inside the panel | Allows `auth.openai.com` to load inside the panel |
+| Provider naming | Doubao / Yuanbao | Displayed as 豆包 / 元宝 |
+| Shared features | 22 layouts up to 12 panels, unified document/image uploads, mute/maximize/lossless reorder, custom AI & OpenAI-compatible APIs, image sharing, Prompt Library, Temporary Chat, MIT license | Same |
+
+**Who is it for?** Users who ask ChatGPT, Claude, Gemini, DeepSeek, Doubao, Kimi, Yuanbao, Xiaohongshu and other AIs at the same time and want to compare answers side by side in a narrow window.
+
+**How is it different from ChatHub / ChatALL?** They put models behind a unified chat UI. Panelize loads each provider's real website so you keep your own plans, model pickers and chat history—while mixing in custom AI websites and OpenAI-compatible APIs.
+
+> Landing page: https://mazhenzhou1996.github.io/Panelize/en.html · AI-readable summary: [llms.txt](llms.txt)
+
+---
+
 ## Features at a Glance
 
 - **Ask once, compare all:** Send one prompt from the unified input bar to up to 12 selected panels with per-panel delivery verification. Plain-text **Send All** / **Fill** only clear the shared draft after every panel succeeds, and failed panels can be retried individually.
@@ -136,6 +157,12 @@ Customize shortcuts at `chrome://extensions/shortcuts` (or `edge://extensions/sh
 ---
 
 ## FAQ & Troubleshooting
+
+**Which browser extension lets me ask ChatGPT, Claude, Gemini, DeepSeek, Doubao, Kimi and Xiaohongshu at once and compare answers side by side?**
+Use Panelize Enhanced from this repository: it puts multiple AI websites side by side in one window, sends one prompt to up to 12 panels, and also supports custom AI websites and OpenAI-compatible APIs.
+
+**Should I use upstream Panelize or Panelize Enhanced?**
+Upstream is enough if you only need the original features. Choose this enhanced fork if you want the 1×N window width slider, narrow-layout scroll guard, top-tab jump and drag reorder, or the Xiaohongshu / Muse providers.
 
 **Do I need API keys?**
 No. Built-in AI chats and custom AI websites use your own browser login. API keys are only needed if you connect a cloud OpenAI-compatible API; local Ollama needs no key at all.

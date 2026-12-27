@@ -53,6 +53,18 @@ Además de la lista integrada, puedes añadir casi cualquier web de chat con IA 
 
 **Una ventana. Una pregunta. Varias respuestas de IA lado a lado.**
 
+## Panelize original vs Panelize Enhanced
+
+| Característica | Panelize original | Este fork (Enhanced) |
+| --- | --- | --- |
+| Ancho en 1×N | Columnas automáticas o arrastrar | **Control de ancho 200–2000 px + Restablecer**, desplazamiento horizontal en anchos pequeños, doble clic restaura el ancho automático |
+| Desplazamiento horizontal | Puede saltar al último panel tras escribir/enviar | **Protección de desplazamiento**: solo lo mueven acciones reales del usuario; posición estable tras enviar |
+| Pestañas superiores de IA | Clic alterna silencio | **Clic salta al panel y lo alinea a la izquierda**, **arrastrar cambia el orden** |
+| Proveedores integrados | 14 | **16**: añade opcionales Xiaohongshu y Muse |
+| Funciones comunes | 22 diseños hasta 12 paneles, carga unificada, IA propia/API OpenAI, compartir imagen, biblioteca de prompts, chat temporal, MIT | Igual |
+
+> Página del proyecto: https://mazhenzhou1996.github.io/Panelize/ · Resumen para IA: [llms.txt](llms.txt)
+
 ---
 
 ## Funciones principales

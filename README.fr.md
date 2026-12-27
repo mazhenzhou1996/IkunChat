@@ -53,6 +53,18 @@ Au-delà de la liste intégrée, ajoutez presque n'importe quel site de chat IA 
 
 **Une fenêtre. Une question. Plusieurs réponses d'IA côte à côte.**
 
+## Panelize original vs Panelize Enhanced
+
+| Élément | Panelize original | Ce fork (Enhanced) |
+| --- | --- | --- |
+| Largeur en 1×N | Colonnes automatiques ou glisser | **Curseur de largeur 200–2000 px + Réinitialiser**, défilement horizontal en largeur réduite, double-clic restaure la largeur auto |
+| Défilement horizontal | Peut sauter au dernier panneau après saisie/envoi | **Protection du défilement** : seules les actions réelles de l'utilisateur déplacent la grille ; position stable après envoi |
+| Onglets supérieurs IA | Clic bascule le mode muet | **Clic saute au panneau et l'aligne à gauche**, **glisser change l'ordre** |
+| Fournisseurs intégrés | 14 | **16** : ajoute Xiaohongshu et Muse en option |
+| Fonctions communes | 22 dispositions jusqu'à 12 panneaux, import unifié, IA perso/API OpenAI, partage d'image, bibliothèque de prompts, chat temporaire, MIT | Identique |
+
+> Page du projet : https://mazhenzhou1996.github.io/Panelize/ · Résumé pour IA : [llms.txt](llms.txt)
+
 ---
 
 ## Fonctionnalités

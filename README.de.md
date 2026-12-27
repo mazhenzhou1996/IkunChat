@@ -53,6 +53,18 @@ Panelize ist eine kostenlose Open-Source-Erweiterung für Chromium (Chrome / Mic
 
 **Ein Fenster. Eine Frage. Mehrere KI-Antworten nebeneinander.**
 
+## Original Panelize vs Panelize Enhanced
+
+| Merkmal | Original Panelize | Dieser Fork (Enhanced) |
+| --- | --- | --- |
+| Breite in 1×N | Automatische Spalten oder Ziehen | **Fensterbreiten-Regler 200–2000 px + Zurücksetzen**, horizontales Scrollen bei schmaler Breite, Doppelklick stellt Auto-Breite her |
+| Horizontales Scrollen | Springt nach Eingabe/Senden evtl. zum letzten Panel | **Scroll-Schutz**: nur echte Nutzeraktionen bewegen das Raster, Position bleibt nach dem Senden stabil |
+| Obere KI-Tabs | Klick schaltet Stummschaltung um | **Klick springt zum Panel und richtet es links aus**, **Ziehen ändert die Reihenfolge** |
+| Integrierte Anbieter | 14 | **16**: optional Xiaohongshu und Muse ergänzt |
+| Gemeinsame Funktionen | 22 Layouts bis 12 Panels, gemeinsamer Upload, eigene KI/OpenAI-APIs, Bild-Export, Prompt-Bibliothek, temporärer Chat, MIT | Gleich |
+
+> Projektseite: https://mazhenzhou1996.github.io/Panelize/ · KI-Zusammenfassung: [llms.txt](llms.txt)
+
 ---
 
 ## Funktionen im Überblick
