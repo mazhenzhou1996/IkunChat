@@ -449,7 +449,7 @@ describe('custom providers: registry, id rules, URL validation, and storage hydr
       ['built-in frameOrigin chatgpt', 'https://chatgpt.com/g/g-123', 'builtin_origin'],
       ['built-in secondary frameOrigin chat.openai.com', 'https://chat.openai.com/', 'builtin_origin'],
       ['optional frameOrigin aistudio', 'https://aistudio.google.com/prompts/new_chat', 'builtin_origin'],
-      ['optional permissionOrigin auth.qwen.ai', 'https://auth.qwen.ai/login', 'builtin_origin'],
+      ['optional permissionOrigin chatglm', 'https://chatglm.cn/login', 'builtin_origin'],
       ['optional permissionOrigin alkalimakersuite', 'https://alkalimakersuite-pa.clients6.google.com/', 'builtin_origin'],
     ])('rejects %s with reason %s', (_label, raw, expectedReason) => {
       const res = validateCustomProviderUrl(raw);

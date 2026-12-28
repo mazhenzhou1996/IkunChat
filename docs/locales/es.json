@@ -26,11 +26,11 @@
     {"icon": "📐", "title": "Control de ancho de ventana 1×N (nuevo)", "desc": "Ajusta cada panel de IA entre 200 y 2000 px, con Restablecer y doble clic para volver al ancho automático; en anchos pequeños la cuadrícula se desplaza horizontalmente."},
     {"icon": "🛡️", "title": "Protección de desplazamiento horizontal (nuevo)", "desc": "Escribir o enviar ya no salta al último panel en diseños 1×N estrechos. Cambiar de entrada con Shift o hacer clic en la cuadrícula no desbloquea el desplazamiento."},
     {"icon": "🏷️", "title": "Pestañas superiores: salto + arrastre (nuevo)", "desc": "Haz clic en una pestaña para saltar al panel y alinearlo a la izquierda. Arrastra las pestañas para reordenar los paneles."},
-    {"icon": "🆕", "title": "Nuevos proveedores Xiaohongshu y Muse", "desc": "16 proveedores integrados, incluidos Xiaohongshu AI Chat y Muse opcionales. Xiaohongshu usa sincronización de cookies en un solo sentido."},
+    {"icon": "🆕", "title": "Nuevos proveedores Xiaohongshu y Muse", "desc": "14 proveedores integrados, incluidos Xiaohongshu AI Chat y Muse opcionales. Xiaohongshu usa sincronización de cookies en un solo sentido."},
     {"icon": "🎯", "title": "Pregunta una vez y compara todo", "desc": "Envía un prompt hasta a 12 paneles con verificación de entrega por panel. Los paneles fallidos se pueden reintentar por separado y el borrador se conserva."},
     {"icon": "🧩", "title": "Webs de IA propias y API compatibles con OpenAI", "desc": "Añade Perplexity, Poe, Open WebUI, Ollama (sin configurar CORS), LM Studio, OpenRouter, DeepSeek API y más. Las claves se guardan solo en local."}
   ],
-  "providers": ["ChatGPT", "Claude", "Gemini", "Grok", "DeepSeek", "Kimi", "豆包", "Google AI Mode", "Qwen (China)", "Qwen (Global)", "Zhipu", "Z.ai", "元宝", "Google AI Studio"],
+  "providers": ["ChatGPT","Claude","Gemini","Grok","DeepSeek","Kimi","豆包","Google AI Mode","Qwen","Zhipu","元宝","Google AI Studio"],
   "newProviders": ["Xiaohongshu (nuevo)", "Muse (nuevo)"],
   "shotsTitle": "Capturas",
   "shotsSub": "22 diseños, controles de panel, IA propias y API en una sola ventana.",

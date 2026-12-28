@@ -19,14 +19,14 @@
   <a href="https://github.com/mazhenzhou1996/Panelize"><img src="https://img.shields.io/badge/-Von%20GitHub%20herunterladen-181717?style=for-the-badge&logo=github&logoColor=white" alt="Von GitHub herunterladen"></a>
   <a href="https://mazhenzhou1996.github.io/Panelize/de.html#start"><img src="https://img.shields.io/badge/-Installationsschritte-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Installationsschritte"></a>
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="MIT License">
-  <img src="https://img.shields.io/badge/AI%20providers-16-0B7285?style=flat" alt="16 providers">
+  <img src="https://img.shields.io/badge/AI%20providers-14-0B7285?style=flat" alt="14 providers">
 </p>
 
 Panelize Enhanced ist eine Erweiterung für Chrome / Microsoft Edge. Sie sendet eine Anfrage — samt Bildern, PDFs und Dokumenten — gleichzeitig an ChatGPT, Claude, Gemini, DeepSeek, 豆包, Kimi, 元宝, Xiaohongshu, Muse und mehr und zeigt alle Antworten nebeneinander in einem Fenster, mit deinen bestehenden Website-Logins.
 
 ## Integrierte KI-Anbieter
 
-- **Stufe A · integriert** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · 豆包 · Google AI Mode · Qwen (China) · Qwen (Global) · Zhipu · Z.ai · 元宝 · Google AI Studio
+- **Stufe A · integriert** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · 豆包 · Google AI Mode · Qwen · Zhipu · 元宝 · Google AI Studio
 - **Stufe B · optional, neu** — Xiaohongshu (neu) · Muse (neu)
 
 > Aktiviere für Xiaohongshu oder Muse den Anbieter unter „Einstellungen → KI-Anbieter“ und bestätige die Website-Berechtigung. Melde dich bei Xiaohongshu einmal in einem normalen Tab an, damit die Cookies ins eingebettete Panel gespiegelt werden.
@@ -36,7 +36,7 @@ Panelize Enhanced ist eine Erweiterung für Chrome / Microsoft Edge. Sie sendet 
 - **1×N-Fensterbreiten-Regler (neu)** — Jedes KI-Panel in 1×N-Layouts zwischen 200 und 2000 px anpassen, mit Zurücksetzen und Doppelklick für Auto-Breite; bei schmaler Breite horizontal scrollen.
 - **Horizontaler Scroll-Schutz (neu)** — Tippen oder Senden springt bei schmalen 1×N-Layouts nicht mehr zum letzten Panel. Shift zur IME-Umschaltung und Klicks auf das Raster entsperren den Schutz nicht.
 - **Obere Tabs: Sprung + Drag-Reihenfolge (neu)** — Klick auf einen Anbieter-Tab springt zum Panel und richtet es links aus. Tabs lassen sich per Drag & Drop neu anordnen.
-- **Neue Anbieter Xiaohongshu & Muse** — 16 integrierte Anbieter, darunter optional Xiaohongshu AI Chat und Muse. Xiaohongshu nutzt eine einseitige Cookie-Synchronisierung.
+- **Neue Anbieter Xiaohongshu & Muse** — 14 integrierte Anbieter, darunter optional Xiaohongshu AI Chat und Muse. Xiaohongshu nutzt eine einseitige Cookie-Synchronisierung.
 - **Einmal fragen, alles vergleichen** — Ein Prompt an bis zu 12 Panels mit Zustellprüfung pro Panel. Fehlgeschlagene Panels lassen sich einzeln wiederholen, der Entwurf bleibt erhalten.
 - **Eigene KI-Websites & OpenAI-kompatible APIs** — Perplexity, Poe, Open WebUI, Ollama (ohne CORS-Einrichtung), LM Studio, OpenRouter, DeepSeek API u. a. hinzufügen. API-Schlüssel bleiben nur lokal.
 

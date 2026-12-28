@@ -19,14 +19,14 @@
   <a href="https://github.com/mazhenzhou1996/Panelize"><img src="https://img.shields.io/badge/-GitHub%20%E3%81%8B%E3%82%89%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub からダウンロード"></a>
   <a href="https://mazhenzhou1996.github.io/Panelize/ja.html#start"><img src="https://img.shields.io/badge/-%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E6%89%8B%E9%A0%86-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="インストール手順"></a>
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="MIT License">
-  <img src="https://img.shields.io/badge/AI%20providers-16-0B7285?style=flat" alt="16 providers">
+  <img src="https://img.shields.io/badge/AI%20providers-14-0B7285?style=flat" alt="14 providers">
 </p>
 
 Panelize 拡張版は Chrome / Microsoft Edge 向けの拡張機能です。入力した質問（画像・PDF・ドキュメントも可）を ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、元宝、小紅書、Muse などへ同時送信し、すべての回答を同じウィンドウに並べて表示します。各 AI の公式サイトを既存のログイン状態のまま利用できます。
 
 ## 内蔵 AI プロバイダー
 
-- **A 枠 · 内蔵** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · 豆包 · Google AI モード · Qwen（中国版） · Qwen（グローバル版） · Zhipu · Z.ai · 元宝 · Google AI Studio
+- **A 枠 · 内蔵** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · 豆包 · Google AI モード · Qwen · Zhipu · 元宝 · Google AI Studio
 - **B 枠 · 任意・新規** — 小紅書（新規） · Muse（新規）
 
 > 小紅書や Muse を初めて使うときは「設定 → AI プロバイダー」で有効にし、サイト権限を許可してください。小紅書は通常のタブで一度ログインすると、既存の Cookie が埋め込みパネルへ一方向に同期されます。
@@ -36,7 +36,7 @@ Panelize 拡張版は Chrome / Microsoft Edge 向けの拡張機能です。入�
 - **1×N ウィンドウ幅スライダー（拡張版の新機能）** — 1×N レイアウトで各 AI パネルの幅を 200–2000 px で調整可能。リセットやダブルクリックで自動幅に戻せます。狭い幅では横スクロールして表示できます。
 - **横スクロール保護（拡張版の新機能）** — 一部のパネルだけが見える狭い 1×N で、入力や送信後に最後のパネルへ自動で飛ばなくなりました。Shift 切り替えやグリッドのクリックでも誤作動しません。
 - **上部タブのジャンプとドラッグ並べ替え（新機能）** — 上部の AI タブをクリックすると該当パネルへ移動して左揃えで表示。タブをドラッグしてパネル順を変更できます。
-- **小紅書と Muse を追加** — 組み込みプロバイダーが 16 個に。任意で「小紅書」AI チャットと「Muse」を追加でき、小紅書は Cookie の一方向同期でログイン状態を維持します。
+- **小紅書と Muse を追加** — 組み込みプロバイダーが 14 個に。任意で「小紅書」AI チャットと「Muse」を追加でき、小紅書は Cookie の一方向同期でログイン状態を維持します。
 - **一度に質問して並べて比較** — 統合入力バーから最大 12 パネルへ一斉送信し、パネルごとに送信完了を検証。失敗したパネルだけ再試行でき、下書きも保持されます。
 - **カスタム AI と OpenAI 互換 API** — Perplexity、Poe、Open WebUI、Ollama（CORS 設定不要）、LM Studio、OpenRouter、DeepSeek API などを追加可能。API キーは端末内にのみ保存されます。
 

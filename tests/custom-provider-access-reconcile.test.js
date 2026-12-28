@@ -524,8 +524,8 @@ describe('custom provider access permissions, scoped DNR rules, and content-scri
       topDomainsSupported: true,
       staticEnabled: true,
       localRecords: [CUSTOM_RECORD_A],
-      grantedOrigins: ['http://127.0.0.1:3000/*', 'https://chat.z.ai/*'],
-      enabledProviders: [CUSTOM_RECORD_A.id, 'zai-global'],
+      grantedOrigins: ['http://127.0.0.1:3000/*', 'https://chatglm.cn/*'],
+      enabledProviders: [CUSTOM_RECORD_A.id, 'chatglm'],
     });
 
     // Fail the first updateDynamicRules (the scoped batch), then succeed on the unscoped fallback
@@ -537,9 +537,9 @@ describe('custom provider access permissions, scoped DNR rules, and content-scri
 
     expect(warnSpy).toHaveBeenCalledTimes(1);
     expect(state.staticEnabled).toBe(true);
-    expect(state.dynamicRules).toEqual([OPTIONAL_PROVIDER_CONFIGS['zai-global'].frameRule]);
+    expect(state.dynamicRules).toEqual([OPTIONAL_PROVIDER_CONFIGS.chatglm.frameRule]);
     expect(state.dynamicRules.some(({ id }) => id >= 10000 && id <= 19999)).toBe(false);
-    expect(state.registeredScripts.map(({ id }) => id)).toEqual(['zai-global-scripts']);
+    expect(state.registeredScripts.map(({ id }) => id)).toEqual(['chatglm-scripts', 'chatglm-cookie-scripts']);
   });
 
   it('anchors custom urlFilter with |origin/ so it cannot match host.evil.com, subdomains, other ports, or other schemes', () => {

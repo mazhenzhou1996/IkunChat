@@ -26,11 +26,11 @@
     {"icon": "📐", "title": "1×N 視窗寬度滑桿（增強版新增）", "desc": "在 1×N 版面中自由調節每個 AI 面板寬度（200–2000 px），支援重設與雙擊恢復自適應；窄寬度下可橫向捲動檢視。"},
     {"icon": "🛡️", "title": "橫向捲動保護（增強版新增）", "desc": "窄寬 1×N 只顯示部分面板時，輸入或傳送後不再自動跳到最後一個面板；Shift 切換輸入法、點擊網格也不會誤觸發捲動。"},
     {"icon": "🏷️", "title": "頂部標籤點擊跳轉 + 拖曳排序（增強版新增）", "desc": "點擊頂部 AI 標籤立即跳到對應面板並左對齊顯示；拖曳標籤即可調整面板順序。"},
-    {"icon": "🆕", "title": "新增小紅書與 Muse 供應商", "desc": "內建 16 個 AI 供應商，新增可選「小紅書」AI 對話與「Muse」；小紅書支援 Cookie 單向同步以保持內嵌登入。"},
+    {"icon": "🆕", "title": "新增小紅書與 Muse 供應商", "desc": "內建 14 個 AI 供應商，新增可選「小紅書」AI 對話與「Muse」；小紅書支援 Cookie 單向同步以保持內嵌登入。"},
     {"icon": "🎯", "title": "一次提問，並排對比", "desc": "從統一輸入列向最多 12 個面板群傳，逐面板驗證送達；失敗時保留草稿，只重試失敗的面板。"},
     {"icon": "🧩", "title": "自訂 AI 網站與 OpenAI 相容 API", "desc": "加入 Perplexity、Poe、Open WebUI、Ollama（免 CORS 設定）、LM Studio、OpenRouter、DeepSeek API 等；API Key 僅存於本機。"}
   ],
-  "providers": ["ChatGPT", "Claude", "Gemini", "Grok", "DeepSeek", "Kimi", "豆包", "Google AI 模式", "通義千問（中國版）", "通義千問（國際版）", "智譜清言", "Z.ai", "元宝", "Google AI Studio"],
+  "providers": ["ChatGPT","Claude","Gemini","Grok","DeepSeek","Kimi","豆包","Google AI 模式","千問","智譜","元宝","Google AI Studio"],
   "newProviders": ["小紅書（新增）", "Muse（新增）"],
   "shotsTitle": "介面預覽",
   "shotsSub": "22 種版面、面板控制、自訂 AI 與 API，一個視窗搞定。",

@@ -20,11 +20,11 @@ const EXPECTED_FRAME_ORIGINS = {
   google: ['https://www.google.com', 'https://google.com'],
   doubao: ['https://www.doubao.com', 'https://doubao.com'],
   'qwen-cn': ['https://www.qianwen.com'],
-  'qwen-global': ['https://chat.qwen.ai'],
   chatglm: ['https://chatglm.cn'],
-  'zai-global': ['https://chat.z.ai'],
   yuanbao: ['https://yuanbao.tencent.com'],
   aistudio: ['https://aistudio.google.com'],
+  xiaohongshu: ['https://www.xiaohongshu.com'],
+  muse: ['https://muse.ai'],
 };
 
 const EXPECTED_FALLBACK_URLS = {
@@ -37,11 +37,11 @@ const EXPECTED_FALLBACK_URLS = {
   google: 'https://www.google.com/search?udm=50',
   doubao: 'https://www.doubao.com/chat/',
   'qwen-cn': 'https://www.qianwen.com/',
-  'qwen-global': 'https://chat.qwen.ai/',
   chatglm: 'https://chatglm.cn/',
-  'zai-global': 'https://chat.z.ai/',
   yuanbao: 'https://yuanbao.tencent.com/chat/naQivTmsDa',
   aistudio: 'https://aistudio.google.com/prompts/new_chat',
+  xiaohongshu: 'https://www.xiaohongshu.com/ai_chat',
+  muse: 'https://muse.ai/',
 };
 
 describe('characterization: provider frame origins, URL validation, and message source trust', () => {
@@ -103,7 +103,6 @@ describe('characterization: provider frame origins, URL validation, and message 
       ['subdomain of claude', 'claude', 'https://app.claude.ai'],
       ['bare domain where www is required', 'qwen-cn', 'https://qianwen.com'],
       ['www subdomain where bare is required', 'grok', 'https://www.grok.com'],
-      ['qwen-global secondary auth permission origin', 'qwen-global', 'https://auth.qwen.ai'],
       ['aistudio secondary RPC permission origin', 'aistudio', 'https://alkalimakersuite-pa.clients6.google.com'],
       ['trailing slash', 'gemini', 'https://gemini.google.com/'],
       ['origin with path', 'deepseek', 'https://chat.deepseek.com/chat'],
@@ -140,7 +139,6 @@ describe('characterization: provider frame origins, URL validation, and message 
       ['http scheme', 'chatgpt', 'http://chatgpt.com/c/123'],
       ['subdomain', 'chatgpt', 'https://sub.chatgpt.com/c/123'],
       ['lookalike suffix', 'claude', 'https://claude.ai.evil.example/chat/1'],
-      ['qwen-global auth host', 'qwen-global', 'https://auth.qwen.ai/login'],
       ['aistudio backend RPC host', 'aistudio', 'https://alkalimakersuite-pa.clients6.google.com/'],
       ['cross-provider URL', 'gemini', 'https://chatgpt.com/c/123'],
       ['extension URL', 'chatgpt', 'chrome-extension://panelize-test-extension-id/multi-panel/multi-panel.html'],
@@ -200,9 +198,7 @@ describe('characterization: provider frame origins, URL validation, and message 
       ['google search query', 'google', 'https://www.google.com/search?q=panelize&udm=50'],
       ['doubao www host', 'doubao', 'https://www.doubao.com/chat/998877'],
       ['doubao bare host', 'doubao', 'https://doubao.com/chat/998877'],
-      ['qwen-global conversation', 'qwen-global', 'https://chat.qwen.ai/c/8f4a2b1c-1234'],
       ['chatglm conversation', 'chatglm', 'https://chatglm.cn/main/alltoolsdetail?cid=abc123'],
-      ['zai-global conversation', 'zai-global', 'https://chat.z.ai/c/conv-xyz-99'],
       ['yuanbao conversation', 'yuanbao', 'https://yuanbao.tencent.com/chat/naQivTmsDa/conv-789'],
       ['aistudio saved prompt', 'aistudio', 'https://aistudio.google.com/prompts/1AbCdEfGhIjKlMnOp'],
     ];
@@ -231,12 +227,7 @@ describe('characterization: provider frame origins, URL validation, and message 
       ['doubao landing /chat/', 'doubao', 'https://www.doubao.com/chat/'],
       ['qwen-cn root (always false)', 'qwen-cn', 'https://www.qianwen.com/'],
       ['qwen-cn chat path (always false)', 'qwen-cn', 'https://www.qianwen.com/chat/12345'],
-      ['qwen-global landing', 'qwen-global', 'https://chat.qwen.ai/'],
-      ['qwen-global new-chat', 'qwen-global', 'https://chat.qwen.ai/c/new-chat'],
-      ['qwen-global new-branch', 'qwen-global', 'https://chat.qwen.ai/c/new-branch'],
-      ['qwen-global guest', 'qwen-global', 'https://chat.qwen.ai/c/guest'],
       ['chatglm missing cid', 'chatglm', 'https://chatglm.cn/main/alltoolsdetail'],
-      ['zai-global landing', 'zai-global', 'https://chat.z.ai/'],
       ['yuanbao agent landing without conversation segment', 'yuanbao', 'https://yuanbao.tencent.com/chat/naQivTmsDa'],
       ['yuanbao temporary chatMode', 'yuanbao', 'https://yuanbao.tencent.com/chat/naQivTmsDa/conv-789?chatMode=temp'],
       ['aistudio new_chat', 'aistudio', 'https://aistudio.google.com/prompts/new_chat'],
@@ -285,11 +276,11 @@ describe('characterization: provider frame origins, URL validation, and message 
 
     it('returns null when source window or origin does not match the panel provider', () => {
       const chatgptWin = { name: 'chatgpt' };
-      const qwenGlobalWin = { name: 'qwen-global' };
+      const chatglmWin = { name: 'chatglm' };
       const aistudioWin = { name: 'aistudio' };
       const panels = [
         { id: 'p-1', providerId: 'chatgpt', iframe: { contentWindow: chatgptWin } },
-        { id: 'p-2', providerId: 'qwen-global', iframe: { contentWindow: qwenGlobalWin } },
+        { id: 'p-2', providerId: 'chatglm', iframe: { contentWindow: chatglmWin } },
         { id: 'p-3', providerId: 'aistudio', iframe: { contentWindow: aistudioWin } },
         { id: 'p-4', providerId: 'claude', iframe: null },
       ];
@@ -297,9 +288,9 @@ describe('characterization: provider frame origins, URL validation, and message 
       // Wrong source window with valid origin
       expect(findMessageSourcePanel(panels, { source: {}, origin: 'https://chatgpt.com' })).toBeNull();
       // Source belongs to p-1 (chatgpt) but origin is p-2's provider
-      expect(findMessageSourcePanel(panels, { source: chatgptWin, origin: 'https://chat.qwen.ai' })).toBeNull();
+      expect(findMessageSourcePanel(panels, { source: chatgptWin, origin: 'https://chatglm.cn' })).toBeNull();
       // Secondary permission-only origins are NOT valid message frame origins
-      expect(findMessageSourcePanel(panels, { source: qwenGlobalWin, origin: 'https://auth.qwen.ai' })).toBeNull();
+      expect(findMessageSourcePanel(panels, { source: chatglmWin, origin: 'http://chatglm.cn' })).toBeNull();
       expect(
         findMessageSourcePanel(panels, {
           source: aistudioWin,

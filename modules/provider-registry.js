@@ -1050,7 +1050,7 @@ export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
   }),
   freezeDescriptor({
     id: 'qwen-cn',
-    name: 'Qwen (China)',
+    name: '千问',
     url: 'https://www.qianwen.com/',
     topLevelUrl: 'https://www.qianwen.com/',
     icon: '/icons/providers/qwen.png',
@@ -1072,31 +1072,8 @@ export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
     capabilities: DEFAULT_BUILTIN_CAPABILITIES
   }),
   freezeDescriptor({
-    id: 'qwen-global',
-    name: 'Qwen (Global)',
-    url: 'https://chat.qwen.ai/',
-    topLevelUrl: 'https://chat.qwen.ai/',
-    icon: '/icons/providers/qwen.png',
-    iconDark: '/icons/providers/dark/qwen.png',
-    enabled: true,
-    access: 'optional',
-    frameOrigins: ['https://chat.qwen.ai'],
-    allowedHosts: ['chat.qwen.ai'],
-    permissionOrigins: ['https://chat.qwen.ai/*', 'https://auth.qwen.ai/*'],
-    contentScript: createOptionalContentScriptSpec(
-      'https://chat.qwen.ai/*',
-      'content-scripts/enter-behavior-qwen-global.js'
-    ),
-    frameRule: {
-      id: 1002,
-      urlFilter: 'https://chat.qwen.ai/*'
-    },
-    tempChat: null,
-    capabilities: DEFAULT_BUILTIN_CAPABILITIES
-  }),
-  freezeDescriptor({
     id: 'chatglm',
-    name: 'Zhipu (China)',
+    name: '智谱',
     url: 'https://chatglm.cn/',
     topLevelUrl: 'https://chatglm.cn/',
     icon: '/icons/providers/zhipu.svg',
@@ -1113,29 +1090,6 @@ export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
     frameRule: {
       id: 1003,
       urlFilter: 'https://chatglm.cn/*'
-    },
-    tempChat: null,
-    capabilities: DEFAULT_BUILTIN_CAPABILITIES
-  }),
-  freezeDescriptor({
-    id: 'zai-global',
-    name: 'Z.ai (Global)',
-    url: 'https://chat.z.ai/',
-    topLevelUrl: 'https://chat.z.ai/',
-    icon: '/icons/providers/zhipu.svg',
-    iconDark: '/icons/providers/dark/zhipu.svg',
-    enabled: true,
-    access: 'optional',
-    frameOrigins: ['https://chat.z.ai'],
-    allowedHosts: ['chat.z.ai'],
-    permissionOrigins: ['https://chat.z.ai/*'],
-    contentScript: createOptionalContentScriptSpec(
-      'https://chat.z.ai/*',
-      'content-scripts/enter-behavior-zai-global.js'
-    ),
-    frameRule: {
-      id: 1004,
-      urlFilter: 'https://chat.z.ai/*'
     },
     tempChat: null,
     capabilities: DEFAULT_BUILTIN_CAPABILITIES

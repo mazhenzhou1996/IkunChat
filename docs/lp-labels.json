@@ -1,7 +1,7 @@
 {
   "zh-CN": {
     "ecosystem": "生态",
-    "providersTitle": "16 个内置 AI 提供商（含小红书与 Muse）",
+    "providersTitle": "14 个内置 AI 提供商（含小红书与 Muse）",
     "newBadge": "新增",
     "previewEyebrow": "界面",
     "faqEyebrow": "问答",
@@ -9,7 +9,7 @@
     "index": [
       [
         "内置",
-        "16 个 AI 服务（含小红书、Muse）"
+        "14 个 AI 服务（含小红书、Muse）"
       ],
       [
         "自定义",
@@ -55,7 +55,7 @@
   },
   "en": {
     "ecosystem": "Ecosystem",
-    "providersTitle": "16 built-in AI providers — including Xiaohongshu & Muse",
+    "providersTitle": "14 built-in AI providers — including Xiaohongshu & Muse",
     "newBadge": "New",
     "previewEyebrow": "Preview",
     "faqEyebrow": "Questions",
@@ -63,7 +63,7 @@
     "index": [
       [
         "Built in",
-        "16 AI services (incl. Xiaohongshu & Muse)"
+        "14 AI services (incl. Xiaohongshu & Muse)"
       ],
       [
         "Custom",
@@ -109,7 +109,7 @@
   },
   "zh-TW": {
     "ecosystem": "生態",
-    "providersTitle": "16 個內建 AI 提供商（含小紅書與 Muse）",
+    "providersTitle": "14 個內建 AI 提供商（含小紅書與 Muse）",
     "newBadge": "新增",
     "previewEyebrow": "介面",
     "faqEyebrow": "問答",
@@ -117,7 +117,7 @@
     "index": [
       [
         "內建",
-        "16 個 AI 服務（含小紅書、Muse）"
+        "14 個 AI 服務（含小紅書、Muse）"
       ],
       [
         "自訂",
@@ -173,7 +173,7 @@
   },
   "ja": {
     "ecosystem": "エコシステム",
-    "providersTitle": "16 個の内蔵 AI プロバイダー（小紅書・Muse を含む）",
+    "providersTitle": "14 個の内蔵 AI プロバイダー（小紅書・Muse を含む）",
     "newBadge": "新規",
     "previewEyebrow": "プレビュー",
     "faqEyebrow": "質問",
@@ -181,7 +181,7 @@
     "index": [
       [
         "内蔵",
-        "16 個の AI サービス（小紅書・Muse を含む）"
+        "14 個の AI サービス（小紅書・Muse を含む）"
       ],
       [
         "カスタム",
@@ -237,7 +237,7 @@
   },
   "ko": {
     "ecosystem": "생태계",
-    "providersTitle": "16개 내장 AI 제공자(샤오홍슈·Muse 포함)",
+    "providersTitle": "14개 내장 AI 제공자(샤오홍슈·Muse 포함)",
     "newBadge": "신규",
     "previewEyebrow": "미리보기",
     "faqEyebrow": "질문",
@@ -245,7 +245,7 @@
     "index": [
       [
         "내장",
-        "16개 AI 서비스(샤오홍슈·Muse 포함)"
+        "14개 AI 서비스(샤오홍슈·Muse 포함)"
       ],
       [
         "사용자 지정",
@@ -301,7 +301,7 @@
   },
   "ru": {
     "ecosystem": "Экосистема",
-    "providersTitle": "16 встроенных AI-сервисов (включая Xiaohongshu и Muse)",
+    "providersTitle": "14 встроенных AI-сервисов (включая Xiaohongshu и Muse)",
     "newBadge": "Новое",
     "previewEyebrow": "Превью",
     "faqEyebrow": "Вопросы",
@@ -309,7 +309,7 @@
     "index": [
       [
         "Встроено",
-        "16 AI-сервисов (включая Xiaohongshu и Muse)"
+        "14 AI-сервисов (включая Xiaohongshu и Muse)"
       ],
       [
         "Свои",
@@ -365,7 +365,7 @@
   },
   "de": {
     "ecosystem": "Ökosystem",
-    "providersTitle": "16 integrierte KI-Anbieter – inkl. Xiaohongshu & Muse",
+    "providersTitle": "14 integrierte KI-Anbieter – inkl. Xiaohongshu & Muse",
     "newBadge": "Neu",
     "previewEyebrow": "Vorschau",
     "faqEyebrow": "Fragen",
@@ -373,7 +373,7 @@
     "index": [
       [
         "Integriert",
-        "16 KI-Dienste (inkl. Xiaohongshu & Muse)"
+        "14 KI-Dienste (inkl. Xiaohongshu & Muse)"
       ],
       [
         "Eigene",
@@ -429,7 +429,7 @@
   },
   "es": {
     "ecosystem": "Ecosistema",
-    "providersTitle": "16 proveedores de IA integrados (incl. Xiaohongshu y Muse)",
+    "providersTitle": "14 proveedores de IA integrados (incl. Xiaohongshu y Muse)",
     "newBadge": "Nuevo",
     "previewEyebrow": "Vista previa",
     "faqEyebrow": "Preguntas",
@@ -437,7 +437,7 @@
     "index": [
       [
         "Integrado",
-        "16 servicios de IA (incl. Xiaohongshu y Muse)"
+        "14 servicios de IA (incl. Xiaohongshu y Muse)"
       ],
       [
         "Personalizado",
@@ -493,7 +493,7 @@
   },
   "fr": {
     "ecosystem": "Écosystème",
-    "providersTitle": "16 fournisseurs d'IA intégrés (dont Xiaohongshu et Muse)",
+    "providersTitle": "14 fournisseurs d'IA intégrés (dont Xiaohongshu et Muse)",
     "newBadge": "Nouveau",
     "previewEyebrow": "Aperçu",
     "faqEyebrow": "Questions",
@@ -501,7 +501,7 @@
     "index": [
       [
         "Intégré",
-        "16 services d'IA (dont Xiaohongshu et Muse)"
+        "14 services d'IA (dont Xiaohongshu et Muse)"
       ],
       [
         "Personnalisé",
@@ -557,7 +557,7 @@
   },
   "it": {
     "ecosystem": "Ecosistema",
-    "providersTitle": "16 provider IA integrati (inclusi Xiaohongshu e Muse)",
+    "providersTitle": "14 provider IA integrati (inclusi Xiaohongshu e Muse)",
     "newBadge": "Nuovo",
     "previewEyebrow": "Anteprima",
     "faqEyebrow": "Domande",
@@ -565,7 +565,7 @@
     "index": [
       [
         "Integrati",
-        "16 servizi IA (inclusi Xiaohongshu e Muse)"
+        "14 servizi IA (inclusi Xiaohongshu e Muse)"
       ],
       [
         "Personalizzato",

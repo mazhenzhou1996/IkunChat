@@ -19,14 +19,14 @@
   <a href="https://github.com/mazhenzhou1996/Panelize"><img src="https://img.shields.io/badge/-%E4%BB%8E%20GitHub%20%E4%B8%8B%E8%BD%BD-181717?style=for-the-badge&logo=github&logoColor=white" alt="从 GitHub 下载"></a>
   <a href="https://mazhenzhou1996.github.io/Panelize/index.html#start"><img src="https://img.shields.io/badge/-%E5%AE%89%E8%A3%85%E6%AD%A5%E9%AA%A4-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="安装步骤"></a>
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="MIT License">
-  <img src="https://img.shields.io/badge/AI%20providers-16-0B7285?style=flat" alt="16 providers">
+  <img src="https://img.shields.io/badge/AI%20providers-14-0B7285?style=flat" alt="14 providers">
 </p>
 
 Panelize 增强版是一款 Chrome / Microsoft Edge 浏览器扩展：把你的一条提问（以及图片、PDF、文档）同时发送给 ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、元宝、小红书、Muse 等多个 AI，所有回答在同一个窗口并排显示，直接使用你已有的网页登录账号。
 
 ## 内置 AI 提供商
 
-- **A 档 · 内置** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · 豆包 · Google AI 模式 · 通义千问（中国版） · 通义千问（国际版） · 智谱清言 · Z.ai · 元宝 · Google AI Studio
+- **A 档 · 内置** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · 豆包 · Google AI 模式 · 千问 · 智谱 · 元宝 · Google AI Studio
 - **B 档 · 可选新增** — 小红书（新增） · Muse（新增）
 
 > 首次使用小红书或 Muse 时，请在「设置 → AI 提供商」中开启并批准对应站点权限；小红书还需要在普通标签页登录一次，扩展会把已有 Cookie 单向同步到内嵌面板。
@@ -36,7 +36,7 @@ Panelize 增强版是一款 Chrome / Microsoft Edge 浏览器扩展：把你的�
 - **1×N 窗口宽度滑块（增强版新增）** — 在 1×N 布局中自由调节每个 AI 面板的宽度（200–2000 px），支持重置与双击恢复自适应；窄宽度下可横向滚动查看，不再把所有面板挤成一团。
 - **横向滚动保护（增强版新增）** — 窄宽 1×N 只显示部分面板时，输入或发送后不再自动跳到最后一个面板；Shift 切换输入法、点击网格也不会误触发滚动，发送后位置稳定不回弹。
 - **顶部标签点击跳转 + 拖拽排序（增强版新增）** — 点击顶部 AI 标签立即跳到对应面板并左对齐显示；拖动标签即可调整面板顺序，不再需要打开面板菜单。
-- **新增小红书与 Muse 提供商** — 内置 16 个 AI 提供商，新增可选「小红书」AI 对话与「Muse」；小红书支持 Cookie 单向同步以保持内嵌登录，启用时才申请站点权限。
+- **新增小红书与 Muse 提供商** — 内置 14 个 AI 提供商，新增可选「小红书」AI 对话与「Muse」；小红书支持 Cookie 单向同步以保持内嵌登录，启用时才申请站点权限。
 - **一次提问，并排对比** — 从统一输入栏向最多 12 个面板群发，逐面板校验送达；失败时保留草稿，只重试失败的面板。支持 Send All 与 Fill。
 - **统一文档与图片上传** — 一次附加 PDF、DOCX、TXT、Markdown、CSV、JSON、YAML、XML、TSV、LOG 和图片，自动跳过不支持该类型的网站，纯文本自动内联给自定义 API。
 - **自定义 AI 网站与 OpenAI 兼容 API** — 添加 Perplexity、Poe、Open WebUI、LibreChat、LobeChat，或连接 Ollama（零 CORS 配置）、LM Studio、vLLM、OpenRouter、DeepSeek API 等任意兼容接口。

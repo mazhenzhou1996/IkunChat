@@ -26,11 +26,11 @@
     {"icon": "📐", "title": "1×N ウィンドウ幅スライダー（拡張版の新機能）", "desc": "1×N レイアウトで各 AI パネルの幅を 200–2000 px で調整可能。リセットやダブルクリックで自動幅に戻せます。狭い幅では横スクロールして表示できます。"},
     {"icon": "🛡️", "title": "横スクロール保護（拡張版の新機能）", "desc": "一部のパネルだけが見える狭い 1×N で、入力や送信後に最後のパネルへ自動で飛ばなくなりました。Shift 切り替えやグリッドのクリックでも誤作動しません。"},
     {"icon": "🏷️", "title": "上部タブのジャンプとドラッグ並べ替え（新機能）", "desc": "上部の AI タブをクリックすると該当パネルへ移動して左揃えで表示。タブをドラッグしてパネル順を変更できます。"},
-    {"icon": "🆕", "title": "小紅書と Muse を追加", "desc": "組み込みプロバイダーが 16 個に。任意で「小紅書」AI チャットと「Muse」を追加でき、小紅書は Cookie の一方向同期でログイン状態を維持します。"},
+    {"icon": "🆕", "title": "小紅書と Muse を追加", "desc": "組み込みプロバイダーが 14 個に。任意で「小紅書」AI チャットと「Muse」を追加でき、小紅書は Cookie の一方向同期でログイン状態を維持します。"},
     {"icon": "🎯", "title": "一度に質問して並べて比較", "desc": "統合入力バーから最大 12 パネルへ一斉送信し、パネルごとに送信完了を検証。失敗したパネルだけ再試行でき、下書きも保持されます。"},
     {"icon": "🧩", "title": "カスタム AI と OpenAI 互換 API", "desc": "Perplexity、Poe、Open WebUI、Ollama（CORS 設定不要）、LM Studio、OpenRouter、DeepSeek API などを追加可能。API キーは端末内にのみ保存されます。"}
   ],
-  "providers": ["ChatGPT", "Claude", "Gemini", "Grok", "DeepSeek", "Kimi", "豆包", "Google AI モード", "Qwen（中国版）", "Qwen（グローバル版）", "Zhipu", "Z.ai", "元宝", "Google AI Studio"],
+  "providers": ["ChatGPT","Claude","Gemini","Grok","DeepSeek","Kimi","豆包","Google AI モード","Qwen","Zhipu","元宝","Google AI Studio"],
   "newProviders": ["小紅書（新規）", "Muse（新規）"],
   "shotsTitle": "スクリーンショット",
   "shotsSub": "22 レイアウト、パネル操作、カスタム AI と API を 1 つの画面で。",

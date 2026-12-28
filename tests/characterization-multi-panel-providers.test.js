@@ -16,11 +16,11 @@ const ALL_PROVIDER_IDS = PROVIDERS.map((p) => p.id);
 const BUILT_IN_BATCH = ALL_PROVIDER_IDS.slice(0, 8); // 8 built-ins (includes chatgpt, claude, gemini, grok, google, ...)
 const OPTIONAL_AND_ANCHOR_BATCH = [
   'qwen-cn',
-  'qwen-global',
   'chatglm',
-  'zai-global',
   'yuanbao',
   'aistudio',
+  'xiaohongshu',
+  'muse',
 ];
 
 const EXPECTED_INITIAL_FRAME_URLS = {
@@ -33,11 +33,11 @@ const EXPECTED_INITIAL_FRAME_URLS = {
   google: 'https://www.google.com/search?udm=50',
   doubao: 'https://www.doubao.com/chat/',
   'qwen-cn': 'https://www.qianwen.com/',
-  'qwen-global': 'https://chat.qwen.ai/',
   chatglm: 'https://chatglm.cn/',
-  'zai-global': 'https://chat.z.ai/',
   yuanbao: 'https://yuanbao.tencent.com/chat/naQivTmsDa',
   aistudio: 'https://aistudio.google.com/prompts/new_chat?temporary=false',
+  xiaohongshu: 'https://www.xiaohongshu.com/ai_chat',
+  muse: 'https://muse.ai/',
 };
 
 const EXPECTED_TEMP_CHAT_SUPPORTED = {
@@ -50,9 +50,9 @@ const EXPECTED_TEMP_CHAT_SUPPORTED = {
   google: false,
   doubao: false,
   'qwen-cn': false,
-  'qwen-global': false,
   chatglm: false,
-  'zai-global': false,
+  xiaohongshu: false,
+  muse: false,
   yuanbao: true,
   aistudio: true,
 };
@@ -67,9 +67,9 @@ const EXPECTED_TEMP_CHAT_RETRY = {
   google: false,
   doubao: false,
   'qwen-cn': false,
-  'qwen-global': false,
   chatglm: false,
-  'zai-global': false,
+  xiaohongshu: false,
+  muse: false,
   yuanbao: true,
   aistudio: false,
 };
@@ -100,9 +100,9 @@ const EXPECTED_SEND_FOCUS_TRACKED = {
   google: false,
   doubao: false,
   'qwen-cn': false,
-  'qwen-global': false,
   chatglm: false,
-  'zai-global': false,
+  xiaohongshu: false,
+  muse: false,
   yuanbao: false,
   aistudio: true,
 };
@@ -117,11 +117,11 @@ const EXPECTED_TARGET_ORIGINS = {
   google: ['https://www.google.com', 'https://google.com'],
   doubao: ['https://www.doubao.com', 'https://doubao.com'],
   'qwen-cn': ['https://www.qianwen.com'],
-  'qwen-global': ['https://chat.qwen.ai'],
   chatglm: ['https://chatglm.cn'],
-  'zai-global': ['https://chat.z.ai'],
   yuanbao: ['https://yuanbao.tencent.com'],
   aistudio: ['https://aistudio.google.com'],
+  xiaohongshu: ['https://www.xiaohongshu.com'],
+  muse: ['https://muse.ai'],
 };
 
 describe('characterization: multi-panel provider predicates, special cases, and postMessage target origins', () => {
@@ -365,11 +365,11 @@ describe('characterization: multi-panel provider predicates, special cases, and 
         google: true,
         doubao: false,
         'qwen-cn': false,
-        'qwen-global': false,
         chatglm: false,
-        'zai-global': false,
         yuanbao: false,
         aistudio: false,
+        xiaohongshu: false,
+        muse: false,
       });
     });
 

@@ -22,18 +22,18 @@ describe('manifest ChatGLM permission coverage', () => {
   });
 });
 
-describe('manifest Z.ai Global permission coverage', () => {
-  it('declares Z.ai as an optional host permission', () => {
-    expect(manifest.optional_host_permissions).toContain('https://chat.z.ai/*');
+describe('manifest Zhipu permission coverage', () => {
+  it('no longer declares the removed Z.ai Global site', () => {
+    expect(manifest.optional_host_permissions).not.toContain('https://chat.z.ai/*');
   });
 
   it('does not add Z.ai to required host permissions', () => {
-    expect(manifest.host_permissions.some((origin) => origin.includes('z.ai'))).toBe(false);
+    expect(manifest.host_permissions.some((origin) => origin.includes('chat.z.ai'))).toBe(false);
   });
 
   it('does not use a static Z.ai content script', () => {
     expect(manifest.content_scripts.some(({ matches }) =>
-      matches.some((match) => match.includes('z.ai'))
+      matches.some((match) => match.includes('chat.z.ai'))
     )).toBe(false);
   });
 });

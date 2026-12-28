@@ -26,11 +26,11 @@
     {"icon": "📐", "title": "Curseur de largeur 1×N (nouveau)", "desc": "Réglez la largeur de chaque panneau IA entre 200 et 2000 px, avec Réinitialiser et double-clic pour revenir à la largeur automatique ; défilement horizontal en largeur réduite."},
     {"icon": "🛡️", "title": "Protection du défilement horizontal (nouveau)", "desc": "La saisie ou l'envoi ne saute plus au dernier panneau dans les dispositions 1×N étroites. Le changement de méthode de saisie via Maj et les clics sur la grille ne débloquent plus le défilement."},
     {"icon": "🏷️", "title": "Onglets : saut + glisser-déposer (nouveau)", "desc": "Un clic sur un onglet saute au panneau et l'aligne à gauche. Glissez les onglets pour réordonner les panneaux."},
-    {"icon": "🆕", "title": "Nouveaux fournisseurs Xiaohongshu et Muse", "desc": "16 fournisseurs intégrés, dont Xiaohongshu AI Chat et Muse en option. Xiaohongshu utilise une synchronisation unidirectionnelle des cookies."},
+    {"icon": "🆕", "title": "Nouveaux fournisseurs Xiaohongshu et Muse", "desc": "14 fournisseurs intégrés, dont Xiaohongshu AI Chat et Muse en option. Xiaohongshu utilise une synchronisation unidirectionnelle des cookies."},
     {"icon": "🎯", "title": "Une question, toutes les réponses", "desc": "Envoi jusqu'à 12 panneaux avec vérification par panneau. Les panneaux en échec se relancent séparément et le brouillon est conservé."},
     {"icon": "🧩", "title": "Sites IA personnalisés et API compatibles OpenAI", "desc": "Ajoutez Perplexity, Poe, Open WebUI, Ollama (sans configuration CORS), LM Studio, OpenRouter, DeepSeek API, etc. Les clés restent stockées localement."}
   ],
-  "providers": ["ChatGPT", "Claude", "Gemini", "Grok", "DeepSeek", "Kimi", "豆包", "Google AI Mode", "Qwen (Chine)", "Qwen (Global)", "Zhipu", "Z.ai", "元宝", "Google AI Studio"],
+  "providers": ["ChatGPT","Claude","Gemini","Grok","DeepSeek","Kimi","豆包","Google AI Mode","Qwen","Zhipu","元宝","Google AI Studio"],
   "newProviders": ["Xiaohongshu (nouveau)", "Muse (nouveau)"],
   "shotsTitle": "Captures d'écran",
   "shotsSub": "22 dispositions, contrôles de panneaux, IA perso et API dans une seule fenêtre.",

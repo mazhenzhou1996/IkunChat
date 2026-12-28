@@ -26,11 +26,11 @@
     {"icon": "📐", "title": "1×N-Fensterbreiten-Regler (neu)", "desc": "Jedes KI-Panel in 1×N-Layouts zwischen 200 und 2000 px anpassen, mit Zurücksetzen und Doppelklick für Auto-Breite; bei schmaler Breite horizontal scrollen."},
     {"icon": "🛡️", "title": "Horizontaler Scroll-Schutz (neu)", "desc": "Tippen oder Senden springt bei schmalen 1×N-Layouts nicht mehr zum letzten Panel. Shift zur IME-Umschaltung und Klicks auf das Raster entsperren den Schutz nicht."},
     {"icon": "🏷️", "title": "Obere Tabs: Sprung + Drag-Reihenfolge (neu)", "desc": "Klick auf einen Anbieter-Tab springt zum Panel und richtet es links aus. Tabs lassen sich per Drag & Drop neu anordnen."},
-    {"icon": "🆕", "title": "Neue Anbieter Xiaohongshu & Muse", "desc": "16 integrierte Anbieter, darunter optional Xiaohongshu AI Chat und Muse. Xiaohongshu nutzt eine einseitige Cookie-Synchronisierung."},
+    {"icon": "🆕", "title": "Neue Anbieter Xiaohongshu & Muse", "desc": "14 integrierte Anbieter, darunter optional Xiaohongshu AI Chat und Muse. Xiaohongshu nutzt eine einseitige Cookie-Synchronisierung."},
     {"icon": "🎯", "title": "Einmal fragen, alles vergleichen", "desc": "Ein Prompt an bis zu 12 Panels mit Zustellprüfung pro Panel. Fehlgeschlagene Panels lassen sich einzeln wiederholen, der Entwurf bleibt erhalten."},
     {"icon": "🧩", "title": "Eigene KI-Websites & OpenAI-kompatible APIs", "desc": "Perplexity, Poe, Open WebUI, Ollama (ohne CORS-Einrichtung), LM Studio, OpenRouter, DeepSeek API u. a. hinzufügen. API-Schlüssel bleiben nur lokal."}
   ],
-  "providers": ["ChatGPT", "Claude", "Gemini", "Grok", "DeepSeek", "Kimi", "豆包", "Google AI Mode", "Qwen (China)", "Qwen (Global)", "Zhipu", "Z.ai", "元宝", "Google AI Studio"],
+  "providers": ["ChatGPT","Claude","Gemini","Grok","DeepSeek","Kimi","豆包","Google AI Mode","Qwen","Zhipu","元宝","Google AI Studio"],
   "newProviders": ["Xiaohongshu (neu)", "Muse (neu)"],
   "shotsTitle": "Screenshots",
   "shotsSub": "22 Layouts, Panel-Steuerung, eigene KIs und APIs — alles in einem Fenster.",

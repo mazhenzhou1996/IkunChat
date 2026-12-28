@@ -19,14 +19,14 @@
   <a href="https://github.com/mazhenzhou1996/Panelize"><img src="https://img.shields.io/badge/-GitHub%EC%97%90%EC%84%9C%20%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub에서 다운로드"></a>
   <a href="https://mazhenzhou1996.github.io/Panelize/ko.html#start"><img src="https://img.shields.io/badge/-%EC%84%A4%EC%B9%98%20%EB%8B%A8%EA%B3%84-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="설치 단계"></a>
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="MIT License">
-  <img src="https://img.shields.io/badge/AI%20providers-16-0B7285?style=flat" alt="16 providers">
+  <img src="https://img.shields.io/badge/AI%20providers-14-0B7285?style=flat" alt="14 providers">
 </p>
 
 Panelize Enhanced는 Chrome / Microsoft Edge 확장 프로그램입니다. 입력한 질문(이미지, PDF, 문서 포함)을 ChatGPT, Claude, Gemini, DeepSeek, 豆包, Kimi, 元宝, 샤오홍슈, Muse 등에 동시에 보내고 모든 답변을 같은 창에 나란히 표시합니다. 각 AI 공식 사이트를 기존 로그인 상태 그대로 이용합니다.
 
 ## 내장 AI 제공자
 
-- **A 등급 · 내장** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · 豆包 · Google AI 모드 · Qwen (중국) · Qwen (글로벌) · Zhipu · Z.ai · 元宝 · Google AI Studio
+- **A 등급 · 내장** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · 豆包 · Google AI 모드 · Qwen · Zhipu · 元宝 · Google AI Studio
 - **B 등급 · 선택 · 신규** — 샤오홍슈 (신규) · Muse (신규)
 
 > 샤오홍슈나 Muse를 처음 사용할 때는 '설정 → AI 제공자'에서 활성화하고 사이트 권한을 승인하세요. 샤오홍슈는 일반 탭에서 한 번 로그인하면 기존 쿠키가 임베드 패널로 단방향 동기화됩니다.
@@ -36,7 +36,7 @@ Panelize Enhanced는 Chrome / Microsoft Edge 확장 프로그램입니다. 입�
 - **1×N 창 너비 슬라이더 (새 기능)** — 1×N 레이아웃에서 각 AI 패널 너비를 200–2000 px로 조절할 수 있습니다. 초기화 및 더블클릭으로 자동 너비 복원, 좁은 폭에서는 가로 스크롤로 확인합니다.
 - **가로 스크롤 보호 (새 기능)** — 일부 패널만 보이는 좁은 1×N에서 입력하거나 전송한 뒤 마지막 패널로 자동 이동하지 않습니다. Shift 입력기 전환과 그리드 클릭도 스크롤을 잘못 풀지 않습니다.
 - **상단 탭 이동 + 드래그 정렬 (새 기능)** — 상단 AI 탭을 클릭하면 해당 패널로 이동해 왼쪽 정렬로 표시됩니다. 탭을 드래그해 패널 순서를 바꿀 수 있습니다.
-- **샤오홍슈와 Muse 추가** — 내장 제공자가 16개로 늘어났습니다. 선택형 '샤오홍슈' AI 채팅과 'Muse'를 추가했으며, 샤오홍슈는 쿠키 단방향 동기화로 로그인 상태를 유지합니다.
+- **샤오홍슈와 Muse 추가** — 내장 제공자가 14개로 늘어났습니다. 선택형 '샤오홍슈' AI 채팅과 'Muse'를 추가했으며, 샤오홍슈는 쿠키 단방향 동기화로 로그인 상태를 유지합니다.
 - **한 번 질문하고 나란히 비교** — 통합 입력창에서 최대 12개 패널에 일괄 전송하고 패널별 전달을 검증합니다. 실패한 패널만 다시 시도할 수 있으며 초안은 유지됩니다.
 - **사용자 지정 AI 및 OpenAI 호환 API** — Perplexity, Poe, Open WebUI, Ollama(CORS 설정 불필요), LM Studio, OpenRouter, DeepSeek API 등을 추가할 수 있습니다. API 키는 기기에만 저장됩니다.
 

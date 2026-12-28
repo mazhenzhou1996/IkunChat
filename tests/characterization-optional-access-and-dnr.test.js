@@ -69,21 +69,13 @@ const EXPECTED_OPTIONAL_CONFIGS = {
     contentScript: expectedContentScript('qwen-cn', 'https://www.qianwen.com/*'),
     frameRule: expectedFrameRule(1001, 'https://www.qianwen.com/*'),
   },
-  'qwen-global': {
-    origins: ['https://chat.qwen.ai/*', 'https://auth.qwen.ai/*'],
-    contentScript: expectedContentScript('qwen-global', 'https://chat.qwen.ai/*'),
-    frameRule: expectedFrameRule(1002, 'https://chat.qwen.ai/*'),
-  },
+
   chatglm: {
     origins: ['https://chatglm.cn/*'],
     contentScript: expectedContentScript('chatglm', 'https://chatglm.cn/*'),
     frameRule: expectedFrameRule(1003, 'https://chatglm.cn/*'),
   },
-  'zai-global': {
-    origins: ['https://chat.z.ai/*'],
-    contentScript: expectedContentScript('zai-global', 'https://chat.z.ai/*'),
-    frameRule: expectedFrameRule(1004, 'https://chat.z.ai/*'),
-  },
+
   yuanbao: {
     origins: ['https://yuanbao.tencent.com/*'],
     contentScript: expectedContentScript('yuanbao', 'https://yuanbao.tencent.com/*'),
@@ -95,6 +87,16 @@ const EXPECTED_OPTIONAL_CONFIGS = {
     ],
     contentScript: expectedContentScript('aistudio', 'https://aistudio.google.com/*'),
     frameRule: expectedFrameRule(1005, 'https://aistudio.google.com/*'),
+  },
+  xiaohongshu: {
+    origins: ['https://www.xiaohongshu.com/*', 'https://xiaohongshu.com/*'],
+    contentScript: expectedContentScript('xiaohongshu', 'https://www.xiaohongshu.com/*'),
+    frameRule: expectedFrameRule(1006, 'https://www.xiaohongshu.com/*'),
+  },
+  muse: {
+    origins: ['https://muse.ai/*'],
+    contentScript: expectedContentScript('muse', 'https://muse.ai/*'),
+    frameRule: expectedFrameRule(1007, 'https://muse.ai/*'),
   },
 };
 
@@ -178,11 +180,11 @@ describe('characterization: optional provider configs, scripting registrations, 
     it('matches the exact frozen configuration map for all 6 optional providers', () => {
       expect(Object.keys(OPTIONAL_PROVIDER_CONFIGS)).toEqual([
         'qwen-cn',
-        'qwen-global',
         'chatglm',
-        'zai-global',
         'yuanbao',
         'aistudio',
+        'xiaohongshu',
+        'muse',
       ]);
       expect(OPTIONAL_PROVIDER_CONFIGS).toEqual(EXPECTED_OPTIONAL_CONFIGS);
       expect(Object.isFrozen(OPTIONAL_PROVIDER_CONFIGS)).toBe(true);
@@ -247,7 +249,14 @@ describe('characterization: optional provider configs, scripting registrations, 
         const expectedRequestOrigins =
           providerId === 'chatglm'
             ? ['https://chatglm.cn/*', 'http://chatglm.cn/*']
-            : expected.origins;
+            : providerId === 'xiaohongshu'
+              ? [
+                  'https://www.xiaohongshu.com/*',
+                  'https://xiaohongshu.com/*',
+                  'https://*.xiaohongshu.com/*',
+                  'http://*.xiaohongshu.com/*',
+                ]
+              : expected.origins;
         expect(chrome.permissions.request).toHaveBeenLastCalledWith({
           origins: expectedRequestOrigins,
         });
@@ -278,7 +287,7 @@ describe('characterization: optional provider configs, scripting registrations, 
       );
 
       chrome.storage.sync.get.mockResolvedValue({
-        enabledProviders: ['chatgpt', ...granted, 'qwen-global'],
+        enabledProviders: ['chatgpt', ...granted],
       });
 
       await reconcileOptionalProviderAccess();
@@ -290,11 +299,12 @@ describe('characterization: optional provider configs, scripting registrations, 
         EXPECTED_OPTIONAL_CONFIGS.aistudio.contentScript,
       ]);
 
-      // Dynamic rules: Grok rule 2001 untouched + 7 scoped static rules + 1001 & 1005 (yuanbao has no frameRule).
+      // Dynamic rules: Grok rule 2001 untouched + 8 scoped static rules + 1001 & 1005 (yuanbao has no frameRule).
       expect(state.dynamicRules.map(({ id }) => id)).toEqual([
         2001,
         3001,
         3007,
+        3009,
         3002,
         3003,
         3004,
@@ -338,16 +348,17 @@ describe('characterization: optional provider configs, scripting registrations, 
       expect(scopedState.dynamicRules.map(({ id }) => id)).toEqual([
         3001,
         3007,
+        3009,
         3002,
         3003,
         3004,
         3005,
         3008,
         1001,
-        1002,
         1003,
-        1004,
         1005,
+        1006,
+        1007,
       ]);
       expect(scopedState.staticEnabled).toBe(false);
 
@@ -362,17 +373,18 @@ describe('characterization: optional provider configs, scripting registrations, 
         dynamicRules: scopedState.dynamicRules,
       });
 
-      await syncOptionalProviderAccess(['qwen-global', 'zai-global', 'yuanbao']);
+      await syncOptionalProviderAccess(['chatglm', 'xiaohongshu', 'muse']);
 
       expect(chrome.scripting.unregisterContentScripts).toHaveBeenCalledWith({
-        ids: ['qwen-cn-scripts', 'chatglm-scripts', 'aistudio-scripts', 'chatglm-cookie-scripts'],
+        ids: ['qwen-cn-scripts', 'yuanbao-scripts', 'aistudio-scripts'],
       });
       expect(unscopedState.staticEnabled).toBe(true);
       expect(unscopedState.dynamicRules).toEqual([
-        EXPECTED_OPTIONAL_CONFIGS['qwen-global'].frameRule,
-        EXPECTED_OPTIONAL_CONFIGS['zai-global'].frameRule,
+        EXPECTED_OPTIONAL_CONFIGS.chatglm.frameRule,
+        EXPECTED_OPTIONAL_CONFIGS.xiaohongshu.frameRule,
+        EXPECTED_OPTIONAL_CONFIGS.muse.frameRule,
       ]);
-      expect(unscopedState.dynamicRules.map(({ id }) => id)).toEqual([1002, 1004]);
+      expect(unscopedState.dynamicRules.map(({ id }) => id)).toEqual([1003, 1006, 1007]);
     });
   });
 
@@ -411,17 +423,18 @@ describe('characterization: optional provider configs, scripting registrations, 
       expect(isSameRule(ruleA, restrictRuleToTopDomains(ruleB, [EXTENSION_ID]))).toBe(false);
     });
 
-    it('installs only scoped static rules [3001, 3007, 3002, 3003, 3004, 3005, 3008] when no optional rules are active', async () => {
+    it('installs only scoped static rules [3001, 3007, 3009, 3002, 3003, 3004, 3005, 3008] when no optional rules are active', async () => {
       const state = installStatefulDnr({ topDomainsSupported: true });
 
       await syncFrameHeaderRules({
         optionalRules: [],
-        optionalRuleIds: [1001, 1002, 1003, 1004, 1005],
+        optionalRuleIds: [1001, 1003, 1005, 1006, 1007],
       });
 
       expect(state.dynamicRules.map(({ id }) => id)).toEqual([
         3001,
         3007,
+        3009,
         3002,
         3003,
         3004,

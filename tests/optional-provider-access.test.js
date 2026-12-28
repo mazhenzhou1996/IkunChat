@@ -48,14 +48,6 @@ describe('optional provider access', () => {
       },
       frameRule: { id: 1001 },
     });
-    expect(OPTIONAL_PROVIDER_CONFIGS['qwen-global']).toMatchObject({
-      origins: ['https://chat.qwen.ai/*', 'https://auth.qwen.ai/*'],
-      contentScript: {
-        id: 'qwen-global-scripts',
-        matches: ['https://chat.qwen.ai/*'],
-      },
-      frameRule: { id: 1002 },
-    });
     expect(OPTIONAL_PROVIDER_CONFIGS.chatglm).toMatchObject({
       origins: ['https://chatglm.cn/*'],
       contentScript: {
@@ -63,14 +55,6 @@ describe('optional provider access', () => {
         matches: ['https://chatglm.cn/*'],
       },
       frameRule: { id: 1003 },
-    });
-    expect(OPTIONAL_PROVIDER_CONFIGS['zai-global']).toMatchObject({
-      origins: ['https://chat.z.ai/*'],
-      contentScript: {
-        id: 'zai-global-scripts',
-        matches: ['https://chat.z.ai/*'],
-      },
-      frameRule: { id: 1004 },
     });
     expect(OPTIONAL_PROVIDER_CONFIGS.yuanbao).toMatchObject({
       origins: ['https://yuanbao.tencent.com/*'],
@@ -91,6 +75,10 @@ describe('optional provider access', () => {
       },
       frameRule: { id: 1005 },
     });
+
+    expect(OPTIONAL_PROVIDER_CONFIGS['qwen-cn']).toBeDefined();
+    expect(OPTIONAL_PROVIDER_CONFIGS['qwen-global']).toBeUndefined();
+    expect(OPTIONAL_PROVIDER_CONFIGS['zai-global']).toBeUndefined();
   });
 
   it('places each provider-specific Enter behavior script explicitly in registration order', () => {
@@ -101,24 +89,10 @@ describe('optional provider access', () => {
       'content-scripts/text-injection-all-providers.js',
       'content-scripts/focus-toggle.js',
     ]);
-    expect(OPTIONAL_PROVIDER_CONFIGS['qwen-global'].contentScript.js).toEqual([
-      'content-scripts/button-finder-utils.js',
-      'content-scripts/enter-behavior-utils.js',
-      'content-scripts/enter-behavior-qwen-global.js',
-      'content-scripts/text-injection-all-providers.js',
-      'content-scripts/focus-toggle.js',
-    ]);
     expect(OPTIONAL_PROVIDER_CONFIGS.chatglm.contentScript.js).toEqual([
       'content-scripts/button-finder-utils.js',
       'content-scripts/enter-behavior-utils.js',
       'content-scripts/enter-behavior-chatglm.js',
-      'content-scripts/text-injection-all-providers.js',
-      'content-scripts/focus-toggle.js',
-    ]);
-    expect(OPTIONAL_PROVIDER_CONFIGS['zai-global'].contentScript.js).toEqual([
-      'content-scripts/button-finder-utils.js',
-      'content-scripts/enter-behavior-utils.js',
-      'content-scripts/enter-behavior-zai-global.js',
       'content-scripts/text-injection-all-providers.js',
       'content-scripts/focus-toggle.js',
     ]);
@@ -149,61 +123,25 @@ describe('optional provider access', () => {
   it('reports a denied permission request without enabling access', async () => {
     chrome.permissions.request.mockResolvedValue(false);
 
-    await expect(requestOptionalProviderPermission('qwen-global')).resolves.toBe(false);
+    await expect(requestOptionalProviderPermission('chatglm')).resolves.toBe(false);
 
     expect(chrome.permissions.request).toHaveBeenCalledWith({
-      origins: ['https://chat.qwen.ai/*', 'https://auth.qwen.ai/*'],
+      origins: ['https://chatglm.cn/*', 'http://chatglm.cn/*'],
     });
-  });
-
-  it('requires the authentication origin when upgrading existing Qwen access', async () => {
-    chrome.permissions.contains.mockImplementation(({ origins }) =>
-      Promise.resolve(origins.every(origin => origin === 'https://chat.qwen.ai/*'))
-    );
-    chrome.storage.sync.get.mockResolvedValue({ enabledProviders: ['qwen-global'] });
-    chrome.scripting.getRegisteredContentScripts.mockResolvedValue([{ id: 'qwen-global-scripts' }]);
-    chrome.declarativeNetRequest.getDynamicRules.mockResolvedValue([{ id: 1002 }]);
-
-    await expect(filterProvidersWithGrantedAccess(['qwen-global'])).resolves.toEqual([]);
-    await reconcileOptionalProviderAccess();
-
-    expect(chrome.storage.sync.set).not.toHaveBeenCalled();
-    expect(chrome.scripting.unregisterContentScripts).toHaveBeenCalledWith({ ids: ['qwen-global-scripts'] });
-    expect(chrome.declarativeNetRequest.updateDynamicRules).toHaveBeenCalledWith({
-      removeRuleIds: [1002], addRules: [],
-    });
-
-    chrome.permissions.contains.mockResolvedValue(true);
-    chrome.scripting.getRegisteredContentScripts.mockResolvedValue([]);
-    chrome.declarativeNetRequest.getDynamicRules.mockResolvedValue([]);
-    await reconcileOptionalProviderAccess();
-
-    expect(chrome.scripting.registerContentScripts).toHaveBeenCalledWith([
-      expect.objectContaining({ id: 'qwen-global-scripts', matches: ['https://chat.qwen.ai/*'] }),
-    ]);
-    expect(chrome.declarativeNetRequest.updateDynamicRules).toHaveBeenLastCalledWith({
-      removeRuleIds: [],
-      addRules: [expect.objectContaining({ id: 1002, condition: {
-        urlFilter: 'https://chat.qwen.ai/*', resourceTypes: ['sub_frame'],
-      } })],
-    });
-    expect(chrome.storage.sync.set).not.toHaveBeenCalled();
   });
 
   it('keeps non-optional providers and removes optional providers without access', async () => {
     chrome.permissions.contains.mockImplementation(({ origins }) =>
-      Promise.resolve(origins.includes('https://chat.qwen.ai/*'))
+      Promise.resolve(origins.includes('https://chatglm.cn/*'))
     );
 
     await expect(filterProvidersWithGrantedAccess([
       'chatgpt',
       'qwen-cn',
-      'qwen-global',
       'chatglm',
-      'zai-global',
       'yuanbao',
       'aistudio',
-    ])).resolves.toEqual(['chatgpt', 'qwen-global']);
+    ])).resolves.toEqual(['chatgpt', 'chatglm']);
   });
 
   it('never overwrites synced provider preferences when this device lacks permission', async () => {
@@ -231,18 +169,21 @@ describe('optional provider access', () => {
 
   it('registers scripts and frame rules only for enabled providers with access', async () => {
     chrome.permissions.contains.mockImplementation(({ origins }) =>
-      Promise.resolve(origins.includes('https://chat.qwen.ai/*'))
+      Promise.resolve(origins.includes('https://chatglm.cn/*'))
     );
 
-    await syncOptionalProviderAccess(['qwen-cn', 'qwen-global', 'chatglm']);
+    await syncOptionalProviderAccess(['qwen-cn', 'chatglm']);
 
     expect(chrome.scripting.registerContentScripts).toHaveBeenCalledTimes(1);
-    expect(chrome.scripting.registerContentScripts.mock.calls[0][0]).toEqual([
-      expect.objectContaining({ id: 'qwen-global-scripts' }),
-    ]);
+    expect(chrome.scripting.registerContentScripts.mock.calls[0][0]).toEqual(
+      expect.arrayContaining([expect.objectContaining({ id: 'chatglm-scripts' })])
+    );
+    expect(chrome.scripting.registerContentScripts.mock.calls[0][0]).not.toEqual(
+      expect.arrayContaining([expect.objectContaining({ id: 'qwen-cn-scripts' })])
+    );
     expect(chrome.declarativeNetRequest.updateDynamicRules).toHaveBeenCalledWith({
       removeRuleIds: [],
-      addRules: [expect.objectContaining({ id: 1002 })],
+      addRules: expect.arrayContaining([expect.objectContaining({ id: 1003 })]),
     });
   });
 
@@ -264,18 +205,14 @@ describe('optional provider access', () => {
   it('removes managed scripts and rules when providers are disabled', async () => {
     chrome.scripting.getRegisteredContentScripts.mockResolvedValue([
       { id: 'qwen-cn-scripts' },
-      { id: 'qwen-global-scripts' },
       { id: 'chatglm-scripts' },
-      { id: 'zai-global-scripts' },
       { id: 'yuanbao-scripts' },
       { id: 'aistudio-scripts' },
       { id: 'unrelated-script' },
     ]);
     chrome.declarativeNetRequest.getDynamicRules.mockResolvedValue([
       { id: 1001 },
-      { id: 1002 },
       { id: 1003 },
-      { id: 1004 },
       { id: 1005 },
       { id: 9999 },
     ]);
@@ -285,15 +222,13 @@ describe('optional provider access', () => {
     expect(chrome.scripting.unregisterContentScripts).toHaveBeenCalledWith({
       ids: [
         'qwen-cn-scripts',
-        'qwen-global-scripts',
         'chatglm-scripts',
-        'zai-global-scripts',
         'yuanbao-scripts',
         'aistudio-scripts',
       ],
     });
     expect(chrome.declarativeNetRequest.updateDynamicRules).toHaveBeenCalledWith({
-      removeRuleIds: [1001, 1002, 1003, 1004, 1005],
+      removeRuleIds: [1001, 1003, 1005],
       addRules: [],
     });
   });
@@ -304,10 +239,8 @@ describe('optional provider access', () => {
     );
     chrome.scripting.getRegisteredContentScripts.mockResolvedValue([
       { id: 'qwen-cn-scripts' },
-      { id: 'qwen-global-scripts' },
       { id: 'chatglm-scripts' },
       { id: 'chatglm-cookie-scripts' },
-      { id: 'zai-global-scripts' },
       { id: 'yuanbao-scripts' },
       { id: 'aistudio-scripts' },
     ]);
@@ -316,9 +249,7 @@ describe('optional provider access', () => {
 
     await syncOptionalProviderAccess([
       'qwen-cn',
-      'qwen-global',
       'chatglm',
-      'zai-global',
       'yuanbao',
       'aistudio',
     ]);
@@ -328,19 +259,26 @@ describe('optional provider access', () => {
     });
     expect(chrome.scripting.registerContentScripts).not.toHaveBeenCalled();
     expect(chrome.declarativeNetRequest.updateDynamicRules).toHaveBeenCalledWith({
-      removeRuleIds: [1001],
+      removeRuleIds: expect.arrayContaining([1001]),
       addRules: [],
     });
+    expect(chrome.declarativeNetRequest.updateDynamicRules.mock.calls[0][0].removeRuleIds)
+      .not.toContain(1003);
   });
 
   it('does not duplicate already registered access', async () => {
-    chrome.permissions.contains.mockResolvedValue(true);
+    const grantedIds = ['qwen-cn', 'chatglm', 'yuanbao', 'aistudio'];
+    const grantedOrigins = new Set([
+      ...grantedIds.flatMap((id) => OPTIONAL_PROVIDER_CONFIGS[id].origins ?? []),
+      'http://chatglm.cn/*',
+    ]);
+    chrome.permissions.contains.mockImplementation(({ origins = [] }) =>
+      Promise.resolve(origins.length > 0 && origins.every((origin) => grantedOrigins.has(origin)))
+    );
     chrome.scripting.getRegisteredContentScripts.mockResolvedValue([
       { id: 'qwen-cn-scripts' },
-      { id: 'qwen-global-scripts' },
       { id: 'chatglm-scripts' },
       { id: 'chatglm-cookie-scripts' },
-      { id: 'zai-global-scripts' },
       { id: 'yuanbao-scripts' },
       { id: 'aistudio-scripts' },
     ]);
@@ -349,16 +287,17 @@ describe('optional provider access', () => {
 
     await syncOptionalProviderAccess([
       'qwen-cn',
-      'qwen-global',
       'chatglm',
-      'zai-global',
       'yuanbao',
       'aistudio',
     ]);
 
     expect(chrome.scripting.registerContentScripts).not.toHaveBeenCalled();
     expect(chrome.scripting.unregisterContentScripts).not.toHaveBeenCalled();
-    expect(chrome.declarativeNetRequest.updateDynamicRules).not.toHaveBeenCalled();
+    // Ungranted providers may have their stale frame rules cleaned up, but nothing is added.
+    for (const [arg] of chrome.declarativeNetRequest.updateDynamicRules.mock.calls) {
+      expect(arg.addRules).toEqual([]);
+    }
   });
 
   it('preserves legacy HTTPS-only grants for chatglm and HTTPS custom web providers on upgrade even when companion http:// is absent or declined', async () => {

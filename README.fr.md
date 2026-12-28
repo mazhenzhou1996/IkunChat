@@ -19,14 +19,14 @@
   <a href="https://github.com/mazhenzhou1996/Panelize"><img src="https://img.shields.io/badge/-T%C3%A9l%C3%A9charger%20depuis%20GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="Télécharger depuis GitHub"></a>
   <a href="https://mazhenzhou1996.github.io/Panelize/fr.html#start"><img src="https://img.shields.io/badge/-%C3%89tapes%20d'installation-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Étapes d'installation"></a>
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="MIT License">
-  <img src="https://img.shields.io/badge/AI%20providers-16-0B7285?style=flat" alt="16 providers">
+  <img src="https://img.shields.io/badge/AI%20providers-14-0B7285?style=flat" alt="14 providers">
 </p>
 
 Panelize Enhanced est une extension pour Chrome / Microsoft Edge. Elle envoie une question — avec images, PDF et documents — à ChatGPT, Claude, Gemini, DeepSeek, 豆包, Kimi, 元宝, Xiaohongshu, Muse et plus, puis affiche toutes les réponses côte à côte dans une fenêtre avec vos connexions existantes.
 
 ## Fournisseurs IA intégrés
 
-- **Niveau A · intégrés** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · 豆包 · Google AI Mode · Qwen (Chine) · Qwen (Global) · Zhipu · Z.ai · 元宝 · Google AI Studio
+- **Niveau A · intégrés** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · 豆包 · Google AI Mode · Qwen · Zhipu · 元宝 · Google AI Studio
 - **Niveau B · optionnel, nouveaux** — Xiaohongshu (nouveau) · Muse (nouveau)
 
 > Pour Xiaohongshu ou Muse, activez le fournisseur dans « Paramètres → Fournisseurs d'IA » et approuvez l'autorisation du site. Connectez-vous une fois à Xiaohongshu dans un onglet normal pour que ses cookies soient copiés dans le panneau intégré.
@@ -36,7 +36,7 @@ Panelize Enhanced est une extension pour Chrome / Microsoft Edge. Elle envoie un
 - **Curseur de largeur 1×N (nouveau)** — Réglez la largeur de chaque panneau IA entre 200 et 2000 px, avec Réinitialiser et double-clic pour revenir à la largeur automatique ; défilement horizontal en largeur réduite.
 - **Protection du défilement horizontal (nouveau)** — La saisie ou l'envoi ne saute plus au dernier panneau dans les dispositions 1×N étroites. Le changement de méthode de saisie via Maj et les clics sur la grille ne débloquent plus le défilement.
 - **Onglets : saut + glisser-déposer (nouveau)** — Un clic sur un onglet saute au panneau et l'aligne à gauche. Glissez les onglets pour réordonner les panneaux.
-- **Nouveaux fournisseurs Xiaohongshu et Muse** — 16 fournisseurs intégrés, dont Xiaohongshu AI Chat et Muse en option. Xiaohongshu utilise une synchronisation unidirectionnelle des cookies.
+- **Nouveaux fournisseurs Xiaohongshu et Muse** — 14 fournisseurs intégrés, dont Xiaohongshu AI Chat et Muse en option. Xiaohongshu utilise une synchronisation unidirectionnelle des cookies.
 - **Une question, toutes les réponses** — Envoi jusqu'à 12 panneaux avec vérification par panneau. Les panneaux en échec se relancent séparément et le brouillon est conservé.
 - **Sites IA personnalisés et API compatibles OpenAI** — Ajoutez Perplexity, Poe, Open WebUI, Ollama (sans configuration CORS), LM Studio, OpenRouter, DeepSeek API, etc. Les clés restent stockées localement.
 

@@ -19,14 +19,14 @@
   <a href="https://github.com/mazhenzhou1996/Panelize"><img src="https://img.shields.io/badge/-%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D1%81%20GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="Скачать с GitHub"></a>
   <a href="https://mazhenzhou1996.github.io/Panelize/ru.html#start"><img src="https://img.shields.io/badge/-%D0%A8%D0%B0%D0%B3%D0%B8%20%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B8-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Шаги установки"></a>
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="MIT License">
-  <img src="https://img.shields.io/badge/AI%20providers-16-0B7285?style=flat" alt="16 providers">
+  <img src="https://img.shields.io/badge/AI%20providers-14-0B7285?style=flat" alt="14 providers">
 </p>
 
 Panelize Enhanced — расширение для Chrome / Microsoft Edge. Оно отправляет один запрос (а также изображения, PDF и документы) одновременно в ChatGPT, Claude, Gemini, DeepSeek, 豆包, Kimi, 元宝, Xiaohongshu, Muse и другие ИИ и показывает все ответы рядом в одном окне, используя ваши существующие входы на сайтах.
 
 ## Встроенные AI-провайдеры
 
-- **Уровень A · встроенные** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · 豆包 · Google AI Mode · Qwen (Китай) · Qwen (Global) · Zhipu · Z.ai · 元宝 · Google AI Studio
+- **Уровень A · встроенные** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · 豆包 · Google AI Mode · Qwen · Zhipu · 元宝 · Google AI Studio
 - **Уровень B · опционально, новые** — Xiaohongshu (новое) · Muse (новое)
 
 > Для Xiaohongshu или Muse включите провайдера в «Настройки → ИИ-провайдеры» и разрешите доступ к сайту. Для Xiaohongshu войдите один раз в обычной вкладке — существующие cookie будут односторонне синхронизированы во встроенную панель.
@@ -36,7 +36,7 @@ Panelize Enhanced — расширение для Chrome / Microsoft Edge. Он�
 - **Ползунок ширины окна 1×N (новое)** — Регулируйте ширину каждой панели ИИ от 200 до 2000 px, с кнопкой сброса и возвратом автоподгонки двойным кликом; при малой ширине сетка прокручивается по горизонтали.
 - **Защита горизонтальной прокрутки (новое)** — Ввод или отправка больше не перебрасывают сетку к последней панели. Переключение раскладки через Shift и клики по сетке не снимают защиту; позиция стабильна.
 - **Вкладки: переход и перетаскивание (новое)** — Клик по верхней вкладке переходит к панели и выравнивает её слева. Вкладки можно перетаскивать для изменения порядка панелей.
-- **Новые провайдеры Xiaohongshu и Muse** — 16 встроенных провайдеров, включая опциональные Xiaohongshu AI Chat и Muse. Для Xiaohongshu работает односторонняя синхронизация cookie.
+- **Новые провайдеры Xiaohongshu и Muse** — 14 встроенных провайдеров, включая опциональные Xiaohongshu AI Chat и Muse. Для Xiaohongshu работает односторонняя синхронизация cookie.
 - **Спросить один раз — сравнить все** — Отправка до 12 панелей с проверкой доставки в каждой. Неудачные панели можно повторить отдельно, черновик сохраняется.
 - **Свои сайты ИИ и OpenAI-совместимые API** — Добавляйте Perplexity, Poe, Open WebUI, Ollama (без настройки CORS), LM Studio, OpenRouter, DeepSeek API и другие. Ключи хранятся только локально.
 

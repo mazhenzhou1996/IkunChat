@@ -57,7 +57,7 @@ describe('provider-registry module', () => {
       const ruleIds = BUILTIN_PROVIDER_DESCRIPTORS
         .filter((d) => d.frameRule !== null)
         .map((d) => d.frameRule.id);
-      expect(ruleIds).toEqual([1001, 1002, 1003, 1004, 1005]);
+      expect(ruleIds).toEqual([1001, 1003, 1005, 1006, 1007]);
       expect(new Set(ruleIds).size).toBe(ruleIds.length);
     });
   });

@@ -18,140 +18,151 @@ import {
 
 const EXPECTED_PROVIDERS = [
   {
-    id: 'chatgpt',
-    name: 'ChatGPT',
-    url: 'https://chatgpt.com',
-    topLevelUrl: 'https://chatgpt.com/',
-    icon: '/icons/providers/chatgpt.png',
-    iconDark: '/icons/providers/dark/chatgpt.png',
-    enabled: true,
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "url": "https://chatgpt.com",
+    "topLevelUrl": "https://chatgpt.com/",
+    "icon": "/icons/providers/chatgpt.png",
+    "iconDark": "/icons/providers/dark/chatgpt.png",
+    "enabled": true
   },
   {
-    id: 'claude',
-    name: 'Claude',
-    url: 'https://claude.ai',
-    topLevelUrl: 'https://claude.ai/new',
-    icon: '/icons/providers/claude.png',
-    iconDark: '/icons/providers/dark/claude.png',
-    enabled: true,
+    "id": "claude",
+    "name": "Claude",
+    "url": "https://claude.ai",
+    "topLevelUrl": "https://claude.ai/new",
+    "icon": "/icons/providers/claude.png",
+    "iconDark": "/icons/providers/dark/claude.png",
+    "enabled": true
   },
   {
-    id: 'gemini',
-    name: 'Gemini',
-    url: 'https://gemini.google.com',
-    topLevelUrl: 'https://gemini.google.com/app',
-    icon: '/icons/providers/gemini.png',
-    iconDark: '/icons/providers/dark/gemini.png',
-    enabled: true,
+    "id": "gemini",
+    "name": "Gemini",
+    "url": "https://gemini.google.com",
+    "topLevelUrl": "https://gemini.google.com/app",
+    "icon": "/icons/providers/gemini.png",
+    "iconDark": "/icons/providers/dark/gemini.png",
+    "enabled": true
   },
   {
-    id: 'grok',
-    name: 'Grok',
-    url: 'https://grok.com',
-    topLevelUrl: 'https://grok.com/',
-    icon: '/icons/providers/grok.png',
-    iconDark: '/icons/providers/dark/grok.png',
-    enabled: true,
+    "id": "grok",
+    "name": "Grok",
+    "url": "https://grok.com",
+    "topLevelUrl": "https://grok.com/",
+    "icon": "/icons/providers/grok.png",
+    "iconDark": "/icons/providers/dark/grok.png",
+    "enabled": true
   },
   {
-    id: 'deepseek',
-    name: 'DeepSeek',
-    url: 'https://chat.deepseek.com',
-    topLevelUrl: 'https://chat.deepseek.com/',
-    icon: '/icons/providers/deepseek.png',
-    iconDark: '/icons/providers/dark/deepseek.png',
-    enabled: true,
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "url": "https://chat.deepseek.com",
+    "topLevelUrl": "https://chat.deepseek.com/",
+    "icon": "/icons/providers/deepseek.png",
+    "iconDark": "/icons/providers/dark/deepseek.png",
+    "enabled": true
   },
   {
-    id: 'kimi',
-    name: 'Kimi',
-    url: 'https://www.kimi.com',
-    topLevelUrl: 'https://www.kimi.com/',
-    icon: '/icons/providers/kimi.png',
-    iconDark: '/icons/providers/dark/kimi.png',
-    enabled: true,
+    "id": "kimi",
+    "name": "Kimi",
+    "url": "https://www.kimi.com",
+    "topLevelUrl": "https://www.kimi.com/",
+    "icon": "/icons/providers/kimi.png",
+    "iconDark": "/icons/providers/dark/kimi.png",
+    "enabled": true
   },
   {
-    id: 'google',
-    name: 'Google',
-    url: 'https://www.google.com/search?udm=50',
-    topLevelUrl: 'https://www.google.com/search?udm=50',
-    icon: '/icons/providers/google.png',
-    iconDark: '/icons/providers/dark/google.png',
-    enabled: true,
+    "id": "google",
+    "name": "Google",
+    "url": "https://www.google.com/search?udm=50",
+    "topLevelUrl": "https://www.google.com/search?udm=50",
+    "icon": "/icons/providers/google.png",
+    "iconDark": "/icons/providers/dark/google.png",
+    "enabled": true
   },
   {
-    id: 'doubao',
-    name: 'Doubao',
-    url: 'https://www.doubao.com/chat/',
-    topLevelUrl: 'https://www.doubao.com/chat/',
-    icon: '/icons/providers/doubao.png',
-    iconDark: '/icons/providers/dark/doubao.png',
-    enabled: true,
+    "id": "doubao",
+    "name": "豆包",
+    "url": "https://www.doubao.com/chat/",
+    "topLevelUrl": "https://www.doubao.com/chat/",
+    "icon": "/icons/providers/doubao.png",
+    "iconDark": "/icons/providers/dark/doubao.png",
+    "enabled": true
   },
   {
-    id: 'qwen-cn',
-    name: 'Qwen (China)',
-    url: 'https://www.qianwen.com/',
-    topLevelUrl: 'https://www.qianwen.com/',
-    icon: '/icons/providers/qwen.png',
-    iconDark: '/icons/providers/dark/qwen.png',
-    enabled: true,
-    optionalOrigins: ['https://www.qianwen.com/*'],
+    "id": "qwen-cn",
+    "name": "千问",
+    "url": "https://www.qianwen.com/",
+    "topLevelUrl": "https://www.qianwen.com/",
+    "icon": "/icons/providers/qwen.png",
+    "iconDark": "/icons/providers/dark/qwen.png",
+    "enabled": true,
+    "optionalOrigins": [
+      "https://www.qianwen.com/*"
+    ]
   },
   {
-    id: 'qwen-global',
-    name: 'Qwen (Global)',
-    url: 'https://chat.qwen.ai/',
-    topLevelUrl: 'https://chat.qwen.ai/',
-    icon: '/icons/providers/qwen.png',
-    iconDark: '/icons/providers/dark/qwen.png',
-    enabled: true,
-    optionalOrigins: ['https://chat.qwen.ai/*', 'https://auth.qwen.ai/*'],
+    "id": "chatglm",
+    "name": "智谱",
+    "url": "https://chatglm.cn/",
+    "topLevelUrl": "https://chatglm.cn/",
+    "icon": "/icons/providers/zhipu.svg",
+    "iconDark": "/icons/providers/dark/zhipu.svg",
+    "enabled": true,
+    "optionalOrigins": [
+      "https://chatglm.cn/*"
+    ]
   },
   {
-    id: 'chatglm',
-    name: 'Zhipu (China)',
-    url: 'https://chatglm.cn/',
-    topLevelUrl: 'https://chatglm.cn/',
-    icon: '/icons/providers/zhipu.svg',
-    iconDark: '/icons/providers/dark/zhipu.svg',
-    enabled: true,
-    optionalOrigins: ['https://chatglm.cn/*'],
+    "id": "yuanbao",
+    "name": "元宝",
+    "url": "https://yuanbao.tencent.com/chat/naQivTmsDa",
+    "topLevelUrl": "https://yuanbao.tencent.com/chat/naQivTmsDa",
+    "icon": "/icons/providers/yuanbao.png",
+    "iconDark": "/icons/providers/dark/yuanbao.png",
+    "enabled": true,
+    "optionalOrigins": [
+      "https://yuanbao.tencent.com/*"
+    ]
   },
   {
-    id: 'zai-global',
-    name: 'Z.ai (Global)',
-    url: 'https://chat.z.ai/',
-    topLevelUrl: 'https://chat.z.ai/',
-    icon: '/icons/providers/zhipu.svg',
-    iconDark: '/icons/providers/dark/zhipu.svg',
-    enabled: true,
-    optionalOrigins: ['https://chat.z.ai/*'],
+    "id": "aistudio",
+    "name": "Google AI Studio",
+    "url": "https://aistudio.google.com/prompts/new_chat?temporary=false",
+    "topLevelUrl": "https://aistudio.google.com/prompts/new_chat",
+    "icon": "/icons/providers/aistudio.svg",
+    "iconDark": "/icons/providers/dark/aistudio.svg",
+    "enabled": true,
+    "optionalOrigins": [
+      "https://aistudio.google.com/*",
+      "https://alkalimakersuite-pa.clients6.google.com/*"
+    ]
   },
   {
-    id: 'yuanbao',
-    name: 'Yuanbao',
-    url: 'https://yuanbao.tencent.com/chat/naQivTmsDa',
-    topLevelUrl: 'https://yuanbao.tencent.com/chat/naQivTmsDa',
-    icon: '/icons/providers/yuanbao.png',
-    iconDark: '/icons/providers/dark/yuanbao.png',
-    enabled: true,
-    optionalOrigins: ['https://yuanbao.tencent.com/*'],
+    "id": "xiaohongshu",
+    "name": "小红书",
+    "url": "https://www.xiaohongshu.com/ai_chat",
+    "topLevelUrl": "https://www.xiaohongshu.com/ai_chat",
+    "icon": "/icons/providers/xiaohongshu.png",
+    "iconDark": "/icons/providers/dark/xiaohongshu.png",
+    "enabled": true,
+    "optionalOrigins": [
+      "https://www.xiaohongshu.com/*",
+      "https://xiaohongshu.com/*"
+    ]
   },
   {
-    id: 'aistudio',
-    name: 'Google AI Studio',
-    url: 'https://aistudio.google.com/prompts/new_chat?temporary=false',
-    topLevelUrl: 'https://aistudio.google.com/prompts/new_chat',
-    icon: '/icons/providers/aistudio.svg',
-    iconDark: '/icons/providers/dark/aistudio.svg',
-    enabled: true,
-    optionalOrigins: [
-      'https://aistudio.google.com/*',
-      'https://alkalimakersuite-pa.clients6.google.com/*',
-    ],
-  },
+    "id": "muse",
+    "name": "Muse",
+    "url": "https://muse.ai/",
+    "topLevelUrl": "https://muse.ai/",
+    "icon": "/icons/providers/muse.png",
+    "iconDark": "/icons/providers/dark/muse.png",
+    "enabled": true,
+    "optionalOrigins": [
+      "https://muse.ai/*"
+    ]
+  }
 ];
 
 const BUILT_IN_IDS = [
@@ -166,12 +177,12 @@ const BUILT_IN_IDS = [
 ];
 
 const OPTIONAL_IDS = [
-  'qwen-cn',
-  'qwen-global',
-  'chatglm',
-  'zai-global',
-  'yuanbao',
-  'aistudio',
+  "qwen-cn",
+  "chatglm",
+  "yuanbao",
+  "aistudio",
+  "xiaohongshu",
+  "muse"
 ];
 
 describe('characterization: providers registry, defaults, and ordering', () => {
@@ -204,21 +215,21 @@ describe('characterization: providers registry, defaults, and ordering', () => {
         ])
       );
       expect(builtInFlags).toEqual({
-        chatgpt: false,
-        claude: false,
-        gemini: false,
-        grok: false,
-        deepseek: false,
-        kimi: false,
-        google: false,
-        doubao: false,
-        'qwen-cn': true,
-        'qwen-global': true,
-        chatglm: true,
-        'zai-global': true,
-        yuanbao: true,
-        aistudio: true,
-      });
+  "chatgpt": false,
+  "claude": false,
+  "gemini": false,
+  "grok": false,
+  "deepseek": false,
+  "kimi": false,
+  "google": false,
+  "doubao": false,
+  "qwen-cn": true,
+  "chatglm": true,
+  "yuanbao": true,
+  "aistudio": true,
+  "xiaohongshu": true,
+  "muse": true
+});;
 
       for (const optionalId of OPTIONAL_IDS) {
         const provider = getProviderById(optionalId);
@@ -237,38 +248,38 @@ describe('characterization: providers registry, defaults, and ordering', () => {
       );
 
       expect(lightIcons).toEqual({
-        chatgpt: '/icons/providers/chatgpt.png',
-        claude: '/icons/providers/claude.png',
-        gemini: '/icons/providers/gemini.png',
-        grok: '/icons/providers/grok.png',
-        deepseek: '/icons/providers/deepseek.png',
-        kimi: '/icons/providers/kimi.png',
-        google: '/icons/providers/google.png',
-        doubao: '/icons/providers/doubao.png',
-        'qwen-cn': '/icons/providers/qwen.png',
-        'qwen-global': '/icons/providers/qwen.png',
-        chatglm: '/icons/providers/zhipu.svg',
-        'zai-global': '/icons/providers/zhipu.svg',
-        yuanbao: '/icons/providers/yuanbao.png',
-        aistudio: '/icons/providers/aistudio.svg',
-      });
+  "chatgpt": "/icons/providers/chatgpt.png",
+  "claude": "/icons/providers/claude.png",
+  "gemini": "/icons/providers/gemini.png",
+  "grok": "/icons/providers/grok.png",
+  "deepseek": "/icons/providers/deepseek.png",
+  "kimi": "/icons/providers/kimi.png",
+  "google": "/icons/providers/google.png",
+  "doubao": "/icons/providers/doubao.png",
+  "qwen-cn": "/icons/providers/qwen.png",
+  "chatglm": "/icons/providers/zhipu.svg",
+  "yuanbao": "/icons/providers/yuanbao.png",
+  "aistudio": "/icons/providers/aistudio.svg",
+  "xiaohongshu": "/icons/providers/xiaohongshu.png",
+  "muse": "/icons/providers/muse.png"
+});;
 
       expect(darkIcons).toEqual({
-        chatgpt: '/icons/providers/dark/chatgpt.png',
-        claude: '/icons/providers/dark/claude.png',
-        gemini: '/icons/providers/dark/gemini.png',
-        grok: '/icons/providers/dark/grok.png',
-        deepseek: '/icons/providers/dark/deepseek.png',
-        kimi: '/icons/providers/dark/kimi.png',
-        google: '/icons/providers/dark/google.png',
-        doubao: '/icons/providers/dark/doubao.png',
-        'qwen-cn': '/icons/providers/dark/qwen.png',
-        'qwen-global': '/icons/providers/dark/qwen.png',
-        chatglm: '/icons/providers/dark/zhipu.svg',
-        'zai-global': '/icons/providers/dark/zhipu.svg',
-        yuanbao: '/icons/providers/dark/yuanbao.png',
-        aistudio: '/icons/providers/dark/aistudio.svg',
-      });
+  "chatgpt": "/icons/providers/dark/chatgpt.png",
+  "claude": "/icons/providers/dark/claude.png",
+  "gemini": "/icons/providers/dark/gemini.png",
+  "grok": "/icons/providers/dark/grok.png",
+  "deepseek": "/icons/providers/dark/deepseek.png",
+  "kimi": "/icons/providers/dark/kimi.png",
+  "google": "/icons/providers/dark/google.png",
+  "doubao": "/icons/providers/dark/doubao.png",
+  "qwen-cn": "/icons/providers/dark/qwen.png",
+  "chatglm": "/icons/providers/dark/zhipu.svg",
+  "yuanbao": "/icons/providers/dark/yuanbao.png",
+  "aistudio": "/icons/providers/dark/aistudio.svg",
+  "xiaohongshu": "/icons/providers/dark/xiaohongshu.png",
+  "muse": "/icons/providers/dark/muse.png"
+});;
     });
 
     it('falls back to documentElement data-theme when explicit theme is omitted, and handles null/missing iconDark', () => {
@@ -346,7 +357,7 @@ describe('characterization: providers registry, defaults, and ordering', () => {
         enabledProviders: [
           'chatgpt',
           'qwen-cn',
-          'qwen-global',
+          'chatglm',
           'yuanbao',
           'aistudio',
           'unknown-provider',
@@ -355,17 +366,18 @@ describe('characterization: providers registry, defaults, and ordering', () => {
           'unknown-provider',
           'aistudio',
           'yuanbao',
-          'qwen-global',
+          'chatglm',
           'qwen-cn',
           'claude',
           'chatgpt',
         ],
       });
 
-      // Grant yuanbao fully, qwen-cn denied, qwen-global partial (missing auth.qwen.ai),
+      // Grant yuanbao, chatglm and aistudio fully; qwen-cn denied.
       // aistudio fully granted (both origins).
       const grantedOriginSet = new Set([
-        'https://chat.qwen.ai/*',
+        'https://chatglm.cn/*',
+        'http://chatglm.cn/*',
         'https://yuanbao.tencent.com/*',
         'https://aistudio.google.com/*',
         'https://alkalimakersuite-pa.clients6.google.com/*',
@@ -375,10 +387,11 @@ describe('characterization: providers registry, defaults, and ordering', () => {
       );
 
       const result = await getEnabledProviders();
-      expect(result.map((p) => p.id)).toEqual(['aistudio', 'yuanbao', 'chatgpt']);
+      expect(result.map((p) => p.id)).toEqual(['aistudio', 'yuanbao', 'chatglm', 'chatgpt']);
       expect(result).toEqual([
         getProviderById('aistudio'),
         getProviderById('yuanbao'),
+        getProviderById('chatglm'),
         getProviderById('chatgpt'),
       ]);
       expect(chrome.storage.sync.set).not.toHaveBeenCalled();

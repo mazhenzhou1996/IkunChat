@@ -19,14 +19,14 @@
   <a href="https://github.com/mazhenzhou1996/Panelize"><img src="https://img.shields.io/badge/-%E5%BE%9E%20GitHub%20%E4%B8%8B%E8%BC%89-181717?style=for-the-badge&logo=github&logoColor=white" alt="從 GitHub 下載"></a>
   <a href="https://mazhenzhou1996.github.io/Panelize/zh-TW.html#start"><img src="https://img.shields.io/badge/-%E5%AE%89%E8%A3%9D%E6%AD%A5%E9%A9%9F-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="安裝步驟"></a>
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="MIT License">
-  <img src="https://img.shields.io/badge/AI%20providers-16-0B7285?style=flat" alt="16 providers">
+  <img src="https://img.shields.io/badge/AI%20providers-14-0B7285?style=flat" alt="14 providers">
 </p>
 
 Panelize 增強版是一款 Chrome / Microsoft Edge 瀏覽器擴充功能：把你的一條提問（以及圖片、PDF、文件）同時發送給 ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、元宝、小紅書、Muse 等多個 AI，所有回答在同一個視窗並排顯示，直接使用你已有的網頁登入帳號。
 
 ## 內建 AI 提供商
 
-- **A 級 · 內建** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · 豆包 · Google AI 模式 · 通義千問（中國版） · 通義千問（國際版） · 智譜清言 · Z.ai · 元宝 · Google AI Studio
+- **A 級 · 內建** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · 豆包 · Google AI 模式 · 千問 · 智譜 · 元宝 · Google AI Studio
 - **B 級 · 可選新增** — 小紅書（新增） · Muse（新增）
 
 > 首次使用小紅書或 Muse 時，請在「設定 → AI 供應商」啟用並核准站點權限；小紅書還需在一般分頁登入一次，擴充功能會把既有 Cookie 單向同步到內嵌面板。
@@ -36,7 +36,7 @@ Panelize 增強版是一款 Chrome / Microsoft Edge 瀏覽器擴充功能：把�
 - **1×N 視窗寬度滑桿（增強版新增）** — 在 1×N 版面中自由調節每個 AI 面板寬度（200–2000 px），支援重設與雙擊恢復自適應；窄寬度下可橫向捲動檢視。
 - **橫向捲動保護（增強版新增）** — 窄寬 1×N 只顯示部分面板時，輸入或傳送後不再自動跳到最後一個面板；Shift 切換輸入法、點擊網格也不會誤觸發捲動。
 - **頂部標籤點擊跳轉 + 拖曳排序（增強版新增）** — 點擊頂部 AI 標籤立即跳到對應面板並左對齊顯示；拖曳標籤即可調整面板順序。
-- **新增小紅書與 Muse 供應商** — 內建 16 個 AI 供應商，新增可選「小紅書」AI 對話與「Muse」；小紅書支援 Cookie 單向同步以保持內嵌登入。
+- **新增小紅書與 Muse 供應商** — 內建 14 個 AI 供應商，新增可選「小紅書」AI 對話與「Muse」；小紅書支援 Cookie 單向同步以保持內嵌登入。
 - **一次提問，並排對比** — 從統一輸入列向最多 12 個面板群傳，逐面板驗證送達；失敗時保留草稿，只重試失敗的面板。
 - **自訂 AI 網站與 OpenAI 相容 API** — 加入 Perplexity、Poe、Open WebUI、Ollama（免 CORS 設定）、LM Studio、OpenRouter、DeepSeek API 等；API Key 僅存於本機。
 

@@ -26,41 +26,29 @@ describe('providers module', () => {
         'google',
         'doubao',
         'qwen-cn',
-        'qwen-global',
         'chatglm',
-        'zai-global',
         'yuanbao',
         'aistudio',
+        'xiaohongshu',
+        'muse',
       ]);
     });
 
     it('defines providers requiring device-local site access as optional', () => {
       expect(getProviderById('qwen-cn')).toMatchObject({
-        name: 'Qwen (China)',
+        name: '千问',
         url: 'https://www.qianwen.com/',
         optionalOrigins: ['https://www.qianwen.com/*'],
       });
-      expect(getProviderById('qwen-global')).toMatchObject({
-        name: 'Qwen (Global)',
-        url: 'https://chat.qwen.ai/',
-        optionalOrigins: ['https://chat.qwen.ai/*', 'https://auth.qwen.ai/*'],
-      });
       expect(getProviderById('chatglm')).toMatchObject({
-        name: 'Zhipu (China)',
+        name: '智谱',
         url: 'https://chatglm.cn/',
         icon: '/icons/providers/zhipu.svg',
         iconDark: '/icons/providers/dark/zhipu.svg',
         optionalOrigins: ['https://chatglm.cn/*'],
       });
-      expect(getProviderById('zai-global')).toMatchObject({
-        name: 'Z.ai (Global)',
-        url: 'https://chat.z.ai/',
-        icon: '/icons/providers/zhipu.svg',
-        iconDark: '/icons/providers/dark/zhipu.svg',
-        optionalOrigins: ['https://chat.z.ai/*'],
-      });
       expect(getProviderById('yuanbao')).toMatchObject({
-        name: 'Yuanbao',
+        name: '元宝',
         url: 'https://yuanbao.tencent.com/chat/naQivTmsDa',
         icon: '/icons/providers/yuanbao.png',
         optionalOrigins: ['https://yuanbao.tencent.com/*'],
@@ -139,18 +127,18 @@ describe('providers module', () => {
 
     it('keeps synced optional preferences but excludes providers unavailable on this device', async () => {
       chrome.storage.sync.get.mockResolvedValue({
-        enabledProviders: ['chatgpt', 'qwen-cn', 'qwen-global'],
-        providerOrder: ['chatgpt', 'qwen-cn', 'qwen-global'],
+        enabledProviders: ['chatgpt', 'qwen-cn', 'chatglm'],
+        providerOrder: ['chatgpt', 'qwen-cn', 'chatglm'],
       });
       chrome.permissions = {
         contains: vi.fn(({ origins }) => Promise.resolve(
-          origins.includes('https://chat.qwen.ai/*')
+          origins.includes('https://chatglm.cn/*') || origins.includes('http://chatglm.cn/*')
         )),
       };
 
       const providers = await getEnabledProviders();
 
-      expect(providers.map(({ id }) => id)).toEqual(['chatgpt', 'qwen-global']);
+      expect(providers.map(({ id }) => id)).toEqual(['chatgpt', 'chatglm']);
       expect(chrome.storage.sync.set).not.toHaveBeenCalled();
     });
 

@@ -7,9 +7,11 @@ const manifest = JSON.parse(
 );
 
 describe('manifest Qwen permission coverage', () => {
-  it('declares both Qwen sites as optional host permissions', () => {
+  it('declares the merged Qwen site as an optional host permission', () => {
     expect(manifest.optional_host_permissions).toEqual(expect.arrayContaining([
       'https://www.qianwen.com/*',
+    ]));
+    expect(manifest.optional_host_permissions).not.toEqual(expect.arrayContaining([
       'https://chat.qwen.ai/*',
       'https://auth.qwen.ai/*',
     ]));

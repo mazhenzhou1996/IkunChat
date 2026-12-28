@@ -26,11 +26,11 @@
     {"icon": "📐", "title": "1×N 창 너비 슬라이더 (새 기능)", "desc": "1×N 레이아웃에서 각 AI 패널 너비를 200–2000 px로 조절할 수 있습니다. 초기화 및 더블클릭으로 자동 너비 복원, 좁은 폭에서는 가로 스크롤로 확인합니다."},
     {"icon": "🛡️", "title": "가로 스크롤 보호 (새 기능)", "desc": "일부 패널만 보이는 좁은 1×N에서 입력하거나 전송한 뒤 마지막 패널로 자동 이동하지 않습니다. Shift 입력기 전환과 그리드 클릭도 스크롤을 잘못 풀지 않습니다."},
     {"icon": "🏷️", "title": "상단 탭 이동 + 드래그 정렬 (새 기능)", "desc": "상단 AI 탭을 클릭하면 해당 패널로 이동해 왼쪽 정렬로 표시됩니다. 탭을 드래그해 패널 순서를 바꿀 수 있습니다."},
-    {"icon": "🆕", "title": "샤오홍슈와 Muse 추가", "desc": "내장 제공자가 16개로 늘어났습니다. 선택형 '샤오홍슈' AI 채팅과 'Muse'를 추가했으며, 샤오홍슈는 쿠키 단방향 동기화로 로그인 상태를 유지합니다."},
+    {"icon": "🆕", "title": "샤오홍슈와 Muse 추가", "desc": "내장 제공자가 14개로 늘어났습니다. 선택형 '샤오홍슈' AI 채팅과 'Muse'를 추가했으며, 샤오홍슈는 쿠키 단방향 동기화로 로그인 상태를 유지합니다."},
     {"icon": "🎯", "title": "한 번 질문하고 나란히 비교", "desc": "통합 입력창에서 최대 12개 패널에 일괄 전송하고 패널별 전달을 검증합니다. 실패한 패널만 다시 시도할 수 있으며 초안은 유지됩니다."},
     {"icon": "🧩", "title": "사용자 지정 AI 및 OpenAI 호환 API", "desc": "Perplexity, Poe, Open WebUI, Ollama(CORS 설정 불필요), LM Studio, OpenRouter, DeepSeek API 등을 추가할 수 있습니다. API 키는 기기에만 저장됩니다."}
   ],
-  "providers": ["ChatGPT", "Claude", "Gemini", "Grok", "DeepSeek", "Kimi", "豆包", "Google AI 모드", "Qwen (중국)", "Qwen (글로벌)", "Zhipu", "Z.ai", "元宝", "Google AI Studio"],
+  "providers": ["ChatGPT","Claude","Gemini","Grok","DeepSeek","Kimi","豆包","Google AI 모드","Qwen","Zhipu","元宝","Google AI Studio"],
   "newProviders": ["샤오홍슈 (신규)", "Muse (신규)"],
   "shotsTitle": "화면 미리보기",
   "shotsSub": "22가지 레이아웃, 패널 제어, 사용자 지정 AI와 API를 한 창에서.",

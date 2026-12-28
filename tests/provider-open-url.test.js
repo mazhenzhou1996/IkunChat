@@ -18,9 +18,7 @@ describe('provider open URL helpers', () => {
     expect(isProviderCurrentUrl('deepseek', 'https://chat.deepseek.com/a/chat/s/abc123')).toBe(true);
     expect(isProviderCurrentUrl('kimi', 'https://www.kimi.com/chat/abc123')).toBe(true);
     expect(isProviderCurrentUrl('doubao', 'https://www.doubao.com/chat/abc123')).toBe(true);
-    expect(isProviderCurrentUrl('qwen-global', 'https://chat.qwen.ai/c/abc123')).toBe(true);
     expect(isProviderCurrentUrl('chatglm', 'https://chatglm.cn/main/alltoolsdetail?lang=zh&cid=abc123')).toBe(true);
-    expect(isProviderCurrentUrl('zai-global', 'https://chat.z.ai/c/abc123')).toBe(true);
     expect(isProviderCurrentUrl('yuanbao', 'https://yuanbao.tencent.com/chat/agent123/chat456')).toBe(true);
     expect(isProviderCurrentUrl('aistudio', 'https://aistudio.google.com/prompts/1abcDEF234')).toBe(true);
   });
@@ -41,14 +39,9 @@ describe('provider open URL helpers', () => {
     expect(isProviderCurrentUrl('kimi', 'https://www.kimi.com/')).toBe(false);
     expect(isProviderCurrentUrl('doubao', 'https://www.doubao.com/chat/')).toBe(false);
     expect(isProviderCurrentUrl('qwen-cn', 'https://www.qianwen.com/chat/abc123')).toBe(false);
-    expect(isProviderCurrentUrl('qwen-global', 'https://chat.qwen.ai/c/new-chat')).toBe(false);
-    expect(isProviderCurrentUrl('qwen-global', 'https://chat.qwen.ai/c/new-chat/')).toBe(false);
-    expect(isProviderCurrentUrl('qwen-global', 'https://chat.qwen.ai/c/abc123/unknown')).toBe(false);
     expect(isProviderCurrentUrl('chatglm', 'https://chatglm.cn/')).toBe(false);
     expect(isProviderCurrentUrl('chatglm', 'https://chatglm.cn/main/alltoolsdetail?lang=zh')).toBe(false);
     expect(isProviderCurrentUrl('chatglm', 'https://www.chatglm.cn/main/alltoolsdetail?cid=abc123')).toBe(false);
-    expect(isProviderCurrentUrl('zai-global', 'https://chat.z.ai/')).toBe(false);
-    expect(isProviderAllowedUrl('zai-global', 'https://evil.example/chat')).toBe(false);
     expect(isProviderCurrentUrl('yuanbao', 'https://yuanbao.tencent.com/chat/naQivTmsDa')).toBe(false);
     expect(isProviderCurrentUrl('yuanbao', 'https://yuanbao.tencent.com/chat/agent123')).toBe(false);
     expect(isProviderCurrentUrl(
@@ -78,7 +71,6 @@ describe('provider open URL helpers', () => {
     expect(getProviderFallbackUrl(getProviderById('google'), 'ai')).toBe('https://www.google.com/search?udm=50');
     expect(getProviderOpenUrl(getProviderById('qwen-cn'), 'https://www.qianwen.com/chat/abc123')).toBe('https://www.qianwen.com/');
     expect(getProviderOpenUrl(getProviderById('chatglm'), 'https://chatglm.cn/')).toBe('https://chatglm.cn/');
-    expect(getProviderOpenUrl(getProviderById('zai-global'), 'https://z.ai/chat')).toBe('https://chat.z.ai/');
     expect(getProviderOpenUrl(getProviderById('yuanbao'), 'https://yuanbao.tencent.com/chat/naQivTmsDa')).toBe(
       'https://yuanbao.tencent.com/chat/naQivTmsDa'
     );

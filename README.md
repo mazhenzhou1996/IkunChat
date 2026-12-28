@@ -19,14 +19,14 @@
   <a href="https://github.com/mazhenzhou1996/Panelize"><img src="https://img.shields.io/badge/-Download%20from%20GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="Download from GitHub"></a>
   <a href="https://mazhenzhou1996.github.io/Panelize/en.html#start"><img src="https://img.shields.io/badge/-Install%20steps-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Install steps"></a>
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="MIT License">
-  <img src="https://img.shields.io/badge/AI%20providers-16-0B7285?style=flat" alt="16 providers">
+  <img src="https://img.shields.io/badge/AI%20providers-14-0B7285?style=flat" alt="14 providers">
 </p>
 
 Panelize Enhanced is a Chrome / Microsoft Edge extension that sends one prompt — plus images, PDFs and documents — to ChatGPT, Claude, Gemini, DeepSeek, Doubao, Kimi, Yuanbao, Xiaohongshu, Muse and more, then shows every answer side by side in one window using your existing website logins.
 
 ## Built-in AI providers
 
-- **Tier A · built in** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · Doubao · Google AI Mode · Qwen (China) · Qwen (Global) · Zhipu · Z.ai · Yuanbao · Google AI Studio
+- **Tier A · built in** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · Doubao · Google AI Mode · Qwen · Zhipu · Yuanbao · Google AI Studio
 - **Tier B · optional, new** — Xiaohongshu (new) · Muse (new)
 
 > For Xiaohongshu or Muse, enable the provider under Settings → AI Providers and approve its site permission first. Sign in to Xiaohongshu once in a normal tab so its existing cookies can be mirrored into the embedded panel.
@@ -36,7 +36,7 @@ Panelize Enhanced is a Chrome / Microsoft Edge extension that sends one prompt �
 - **1×N window width slider (new)** — Resize every AI panel in 1×N layouts from 200–2000 px, with Reset and double-click auto-fit; narrow layouts scroll horizontally instead of squeezing every panel.
 - **Horizontal scroll guard (new)** — Typing or sending no longer jumps the grid to the last panel when only some panels are visible. Shift-based IME switching and grid clicks do not unlock scrolling; positions stay stable.
 - **Top tab jump + drag reorder (new)** — Click a top provider tab to jump to its panel and align it to the left edge. Drag top tabs to reorder panels without opening menus.
-- **New Xiaohongshu & Muse providers** — 16 built-in providers now include optional Xiaohongshu AI Chat and Muse, with one-way cookie sync for Xiaohongshu and on-demand host permissions.
+- **New Xiaohongshu & Muse providers** — 14 built-in providers now include optional Xiaohongshu AI Chat and Muse, with one-way cookie sync for Xiaohongshu and on-demand host permissions.
 - **Ask once, compare all** — Send one prompt to up to 12 panels with per-panel delivery verification. Failed panels keep your draft and can be retried individually.
 - **Unified document & image uploads** — Attach PDF, DOCX, TXT, Markdown, CSV, JSON, YAML, XML, TSV, LOG and images once; unsupported sites skip gracefully and plain text is inlined for custom APIs.
 - **Custom AI websites & OpenAI-compatible APIs** — Add Perplexity, Poe, Open WebUI, LibreChat, LobeChat, or connect Ollama (zero CORS setup), LM Studio, vLLM, OpenRouter, DeepSeek API and any compatible endpoint.
