@@ -5,9 +5,9 @@
 </p>
 
 <p align="center">
-  <a href="https://mazhenzhou1996.github.io/Panelize/ru.html"><img src="docs/site/assets/promo-en-poster.webp" alt="Демо Panelize Enhanced: задайте вопрос нескольким ИИ и сравните ответы рядом" width="860"></a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/ru.html"><img src="https://mazhenzhou1996.github.io/Panelize/site/assets/demo-en.webp" alt="Демо Panelize Enhanced: задайте вопрос нескольким ИИ и сравните ответы рядом" width="860"></a>
   <br>
-  <a href="https://mazhenzhou1996.github.io/Panelize/ru.html">🌐 Онлайн-страница</a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/ru.html">🌐 Онлайн-страница</a> · <a href="https://mazhenzhou1996.github.io/Panelize/site/assets/promo-en.mp4">▶ Смотреть демо-видео</a>
 </p>
 
 <p align="center">
@@ -46,21 +46,21 @@ Panelize Enhanced — расширение для Chrome / Microsoft Edge. Он�
 - **API** — Локальные и облачные API. Подключите Ollama без настройки CORS, LM Studio, OpenRouter, DeepSeek API. Автозагрузка /models, ключи хранятся только локально.
 - **Гибрид** — Гибридное сравнение. ChatGPT Plus, Claude Pro, свои сайты и локальные модели рядом в одном окне.
 
-<img src="docs/site/assets/custom-hybrid.webp" alt="" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/custom-hybrid.webp" alt="" width="800">
 
 <sub></sub>
 
 ## Скриншоты
 
-<img src="docs/site/assets/preview-layout.jpg" alt="22 раскладки до 12 панелей ИИ рядом" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-layout.jpg" alt="22 раскладки до 12 панелей ИИ рядом" width="800">
 
 <sub>22 раскладки до 12 панелей ИИ рядом</sub>
 
-<img src="docs/site/assets/preview-hybrid.jpg" alt="Веб-ИИ, свои сайты и локальный Ollama API вместе" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-hybrid.jpg" alt="Веб-ИИ, свои сайты и локальный Ollama API вместе" width="800">
 
 <sub>Веб-ИИ, свои сайты и локальный Ollama API вместе</sub>
 
-<img src="docs/site/assets/preview-settings.jpg" alt="Включайте Xiaohongshu, Muse и другие провайдеры в настройках" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-settings.jpg" alt="Включайте Xiaohongshu, Muse и другие провайдеры в настройках" width="800">
 
 <sub>Включайте Xiaohongshu, Muse и другие провайдеры в настройках</sub>
 
@@ -68,7 +68,7 @@ Panelize Enhanced — расширение для Chrome / Microsoft Edge. Он�
 
 Зачем сравнивать ответы? — Разные AI удивительно по-разному отвечают на один вопрос. Рядом различия видны сразу.
 
-<img src="docs/site/assets/main-panel.webp" alt="Главное окно: несколько AI, один запрос" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/main-panel.webp" alt="Главное окно: несколько AI, один запрос" width="800">
 
 <sub>Главное окно: несколько AI, один запрос</sub>
 
@@ -84,7 +84,7 @@ Panelize Enhanced — расширение для Chrome / Microsoft Edge. Он�
 - **Заголовок** — Свой заголовок. По умолчанию это запрос, его можно изменить перед сохранением.
 - **Вывод** — Скачать или скопировать. Сохраните PNG или вставьте в пост. Изображение остаётся на устройстве.
 
-<img src="docs/site/assets/share-en.webp" alt="Все панели на одном изображении, запрос в заголовке" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/share-en.webp" alt="Все панели на одном изображении, запрос в заголовке" width="800">
 
 <sub>Все панели на одном изображении, запрос в заголовке</sub>
 

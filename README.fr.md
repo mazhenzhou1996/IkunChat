@@ -5,9 +5,9 @@
 </p>
 
 <p align="center">
-  <a href="https://mazhenzhou1996.github.io/Panelize/fr.html"><img src="docs/site/assets/promo-en-poster.webp" alt="Démo Panelize Enhanced : posez une question à plusieurs IA et comparez les réponses côte à côte" width="860"></a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/fr.html"><img src="https://mazhenzhou1996.github.io/Panelize/site/assets/demo-en.webp" alt="Démo Panelize Enhanced : posez une question à plusieurs IA et comparez les réponses côte à côte" width="860"></a>
   <br>
-  <a href="https://mazhenzhou1996.github.io/Panelize/fr.html">🌐 Page en ligne</a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/fr.html">🌐 Page en ligne</a> · <a href="https://mazhenzhou1996.github.io/Panelize/site/assets/promo-en.mp4">▶ Voir la vidéo de démonstration</a>
 </p>
 
 <p align="center">
@@ -46,21 +46,21 @@ Panelize Enhanced est une extension pour Chrome / Microsoft Edge. Elle envoie un
 - **API** — API locales et cloud. Connectez Ollama sans configurer CORS, LM Studio, OpenRouter ou DeepSeek API, avec découverte auto de /models et clés stockées en local.
 - **Hybride** — Comparaison hybride. ChatGPT Plus, Claude Pro, sites personnalisés et modèles locaux côte à côte dans une même fenêtre.
 
-<img src="docs/site/assets/custom-hybrid.webp" alt="" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/custom-hybrid.webp" alt="" width="800">
 
 <sub></sub>
 
 ## Aperçus
 
-<img src="docs/site/assets/preview-layout.jpg" alt="22 dispositions jusqu'à 12 panneaux IA côte à côte" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-layout.jpg" alt="22 dispositions jusqu'à 12 panneaux IA côte à côte" width="800">
 
 <sub>22 dispositions jusqu'à 12 panneaux IA côte à côte</sub>
 
-<img src="docs/site/assets/preview-hybrid.jpg" alt="Mélangez IA web, sites personnalisés et API Ollama locales" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-hybrid.jpg" alt="Mélangez IA web, sites personnalisés et API Ollama locales" width="800">
 
 <sub>Mélangez IA web, sites personnalisés et API Ollama locales</sub>
 
-<img src="docs/site/assets/preview-settings.jpg" alt="Activez Xiaohongshu, Muse et d'autres fournisseurs dans les paramètres" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-settings.jpg" alt="Activez Xiaohongshu, Muse et d'autres fournisseurs dans les paramètres" width="800">
 
 <sub>Activez Xiaohongshu, Muse et d'autres fournisseurs dans les paramètres</sub>
 
@@ -68,7 +68,7 @@ Panelize Enhanced est une extension pour Chrome / Microsoft Edge. Elle envoie un
 
 Pourquoi comparer les réponses ? — D'une IA à l'autre, les réponses à une même question varient étonnamment. Côte à côte, les écarts sautent aux yeux.
 
-<img src="docs/site/assets/main-panel.webp" alt="La fenêtre principale : plusieurs IA, une question" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/main-panel.webp" alt="La fenêtre principale : plusieurs IA, une question" width="800">
 
 <sub>La fenêtre principale : plusieurs IA, une question</sub>
 
@@ -84,7 +84,7 @@ Partagez toute la comparaison en une image — Cliquez sur Partager : Panelize e
 - **Titre** — Votre titre. La question sert de titre par défaut et reste modifiable avant l'enregistrement.
 - **Sortie** — Télécharger ou copier. Enregistrez un PNG ou collez-le dans un post. L'image reste sur votre appareil.
 
-<img src="docs/site/assets/share-en.webp" alt="Chaque panneau exporté en une image, la question en titre" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/share-en.webp" alt="Chaque panneau exporté en une image, la question en titre" width="800">
 
 <sub>Chaque panneau exporté en une image, la question en titre</sub>
 

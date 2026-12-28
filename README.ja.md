@@ -5,9 +5,9 @@
 </p>
 
 <p align="center">
-  <a href="https://mazhenzhou1996.github.io/Panelize/ja.html"><img src="docs/site/assets/promo-en-poster.webp" alt="Panelize 拡張版デモ：複数の AI に同時質問して回答を並べて比較" width="860"></a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/ja.html"><img src="https://mazhenzhou1996.github.io/Panelize/site/assets/demo-en.webp" alt="Panelize 拡張版デモ：複数の AI に同時質問して回答を並べて比較" width="860"></a>
   <br>
-  <a href="https://mazhenzhou1996.github.io/Panelize/ja.html">🌐 オンライン紹介ページ</a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/ja.html">🌐 オンライン紹介ページ</a> · <a href="https://mazhenzhou1996.github.io/Panelize/site/assets/promo-en.mp4">▶ デモ動画を見る</a>
 </p>
 
 <p align="center">
@@ -46,21 +46,21 @@ Panelize 拡張版は Chrome / Microsoft Edge 向けの拡張機能です。入�
 - **API** — ローカル＆クラウド API。CORS 設定不要の Ollama、LM Studio、OpenRouter、DeepSeek API に対応。/models を自動取得し、キーは端末内のみに保存。
 - **ハイブリッド** — 公式会員と API を混在。ChatGPT Plus、Claude Pro、カスタムサイト、ローカルモデルを同じウィンドウで並べて比較。
 
-<img src="docs/site/assets/custom-hybrid.webp" alt="" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/custom-hybrid.webp" alt="" width="800">
 
 <sub></sub>
 
 ## 画面プレビュー
 
-<img src="docs/site/assets/preview-layout.jpg" alt="22 レイアウト、最大 12 個の AI パネルを並べて比較" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-layout.jpg" alt="22 レイアウト、最大 12 個の AI パネルを並べて比較" width="800">
 
 <sub>22 レイアウト、最大 12 個の AI パネルを並べて比較</sub>
 
-<img src="docs/site/assets/preview-hybrid.jpg" alt="Web AI、カスタムサイト、ローカル Ollama API を混在" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-hybrid.jpg" alt="Web AI、カスタムサイト、ローカル Ollama API を混在" width="800">
 
 <sub>Web AI、カスタムサイト、ローカル Ollama API を混在</sub>
 
-<img src="docs/site/assets/preview-settings.jpg" alt="設定で小紅書や Muse などを必要に応じて有効化" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-settings.jpg" alt="設定で小紅書や Muse などを必要に応じて有効化" width="800">
 
 <sub>設定で小紅書や Muse などを必要に応じて有効化</sub>
 
@@ -68,7 +68,7 @@ Panelize 拡張版は Chrome / Microsoft Edge 向けの拡張機能です。入�
 
 なぜ並べて比較するのか？ — 同じ質問でも AI によって答えは驚くほど異なります。並べて見ることで違いがはっきりします。
 
-<img src="docs/site/assets/main-panel.webp" alt="メインウィンドウ：複数の AI に同じ質問" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/main-panel.webp" alt="メインウィンドウ：複数の AI に同じ質問" width="800">
 
 <sub>メインウィンドウ：複数の AI に同じ質問</sub>
 
@@ -84,7 +84,7 @@ Panelize 拡張版は Chrome / Microsoft Edge 向けの拡張機能です。入�
 - **見出し** — 見出しは編集可能。既定では質問文がタイトルになり、保存前に変更できます。
 - **出力** — ダウンロードまたはコピー。PNG 保存や投稿への貼り付けが可能。画像は端末外に出ません。
 
-<img src="docs/site/assets/share-en.webp" alt="各パネルを 1 枚の画像に書き出し、質問を見出しに" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/share-en.webp" alt="各パネルを 1 枚の画像に書き出し、質問を見出しに" width="800">
 
 <sub>各パネルを 1 枚の画像に書き出し、質問を見出しに</sub>
 

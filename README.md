@@ -5,9 +5,9 @@
 </p>
 
 <p align="center">
-  <a href="https://mazhenzhou1996.github.io/Panelize/en.html"><img src="docs/site/assets/promo-en-poster.webp" alt="Panelize Enhanced demo: ask multiple AIs at once and compare answers side by side" width="860"></a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/en.html"><img src="https://mazhenzhou1996.github.io/Panelize/site/assets/demo-en.webp" alt="Panelize Enhanced demo: ask multiple AIs at once and compare answers side by side" width="860"></a>
   <br>
-  <a href="https://mazhenzhou1996.github.io/Panelize/en.html">🌐 Live showcase</a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/en.html">🌐 Live showcase</a> · <a href="https://mazhenzhou1996.github.io/Panelize/site/assets/promo-en.mp4">▶ Watch the demo video</a>
 </p>
 
 <p align="center">
@@ -48,21 +48,21 @@ Panelize Enhanced is a Chrome / Microsoft Edge extension that sends one prompt �
 - **APIs** — Local & cloud APIs. Connect Ollama with zero CORS setup, LM Studio, OpenRouter or DeepSeek API, with auto /models discovery and local-only keys.
 - **Hybrid** — Hybrid comparison. Run ChatGPT Plus, Claude Pro, custom sites and local models side by side in one window.
 
-<img src="docs/site/assets/custom-hybrid.webp" alt="Custom AI websites & OpenAI-compatible APIs" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/custom-hybrid.webp" alt="Custom AI websites & OpenAI-compatible APIs" width="800">
 
 <sub>Custom AI websites & OpenAI-compatible APIs</sub>
 
 ## Screenshots
 
-<img src="docs/site/assets/preview-layout.jpg" alt="22 layouts for up to 12 AI panels" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-layout.jpg" alt="22 layouts for up to 12 AI panels" width="800">
 
 <sub>22 layouts for up to 12 AI panels</sub>
 
-<img src="docs/site/assets/preview-hybrid.jpg" alt="Mix web AIs, custom websites and local Ollama APIs" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-hybrid.jpg" alt="Mix web AIs, custom websites and local Ollama APIs" width="800">
 
 <sub>Mix web AIs, custom websites and local Ollama APIs</sub>
 
-<img src="docs/site/assets/preview-settings.jpg" alt="Enable Xiaohongshu, Muse and other optional providers in Settings" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-settings.jpg" alt="Enable Xiaohongshu, Muse and other optional providers in Settings" width="800">
 
 <sub>Enable Xiaohongshu, Muse and other optional providers in Settings</sub>
 
@@ -70,7 +70,7 @@ Panelize Enhanced is a Chrome / Microsoft Edge extension that sends one prompt �
 
 Why compare answers? — Different AIs give surprisingly different answers to the same question. Seeing them side by side makes the gaps obvious.
 
-<img src="docs/site/assets/main-panel.webp" alt="The main window: multiple AIs, one prompt" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/main-panel.webp" alt="The main window: multiple AIs, one prompt" width="800">
 
 <sub>The main window: multiple AIs, one prompt</sub>
 
@@ -86,7 +86,7 @@ Share the whole comparison as one image — Click Share and Panelize turns every
 - **Headline** — Your headline. The prompt is the title by default, and you can edit it before saving.
 - **Output** — Download or copy. Save a PNG or paste it straight into a post. The image stays on your device.
 
-<img src="docs/site/assets/share-en.webp" alt="Every panel exported as one image, prompt as the headline" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/share-en.webp" alt="Every panel exported as one image, prompt as the headline" width="800">
 
 <sub>Every panel exported as one image, prompt as the headline</sub>
 

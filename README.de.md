@@ -5,9 +5,9 @@
 </p>
 
 <p align="center">
-  <a href="https://mazhenzhou1996.github.io/Panelize/de.html"><img src="docs/site/assets/promo-en-poster.webp" alt="Panelize Enhanced Demo: mehrere KIs gleichzeitig fragen und Antworten nebeneinander vergleichen" width="860"></a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/de.html"><img src="https://mazhenzhou1996.github.io/Panelize/site/assets/demo-en.webp" alt="Panelize Enhanced Demo: mehrere KIs gleichzeitig fragen und Antworten nebeneinander vergleichen" width="860"></a>
   <br>
-  <a href="https://mazhenzhou1996.github.io/Panelize/de.html">🌐 Online-Showcase</a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/de.html">🌐 Online-Showcase</a> · <a href="https://mazhenzhou1996.github.io/Panelize/site/assets/promo-en.mp4">▶ Demo-Video ansehen</a>
 </p>
 
 <p align="center">
@@ -46,21 +46,21 @@ Panelize Enhanced ist eine Erweiterung für Chrome / Microsoft Edge. Sie sendet 
 - **APIs** — Lokale & Cloud-APIs. Verbinde Ollama ohne CORS-Einrichtung, LM Studio, OpenRouter oder DeepSeek API – mit automatischer /models-Erkennung und lokal gespeicherten Schlüsseln.
 - **Hybrid** — Hybrider Vergleich. ChatGPT Plus, Claude Pro, eigene Websites und lokale Modelle nebeneinander in einem Fenster.
 
-<img src="docs/site/assets/custom-hybrid.webp" alt="" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/custom-hybrid.webp" alt="" width="800">
 
 <sub></sub>
 
 ## Vorschau
 
-<img src="docs/site/assets/preview-layout.jpg" alt="22 Layouts für bis zu 12 KI-Panels" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-layout.jpg" alt="22 Layouts für bis zu 12 KI-Panels" width="800">
 
 <sub>22 Layouts für bis zu 12 KI-Panels</sub>
 
-<img src="docs/site/assets/preview-hybrid.jpg" alt="Web-KIs, eigene Websites und lokale Ollama-APIs kombinieren" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-hybrid.jpg" alt="Web-KIs, eigene Websites und lokale Ollama-APIs kombinieren" width="800">
 
 <sub>Web-KIs, eigene Websites und lokale Ollama-APIs kombinieren</sub>
 
-<img src="docs/site/assets/preview-settings.jpg" alt="Xiaohongshu, Muse und andere Anbieter in den Einstellungen aktivieren" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-settings.jpg" alt="Xiaohongshu, Muse und andere Anbieter in den Einstellungen aktivieren" width="800">
 
 <sub>Xiaohongshu, Muse und andere Anbieter in den Einstellungen aktivieren</sub>
 
@@ -68,7 +68,7 @@ Panelize Enhanced ist eine Erweiterung für Chrome / Microsoft Edge. Sie sendet 
 
 Warum Antworten vergleichen? — Verschiedene KIs antworten überraschend unterschiedlich auf dieselbe Frage. Nebeneinander werden die Unterschiede sofort sichtbar.
 
-<img src="docs/site/assets/main-panel.webp" alt="Das Hauptfenster: mehrere KIs, ein Prompt" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/main-panel.webp" alt="Das Hauptfenster: mehrere KIs, ein Prompt" width="800">
 
 <sub>Das Hauptfenster: mehrere KIs, ein Prompt</sub>
 
@@ -84,7 +84,7 @@ Den ganzen Vergleich als ein Bild teilen — Klicke auf Teilen und Panelize expo
 - **Überschrift** — Eigene Überschrift. Standardmäßig wird der Prompt verwendet und kann vor dem Speichern bearbeitet werden.
 - **Ausgabe** — Herunterladen oder kopieren. Als PNG speichern oder direkt in einen Post einfügen. Das Bild bleibt auf deinem Gerät.
 
-<img src="docs/site/assets/share-en.webp" alt="Jedes Panel als ein Bild, Prompt als Überschrift" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/share-en.webp" alt="Jedes Panel als ein Bild, Prompt als Überschrift" width="800">
 
 <sub>Jedes Panel als ein Bild, Prompt als Überschrift</sub>
 

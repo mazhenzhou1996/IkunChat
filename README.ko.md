@@ -5,9 +5,9 @@
 </p>
 
 <p align="center">
-  <a href="https://mazhenzhou1996.github.io/Panelize/ko.html"><img src="docs/site/assets/promo-en-poster.webp" alt="Panelize Enhanced 데모: 여러 AI에 동시에 질문하고 답변을 나란히 비교" width="860"></a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/ko.html"><img src="https://mazhenzhou1996.github.io/Panelize/site/assets/demo-en.webp" alt="Panelize Enhanced 데모: 여러 AI에 동시에 질문하고 답변을 나란히 비교" width="860"></a>
   <br>
-  <a href="https://mazhenzhou1996.github.io/Panelize/ko.html">🌐 온라인 소개 페이지</a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/ko.html">🌐 온라인 소개 페이지</a> · <a href="https://mazhenzhou1996.github.io/Panelize/site/assets/promo-en.mp4">▶ 데모 영상 보기</a>
 </p>
 
 <p align="center">
@@ -46,21 +46,21 @@ Panelize Enhanced는 Chrome / Microsoft Edge 확장 프로그램입니다. 입�
 - **API** — 로컬 및 클라우드 API. CORS 설정 없는 Ollama, LM Studio, OpenRouter, DeepSeek API 연결. /models 자동 가져오기, 키는 기기에만 저장.
 - **하이브리드** — 웹 멤버십과 API 혼합. ChatGPT Plus, Claude Pro, 사용자 지정 사이트, 로컬 모델을 한 창에서 나란히 비교.
 
-<img src="docs/site/assets/custom-hybrid.webp" alt="" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/custom-hybrid.webp" alt="" width="800">
 
 <sub></sub>
 
 ## 화면 미리보기
 
-<img src="docs/site/assets/preview-layout.jpg" alt="22가지 레이아웃, 최대 12개 AI 패널 나란히 비교" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-layout.jpg" alt="22가지 레이아웃, 최대 12개 AI 패널 나란히 비교" width="800">
 
 <sub>22가지 레이아웃, 최대 12개 AI 패널 나란히 비교</sub>
 
-<img src="docs/site/assets/preview-hybrid.jpg" alt="웹 AI, 사용자 지정 사이트, 로컬 Ollama API 혼용" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-hybrid.jpg" alt="웹 AI, 사용자 지정 사이트, 로컬 Ollama API 혼용" width="800">
 
 <sub>웹 AI, 사용자 지정 사이트, 로컬 Ollama API 혼용</sub>
 
-<img src="docs/site/assets/preview-settings.jpg" alt="설정에서 샤오홍슈, Muse 등 선택형 제공자 활성화" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-settings.jpg" alt="설정에서 샤오홍슈, Muse 등 선택형 제공자 활성화" width="800">
 
 <sub>설정에서 샤오홍슈, Muse 등 선택형 제공자 활성화</sub>
 
@@ -68,7 +68,7 @@ Panelize Enhanced는 Chrome / Microsoft Edge 확장 프로그램입니다. 입�
 
 왜 나란히 비교할까요? — 같은 질문에도 AI마다 답이 놀랄 만큼 다릅니다. 나란히 보면 차이가 한눈에 들어옵니다.
 
-<img src="docs/site/assets/main-panel.webp" alt="메인 창: 여러 AI, 하나의 질문" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/main-panel.webp" alt="메인 창: 여러 AI, 하나의 질문" width="800">
 
 <sub>메인 창: 여러 AI, 하나의 질문</sub>
 
@@ -84,7 +84,7 @@ Panelize Enhanced는 Chrome / Microsoft Edge 확장 프로그램입니다. 입�
 - **제목** — 제목 편집 가능. 기본적으로 질문이 제목이 되며 저장 전에 수정할 수 있습니다.
 - **출력** — 다운로드 또는 복사. PNG로 저장하거나 게시물에 바로 붙여넣기. 이미지는 기기에만 남습니다.
 
-<img src="docs/site/assets/share-en.webp" alt="각 패널을 이미지 한 장으로, 질문이 제목" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/share-en.webp" alt="각 패널을 이미지 한 장으로, 질문이 제목" width="800">
 
 <sub>각 패널을 이미지 한 장으로, 질문이 제목</sub>
 

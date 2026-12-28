@@ -5,9 +5,9 @@
 </p>
 
 <p align="center">
-  <a href="https://mazhenzhou1996.github.io/Panelize/zh-TW.html"><img src="docs/site/assets/promo-zh-poster.webp" alt="Panelize 增強版示範：一次提問並排對比多個 AI 的回答" width="860"></a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/zh-TW.html"><img src="https://mazhenzhou1996.github.io/Panelize/site/assets/demo-zh.webp" alt="Panelize 增強版示範：一次提問並排對比多個 AI 的回答" width="860"></a>
   <br>
-  <a href="https://mazhenzhou1996.github.io/Panelize/zh-TW.html">🌐 線上展示頁</a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/zh-TW.html">🌐 線上展示頁</a> · <a href="https://mazhenzhou1996.github.io/Panelize/site/assets/promo-zh.mp4">▶ 觀看示範影片</a>
 </p>
 
 <p align="center">
@@ -46,21 +46,21 @@ Panelize 增強版是一款 Chrome / Microsoft Edge 瀏覽器擴充功能：把�
 - **API** — 本地與雲端 API。連接 Ollama（免配 CORS）、LM Studio、OpenRouter、DeepSeek API，自動取得 /models，金鑰僅存本機。
 - **混排** — 網頁會員與 API 混排。在同一視窗並排對比 ChatGPT Plus、Claude Pro、自訂網站與本地模型。
 
-<img src="docs/site/assets/custom-hybrid.webp" alt="" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/custom-hybrid.webp" alt="" width="800">
 
 <sub></sub>
 
 ## 介面預覽
 
-<img src="docs/site/assets/preview-layout.jpg" alt="22 種版面，最多 12 個 AI 面板並排對比" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-layout.jpg" alt="22 種版面，最多 12 個 AI 面板並排對比" width="800">
 
 <sub>22 種版面，最多 12 個 AI 面板並排對比</sub>
 
-<img src="docs/site/assets/preview-hybrid.jpg" alt="網頁 AI、自訂 AI 網站與本機 Ollama API 同屏混用" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-hybrid.jpg" alt="網頁 AI、自訂 AI 網站與本機 Ollama API 同屏混用" width="800">
 
 <sub>網頁 AI、自訂 AI 網站與本機 Ollama API 同屏混用</sub>
 
-<img src="docs/site/assets/preview-settings.jpg" alt="設定中按需啟用小紅書、Muse 等可選供應商" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-settings.jpg" alt="設定中按需啟用小紅書、Muse 等可選供應商" width="800">
 
 <sub>設定中按需啟用小紅書、Muse 等可選供應商</sub>
 
@@ -68,7 +68,7 @@ Panelize 增強版是一款 Chrome / Microsoft Edge 瀏覽器擴充功能：把�
 
 為什麼要並排對比？ — 同一個問題，不同 AI 給出的答案差異很大。並排放在一起，差異一目了然。
 
-<img src="docs/site/assets/main-panel.webp" alt="主視窗：多個 AI，同一個提問" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/main-panel.webp" alt="主視窗：多個 AI，同一個提問" width="800">
 
 <sub>主視窗：多個 AI，同一個提問</sub>
 
@@ -84,7 +84,7 @@ Panelize 增強版是一款 Chrome / Microsoft Edge 瀏覽器擴充功能：把�
 - **標題** — 自訂標題。預設使用你的提問，儲存前可以修改。
 - **輸出** — 下載或複製。儲存 PNG 或直接貼到貼文裡，圖片只留在本機。
 
-<img src="docs/site/assets/share-zh.webp" alt="每個面板匯出成一張圖片，提問就是標題" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/share-zh.webp" alt="每個面板匯出成一張圖片，提問就是標題" width="800">
 
 <sub>每個面板匯出成一張圖片，提問就是標題</sub>
 

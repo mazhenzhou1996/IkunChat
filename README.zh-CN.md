@@ -5,9 +5,9 @@
 </p>
 
 <p align="center">
-  <a href="https://mazhenzhou1996.github.io/Panelize/index.html"><img src="docs/site/assets/promo-zh-poster.webp" alt="Panelize 增强版演示：一次提问并排对比多个 AI 的回答" width="860"></a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/index.html"><img src="https://mazhenzhou1996.github.io/Panelize/site/assets/demo-zh.webp" alt="Panelize 增强版演示：一次提问并排对比多个 AI 的回答" width="860"></a>
   <br>
-  <a href="https://mazhenzhou1996.github.io/Panelize/index.html">🌐 在线展示页</a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/index.html">🌐 在线展示页</a> · <a href="https://mazhenzhou1996.github.io/Panelize/site/assets/promo-zh.mp4">▶ 观看演示视频</a>
 </p>
 
 <p align="center">
@@ -48,21 +48,21 @@ Panelize 增强版是一款 Chrome / Microsoft Edge 浏览器扩展：把你的�
 - **API** — 本地与云端 API。连接 Ollama（免配 CORS）、LM Studio、OpenRouter、DeepSeek API，自动拉取 /models，密钥仅存本机。
 - **混排** — 网页会员与 API 混排。在同一窗口并排对比 ChatGPT Plus、Claude Pro、自定义网站与本地模型。
 
-<img src="docs/site/assets/custom-hybrid.webp" alt="自定义 AI 网站与 OpenAI 兼容 API" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/custom-hybrid.webp" alt="自定义 AI 网站与 OpenAI 兼容 API" width="800">
 
 <sub>自定义 AI 网站与 OpenAI 兼容 API</sub>
 
 ## 界面预览
 
-<img src="docs/site/assets/preview-layout.jpg" alt="22 种布局，最多 12 个 AI 面板并排对比" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-layout.jpg" alt="22 种布局，最多 12 个 AI 面板并排对比" width="800">
 
 <sub>22 种布局，最多 12 个 AI 面板并排对比</sub>
 
-<img src="docs/site/assets/preview-hybrid.jpg" alt="网页 AI、自定义 AI 网站与本地 Ollama API 同屏混用" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-hybrid.jpg" alt="网页 AI、自定义 AI 网站与本地 Ollama API 同屏混用" width="800">
 
 <sub>网页 AI、自定义 AI 网站与本地 Ollama API 同屏混用</sub>
 
-<img src="docs/site/assets/preview-settings.jpg" alt="设置中按需启用小红书、Muse 等可选提供商" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/preview-settings.jpg" alt="设置中按需启用小红书、Muse 等可选提供商" width="800">
 
 <sub>设置中按需启用小红书、Muse 等可选提供商</sub>
 
@@ -70,7 +70,7 @@ Panelize 增强版是一款 Chrome / Microsoft Edge 浏览器扩展：把你的�
 
 为什么要并排对比？ — 同一个问题，不同 AI 给出的答案差异很大。并排放在一起，差异一目了然。
 
-<img src="docs/site/assets/main-panel.webp" alt="主窗口：多个 AI，同一个提问" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/main-panel.webp" alt="主窗口：多个 AI，同一个提问" width="800">
 
 <sub>主窗口：多个 AI，同一个提问</sub>
 
@@ -86,7 +86,7 @@ Panelize 增强版是一款 Chrome / Microsoft Edge 浏览器扩展：把你的�
 - **标题** — 自定义标题。默认使用你的提问，保存前可以修改。
 - **输出** — 下载或复制。保存 PNG 或直接粘贴到帖子里，图片只留在本机。
 
-<img src="docs/site/assets/share-zh.webp" alt="每个面板导出为一张图片，提问就是标题" width="800">
+<img src="https://mazhenzhou1996.github.io/Panelize/site/assets/share-zh.webp" alt="每个面板导出为一张图片，提问就是标题" width="800">
 
 <sub>每个面板导出为一张图片，提问就是标题</sub>
 

@@ -11,7 +11,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 const BASE = 'https://mazhenzhou1996.github.io/Panelize/';
 const REPO = 'https://github.com/mazhenzhou1996/Panelize';
-const ASSET = 'docs/site/assets';
+const ASSET = 'https://mazhenzhou1996.github.io/Panelize/site/assets';
 
 const LANGS = [
   { code: 'zh-CN', file: 'index.html', readme: 'README.zh-CN.md', label: '简体中文' },
@@ -43,6 +43,7 @@ const strip = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').re
 const alt = (s) => strip(s).replace(/["|]/g, "'");
 const extraLabels = JSON.parse(fs.readFileSync(path.join(__dirname, 'lp-extra.json'), 'utf8'));
 
+const VIDEO_WORD = {'zh-CN':'观看演示视频','en':'Watch the demo video','zh-TW':'觀看示範影片','ja':'デモ動画を見る','ko':'데모 영상 보기','ru':'Смотреть демо-видео','de':'Demo-Video ansehen','es':'Ver el vídeo de demostración','fr':'Voir la vidéo de démonstration','it':'Guarda il video di dimostrazione'};
 const switchRow = LANGS.map((l) => `<a href="${l.readme}">${l.label}</a>`).join(' | ');
 
 function buildReadme(lang) {
@@ -75,9 +76,9 @@ function buildReadme(lang) {
 </p>
 
 <p align="center">
-  <a href="${site}"><img src="${ASSET}/promo-${promo}-poster.webp" alt="${alt(t.heroAlt)}" width="860"></a>
+  <a href="${site}"><img src="${ASSET}/demo-${promo}.webp" alt="${alt(t.heroAlt)}" width="860"></a>
   <br>
-  <a href="${site}">🌐 ${h.showcase}</a>
+  <a href="${site}">🌐 ${h.showcase}</a> · <a href="${ASSET}/promo-${promo}.mp4">▶ ${VIDEO_WORD[lang.code]}</a>
 </p>
 
 <p align="center">
