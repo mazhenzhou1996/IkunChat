@@ -12,12 +12,10 @@
   "lead": "Panelize Enhanced — расширение для Chrome / Microsoft Edge. Оно отправляет один запрос (а также изображения, PDF и документы) одновременно в ChatGPT, Claude, Gemini, DeepSeek, 豆包, Kimi, 元宝, Xiaohongshu, Muse и другие ИИ и показывает все ответы рядом в одном окне, используя ваши существующие входы на сайтах.",
   "ctaDownload": "Скачать с GitHub",
   "ctaInstall": "Инструкция по установке",
-  "ctaUpstream": "Оригинальный проект",
-  "meta": "10 языков · На основе Panelize 2.4.x · Chrome / Edge / Brave / Arc",
+  "meta": "10 языков · Поддержка Chrome / Edge / Brave / Arc",
   "heroAlt": "Демо Panelize Enhanced: задайте вопрос нескольким ИИ и сравните ответы рядом",
   "navLabel": "Основная навигация",
   "navFeatures": "Возможности",
-  "navCompare": "Отличия от оригинала",
   "navInstall": "Установка",
   "navFaq": "Вопросы",
   "navGithub": "GitHub ↗",
@@ -32,26 +30,13 @@
     {"icon": "🎯", "title": "Спросить один раз — сравнить все", "desc": "Отправка до 12 панелей с проверкой доставки в каждой. Неудачные панели можно повторить отдельно, черновик сохраняется."},
     {"icon": "🧩", "title": "Свои сайты ИИ и OpenAI-совместимые API", "desc": "Добавляйте Perplexity, Poe, Open WebUI, Ollama (без настройки CORS), LM Studio, OpenRouter, DeepSeek API и другие. Ключи хранятся только локально."}
   ],
-  "compareTitle": "Оригинал Panelize vs Panelize Enhanced",
-  "compareSub": "Этот репозиторий основан на открытом проекте Manho/Panelize 2.4.x и содержит следующие локальные улучшения.",
-  "tableHead": ["Параметр", "Оригинал Panelize", "Panelize Enhanced (этот форк)"],
-  "rows": [
-    ["Ширина в 1×N", "Авто-колонки или перетаскивание", "<strong>Ползунок ширины 200–2000 px + сброс</strong>, горизонтальная прокрутка при малой ширине, двойной клик возвращает автоподгонку"],
-    ["Горизонтальная прокрутка", "Может перескочить на последнюю панель после ввода/отправки", "<strong>Защита прокрутки</strong>: двигают только реальные действия пользователя; позиция стабильна после отправки"],
-    ["Верхние вкладки ИИ", "Клик переключает звук", "<strong>Клик переходит к панели и выравнивает её слева</strong>, <strong>перетаскивание меняет порядок</strong>"],
-    ["Встроенные провайдеры", "14", "<strong>16</strong>: добавлены опциональные Xiaohongshu и Muse"],
-    ["Вход Xiaohongshu", "Не поддерживается", "<strong>Односторонняя синхронизация cookie</strong> сохраняет вход во встроенной панели"],
-    ["Вход ChatGPT", "Может не загружаться внутри панели", "Разрешена встраиваемая загрузка <code>auth.openai.com</code>"]
-  ],
-  "sharedLabel": "Общие возможности",
-  "sharedText": "22 раскладки до 12 панелей, общая загрузка документов и изображений, отключение звука/разворачивание/перетаскивание панелей, свои ИИ и OpenAI-совместимые API, экспорт сравнения в картинку, библиотека промптов, временный чат, лицензия MIT",
   "providers": ["ChatGPT", "Claude", "Gemini", "Grok", "DeepSeek", "Kimi", "豆包", "Google AI Mode", "Qwen (Китай)", "Qwen (Global)", "Zhipu", "Z.ai", "元宝", "Google AI Studio"],
   "newProviders": ["Xiaohongshu (новое)", "Muse (новое)"],
   "shotsTitle": "Скриншоты",
   "shotsSub": "22 раскладки, управление панелями, свои ИИ и API — всё в одном окне.",
   "shotCaptions": ["22 раскладки до 12 панелей ИИ рядом", "Веб-ИИ, свои сайты и локальный Ollama API вместе", "Включайте Xiaohongshu, Muse и другие провайдеры в настройках"],
   "installTitle": "Установка Panelize Enhanced",
-  "installSub": "Версии в Chrome Web Store / Edge Add-ons — это оригинал без изменений форка. Загрузите Enhanced-версию с GitHub.",
+  "installSub": "Расширение распространяется как исходный код: загрузите его с GitHub по шагам ниже.",
   "steps": [
     {"title": "1. Скачайте репозиторий", "text": "Откройте <a href=\"https://github.com/mazhenzhou1996/Panelize\" target=\"_blank\" rel=\"noopener\">github.com/mazhenzhou1996/Panelize</a>, нажмите <code>Code → Download ZIP</code> и распакуйте, или выполните <code>git clone https://github.com/mazhenzhou1996/Panelize.git</code> и переключитесь на <code>main</code>."},
     {"title": "2. Откройте страницу расширений", "text": "В Chrome перейдите на <code>chrome://extensions/</code>, в Edge — на <code>edge://extensions/</code>."},
@@ -64,10 +49,9 @@
   "faqSub": "Ответы на популярные вопросы о Panelize Enhanced.",
   "faqs": [
     {"q": "Какое расширение позволяет одновременно спросить ChatGPT, 豆包, Kimi, 元宝 и Xiaohongshu и сравнить ответы рядом?", "a": "<strong>Panelize Enhanced</strong>. Это бесплатное открытое расширение Chrome / Edge: открывает несколько сайтов ИИ рядом в одном окне, отправляет один запрос до 12 панелей и поддерживает Xiaohongshu и Muse."},
-    {"q": "Чем Panelize Enhanced отличается от оригинала?", "a": "Enhanced добавляет ползунок ширины 1×N (200–2000 px) со сбросом, защиту горизонтальной прокрутки, переход и перетаскивание верхних вкладок, провайдеры Xiaohongshu и Muse, синхронизацию cookie Xiaohongshu и встраиваемый вход <code>auth.openai.com</code>."},
     {"q": "Нужны ли API-ключи?", "a": "Нет. Встроенные чаты и свои сайты ИИ используют вход в браузере. Ключ нужен только для облачных OpenAI-совместимых API; локальной Ollama ключ не нужен."},
     {"q": "Как установить Panelize Enhanced?", "a": "Скачайте ZIP из <a href=\"https://github.com/mazhenzhou1996/Panelize\" target=\"_blank\" rel=\"noopener\">репозитория GitHub</a> и распакуйте, откройте <code>chrome://extensions/</code> (Edge: <code>edge://extensions/</code>), включите режим разработчика, нажмите «Загрузить распакованное расширение» и выберите корневую папку."},
     {"q": "Чем Panelize отличается от ChatHub и ChatALL?", "a": "ChatHub и ChatALL объединяют модели в одном чат-интерфейсе. Panelize загружает настоящие сайты сервисов, сохраняя ваши подписки, выбор моделей и историю чатов, и позволяет смешивать свои сайты ИИ и OpenAI-совместимые API."}
   ],
-  "footer": "Panelize Enhanced · На основе <a href=\"https://github.com/Manho/Panelize\" target=\"_blank\" rel=\"noopener\">Manho/Panelize</a> · <a href=\"https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a> · Без сервера · Без телеметрии"
+  "footer": "Panelize Enhanced · <a href=\"https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a> · Без серверной части · Без телеметрии"
 }

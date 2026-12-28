@@ -12,12 +12,10 @@
   "lead": "Panelize Enhanced est une extension pour Chrome / Microsoft Edge. Elle envoie une question — avec images, PDF et documents — à ChatGPT, Claude, Gemini, DeepSeek, 豆包, Kimi, 元宝, Xiaohongshu, Muse et plus, puis affiche toutes les réponses côte à côte dans une fenêtre avec vos connexions existantes.",
   "ctaDownload": "Télécharger sur GitHub",
   "ctaInstall": "Étapes d'installation",
-  "ctaUpstream": "Projet original",
-  "meta": "Disponible en 10 langues · Basé sur Panelize 2.4.x · Chrome / Edge / Brave / Arc",
+  "meta": "10 langues · Compatible Chrome / Edge / Brave / Arc",
   "heroAlt": "Démo Panelize Enhanced : posez une question à plusieurs IA et comparez les réponses côte à côte",
   "navLabel": "Navigation principale",
   "navFeatures": "Fonctionnalités",
-  "navCompare": "vs original",
   "navInstall": "Installation",
   "navFaq": "FAQ",
   "navGithub": "GitHub ↗",
@@ -32,26 +30,13 @@
     {"icon": "🎯", "title": "Une question, toutes les réponses", "desc": "Envoi jusqu'à 12 panneaux avec vérification par panneau. Les panneaux en échec se relancent séparément et le brouillon est conservé."},
     {"icon": "🧩", "title": "Sites IA personnalisés et API compatibles OpenAI", "desc": "Ajoutez Perplexity, Poe, Open WebUI, Ollama (sans configuration CORS), LM Studio, OpenRouter, DeepSeek API, etc. Les clés restent stockées localement."}
   ],
-  "compareTitle": "Panelize original vs Panelize Enhanced",
-  "compareSub": "Ce dépôt est basé sur le projet open source Manho/Panelize 2.4.x avec les améliorations locales suivantes.",
-  "tableHead": ["Élément", "Panelize original", "Panelize Enhanced (ce fork)"],
-  "rows": [
-    ["Largeur en 1×N", "Colonnes automatiques ou glisser", "<strong>Curseur de largeur 200–2000 px + Réinitialiser</strong>, défilement horizontal en largeur réduite, double-clic restaure la largeur auto"],
-    ["Défilement horizontal", "Peut sauter au dernier panneau après saisie/envoi", "<strong>Protection du défilement</strong> : seules les actions réelles de l'utilisateur déplacent la grille ; position stable après envoi"],
-    ["Onglets supérieurs IA", "Clic bascule le mode muet", "<strong>Clic saute au panneau et l'aligne à gauche</strong>, <strong>glisser change l'ordre</strong>"],
-    ["Fournisseurs intégrés", "14", "<strong>16</strong> : ajoute Xiaohongshu et Muse en option"],
-    ["Connexion Xiaohongshu", "Non prise en charge", "<strong>Synchronisation unidirectionnelle des cookies</strong> pour garder le panneau connecté"],
-    ["Connexion ChatGPT", "Peut ne pas se charger dans le panneau", "Autorise le chargement de <code>auth.openai.com</code> dans le panneau"]
-  ],
-  "sharedLabel": "Fonctions communes",
-  "sharedText": "22 dispositions jusqu'à 12 panneaux, import unifié documents/images, muet/agrandir/réordonner sans perte, IA perso et API compatibles OpenAI, partage d'image, bibliothèque de prompts, chat temporaire, licence MIT",
   "providers": ["ChatGPT", "Claude", "Gemini", "Grok", "DeepSeek", "Kimi", "豆包", "Google AI Mode", "Qwen (Chine)", "Qwen (Global)", "Zhipu", "Z.ai", "元宝", "Google AI Studio"],
   "newProviders": ["Xiaohongshu (nouveau)", "Muse (nouveau)"],
   "shotsTitle": "Captures d'écran",
   "shotsSub": "22 dispositions, contrôles de panneaux, IA perso et API dans une seule fenêtre.",
   "shotCaptions": ["22 dispositions jusqu'à 12 panneaux IA côte à côte", "Mélangez IA web, sites personnalisés et API Ollama locales", "Activez Xiaohongshu, Muse et d'autres fournisseurs dans les paramètres"],
   "installTitle": "Installer Panelize Enhanced",
-  "installSub": "Les versions Chrome Web Store / Edge Add-ons sont l'original sans les changements du fork. Chargez la version Enhanced depuis GitHub.",
+  "installSub": "L'extension est distribuée sous forme de code source : chargez-la depuis GitHub avec les étapes ci-dessous.",
   "steps": [
     {"title": "1. Téléchargez le dépôt", "text": "Ouvrez <a href=\"https://github.com/mazhenzhou1996/Panelize\" target=\"_blank\" rel=\"noopener\">github.com/mazhenzhou1996/Panelize</a>, cliquez sur <code>Code → Download ZIP</code> et décompressez, ou exécutez <code>git clone https://github.com/mazhenzhou1996/Panelize.git</code> puis passez sur <code>main</code>."},
     {"title": "2. Ouvrez la page des extensions", "text": "Visitez <code>chrome://extensions/</code> dans Chrome ou <code>edge://extensions/</code> dans Edge."},
@@ -64,10 +49,9 @@
   "faqSub": "Questions fréquentes sur Panelize Enhanced.",
   "faqs": [
     {"q": "Quelle extension permet de demander à ChatGPT, 豆包, Kimi, 元宝 et Xiaohongshu en même temps et de comparer les réponses côte à côte ?", "a": "<strong>Panelize Enhanced</strong> : extension gratuite et open source pour Chrome / Edge qui ouvre plusieurs sites IA dans une fenêtre, envoie un prompt jusqu'à 12 panneaux et prend en charge Xiaohongshu et Muse."},
-    {"q": "Quelle différence entre Panelize et Panelize Enhanced ?", "a": "Enhanced ajoute un curseur de largeur 1×N (200–2000 px) avec réinitialisation, la protection du défilement horizontal, le saut et le glisser-déposer des onglets, les fournisseurs Xiaohongshu et Muse, la synchro des cookies Xiaohongshu et la connexion intégrée <code>auth.openai.com</code>."},
     {"q": "Faut-il des clés API ?", "a": "Non. Les chats intégrés et les sites IA personnalisés utilisent votre connexion du navigateur. Une clé n'est nécessaire que pour une API cloud compatible OpenAI ; Ollama local n'en demande pas."},
     {"q": "Comment installer Panelize Enhanced ?", "a": "Téléchargez le ZIP du <a href=\"https://github.com/mazhenzhou1996/Panelize\" target=\"_blank\" rel=\"noopener\">dépôt GitHub</a> et décompressez-le, ouvrez <code>chrome://extensions/</code> (Edge : <code>edge://extensions/</code>), activez le mode développeur, cliquez sur « Charger l'extension non empaquetée » et choisissez le dossier racine."},
     {"q": "Quelle différence avec ChatHub ou ChatALL ?", "a": "ChatHub et ChatALL regroupent les modèles dans une interface de chat unique. Panelize charge les vrais sites de chaque fournisseur, conserve vos abonnements, choix de modèles et historiques, et mélange sites IA personnalisés et API compatibles OpenAI."}
   ],
-  "footer": "Panelize Enhanced · Basé sur <a href=\"https://github.com/Manho/Panelize\" target=\"_blank\" rel=\"noopener\">Manho/Panelize</a> · <a href=\"https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a> · Sans serveur · Sans télémétrie"
+  "footer": "Panelize Enhanced · <a href=\"https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a> · Sans serveur backend · Sans télémétrie"
 }

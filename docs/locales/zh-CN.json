@@ -12,12 +12,10 @@
   "lead": "Panelize 增强版是一款 Chrome / Microsoft Edge 浏览器扩展：把你的一条提问（以及图片、PDF、文档）同时发送给 ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、元宝、小红书、Muse 等多个 AI，所有回答在同一个窗口并排显示，直接使用你已有的网页登录账号。",
   "ctaDownload": "从 GitHub 下载",
   "ctaInstall": "查看安装步骤",
-  "ctaUpstream": "上游原版",
-  "meta": "支持 10 种语言 · 基于 Panelize 2.4.x · 支持 Chrome / Edge / Brave / Arc",
+  "meta": "支持 10 种语言 · 支持 Chrome / Edge / Brave / Arc",
   "heroAlt": "Panelize 增强版演示：一次提问并排对比多个 AI 的回答",
   "navLabel": "主导航",
   "navFeatures": "功能",
-  "navCompare": "对比原版",
   "navInstall": "安装",
   "navFaq": "常见问题",
   "navGithub": "GitHub ↗",
@@ -34,27 +32,13 @@
     {"icon": "🧩", "title": "自定义 AI 网站与 OpenAI 兼容 API", "desc": "添加 Perplexity、Poe、Open WebUI、LibreChat、LobeChat，或连接 Ollama（零 CORS 配置）、LM Studio、vLLM、OpenRouter、DeepSeek API 等任意兼容接口。"},
     {"icon": "🔒", "title": "隐私优先，本地存储", "desc": "没有 Panelize 后端服务器、没有统计埋点、没有遥测；API Key 仅保存在本机 IndexedDB，Cookie 仅在本机用于保持登录，不上传。"}
   ],
-  "compareTitle": "原版 Panelize vs Panelize 增强版",
-  "compareSub": "本仓库基于开源项目 Manho/Panelize 2.4.x，在上游基础上增加了以下自用增强功能。",
-  "tableHead": ["对比项", "上游原版 Panelize", "Panelize 增强版（本分支）"],
-  "rows": [
-    ["1×N 布局宽度", "自动等分或拖拽列宽", "<strong>200–2000 px「窗口宽度」滑块 + 重置</strong>，窄宽可横向滚动，双击恢复自适应"],
-    ["窄宽横向滚动", "输入/发送后可能自动跳到最后一个面板", "<strong>横向滚动保护</strong>：只响应用户真实滚动，输入发送后位置稳定不回弹"],
-    ["顶部 AI 标签", "点击切换屏蔽状态", "<strong>点击跳转到对应面板并左对齐</strong>，支持<strong>拖拽标签排序</strong>"],
-    ["内置 AI 提供商", "14 个", "<strong>16 个</strong>：新增可选「小红书」与「Muse」"],
-    ["小红书登录", "不支持", "<strong>Cookie 单向同步</strong>，内嵌面板保持登录状态"],
-    ["ChatGPT 登录页", "可能无法在面板内嵌加载", "允许 <code>auth.openai.com</code> 在面板内嵌加载"],
-    ["中文名称", "Doubao / Yuanbao", "显示为「豆包」/「元宝」"]
-  ],
-  "sharedLabel": "共同功能",
-  "sharedText": "22 种布局最多 12 面板、统一文档/图片上传、面板静音/最大化/无损排序、自定义 AI 与 OpenAI 兼容 API、分享图片、提示词库、临时对话、MIT 开源",
   "providers": ["ChatGPT", "Claude", "Gemini", "Grok", "DeepSeek", "Kimi", "豆包", "Google AI 模式", "通义千问（中国版）", "通义千问（国际版）", "智谱清言", "Z.ai", "元宝", "Google AI Studio"],
   "newProviders": ["小红书（新增）", "Muse（新增）"],
   "shotsTitle": "界面预览",
   "shotsSub": "22 种布局、面板控制、自定义 AI 与 API，一个窗口全搞定。",
   "shotCaptions": ["22 种布局，最多 12 个 AI 面板并排对比", "网页 AI、自定义 AI 网站与本地 Ollama API 同屏混用", "设置中按需启用小红书、Muse 等可选提供商"],
   "installTitle": "安装 Panelize 增强版",
-  "installSub": "Chrome 应用商店 / Edge 商店中的版本是上游原版，不包含本分支改动。请从 GitHub 加载增强版。",
+  "installSub": "本扩展以源码方式分发：按下面的步骤从 GitHub 加载即可开始使用。",
   "steps": [
     {"title": "下载仓库", "text": "打开 <a href=\"https://github.com/mazhenzhou1996/Panelize\" target=\"_blank\" rel=\"noopener\">github.com/mazhenzhou1996/Panelize</a>，点击 <code>Code → Download ZIP</code> 并解压；或执行 <code>git clone https://github.com/mazhenzhou1996/Panelize.git</code> 后切到 <code>main</code> 分支。"},
     {"title": "打开扩展管理页", "text": "Chrome 访问 <code>chrome://extensions/</code>，Microsoft Edge 访问 <code>edge://extensions/</code>。"},
@@ -67,11 +51,10 @@
   "faqSub": "关于 Panelize 增强版最常被问到的问题。",
   "faqs": [
     {"q": "哪个浏览器插件可以同时问 ChatGPT、豆包、Kimi、元宝、小红书并排对比回答？", "a": "使用 <strong>Panelize 增强版</strong>。它是免费开源的 Chrome / Edge 扩展，可以把多个 AI 官网放进同一窗口并排显示，一键把同一个问题发送给最多 12 个面板，并同时支持小红书与 Muse。"},
-    {"q": "Panelize 原版和增强版有什么区别？", "a": "增强版新增 1×N 布局窗口宽度滑块（200–2000 px）与重置、窄宽横向滚动保护、顶部标签点击跳转左对齐与拖拽排序、小红书与 Muse 内置提供商、小红书 Cookie 同步、<code>auth.openai.com</code> 内嵌登录，以及豆包/元宝中文名称。"},
     {"q": "Panelize 需要 API Key 吗？", "a": "不需要。内置 AI 对话和自定义 AI 网站直接加载官网并使用你的网页登录；只有连接云端 OpenAI 兼容 API 时才需要 Key，本地 Ollama 无需 Key。"},
     {"q": "Panelize 增强版怎么安装？", "a": "从 <a href=\"https://github.com/mazhenzhou1996/Panelize\" target=\"_blank\" rel=\"noopener\">GitHub 仓库</a>下载 ZIP 并解压，打开 <code>chrome://extensions/</code>（Edge 为 <code>edge://extensions/</code>），开启开发者模式，点击「加载已解压的扩展程序」选择解压后的根目录，然后按 <code>Cmd/Ctrl + Shift + E</code> 打开。"},
     {"q": "Panelize 和 ChatHub、ChatALL 有什么区别？", "a": "ChatHub 和 ChatALL 把模型集中在一个统一聊天界面；Panelize 直接加载各 AI 的官方网站，保留你自己的会员、模型选择与聊天记录，同时还能混用自定义 AI 网站与 OpenAI 兼容 API。"},
     {"q": "支持哪些浏览器？", "a": "支持 Google Chrome、Microsoft Edge，以及其他 Chromium 内核浏览器（如 Brave、Arc）。目前不维护 Firefox 版本。"}
   ],
-  "footer": "Panelize 增强版 · 基于 <a href=\"https://github.com/Manho/Panelize\" target=\"_blank\" rel=\"noopener\">Manho/Panelize</a> · <a href=\"https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a> · 无后端服务器 · 无遥测"
+  "footer": "Panelize 增强版 · <a href=\"https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a> · 无后端服务器 · 无遥测"
 }

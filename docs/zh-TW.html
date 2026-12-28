@@ -106,14 +106,6 @@
     },
     {
       "@type": "Question",
-      "name": "Panelize 原版和增強版有什麼差別？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "增強版新增 1×N 視窗寬度滑桿（200–2000 px）與重設、窄寬橫向捲動保護、頂部標籤點擊跳轉左對齊與拖曳排序、小紅書與 Muse 內建供應商、小紅書 Cookie 同步與 auth.openai.com 內嵌登入。"
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Panelize 需要 API Key 嗎？",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -147,7 +139,6 @@
       <nav class="nav" aria-label="主要導覽">
         <a class="hide-sm" href="#providers">生態</a>
         <a class="hide-sm" href="#features">功能</a>
-        <a class="hide-sm" href="#compare">對比原版</a>
         <a class="hide-sm" href="#faq">常見問題</a>
         <label class="lang-wrap">
           <span class="sr-only">語言 / Language</span>
@@ -187,9 +178,8 @@
           <div class="lp-cta">
             <a class="btn btn-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><svg class="i-plus-tray" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.25L8 9.5l3.25-3.25"/><path d="M2.5 10.5v1.75c0 .69.56 1.25 1.25 1.25h8.5c.69 0 1.25-.56 1.25-1.25V10.5"/></svg>從 GitHub 下載</a>
             <a class="btn btn-edge" href="#start"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>查看安裝步驟</a>
-            <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener"><svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>上游原版</a>
           </div>
-          <p class="lp-proof">支援 10 種語言 · 基於 Panelize 2.4.x · 支援 Chrome / Edge / Brave / Arc</p>
+          <p class="lp-proof">支援 10 種語言 · 支援 Chrome / Edge / Brave / Arc</p>
         </div>
 
         <figure class="lp-figure lp-stage">
@@ -423,28 +413,6 @@
           <li><span class="lp-uses__key">B</span><h3>寫程式</h3><p>交叉驗證修正方案，找出在亂編的模型。</p></li>
           <li><span class="lp-uses__key">C</span><h3>做研究</h3><p>答案一致時更可信，出現分歧的地方就是要核實的重點。</p></li>
         </ul>
-
-        <div id="compare" class="lp-compare-block">
-          <header class="lp-head lp-head--compact" data-reveal>
-            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span>對比原版</span></p>
-            <h2 class="lp-h2 lp-h2--sm">原版 Panelize vs Panelize 增強版</h2>
-            <p class="lp-head__sub">本儲存庫基於開源專案 Manho/Panelize 2.4.x，加入以下自用增強功能。</p>
-          </header>
-          <div class="lp-table-wrap" data-reveal>
-            <table class="lp-table">
-              <thead><tr><th>對比項</th><th>上游原版 Panelize</th><th>Panelize 增強版（本分支）</th></tr></thead>
-              <tbody>
-              <tr><td class="lp-table__key">1×N 版面寬度</td><td>自動等分或拖曳欄寬</td><td><strong>200–2000 px「視窗寬度」滑桿 + 重設</strong>，窄寬可橫向捲動，雙擊恢復自適應</td></tr>
-              <tr><td class="lp-table__key">窄寬橫向捲動</td><td>輸入／傳送後可能跳到最後一個面板</td><td><strong>橫向捲動保護</strong>：只回應真實使用者捲動，傳送後位置穩定不回彈</td></tr>
-              <tr><td class="lp-table__key">頂部 AI 標籤</td><td>點擊切換靜音狀態</td><td><strong>點擊跳至對應面板並左對齊</strong>，支援<strong>拖曳標籤排序</strong></td></tr>
-              <tr><td class="lp-table__key">內建 AI 供應商</td><td>14 個</td><td><strong>16 個</strong>：新增可選「小紅書」與「Muse」</td></tr>
-              <tr><td class="lp-table__key">小紅書登入</td><td>不支援</td><td><strong>Cookie 單向同步</strong>，內嵌面板保持登入狀態</td></tr>
-              <tr><td class="lp-table__key">ChatGPT 登入頁</td><td>可能無法在面板內嵌載入</td><td>允許 <code>auth.openai.com</code> 在面板內嵌載入</td></tr>
-                <tr class="lp-table__shared"><td class="lp-table__key">共同功能</td><td colspan="2">22 種版面最多 12 面板、統一文件／圖片上傳、面板靜音／最大化／無損排序、自訂 AI 與 OpenAI 相容 API、分享圖片、提示詞庫、暫時對話、MIT 開源</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -453,7 +421,7 @@
         <header class="lp-head" data-reveal>
           <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">06</span><span>安裝</span></p>
           <h2 class="lp-h2">安裝 Panelize 增強版</h2>
-          <p class="lp-head__sub">Chrome 線上應用程式商店 / Edge 附加元件中的版本是上游原版，不包含本分支改動。請從 GitHub 載入增強版。</p>
+          <p class="lp-head__sub">本擴充功能以原始碼方式發佈：依下列步驟從 GitHub 載入即可開始使用。</p>
         </header>
         <ol class="lp-panels lp-steps" data-reveal-group>
           <li data-reveal><span class="lp-steps__num" aria-hidden="true">01</span><h3>1. 下載儲存庫</h3><p>開啟 <a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">github.com/mazhenzhou1996/Panelize</a>，點擊 <code>Code → Download ZIP</code> 並解壓縮；或執行 <code>git clone https://github.com/mazhenzhou1996/Panelize.git</code> 後切到 <code>main</code> 分支。</p></li>
@@ -480,10 +448,6 @@
               <div class="lp-qa__body"><p>使用 <strong>Panelize 增強版</strong>。它是免費開源的 Chrome / Edge 擴充功能，可把多個 AI 官網放進同一視窗並排顯示，一鍵向最多 12 個面板發送同一個問題，並支援小紅書與 Muse。</p></div>
             </details>
             <details class="lp-qa">
-              <summary><span>Panelize 原版和增強版有什麼差別？</span><svg class="lp-qa__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10"/></svg></summary>
-              <div class="lp-qa__body"><p>增強版新增 1×N 視窗寬度滑桿（200–2000 px）與重設、窄寬橫向捲動保護、頂部標籤點擊跳轉左對齊與拖曳排序、小紅書與 Muse 內建供應商、小紅書 Cookie 同步與 <code>auth.openai.com</code> 內嵌登入。</p></div>
-            </details>
-            <details class="lp-qa">
               <summary><span>Panelize 需要 API Key 嗎？</span><svg class="lp-qa__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10"/></svg></summary>
               <div class="lp-qa__body"><p>不需要。內建 AI 對話與自訂 AI 網站直接載入官網並使用你的網頁登入；只有連接雲端 OpenAI 相容 API 時才需要 Key，本機 Ollama 無需 Key。</p></div>
             </details>
@@ -503,11 +467,10 @@
       <div class="wrap lp-final__inner">
         <div class="lp-final__copy" data-reveal>
           <h2>並排對比回答</h2>
-          <p>支援 10 種語言 · 基於 Panelize 2.4.x · 支援 Chrome / Edge / Brave / Arc</p>
+          <p>支援 10 種語言 · 支援 Chrome / Edge / Brave / Arc</p>
           <div class="lp-cta">
             <a class="btn btn-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><svg class="i-plus-tray" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.25L8 9.5l3.25-3.25"/><path d="M2.5 10.5v1.75c0 .69.56 1.25 1.25 1.25h8.5c.69 0 1.25-.56 1.25-1.25V10.5"/></svg>從 GitHub 下載</a>
             <a class="btn btn-edge" href="#start"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>查看安裝步驟</a>
-            <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener"><svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>上游原版</a>
           </div>
         </div>
         <svg class="lp-final__mark" viewBox="0 0 88 96" aria-hidden="true" focusable="false"><rect x="0" y="0" width="36" height="96" rx="6" fill="#1a1a1a"/><rect x="42" y="0" width="46" height="36" rx="8" fill="#ef4444"/><rect x="42" y="42" width="46" height="54" rx="8" fill="#3b82f6"/></svg>
@@ -521,7 +484,7 @@
         <div class="lp-footer__brand">
           <a class="brand" href="zh-TW.html"><img src="site/assets/icon.svg" alt="" width="30" height="30">Panelize <span>增強版</span></a>
           <p>所有 AI，一個視窗，並排對比。</p>
-          <p>Panelize 增強版 · 基於 <a href="https://github.com/Manho/Panelize" target="_blank" rel="noopener">Manho/Panelize</a> · <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> · 無後端伺服器 · 無遙測</p>
+          <p>Panelize 增強版 · <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> · 無後端伺服器 · 無遙測</p>
         </div>
         <nav class="lp-footer__cols" aria-label="主要導覽">
           <div>
@@ -530,7 +493,6 @@
               <li><a href="#providers">生態</a></li>
               <li><a href="#features">為什麼用 Panelize 增強版？</a></li>
               <li><a href="#preview">介面預覽</a></li>
-              <li><a href="#compare">對比原版</a></li>
             </ul>
           </div>
           <div>
@@ -543,9 +505,8 @@
             </ul>
           </div>
           <div>
-            <h2 class="lp-footer__h">上游原版</h2>
+            <h2 class="lp-footer__h">資源</h2>
             <ul>
-              <li><a href="https://github.com/Manho/Panelize" target="_blank" rel="noopener">Manho/Panelize</a></li>
               <li><a href="https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></li>
               <li><a href="https://github.com/mazhenzhou1996/Panelize/blob/main/PRIVACY.md" target="_blank" rel="noopener">PRIVACY.md</a></li>
             </ul>

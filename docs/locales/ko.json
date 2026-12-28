@@ -12,12 +12,10 @@
   "lead": "Panelize Enhanced는 Chrome / Microsoft Edge 확장 프로그램입니다. 입력한 질문(이미지, PDF, 문서 포함)을 ChatGPT, Claude, Gemini, DeepSeek, 豆包, Kimi, 元宝, 샤오홍슈, Muse 등에 동시에 보내고 모든 답변을 같은 창에 나란히 표시합니다. 각 AI 공식 사이트를 기존 로그인 상태 그대로 이용합니다.",
   "ctaDownload": "GitHub에서 다운로드",
   "ctaInstall": "설치 방법 보기",
-  "ctaUpstream": "업스트림 프로젝트",
-  "meta": "10개 언어 지원 · Panelize 2.4.x 기반 · Chrome / Edge / Brave / Arc",
+  "meta": "10개 언어 지원 · Chrome / Edge / Brave / Arc 지원",
   "heroAlt": "Panelize Enhanced 데모: 여러 AI에 동시에 질문하고 답변을 나란히 비교",
   "navLabel": "주요 탐색",
   "navFeatures": "기능",
-  "navCompare": "원본과 비교",
   "navInstall": "설치",
   "navFaq": "FAQ",
   "navGithub": "GitHub ↗",
@@ -32,26 +30,13 @@
     {"icon": "🎯", "title": "한 번 질문하고 나란히 비교", "desc": "통합 입력창에서 최대 12개 패널에 일괄 전송하고 패널별 전달을 검증합니다. 실패한 패널만 다시 시도할 수 있으며 초안은 유지됩니다."},
     {"icon": "🧩", "title": "사용자 지정 AI 및 OpenAI 호환 API", "desc": "Perplexity, Poe, Open WebUI, Ollama(CORS 설정 불필요), LM Studio, OpenRouter, DeepSeek API 등을 추가할 수 있습니다. API 키는 기기에만 저장됩니다."}
   ],
-  "compareTitle": "업스트림 Panelize vs Panelize Enhanced",
-  "compareSub": "이 저장소는 오픈소스 Manho/Panelize 2.4.x를 기반으로 한 개인 강화 포크입니다.",
-  "tableHead": ["항목", "업스트림 Panelize", "Panelize Enhanced (이 포크)"],
-  "rows": [
-    ["1×N 너비", "자동 균등 분할/열 너비 드래그", "<strong>200–2000 px 너비 슬라이더 + 초기화</strong>, 좁은 폭에서는 가로 스크롤, 더블클릭 시 자동 너비 복원"],
-    ["좁은 폭 가로 스크롤", "입력/전송 후 마지막 패널로 튀는 경우 있음", "<strong>스크롤 보호</strong>: 실제 사용자 스크롤만 반영, 전송 후 위치 안정"],
-    ["상단 AI 탭", "클릭 시 음소거 전환", "<strong>클릭 시 해당 패널로 이동 후 왼쪽 정렬</strong>, <strong>드래그로 순서 변경</strong>"],
-    ["내장 제공자", "14개", "<strong>16개</strong>: 선택형 '샤오홍슈'와 'Muse' 추가"],
-    ["샤오홍슈 로그인", "지원 안 함", "<strong>쿠키 단방향 동기화</strong>로 임베드 패널 로그인 유지"],
-    ["ChatGPT 로그인", "패널 내 로드가 안 될 수 있음", "<code>auth.openai.com</code> 패널 내 임베드 로드 지원"]
-  ],
-  "sharedLabel": "공통 기능",
-  "sharedText": "22가지 레이아웃 최대 12패널, 문서/이미지 통합 업로드, 음소거/최대화/드래그 정렬, 사용자 지정 AI 및 OpenAI 호환 API, 이미지 공유, 프롬프트 라이브러리, 임시 채팅, MIT 라이선스",
   "providers": ["ChatGPT", "Claude", "Gemini", "Grok", "DeepSeek", "Kimi", "豆包", "Google AI 모드", "Qwen (중국)", "Qwen (글로벌)", "Zhipu", "Z.ai", "元宝", "Google AI Studio"],
   "newProviders": ["샤오홍슈 (신규)", "Muse (신규)"],
   "shotsTitle": "화면 미리보기",
   "shotsSub": "22가지 레이아웃, 패널 제어, 사용자 지정 AI와 API를 한 창에서.",
   "shotCaptions": ["22가지 레이아웃, 최대 12개 AI 패널 나란히 비교", "웹 AI, 사용자 지정 사이트, 로컬 Ollama API 혼용", "설정에서 샤오홍슈, Muse 등 선택형 제공자 활성화"],
   "installTitle": "Panelize Enhanced 설치",
-  "installSub": "Chrome 웹 스토어 / Edge 추가 기능 버전은 업스트림 원본이며 이 포크의 변경 사항이 없습니다. GitHub에서 Enhanced 버전을 불러오세요.",
+  "installSub": "이 확장 프로그램은 소스 코드로 배포됩니다. 아래 단계에 따라 GitHub에서 불러오세요.",
   "steps": [
     {"title": "1. 저장소 다운로드", "text": "<a href=\"https://github.com/mazhenzhou1996/Panelize\" target=\"_blank\" rel=\"noopener\">github.com/mazhenzhou1996/Panelize</a>에서 <code>Code → Download ZIP</code>을 눌러 압축을 풀거나 <code>git clone https://github.com/mazhenzhou1996/Panelize.git</code> 후 <code>main</code> 브랜치로 전환합니다."},
     {"title": "2. 확장 프로그램 페이지 열기", "text": "Chrome은 <code>chrome://extensions/</code>, Edge는 <code>edge://extensions/</code>를 엽니다."},
@@ -64,10 +49,9 @@
   "faqSub": "Panelize Enhanced에 대한 자주 묻는 질문.",
   "faqs": [
     {"q": "ChatGPT, 豆包, Kimi, 元宝, 샤오홍슈에 동시에 질문하고 답변을 나란히 비교하는 브라우저 확장은?", "a": "<strong>Panelize Enhanced</strong>를 사용하세요. 무료 오픈소스 Chrome / Edge 확장으로 여러 AI 공식 사이트를 한 창에 나란히 띄우고 하나의 질문을 최대 12개 패널에 보낼 수 있으며 샤오홍슈와 Muse도 지원합니다."},
-    {"q": "Panelize 원본과 Enhanced의 차이는?", "a": "Enhanced는 1×N 너비 슬라이더(200–2000 px)와 초기화, 좁은 폭 가로 스크롤 보호, 상단 탭 클릭 이동 및 드래그 정렬, 샤오홍슈·Muse 내장, 샤오홍슈 쿠키 동기화, <code>auth.openai.com</code> 임베드 로그인, 豆包/元宝 이름 표시를 추가했습니다."},
     {"q": "API 키가 필요한가요?", "a": "아니요. 내장 AI 채팅과 사용자 지정 AI 사이트는 브라우저 로그인을 그대로 사용합니다. 클라우드 OpenAI 호환 API를 연결할 때만 키가 필요하며 로컬 Ollama는 키가 필요 없습니다."},
     {"q": "어떻게 설치하나요?", "a": "<a href=\"https://github.com/mazhenzhou1996/Panelize\" target=\"_blank\" rel=\"noopener\">GitHub 저장소</a>에서 ZIP을 내려받아 압축을 풀고 <code>chrome://extensions/</code>(Edge는 <code>edge://extensions/</code>)에서 개발자 모드를 켠 뒤 '압축해제된 확장 프로그램을 로드합니다'로 루트 폴더를 선택하세요."},
     {"q": "ChatHub, ChatALL과의 차이는?", "a": "ChatHub와 ChatALL은 모델을 하나의 채팅 UI에 모읍니다. Panelize는 각 AI 공식 사이트를 직접 불러와 자신의 요금제, 모델 선택, 대화 기록을 그대로 쓰면서 사용자 지정 AI와 OpenAI 호환 API도 함께 쓸 수 있습니다."}
   ],
-  "footer": "Panelize Enhanced · <a href=\"https://github.com/Manho/Panelize\" target=\"_blank\" rel=\"noopener\">Manho/Panelize</a> 기반 · <a href=\"https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a> · 백엔드 서버 없음 · 텔레메트리 없음"
+  "footer": "Panelize Enhanced · <a href=\"https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a> · 백엔드 서버 없음 · 텔레메트리 없음"
 }

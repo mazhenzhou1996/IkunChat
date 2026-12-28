@@ -106,14 +106,6 @@
     },
     {
       "@type": "Question",
-      "name": "¿Qué diferencia hay entre Panelize original y Enhanced?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Enhanced añade control de ancho 1×N (200–2000 px) con reinicio, protección de desplazamiento horizontal, salto y arrastre de pestañas superiores, proveedores Xiaohongshu y Muse, sincronización de cookies y login incrustado de auth.openai.com."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "¿Necesito claves API?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -147,7 +139,6 @@
       <nav class="nav" aria-label="Navegación principal">
         <a class="hide-sm" href="#providers">Ecosistema</a>
         <a class="hide-sm" href="#features">Funciones</a>
-        <a class="hide-sm" href="#compare">vs. original</a>
         <a class="hide-sm" href="#faq">Preguntas</a>
         <label class="lang-wrap">
           <span class="sr-only">Idioma / Language</span>
@@ -187,9 +178,8 @@
           <div class="lp-cta">
             <a class="btn btn-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><svg class="i-plus-tray" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.25L8 9.5l3.25-3.25"/><path d="M2.5 10.5v1.75c0 .69.56 1.25 1.25 1.25h8.5c.69 0 1.25-.56 1.25-1.25V10.5"/></svg>Descargar en GitHub</a>
             <a class="btn btn-edge" href="#start"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>Pasos de instalación</a>
-            <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener"><svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>Proyecto original</a>
           </div>
-          <p class="lp-proof">Disponible en 10 idiomas · Basado en Panelize 2.4.x · Chrome / Edge / Brave / Arc</p>
+          <p class="lp-proof">10 idiomas · Compatible con Chrome / Edge / Brave / Arc</p>
         </div>
 
         <figure class="lp-figure lp-stage">
@@ -423,28 +413,6 @@
           <li><span class="lp-uses__key">B</span><h3>Programación</h3><p>Verifica una corrección y detecta el modelo que inventa.</p></li>
           <li><span class="lp-uses__key">C</span><h3>Investigación</h3><p>Si coinciden, gana confianza; donde difieren, toca comprobar.</p></li>
         </ul>
-
-        <div id="compare" class="lp-compare-block">
-          <header class="lp-head lp-head--compact" data-reveal>
-            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span>vs. original</span></p>
-            <h2 class="lp-h2 lp-h2--sm">Panelize original vs Panelize Enhanced</h2>
-            <p class="lp-head__sub">Este repositorio se basa en el proyecto open source Manho/Panelize 2.4.x con estas mejoras locales.</p>
-          </header>
-          <div class="lp-table-wrap" data-reveal>
-            <table class="lp-table">
-              <thead><tr><th>Característica</th><th>Panelize original</th><th>Panelize Enhanced (este fork)</th></tr></thead>
-              <tbody>
-              <tr><td class="lp-table__key">Ancho en 1×N</td><td>Columnas automáticas o arrastrar</td><td><strong>Control de ancho 200–2000 px + Restablecer</strong>, desplazamiento horizontal en anchos pequeños, doble clic restaura el ancho automático</td></tr>
-              <tr><td class="lp-table__key">Desplazamiento horizontal</td><td>Puede saltar al último panel tras escribir/enviar</td><td><strong>Protección de desplazamiento</strong>: solo lo mueven acciones reales del usuario; posición estable tras enviar</td></tr>
-              <tr><td class="lp-table__key">Pestañas superiores de IA</td><td>Clic alterna silencio</td><td><strong>Clic salta al panel y lo alinea a la izquierda</strong>, <strong>arrastrar cambia el orden</strong></td></tr>
-              <tr><td class="lp-table__key">Proveedores integrados</td><td>14</td><td><strong>16</strong>: añade opcionales Xiaohongshu y Muse</td></tr>
-              <tr><td class="lp-table__key">Inicio de sesión Xiaohongshu</td><td>No compatible</td><td><strong>Sincronización de cookies unidireccional</strong> mantiene la sesión en el panel incrustado</td></tr>
-              <tr><td class="lp-table__key">Inicio de sesión ChatGPT</td><td>Puede no cargar dentro del panel</td><td>Permite cargar <code>auth.openai.com</code> dentro del panel</td></tr>
-                <tr class="lp-table__shared"><td class="lp-table__key">Funciones comunes</td><td colspan="2">22 diseños hasta 12 paneles, carga unificada de documentos e imágenes, silenciar/maximizar/reordenar sin pérdida, IA propias y API compatibles con OpenAI, compartir imagen, biblioteca de prompts, chat temporal, licencia MIT</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -453,7 +421,7 @@
         <header class="lp-head" data-reveal>
           <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">06</span><span>Instalar</span></p>
           <h2 class="lp-h2">Instalar Panelize Enhanced</h2>
-          <p class="lp-head__sub">Las versiones de Chrome Web Store / Edge Add-ons son el original sin los cambios del fork. Carga la versión Enhanced desde GitHub.</p>
+          <p class="lp-head__sub">La extensión se distribuye como código fuente: cárgala desde GitHub siguiendo los pasos de abajo.</p>
         </header>
         <ol class="lp-panels lp-steps" data-reveal-group>
           <li data-reveal><span class="lp-steps__num" aria-hidden="true">01</span><h3>1. Descarga el repositorio</h3><p>Abre <a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">github.com/mazhenzhou1996/Panelize</a>, pulsa <code>Code → Download ZIP</code> y descomprime, o ejecuta <code>git clone https://github.com/mazhenzhou1996/Panelize.git</code> y cambia a <code>main</code>.</p></li>
@@ -480,10 +448,6 @@
               <div class="lp-qa__body"><p><strong>Panelize Enhanced</strong>: extensión gratuita y open source para Chrome / Edge que abre varias webs de IA en una ventana, envía un prompt hasta a 12 paneles y soporta Xiaohongshu y Muse.</p></div>
             </details>
             <details class="lp-qa">
-              <summary><span>¿Qué diferencia hay entre Panelize original y Enhanced?</span><svg class="lp-qa__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10"/></svg></summary>
-              <div class="lp-qa__body"><p>Enhanced añade control de ancho 1×N (200–2000 px) con reinicio, protección de desplazamiento horizontal, salto y arrastre de pestañas superiores, proveedores Xiaohongshu y Muse, sincronización de cookies y login incrustado de <code>auth.openai.com</code>.</p></div>
-            </details>
-            <details class="lp-qa">
               <summary><span>¿Necesito claves API?</span><svg class="lp-qa__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10"/></svg></summary>
               <div class="lp-qa__body"><p>No. Los chats integrados y las webs de IA propias usan tu inicio de sesión del navegador. Solo hacen falta claves para API cloud compatibles con OpenAI; Ollama local no necesita ninguna.</p></div>
             </details>
@@ -503,11 +467,10 @@
       <div class="wrap lp-final__inner">
         <div class="lp-final__copy" data-reveal>
           <h2>Compara respuestas lado a lado.</h2>
-          <p>Disponible en 10 idiomas · Basado en Panelize 2.4.x · Chrome / Edge / Brave / Arc</p>
+          <p>10 idiomas · Compatible con Chrome / Edge / Brave / Arc</p>
           <div class="lp-cta">
             <a class="btn btn-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><svg class="i-plus-tray" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.25L8 9.5l3.25-3.25"/><path d="M2.5 10.5v1.75c0 .69.56 1.25 1.25 1.25h8.5c.69 0 1.25-.56 1.25-1.25V10.5"/></svg>Descargar en GitHub</a>
             <a class="btn btn-edge" href="#start"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>Pasos de instalación</a>
-            <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener"><svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>Proyecto original</a>
           </div>
         </div>
         <svg class="lp-final__mark" viewBox="0 0 88 96" aria-hidden="true" focusable="false"><rect x="0" y="0" width="36" height="96" rx="6" fill="#1a1a1a"/><rect x="42" y="0" width="46" height="36" rx="8" fill="#ef4444"/><rect x="42" y="42" width="46" height="54" rx="8" fill="#3b82f6"/></svg>
@@ -521,7 +484,7 @@
         <div class="lp-footer__brand">
           <a class="brand" href="es.html"><img src="site/assets/icon.svg" alt="" width="30" height="30">Panelize <span>Enhanced</span></a>
           <p>Todas las IA, lado a lado, en una ventana.</p>
-          <p>Panelize Enhanced · Basado en <a href="https://github.com/Manho/Panelize" target="_blank" rel="noopener">Manho/Panelize</a> · <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> · Sin servidor · Sin telemetría</p>
+          <p>Panelize Enhanced · <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> · Sin servidor backend · Sin telemetría</p>
         </div>
         <nav class="lp-footer__cols" aria-label="Navegación principal">
           <div>
@@ -530,7 +493,6 @@
               <li><a href="#providers">Ecosistema</a></li>
               <li><a href="#features">¿Por qué Panelize Enhanced?</a></li>
               <li><a href="#preview">Capturas</a></li>
-              <li><a href="#compare">vs. original</a></li>
             </ul>
           </div>
           <div>
@@ -543,9 +505,8 @@
             </ul>
           </div>
           <div>
-            <h2 class="lp-footer__h">Proyecto original</h2>
+            <h2 class="lp-footer__h">Recursos</h2>
             <ul>
-              <li><a href="https://github.com/Manho/Panelize" target="_blank" rel="noopener">Manho/Panelize</a></li>
               <li><a href="https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></li>
               <li><a href="https://github.com/mazhenzhou1996/Panelize/blob/main/PRIVACY.md" target="_blank" rel="noopener">PRIVACY.md</a></li>
             </ul>

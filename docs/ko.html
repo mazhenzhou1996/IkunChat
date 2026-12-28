@@ -106,14 +106,6 @@
     },
     {
       "@type": "Question",
-      "name": "Panelize 원본과 Enhanced의 차이는?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Enhanced는 1×N 너비 슬라이더(200–2000 px)와 초기화, 좁은 폭 가로 스크롤 보호, 상단 탭 클릭 이동 및 드래그 정렬, 샤오홍슈·Muse 내장, 샤오홍슈 쿠키 동기화, auth.openai.com 임베드 로그인, 豆包/元宝 이름 표시를 추가했습니다."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "API 키가 필요한가요?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -147,7 +139,6 @@
       <nav class="nav" aria-label="주요 탐색">
         <a class="hide-sm" href="#providers">생태계</a>
         <a class="hide-sm" href="#features">기능</a>
-        <a class="hide-sm" href="#compare">원본과 비교</a>
         <a class="hide-sm" href="#faq">FAQ</a>
         <label class="lang-wrap">
           <span class="sr-only">언어 / Language</span>
@@ -187,9 +178,8 @@
           <div class="lp-cta">
             <a class="btn btn-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><svg class="i-plus-tray" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.25L8 9.5l3.25-3.25"/><path d="M2.5 10.5v1.75c0 .69.56 1.25 1.25 1.25h8.5c.69 0 1.25-.56 1.25-1.25V10.5"/></svg>GitHub에서 다운로드</a>
             <a class="btn btn-edge" href="#start"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>설치 방법 보기</a>
-            <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener"><svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>업스트림 프로젝트</a>
           </div>
-          <p class="lp-proof">10개 언어 지원 · Panelize 2.4.x 기반 · Chrome / Edge / Brave / Arc</p>
+          <p class="lp-proof">10개 언어 지원 · Chrome / Edge / Brave / Arc 지원</p>
         </div>
 
         <figure class="lp-figure lp-stage">
@@ -423,28 +413,6 @@
           <li><span class="lp-uses__key">B</span><h3>코딩</h3><p>수정안을 교차 검증하고 거짓말하는 모델을 찾아내세요.</p></li>
           <li><span class="lp-uses__key">C</span><h3>리서치</h3><p>답이 일치하면 신뢰도가 올라가고, 다른 부분이 검증할 지점입니다.</p></li>
         </ul>
-
-        <div id="compare" class="lp-compare-block">
-          <header class="lp-head lp-head--compact" data-reveal>
-            <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span>원본과 비교</span></p>
-            <h2 class="lp-h2 lp-h2--sm">업스트림 Panelize vs Panelize Enhanced</h2>
-            <p class="lp-head__sub">이 저장소는 오픈소스 Manho/Panelize 2.4.x를 기반으로 한 개인 강화 포크입니다.</p>
-          </header>
-          <div class="lp-table-wrap" data-reveal>
-            <table class="lp-table">
-              <thead><tr><th>항목</th><th>업스트림 Panelize</th><th>Panelize Enhanced (이 포크)</th></tr></thead>
-              <tbody>
-              <tr><td class="lp-table__key">1×N 너비</td><td>자동 균등 분할/열 너비 드래그</td><td><strong>200–2000 px 너비 슬라이더 + 초기화</strong>, 좁은 폭에서는 가로 스크롤, 더블클릭 시 자동 너비 복원</td></tr>
-              <tr><td class="lp-table__key">좁은 폭 가로 스크롤</td><td>입력/전송 후 마지막 패널로 튀는 경우 있음</td><td><strong>스크롤 보호</strong>: 실제 사용자 스크롤만 반영, 전송 후 위치 안정</td></tr>
-              <tr><td class="lp-table__key">상단 AI 탭</td><td>클릭 시 음소거 전환</td><td><strong>클릭 시 해당 패널로 이동 후 왼쪽 정렬</strong>, <strong>드래그로 순서 변경</strong></td></tr>
-              <tr><td class="lp-table__key">내장 제공자</td><td>14개</td><td><strong>16개</strong>: 선택형 '샤오홍슈'와 'Muse' 추가</td></tr>
-              <tr><td class="lp-table__key">샤오홍슈 로그인</td><td>지원 안 함</td><td><strong>쿠키 단방향 동기화</strong>로 임베드 패널 로그인 유지</td></tr>
-              <tr><td class="lp-table__key">ChatGPT 로그인</td><td>패널 내 로드가 안 될 수 있음</td><td><code>auth.openai.com</code> 패널 내 임베드 로드 지원</td></tr>
-                <tr class="lp-table__shared"><td class="lp-table__key">공통 기능</td><td colspan="2">22가지 레이아웃 최대 12패널, 문서/이미지 통합 업로드, 음소거/최대화/드래그 정렬, 사용자 지정 AI 및 OpenAI 호환 API, 이미지 공유, 프롬프트 라이브러리, 임시 채팅, MIT 라이선스</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -453,7 +421,7 @@
         <header class="lp-head" data-reveal>
           <p class="lp-label"><svg class="lp-mark" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="5" height="12" rx="1" fill="#1a1a1a"/><rect x="6" y="0" width="6" height="4.5" rx="1" fill="#ef4444"/><rect x="6" y="5.5" width="6" height="6.5" rx="1" fill="#3b82f6"/></svg><span class="lp-label__num">06</span><span>설치</span></p>
           <h2 class="lp-h2">Panelize Enhanced 설치</h2>
-          <p class="lp-head__sub">Chrome 웹 스토어 / Edge 추가 기능 버전은 업스트림 원본이며 이 포크의 변경 사항이 없습니다. GitHub에서 Enhanced 버전을 불러오세요.</p>
+          <p class="lp-head__sub">이 확장 프로그램은 소스 코드로 배포됩니다. 아래 단계에 따라 GitHub에서 불러오세요.</p>
         </header>
         <ol class="lp-panels lp-steps" data-reveal-group>
           <li data-reveal><span class="lp-steps__num" aria-hidden="true">01</span><h3>1. 저장소 다운로드</h3><p><a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">github.com/mazhenzhou1996/Panelize</a>에서 <code>Code → Download ZIP</code>을 눌러 압축을 풀거나 <code>git clone https://github.com/mazhenzhou1996/Panelize.git</code> 후 <code>main</code> 브랜치로 전환합니다.</p></li>
@@ -480,10 +448,6 @@
               <div class="lp-qa__body"><p><strong>Panelize Enhanced</strong>를 사용하세요. 무료 오픈소스 Chrome / Edge 확장으로 여러 AI 공식 사이트를 한 창에 나란히 띄우고 하나의 질문을 최대 12개 패널에 보낼 수 있으며 샤오홍슈와 Muse도 지원합니다.</p></div>
             </details>
             <details class="lp-qa">
-              <summary><span>Panelize 원본과 Enhanced의 차이는?</span><svg class="lp-qa__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10"/></svg></summary>
-              <div class="lp-qa__body"><p>Enhanced는 1×N 너비 슬라이더(200–2000 px)와 초기화, 좁은 폭 가로 스크롤 보호, 상단 탭 클릭 이동 및 드래그 정렬, 샤오홍슈·Muse 내장, 샤오홍슈 쿠키 동기화, <code>auth.openai.com</code> 임베드 로그인, 豆包/元宝 이름 표시를 추가했습니다.</p></div>
-            </details>
-            <details class="lp-qa">
               <summary><span>API 키가 필요한가요?</span><svg class="lp-qa__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10"/></svg></summary>
               <div class="lp-qa__body"><p>아니요. 내장 AI 채팅과 사용자 지정 AI 사이트는 브라우저 로그인을 그대로 사용합니다. 클라우드 OpenAI 호환 API를 연결할 때만 키가 필요하며 로컬 Ollama는 키가 필요 없습니다.</p></div>
             </details>
@@ -503,11 +467,10 @@
       <div class="wrap lp-final__inner">
         <div class="lp-final__copy" data-reveal>
           <h2>답변을 나란히 비교</h2>
-          <p>10개 언어 지원 · Panelize 2.4.x 기반 · Chrome / Edge / Brave / Arc</p>
+          <p>10개 언어 지원 · Chrome / Edge / Brave / Arc 지원</p>
           <div class="lp-cta">
             <a class="btn btn-primary" href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener"><svg class="i-plus-tray" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.25L8 9.5l3.25-3.25"/><path d="M2.5 10.5v1.75c0 .69.56 1.25 1.25 1.25h8.5c.69 0 1.25-.56 1.25-1.25V10.5"/></svg>GitHub에서 다운로드</a>
             <a class="btn btn-edge" href="#start"><svg class="i-edge" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 9.2A5.75 5.75 0 1 0 9.6 13.5"/><path d="M2.5 8.5c0-2.6 2.3-4.3 5.2-4.3 2.5 0 4.3 1.4 4.3 3.2 0 1.4-1.1 2.3-2.6 2.3-1.4 0-2.2-.8-2.2-1.8 0-.9.6-1.5 1.5-1.7"/><path d="M5.2 12.6c1.1.7 2.6 1 4.4.9"/></svg>설치 방법 보기</a>
-            <a class="btn btn-ghost" href="https://github.com/Manho/Panelize" target="_blank" rel="noopener"><svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>업스트림 프로젝트</a>
           </div>
         </div>
         <svg class="lp-final__mark" viewBox="0 0 88 96" aria-hidden="true" focusable="false"><rect x="0" y="0" width="36" height="96" rx="6" fill="#1a1a1a"/><rect x="42" y="0" width="46" height="36" rx="8" fill="#ef4444"/><rect x="42" y="42" width="46" height="54" rx="8" fill="#3b82f6"/></svg>
@@ -521,7 +484,7 @@
         <div class="lp-footer__brand">
           <a class="brand" href="ko.html"><img src="site/assets/icon.svg" alt="" width="30" height="30">Panelize <span>Enhanced</span></a>
           <p>모든 AI를 한 창에서 나란히 비교.</p>
-          <p>Panelize Enhanced · <a href="https://github.com/Manho/Panelize" target="_blank" rel="noopener">Manho/Panelize</a> 기반 · <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> · 백엔드 서버 없음 · 텔레메트리 없음</p>
+          <p>Panelize Enhanced · <a href="https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> · 백엔드 서버 없음 · 텔레메트리 없음</p>
         </div>
         <nav class="lp-footer__cols" aria-label="주요 탐색">
           <div>
@@ -530,7 +493,6 @@
               <li><a href="#providers">생태계</a></li>
               <li><a href="#features">Panelize Enhanced를 쓰는 이유</a></li>
               <li><a href="#preview">화면 미리보기</a></li>
-              <li><a href="#compare">원본과 비교</a></li>
             </ul>
           </div>
           <div>
@@ -543,9 +505,8 @@
             </ul>
           </div>
           <div>
-            <h2 class="lp-footer__h">업스트림 프로젝트</h2>
+            <h2 class="lp-footer__h">리소스</h2>
             <ul>
-              <li><a href="https://github.com/Manho/Panelize" target="_blank" rel="noopener">Manho/Panelize</a></li>
               <li><a href="https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></li>
               <li><a href="https://github.com/mazhenzhou1996/Panelize/blob/main/PRIVACY.md" target="_blank" rel="noopener">PRIVACY.md</a></li>
             </ul>

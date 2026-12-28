@@ -10,7 +10,6 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BASE = 'https://mazhenzhou1996.github.io/Panelize/';
 const REPO = 'https://github.com/mazhenzhou1996/Panelize';
-const UPSTREAM = 'https://github.com/Manho/Panelize';
 
 export const LANGS = [
   { code: 'zh-CN', file: 'index.html', label: '简体中文' },
@@ -42,6 +41,7 @@ const extraLabels = JSON.parse(fs.readFileSync(path.join(__dirname, 'lp-extra.js
 const CUSTOM_WORD = {'zh-CN':'自定义 AI · 网页与 API','en':'Custom AI · Web & API','zh-TW':'自訂 AI · 網頁與 API','ja':'カスタム AI · Web & API','ko':'사용자 지정 AI · 웹 & API','ru':'Свой AI · веб и API','de':'Eigene KI · Web & API','es':'IA propia · web y API','fr':'IA personnalisée · web et API','it':'IA personalizzata · web e API'};
 const SHARE_WORD = {'zh-CN':'分享','en':'Share','zh-TW':'分享','ja':'共有','ko':'공유','ru':'Поделиться','de':'Teilen','es':'Compartir','fr':'Partager','it':'Condividi'};
 const WHY_WORD = {'zh-CN':'为什么对比','en':'Why compare','zh-TW':'為什麼對比','ja':'比較する理由','ko':'비교하는 이유','ru':'Зачем сравнивать','de':'Warum vergleichen','es':'Por qué comparar','fr':'Pourquoi comparer','it':'Perché confrontare'};
+const RES_WORD = {'zh-CN':'资源','en':'Resources','zh-TW':'資源','ja':'リソース','ko':'리소스','ru':'Ресурсы','de':'Ressourcen','es':'Recursos','fr':'Ressources','it':'Risorse'};
 
 const ARROW = '<svg class="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const STAR = '<svg class="i-star" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2l1.76 3.57 3.94.57-2.85 2.78.67 3.93L8 11l-3.52 1.85.67-3.93L2.3 6.14l3.94-.57L8 2z"/></svg>';
@@ -134,8 +134,6 @@ function render(lang) {
             <figcaption class="lp-caption"><span><b>Fig. ${String(i + 1).padStart(2, '0')}</b>${cap}</span></figcaption>
           </figure>`).join('\n');
 
-  const tableRows = t.rows.map((r) => `              <tr>${r.map((c, i) => `<td${i === 0 ? ' class="lp-table__key"' : ''}>${c}</td>`).join('')}</tr>`).join('\n');
-
   const steps = t.steps.map((s, i) => `          <li data-reveal><span class="lp-steps__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3>${s.title}</h3><p>${s.text}</p></li>`).join('\n');
 
   const faqs = t.faqs.map((f, i) => `            <details class="lp-qa"${i === 0 ? ' open' : ''}>
@@ -217,7 +215,6 @@ ${jsonForScript(faqLd)}
       <nav class="nav" aria-label="${escAttr(t.navLabel || 'Navigation')}">
         <a class="hide-sm" href="#providers">${lp.ecosystem}</a>
         <a class="hide-sm" href="#features">${t.navFeatures}</a>
-        <a class="hide-sm" href="#compare">${t.navCompare}</a>
         <a class="hide-sm" href="#faq">${t.navFaq}</a>
         <label class="lang-wrap">
           <span class="sr-only">${t.langLabel}</span>
@@ -248,7 +245,6 @@ ${options}
           <div class="lp-cta">
             <a class="btn btn-primary" href="${REPO}" target="_blank" rel="noopener">${PLUS}${t.ctaDownload}</a>
             <a class="btn btn-edge" href="#start">${DOWN}${t.ctaInstall}</a>
-            <a class="btn btn-ghost" href="${UPSTREAM}" target="_blank" rel="noopener">${STAR}${t.ctaUpstream}</a>
           </div>
           <p class="lp-proof">${t.meta}</p>
         </div>
@@ -402,23 +398,6 @@ ${gallery}
         <ul class="lp-panels lp-uses" data-reveal>
           ${lp.whyUses.map(([title, desc], i) => `<li><span class="lp-uses__key">${'ABC'[i]}</span><h3>${title}</h3><p>${desc}</p></li>`).join('\n          ')}
         </ul>
-
-        <div id="compare" class="lp-compare-block">
-          <header class="lp-head lp-head--compact" data-reveal>
-            <p class="lp-label">${MARK}<span>${t.navCompare}</span></p>
-            <h2 class="lp-h2 lp-h2--sm">${t.compareTitle}</h2>
-            <p class="lp-head__sub">${t.compareSub}</p>
-          </header>
-          <div class="lp-table-wrap" data-reveal>
-            <table class="lp-table">
-              <thead><tr>${t.tableHead.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
-              <tbody>
-${tableRows}
-                <tr class="lp-table__shared"><td class="lp-table__key">${t.sharedLabel}</td><td colspan="2">${t.sharedText}</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -458,7 +437,6 @@ ${faqs}
           <div class="lp-cta">
             <a class="btn btn-primary" href="${REPO}" target="_blank" rel="noopener">${PLUS}${t.ctaDownload}</a>
             <a class="btn btn-edge" href="#start">${DOWN}${t.ctaInstall}</a>
-            <a class="btn btn-ghost" href="${UPSTREAM}" target="_blank" rel="noopener">${STAR}${t.ctaUpstream}</a>
           </div>
         </div>
         ${MARK_LARGE}
@@ -481,7 +459,6 @@ ${faqs}
               <li><a href="#providers">${lp.ecosystem}</a></li>
               <li><a href="#features">${t.featuresTitle}</a></li>
               <li><a href="#preview">${t.shotsTitle}</a></li>
-              <li><a href="#compare">${t.navCompare}</a></li>
             </ul>
           </div>
           <div>
@@ -494,9 +471,8 @@ ${faqs}
             </ul>
           </div>
           <div>
-            <h2 class="lp-footer__h">${t.ctaUpstream}</h2>
+            <h2 class="lp-footer__h">${RES_WORD[lang.code]}</h2>
             <ul>
-              <li><a href="${UPSTREAM}" target="_blank" rel="noopener">Manho/Panelize</a></li>
               <li><a href="${REPO}/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></li>
               <li><a href="${REPO}/blob/main/PRIVACY.md" target="_blank" rel="noopener">PRIVACY.md</a></li>
             </ul>

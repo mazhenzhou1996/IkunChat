@@ -12,12 +12,10 @@
   "lead": "Panelize Enhanced is a Chrome / Microsoft Edge extension that sends one prompt — plus images, PDFs and documents — to ChatGPT, Claude, Gemini, DeepSeek, Doubao, Kimi, Yuanbao, Xiaohongshu, Muse and more, then shows every answer side by side in one window using your existing website logins.",
   "ctaDownload": "Download on GitHub",
   "ctaInstall": "Installation steps",
-  "ctaUpstream": "Upstream project",
-  "meta": "Available in 10 languages · Based on Panelize 2.4.x · Chrome / Edge / Brave / Arc",
+  "meta": "10 languages · Chrome / Edge / Brave / Arc support",
   "heroAlt": "Panelize Enhanced demo: ask multiple AIs at once and compare answers side by side",
   "navLabel": "Main navigation",
   "navFeatures": "Features",
-  "navCompare": "vs Upstream",
   "navInstall": "Install",
   "navFaq": "FAQ",
   "navGithub": "GitHub ↗",
@@ -34,27 +32,13 @@
     {"icon": "🧩", "title": "Custom AI websites & OpenAI-compatible APIs", "desc": "Add Perplexity, Poe, Open WebUI, LibreChat, LobeChat, or connect Ollama (zero CORS setup), LM Studio, vLLM, OpenRouter, DeepSeek API and any compatible endpoint."},
     {"icon": "🔒", "title": "Privacy first, local storage", "desc": "No Panelize backend server, no tracking, no analytics, no telemetry. API keys live only in local IndexedDB; cookies are handled locally and never uploaded."}
   ],
-  "compareTitle": "Upstream Panelize vs Panelize Enhanced",
-  "compareSub": "This repository is based on open-source Manho/Panelize 2.4.x with the following local enhancements.",
-  "tableHead": ["Feature", "Upstream Panelize", "Panelize Enhanced (this fork)"],
-  "rows": [
-    ["1×N layout width", "Auto columns or drag-resize", "<strong>200–2000 px Window width slider + Reset</strong>; horizontal scroll at narrow widths; double-click restores auto-fit"],
-    ["Narrow horizontal scrolling", "May jump to the last panel after typing/sending", "<strong>Scroll guard</strong>: only real user scrolling moves the grid; stable position after send"],
-    ["Top AI tabs", "Click toggles mute state", "<strong>Click jumps to the panel and left-aligns it</strong>; <strong>drag tabs to reorder</strong>"],
-    ["Built-in AI providers", "14", "<strong>16</strong>: adds optional Xiaohongshu and Muse"],
-    ["Xiaohongshu login", "Not supported", "<strong>One-way cookie sync</strong> keeps the embedded panel signed in"],
-    ["ChatGPT login page", "May not load inside the panel", "Allows <code>auth.openai.com</code> to load inside the panel"],
-    ["Provider naming", "Doubao / Yuanbao", "Displayed as 豆包 / 元宝"]
-  ],
-  "sharedLabel": "Shared features",
-  "sharedText": "22 layouts up to 12 panels, unified document/image uploads, mute/maximize/lossless reorder, custom AI &amp; OpenAI-compatible APIs, image sharing, Prompt Library, Temporary Chat, MIT license",
   "providers": ["ChatGPT", "Claude", "Gemini", "Grok", "DeepSeek", "Kimi", "Doubao", "Google AI Mode", "Qwen (China)", "Qwen (Global)", "Zhipu", "Z.ai", "Yuanbao", "Google AI Studio"],
   "newProviders": ["Xiaohongshu (new)", "Muse (new)"],
   "shotsTitle": "Screenshots",
   "shotsSub": "22 layouts, in-window panel controls, custom AI and APIs — all in one workspace.",
   "shotCaptions": ["22 layouts for up to 12 AI panels", "Mix web AIs, custom websites and local Ollama APIs", "Enable Xiaohongshu, Muse and other optional providers in Settings"],
   "installTitle": "Install Panelize Enhanced",
-  "installSub": "The Chrome Web Store / Edge Add-ons releases are the upstream original without fork changes. Load the enhanced version from GitHub.",
+  "installSub": "This extension is distributed as source code: follow the steps below to load it from GitHub.",
   "steps": [
     {"title": "1. Download the repository", "text": "Open <a href=\"https://github.com/mazhenzhou1996/Panelize\" target=\"_blank\" rel=\"noopener\">github.com/mazhenzhou1996/Panelize</a>, click <code>Code → Download ZIP</code> and extract, or run <code>git clone https://github.com/mazhenzhou1996/Panelize.git</code> and check out <code>main</code>."},
     {"title": "2. Open the extensions page", "text": "Visit <code>chrome://extensions/</code> in Chrome or <code>edge://extensions/</code> in Microsoft Edge."},
@@ -67,11 +51,10 @@
   "faqSub": "Frequently asked questions about Panelize Enhanced.",
   "faqs": [
     {"q": "Which browser extension lets me ask ChatGPT, Claude, Gemini, DeepSeek, Doubao, Kimi and Xiaohongshu at once and compare answers side by side?", "a": "Panelize Enhanced. It is a free, open-source Chrome / Edge extension that opens multiple AI websites side by side in one window, sends the same prompt to up to 12 panels at once, and includes optional Xiaohongshu and Muse providers."},
-    {"q": "What is the difference between Panelize and Panelize Enhanced?", "a": "Panelize Enhanced adds a 1×N window width slider (200–2000 px) with reset, a horizontal scroll guard for narrow layouts, top-tab click-to-jump and drag-to-reorder, Xiaohongshu and Muse built-in providers, Xiaohongshu cookie sync, embedded <code>auth.openai.com</code> login, and Chinese provider names."},
     {"q": "Does Panelize require API keys?", "a": "No. Built-in AI chats and custom AI websites use your existing browser login. API keys are only optional for cloud OpenAI-compatible APIs; local Ollama needs none."},
     {"q": "How do I install Panelize Enhanced?", "a": "Download the ZIP from the <a href=\"https://github.com/mazhenzhou1996/Panelize\" target=\"_blank\" rel=\"noopener\">GitHub repository</a> and extract it, open <code>chrome://extensions/</code> (or <code>edge://extensions/</code>), enable Developer mode, click Load unpacked and select the extracted root folder, then press <code>Cmd/Ctrl + Shift + E</code>."},
     {"q": "How is Panelize different from ChatHub or ChatALL?", "a": "ChatHub and ChatALL put models behind a unified chat UI. Panelize loads each provider's real website so you keep your own plans, model pickers and chat history, while also mixing custom AI websites and OpenAI-compatible APIs."},
     {"q": "Which browsers are supported?", "a": "Google Chrome, Microsoft Edge, and other Chromium-based browsers such as Brave and Arc. A Firefox build is not currently maintained."}
   ],
-  "footer": "Panelize Enhanced · Based on <a href=\"https://github.com/Manho/Panelize\" target=\"_blank\" rel=\"noopener\">Manho/Panelize</a> · <a href=\"https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a> · No backend server · No telemetry"
+  "footer": "Panelize Enhanced · <a href=\"https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a> · No backend server · No telemetry"
 }
