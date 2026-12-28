@@ -1,336 +1,150 @@
-# Panelize
+# Panelize Enhanced
 
 <p align="center">
-  <a href="README.md"><strong>English</strong></a> |
-  <a href="README.zh-CN.md"><strong>简体中文</strong></a> |
-  <a href="README.zh-TW.md"><strong>繁體中文</strong></a> |
-  <a href="README.ja.md"><strong>日本語</strong></a> |
-  <a href="README.ko.md"><strong>한국어</strong></a> |
-  <a href="README.ru.md"><strong>Русский</strong></a> |
-  <a href="README.de.md"><strong>Deutsch</strong></a> |
-  <a href="README.es.md"><strong>Español</strong></a> |
-  <a href="README.fr.md"><strong>Français</strong></a> |
-  <a href="README.it.md"><strong>Italiano</strong></a>
+  <a href="README.zh-CN.md">简体中文</a> | <a href="README.md">English</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ru.md">Русский</a> | <a href="README.de.md">Deutsch</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.it.md">Italiano</a>
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/promo-en.gif" alt="Panelize demo: ask ChatGPT, Claude, Gemini and DeepSeek at once and compare answers side by side" width="800">
+  <a href="https://mazhenzhou1996.github.io/Panelize/en.html"><img src="docs/site/assets/promo-en-poster.webp" alt="Panelize Enhanced demo: ask multiple AIs at once and compare answers side by side" width="860"></a>
   <br>
-  <a href="https://mazhenzhou1996.github.io/Panelize/">🌐 My page</a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/en.html">🌐 Live showcase</a>
 </p>
 
 <p align="center">
-  <strong>Stop switching tabs. Start comparing AI responses side by side.</strong>
+  <strong>One window. Ask multiple AIs at once · Compare answers side by side.</strong><br>
+  <sub>10 languages · Chrome / Edge / Brave / Arc support</sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/mazhenzhou1996/Panelize"><img src="https://img.shields.io/github/stars/mazhenzhou1996/Panelize?style=flat" alt="GitHub stars"></a>
-  <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License">
-  <img src="https://img.shields.io/badge/based%20on-Panelize%202.4.x-blue" alt="Based on Panelize 2.4.x">
-  <img src="https://img.shields.io/badge/type-unpacked%20enhanced%20fork-0B7285" alt="Unpacked enhanced fork">
+  <a href="https://github.com/mazhenzhou1996/Panelize"><img src="https://img.shields.io/badge/-Download%20from%20GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="Download from GitHub"></a>
+  <a href="https://mazhenzhou1996.github.io/Panelize/en.html#start"><img src="https://img.shields.io/badge/-Install%20steps-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Install steps"></a>
+  <img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="MIT License">
+  <img src="https://img.shields.io/badge/AI%20providers-16-0B7285?style=flat" alt="16 providers">
 </p>
 
-<p align="center">
-  <a href="https://github.com/mazhenzhou1996/Panelize"><img src="https://img.shields.io/badge/Get%20the%20source-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="Get the source on GitHub"></a>
-  <a href="https://mazhenzhou1996.github.io/Panelize/"><img src="https://img.shields.io/badge/Open%20the%20showcase-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open the enhanced fork showcase"></a>
-</p>
+Panelize Enhanced is a Chrome / Microsoft Edge extension that sends one prompt — plus images, PDFs and documents — to ChatGPT, Claude, Gemini, DeepSeek, Doubao, Kimi, Yuanbao, Xiaohongshu, Muse and more, then shows every answer side by side in one window using your existing website logins.
 
-<p align="center">
-  <sub>Personal enhanced fork of Panelize 2.4.x · 16 built-in providers · Free &amp; MIT-licensed · No API keys required</sub><br>
-  <sub>If Panelize saves you time, a ⭐ on GitHub helps other people find it.</sub>
-</p>
+## Built-in AI providers
 
-> This repository is a **personal enhanced fork** of the open-source project [Manho/Panelize](https://github.com/Manho/Panelize), adding local-use improvements on top of 2.4.x. The Chrome Web Store and Microsoft Edge Add-ons listings host the upstream original and do **not** include these changes. To use everything described below, load this fork as an unpacked extension.
+- **Tier A · built in** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · Doubao · Google AI Mode · Qwen (China) · Qwen (Global) · Zhipu · Z.ai · Yuanbao · Google AI Studio
+- **Tier B · optional, new** — Xiaohongshu (new) · Muse (new)
 
----
+> For Xiaohongshu or Muse, enable the provider under Settings → AI Providers and approve its site permission first. Sign in to Xiaohongshu once in a normal tab so its existing cookies can be mirrored into the embedded panel.
 
-## Why Panelize?
+## Features
 
-Panelize is a free, open-source Chrome and Microsoft Edge extension that sends one prompt—along with images or documents—to ChatGPT, Claude, Gemini, Grok, DeepSeek, Doubao, Kimi, Yuanbao, Xiaohongshu, and other AI assistants at the same time and shows every answer side by side in one window. Built-in panels load each provider's real website with your existing login, so no API keys or extra subscriptions are required.
+- **1×N window width slider (new)** — Resize every AI panel in 1×N layouts from 200–2000 px, with Reset and double-click auto-fit; narrow layouts scroll horizontally instead of squeezing every panel.
+- **Horizontal scroll guard (new)** — Typing or sending no longer jumps the grid to the last panel when only some panels are visible. Shift-based IME switching and grid clicks do not unlock scrolling; positions stay stable.
+- **Top tab jump + drag reorder (new)** — Click a top provider tab to jump to its panel and align it to the left edge. Drag top tabs to reorder panels without opening menus.
+- **New Xiaohongshu & Muse providers** — 16 built-in providers now include optional Xiaohongshu AI Chat and Muse, with one-way cookie sync for Xiaohongshu and on-demand host permissions.
+- **Ask once, compare all** — Send one prompt to up to 12 panels with per-panel delivery verification. Failed panels keep your draft and can be retried individually.
+- **Unified document & image uploads** — Attach PDF, DOCX, TXT, Markdown, CSV, JSON, YAML, XML, TSV, LOG and images once; unsupported sites skip gracefully and plain text is inlined for custom APIs.
+- **Custom AI websites & OpenAI-compatible APIs** — Add Perplexity, Poe, Open WebUI, LibreChat, LobeChat, or connect Ollama (zero CORS setup), LM Studio, vLLM, OpenRouter, DeepSeek API and any compatible endpoint.
+- **Privacy first, local storage** — No Panelize backend server, no tracking, no analytics, no telemetry. API keys live only in local IndexedDB; cookies are handled locally and never uploaded.
 
-This enhanced fork keeps the full upstream feature set and adds a **1×N window-width slider**, a **narrow-layout horizontal scroll guard**, **draggable top provider tabs with jump-to-panel**, two new optional built-in providers (**Xiaohongshu / 小红书** and **Muse**), one-way Xiaohongshu cookie sync, smoother ChatGPT login, and the 豆包 / 元宝 display names.
+## Custom AI & API
 
-Need models outside the built-in list? You can also add almost any AI chat website (`Perplexity`, `Mistral Le Chat`, `Poe`, `HuggingChat`, `Open WebUI`) or connect local and cloud OpenAI-compatible APIs (`Ollama` with zero CORS setup, `LM Studio`, `vLLM`, `OpenRouter`, `DeepSeek API`) right alongside your built-in panels.
+- **Websites** — Almost any AI website. Paste Perplexity, Mistral, Poe or Open WebUI and keep your normal login.
+- **APIs** — Local & cloud APIs. Connect Ollama with zero CORS setup, LM Studio, OpenRouter or DeepSeek API, with auto /models discovery and local-only keys.
+- **Hybrid** — Hybrid comparison. Run ChatGPT Plus, Claude Pro, custom sites and local models side by side in one window.
 
-**One window. One prompt. Multiple AI responses—side by side.**
+<img src="docs/site/assets/custom-hybrid.webp" alt="Custom AI websites & OpenAI-compatible APIs" width="800">
 
----
+<sub>Custom AI websites & OpenAI-compatible APIs</sub>
 
-## Features at a Glance
+## Screenshots
 
-### 🎯 Ask Once, Compare All (with Verified Delivery)
+<img src="docs/site/assets/preview-layout.jpg" alt="22 layouts for up to 12 AI panels" width="800">
 
-Send one prompt from the unified input bar to up to 12 selected panels at once—chosen from 16 built-in providers (15 AI chatbots plus Google AI Mode) and any custom AI websites or APIs. Plain-text **Send All** and **Fill** verify per-panel delivery before clearing the shared draft—if a panel fails, your draft stays intact and you can retry only the failed panels.
+<sub>22 layouts for up to 12 AI panels</sub>
 
-### 📎 Unified Document & Image Uploads
+<img src="docs/site/assets/preview-hybrid.jpg" alt="Mix web AIs, custom websites and local Ollama APIs" width="800">
 
-Attach **PDF, DOCX, TXT, Markdown, CSV, JSON, YAML, XML, TSV, LOG**, and images once in the shared input bar. Attachments use an explicit **Fill → Submit** verification step with one-click **Retry Failed** per panel, gracefully skip panels that don't support a file type, and automatically inline plain-text files for Custom API panels. Read the [PDF & Document Upload Guide](https://panelize.dev/guides/send-pdf-to-multiple-ai-models/).
+<sub>Mix web AIs, custom websites and local Ollama APIs</sub>
 
-### 📐 22 Layouts & In-Window Panel Controls
+<img src="docs/site/assets/preview-settings.jpg" alt="Enable Xiaohongshu, Muse and other optional providers in Settings" width="800">
 
-Choose from **22 layouts** supporting up to **12 panels** (`1×1`–`1×12`, `2×1`–`2×6`, `3×1`–`3×3`, `4×2`) with draggable resizable columns, plus full in-window workspace control:
-- **Mute / Exclude (session-only):** Temporarily exclude any panel from `Send All`, `Fill`, and `Share` without closing its conversation.
-- **Maximize & Restore:** Expand any single panel into a full-window overlay to read long answers comfortably, then restore in one click with zero reload.
-- **Lossless Drag-and-Drop Reorder:** Drag panel headers to reorder panels using Chromium's native `Element.prototype.moveBefore()`—preserving live iframes and Custom API turns without reloading, automatically synced with Settings.
-- **Live Tab / Popup Mode Switching & Multi-Account Gemini:** Switch between a browser tab and a standalone popup window without reloading active chats, and switch Gemini accounts (`/u/0`–`/u/9`) per panel.
-- **1×N Window Width Slider (fork):** The layout picker adds a **Window width** slider (200–2000 px, 10 px steps) and a **Reset** button. At narrow widths panels keep a fixed width and scroll horizontally; double-click the slider value to restore auto-fit width.
-- **Horizontal Scroll Guard for Narrow Layouts (fork):** Only real user scrolling moves the grid—`focus()` / `scrollIntoView()` from a panel iframe no longer jumps to the last panel after typing or sending, and Shift-based IME switching or grid clicks no longer disable the guard.
-- **Top Provider Tab Jump & Drag Reorder (fork):** Clicking a top provider tab jumps to its panel and aligns its left edge to the grid; drag tabs to reorder panels, with trailing scroll room so even the last panel can align to the left edge.
+<sub>Enable Xiaohongshu, Muse and other optional providers in Settings</sub>
 
-<p align="center">
-  <img src="assets/screenshots/select-layout.png" alt="Panelize layout selector showing 22 layouts up to 12 panels" width="600">
-</p>
+## Why Panelize Enhanced
 
-### 🧩 Custom AI Websites & OpenAI-Compatible APIs
+Why compare answers? — Different AIs give surprisingly different answers to the same question. Seeing them side by side makes the gaps obvious.
 
-Add new models and services without waiting for an extension update:
-- **AI Websites & Self-Hosted Web UIs:** Paste URLs such as `Perplexity`, `Mistral Le Chat`, `Poe`, `HuggingChat`, `Open WebUI`, `LibreChat`, or `LobeChat` with per-site runtime permissions (including companion cookie-sync origins for HTTPS sites when needed to stay signed in) and generic composer support.
-- **OpenAI-Compatible APIs:** Connect local servers (`Ollama` works out of the box with zero CORS setup, `LM Studio`, `vLLM`) or cloud endpoints (`OpenRouter`, `DeepSeek API`, `OpenAI`) with `/models` discovery in Settings (clicking **Load models** requests that origin's permission before saving and queries its same-origin `/models` endpoint, sending your API key if entered), streaming Markdown/code rendering, image and plain-text file attachments, and strictly device-local `IndexedDB` API key storage.
-- Read the [Custom AI & API Setup Guide](https://panelize.dev/guides/add-custom-ai-and-api/) for step-by-step examples.
+<img src="docs/site/assets/main-panel.webp" alt="The main window: multiple AIs, one prompt" width="800">
 
-<p align="center">
-  <img src="assets/screenshots/custom-hybrid.png" alt="Panelize hybrid comparison: ChatGPT web session, Perplexity custom website, and local Ollama API side by side" width="800">
-</p>
+<sub>The main window: multiple AIs, one prompt</sub>
 
-### 📸 Share Comparison as Image
+- **Writing** — Get three drafts, keep the best one.
+- **Coding** — Cross-check a fix and spot the model that’s making things up.
+- **Research** — Where the answers agree, trust goes up. Where they differ, that’s what you verify.
 
-Turn any multi-model comparison into a clean, shareable image to copy to your clipboard or download as PNG, complete with an editable prompt header. Capture the **Current view** or stitch **Full answers** from your latest prompt down.
+## Share
 
-<p align="center">
-  <img src="assets/screenshots/share-en.webp" alt="Example Panelize shared comparison image showing ChatGPT, Claude, and Gemini responses side by side" width="760">
-</p>
+Share the whole comparison as one image — Click Share and Panelize turns every panel into one clean image, with your prompt as the headline. Post it, drop it in a group chat, or keep it as a record.
 
-### 📚 Prompt Library & Temporary Chat
+- **View** — Current view or full answers. Capture what’s on screen, or every answer from top to bottom.
+- **Headline** — Your headline. The prompt is the title by default, and you can edit it before saving.
+- **Output** — Download or copy. Save a PNG or paste it straight into a post. The image stays on your device.
 
-- **Prompt Library:** Save reusable prompts with categories, tags, JSON import/export, and variables like `{topic}`.
-- **Temporary Chat for All:** Toggle incognito/temporary mode in one click across supported built-in providers (ChatGPT, Claude, Gemini, Grok, Yuanbao, Google AI Studio) and Custom Web AI sites (such as Perplexity).
+<img src="docs/site/assets/share-en.webp" alt="Every panel exported as one image, prompt as the headline" width="800">
 
-### 🔒 Privacy & Permissions
+<sub>Every panel exported as one image, prompt as the headline</sub>
 
-- **No Panelize server, no tracking, no analytics:** The extension has no backend relay and collects no telemetry. All source code is public under the MIT license.
-- **Direct to your chosen providers:** Prompts and attached files go directly from your browser to the AI provider websites or API endpoints you select, under their own privacy policies and terms.
-- **Browser-managed storage & local-only API keys:** Supported preferences use browser-managed storage (and may sync through Chrome Sync when enabled). Prompt Library and custom provider configs stay in local browser storage. Optional Custom API keys are stored **strictly on your local device in `IndexedDB`**—never synced via Chrome Sync, never included in JSON exports, and sent solely in `Authorization: Bearer` headers to your configured endpoint URL (and its same-origin `/models` discovery endpoint when loading models in Settings).
-- **On-demand host permissions & transparent cookie handling:** Optional built-in providers and custom sites/APIs request runtime host permissions only when you enable, add, or click **Load models** for them (pre-save model discovery requests that API origin and queries its same-origin `/models` endpoint). Where needed for login or API access, optional providers also request companion origins (such as `auth.qwen.ai` for Qwen Global, `alkalimakersuite-pa.clients6.google.com` for Google AI Studio, companion `http://chatglm.cn/*` for ChatGLM, and companion `http://` or parent-domain wildcard `https://*.<domain>/*` / `http://*.<domain>/*` cookie-sync permissions for HTTPS custom sites on non-shared-hosting subdomains). `declarativeNetRequest` removes frame-blocking headers (scoped to Panelize's own pages on Chrome 145+) and omits the `chrome-extension://` `Origin` header on Custom API requests so local servers like Ollama work without manual CORS config. The `cookies` permission is used strictly locally to attach existing `grok.com` session cookies to Grok's own `wss://grok.com/*` WebSocket connections from top-level Multi-Panel tabs (session-only) and preserve your Grok cookie consent choices, and to mirror existing top-level non-`HttpOnly` cookies one-way into the extension's isolated CHIPS partition for ChatGLM, user-added HTTPS custom sites, and this fork's optional Xiaohongshu provider so embedded panels stay signed in; cookie values are not saved in Panelize's settings and are never sent to Panelize-operated servers or unrelated third parties. This fork is loaded unpacked from source and performs no telemetry or backend calls. See [PRIVACY.md](PRIVACY.md) for the full breakdown.
+## Install Panelize Enhanced
 
----
+This extension is distributed as source code: follow the steps below to load it from GitHub.
 
-## Supported AI Providers
+1. **1. Download the repository** — Open <a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">github.com/mazhenzhou1996/Panelize</a>, click <code>Code → Download ZIP</code> and extract, or run <code>git clone https://github.com/mazhenzhou1996/Panelize.git</code> and check out <code>main</code>.
+2. **2. Open the extensions page** — Visit <code>chrome://extensions/</code> in Chrome or <code>edge://extensions/</code> in Microsoft Edge.
+3. **3. Enable Developer mode** — Turn on the Developer mode switch in the top-right corner.
+4. **4. Load unpacked** — Click “Load unpacked” and choose the extracted folder (the repository root containing <code>manifest.json</code>).
+5. **5. Start using it** — Sign in to ChatGPT, Claude, Gemini, Doubao, etc. in normal tabs, then press <code>Cmd/Ctrl + Shift + E</code> to open Panelize, pick a layout and send your prompt.
 
-### Built-in Providers (16 — 15 AI Chatbots + Google AI Mode)
-
-Eight core providers work out of the box; eight optional built-in providers (`Qwen`, `Zhipu`, `Z.ai`, `Yuanbao`, `Google AI Studio`, `Xiaohongshu`, `Muse`) can be enabled in **Settings** with on-demand host permissions.
-
-<table align="center">
-  <tr>
-    <td align="center"><strong>ChatGPT</strong></td>
-    <td align="center"><strong>Claude</strong></td>
-    <td align="center"><strong>Gemini</strong></td>
-    <td align="center"><strong>Grok</strong></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>DeepSeek</strong></td>
-    <td align="center"><strong>Kimi</strong></td>
-    <td align="center"><strong>豆包 (Doubao)</strong></td>
-    <td align="center"><strong>Google (AI Mode)</strong></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>Qwen (China)</strong><sup>*</sup></td>
-    <td align="center"><strong>Qwen (Global)</strong><sup>*</sup></td>
-    <td align="center"><strong>Zhipu (China)</strong><sup>*</sup></td>
-    <td align="center"><strong>Z.ai (Global)</strong><sup>*</sup></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>Yuanbao (元宝)</strong><sup>*</sup></td>
-    <td align="center"><strong>Google AI Studio</strong><sup>*</sup></td>
-    <td align="center"><strong>Xiaohongshu (小红书)</strong><sup>*</sup></td>
-    <td align="center"><strong>Muse</strong><sup>*</sup></td>
-  </tr>
-</table>
-
-<p align="center"><sub><sup>*</sup> Optional built-in provider — enable in Settings when needed (requests host access only for that provider's required origin(s), including companion auth/API/cookie origins where needed). Xiaohongshu and Muse are added by this enhanced fork.</sub></p>
-
-### 🔌 Custom AI Websites & OpenAI-Compatible APIs
-
-Add in **Settings → Add custom AI** (or click **Add custom AI / More providers…** inside any `+` or `⇄` panel menu):
-- **AI Websites:** `Perplexity`, `Mistral Le Chat`, `Poe`, `HuggingChat`, and other web chat apps
-- **Local / Self-hosted Web UIs:** `Open WebUI`, `LibreChat`, `LobeChat`, `Dify`, LAN/team chat portals
-- **OpenAI-Compatible APIs:** `Ollama` (zero CORS setup), `LM Studio`, `vLLM`, `OpenRouter`, `DeepSeek API`, `OpenAI`, and any `/v1/chat/completions` service — [Setup guide ↗](https://panelize.dev/guides/add-custom-ai-and-api/)
-
-<p align="center">
-  <img src="assets/screenshots/settings.png" alt="Settings and AI Providers management" width="700">
-</p>
-
----
-
-## Installation
-
-### Manual Installation (This Fork — Recommended)
-
-1. Download the source code from [this repository](https://github.com/mazhenzhou1996/Panelize) (**Code → Download ZIP**, or `git clone https://github.com/mazhenzhou1996/Panelize.git`)
-2. Go to `chrome://extensions/` (or `edge://extensions/`)
-3. Enable **"Developer mode"**
-4. Click **"Load unpacked"** and select the extracted folder (repository root)
-5. Press `Cmd/Ctrl + Shift + E` to open Panelize
-
-### Chrome Web Store (Upstream Panelize)
-
-1. Visit the [Chrome Web Store](https://chromewebstore.google.com/detail/panelize/iokalaafkmjffolodkkgbbccmofbglii) page
-2. Click **"Add to Chrome"**
-3. Press `Cmd/Ctrl + Shift + E` to open Panelize
-
-> The Chrome Web Store listing is the **upstream original** and does not include this fork's enhancements (window-width slider, scroll guard, Xiaohongshu / Muse providers, etc.). Use the manual installation above for this fork.
-
-### Microsoft Edge Add-ons (Upstream Panelize)
-
-1. Visit the [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/panelize/ngmejfmhbijfhhbaomijdhnanglepeak) page
-2. Click **"Get"**
-3. Press `Cmd/Ctrl + Shift + E` to open Panelize
-
-> The Edge Add-ons listing is the **upstream original** as well. For the features described in this README, load this repository unpacked.
-
-> **Browser support:** Chrome and Microsoft Edge are officially supported through the upstream store listings; this fork and other Chromium-based browsers (such as Brave and Arc) can load the unpacked extension. A Firefox build is not currently maintained.
-
-<details>
-<summary><strong>Manual Installation (for developers)</strong></summary>
-
-1. Clone this fork: `git clone https://github.com/mazhenzhou1996/Panelize.git`
-2. Go to `chrome://extensions/` (or `edge://extensions/`) and enable **"Developer mode"**
-3. Click **"Load unpacked"** and select the repository root
-4. After `git pull`, click the **Reload** button on the extension card to apply updates
-
-</details>
-
----
-
-## Quick Start
-
-1. **Log into your AI accounts** — Visit ChatGPT, Claude, Gemini, Doubao, Kimi, Xiaohongshu, etc. in normal browser tabs and sign in as usual
-2. **Press `Cmd/Ctrl + Shift + E`** — Opens the Panelize workspace
-3. **Pick a layout (or add custom AIs)** — Choose up to 12 panels (in a 1×N layout, drag the **Window width** slider to tune panel width), or click `+` → **Add custom AI / More providers…** to add Perplexity, Ollama, OpenRouter, and more
-4. **Type, attach files if needed, and send** — Your prompt goes to all active (unmuted) panels at once. Enable optional providers such as Xiaohongshu or Muse in Settings and approve their site permission when prompted
-
----
-
-## Keyboard Shortcuts
-
-| Action | Shortcut |
-|--------|----------|
-| Open Panelize | `Cmd/Ctrl + Shift + E` |
-| Open Prompt Library | `Cmd/Ctrl + Shift + L` |
-
-Customize shortcuts at `chrome://extensions/shortcuts` (or `edge://extensions/shortcuts`).
-
----
+> For Xiaohongshu or Muse, enable the provider under Settings → AI Providers and approve its site permission first. Sign in to Xiaohongshu once in a normal tab so its existing cookies can be mirrored into the embedded panel.
 
 ## FAQ
 
-**How do I ask ChatGPT, Claude, and Gemini the same question at once?**
-→ Install this fork as an unpacked extension, open it with `Cmd/Ctrl + Shift + E`, pick your providers and layout, type your prompt, and click **Send All**. Each answer appears in its own panel.
+<details>
+<summary><b>Which browser extension lets me ask ChatGPT, Claude, Gemini, DeepSeek, Doubao, Kimi and Xiaohongshu at once and compare answers side by side?</b></summary>
 
-**Is Panelize free? Do I need API keys?**
-→ Yes, Panelize is free and MIT-licensed. No API keys are needed for built-in AI chatbots or custom AI websites: each panel loads the provider's official website with your normal account (paid plans such as ChatGPT Plus or Claude Pro work as usual). API keys are only needed if you optionally connect a cloud OpenAI-compatible API endpoint (such as OpenRouter or DeepSeek API), and local servers like Ollama need no key at all.
+Panelize Enhanced. It is a free, open-source Chrome / Edge extension that opens multiple AI websites side by side in one window, sends the same prompt to up to 12 panels at once, and includes optional Xiaohongshu and Muse providers.
 
-**Can I send PDFs and documents to multiple AI models at once?**
-→ Yes. Attach PDF, DOCX, TXT, Markdown, CSV, JSON, YAML, XML, TSV, LOG, or images in the unified bar. Attachments follow an explicit **Fill → Submit** preview check with per-panel **Retry Failed**, unsupported panels are skipped gracefully, and plain-text files are inlined for Custom API panels. See the [PDF & Document Upload Guide](https://panelize.dev/guides/send-pdf-to-multiple-ai-models/).
+</details>
 
-**Can I mute, maximize, or reorder panels without losing my chats?**
-→ Yes. Click **Mute** on a panel to exclude it from `Send All`, `Fill`, and `Share` for the current session without closing it; click **Maximize** for a zero-reload full-window view; or drag panel headers (and top provider tabs in this fork) to reorder losslessly via Chromium's native `Element.prototype.moveBefore()`. In 1×N layouts, drag the **Window width** slider to tune panel width.
+<details>
+<summary><b>Does Panelize require API keys?</b></summary>
 
-**Can I add Perplexity, local Ollama, or other AI sites?**
-→ Yes. Open **Settings → Add custom AI** (or click **Add custom AI / More providers…** in the `+` or `⇄` panel menu) and choose **AI Website**, **Local / Self-hosted Web**, or **OpenAI-compatible API**. See the [Custom AI & API Setup Guide](https://panelize.dev/guides/add-custom-ai-and-api/).
+No. Built-in AI chats and custom AI websites use your existing browser login. API keys are only optional for cloud OpenAI-compatible APIs; local Ollama needs none.
 
-**Why does Panelize request `cookies` and header permissions?**
-→ Panelize uses `declarativeNetRequest` to strip frame-blocking headers (scoped to Panelize's own pages on Chrome 145+) so provider websites can load in panels, and to omit the extension `Origin` header for local APIs like Ollama. It uses the `cookies` API strictly locally in two narrow cases: attaching existing `grok.com` session cookies to Grok's own `wss://grok.com/*` WebSocket connections from top-level Multi-Panel tabs (session-only) plus preserving your Grok cookie consent choices, and mirroring existing top-level non-`HttpOnly` cookies one-way into the extension's isolated CHIPS partition for ChatGLM, user-added HTTPS custom sites, and this fork's optional Xiaohongshu provider so embedded panels stay signed in. Cookie values are not saved in Panelize's settings and are never sent to Panelize-operated servers or unrelated third parties. Read [PRIVACY.md](PRIVACY.md) for the complete permission table.
+</details>
 
-**Does using Panelize violate AI providers' Terms of Service?**
-→ Panelize is an independent open-source project and is not affiliated with or endorsed by any AI provider. It opens each provider's official website in your browser using your own login and submits prompts only when you trigger a send. Because Terms of Service vary by provider and can change, please review the terms of the services you rely on—we cannot guarantee how any third-party provider interprets them.
+<details>
+<summary><b>How do I install Panelize Enhanced?</b></summary>
 
-**How is Panelize different from ChatHub or ChatALL?**
-→ ChatHub and ChatALL put many models behind one unified chat UI. Panelize shows each provider's real website so you keep your own plans, model pickers, and chat history—while also letting you mix in custom AI websites and OpenAI-compatible API panels side by side. See [Panelize vs ChatHub](https://panelize.dev/alternatives/chathub/).
+Download the ZIP from the <a href="https://github.com/mazhenzhou1996/Panelize" target="_blank" rel="noopener">GitHub repository</a> and extract it, open <code>chrome://extensions/</code> (or <code>edge://extensions/</code>), enable Developer mode, click Load unpacked and select the extracted root folder, then press <code>Cmd/Ctrl + Shift + E</code>.
 
-**How is this enhanced fork different from upstream Panelize?**
-→ It keeps the whole upstream feature set and adds a 1×N window-width slider (200–2000 px), a horizontal scroll guard for narrow layouts, top provider tab jump and drag reorder, optional Xiaohongshu and Muse providers with one-way Xiaohongshu cookie sync, smoother ChatGPT login inside the panel, and 豆包 / 元宝 display names. It is a personal community fork based on Panelize 2.4.x; issues about fork-only changes belong in [this repository's issues](https://github.com/mazhenzhou1996/Panelize/issues).
+</details>
 
-## Troubleshooting
+<details>
+<summary><b>How is Panelize different from ChatHub or ChatALL?</b></summary>
 
-**AI provider shows login page?**
-→ Log into that provider in a regular browser tab first, then refresh Panelize. For ChatGPT, this fork allows `auth.openai.com` login pages to load directly inside the panel as well.
+ChatHub and ChatALL put models behind a unified chat UI. Panelize loads each provider's real website so you keep your own plans, model pickers and chat history, while also mixing custom AI websites and OpenAI-compatible APIs.
 
-**Shortcuts not working?**
-→ Check for conflicts at `chrome://extensions/shortcuts` (or `edge://extensions/shortcuts`).
+</details>
 
-**Qwen (Global) looks logged out after signing in?**
-→ In Settings, enable Qwen (Global) and approve access to both `chat.qwen.ai` and `auth.qwen.ai`, then reload the panel. If Qwen has already invalidated the session, sign in again on its website first.
+<details>
+<summary><b>Which browsers are supported?</b></summary>
 
-**Xiaohongshu or Muse is missing or looks logged out?**
-→ Open **Settings → AI Providers**, enable the provider and approve its site permission, then reload Panelize. For Xiaohongshu, sign in on `xiaohongshu.com` in a normal browser tab first so existing top-level non-`HttpOnly` cookies can be mirrored one-way into the panel's isolated session. If the panel still looks logged out, refresh it once after signing in on the main site.
+Google Chrome, Microsoft Edge, and other Chromium-based browsers such as Brave and Arc. A Firefox build is not currently maintained.
 
-**Need more help?**
-→ [Open an issue](https://github.com/mazhenzhou1996/Panelize/issues) for fork-related problems, or check [upstream issues](https://github.com/Manho/Panelize/issues) for general topics.
+</details>
 
----
+## License & privacy
 
-## Development and Testing
-
-```bash
-npm install
-npx playwright install chromium   # browser used by the e2e and live suites
-```
-
-| Command | What it runs |
-| --- | --- |
-| `npm test` | Unit and integration tests (Vitest + happy-dom) |
-| `npm run test:e2e` | Extension e2e tests: the real extension against local fixture sites, headless and in parallel |
-| `npm run test:e2e:headed` | Same, with visible windows for debugging (or set `PANELIZE_E2E_HEADED=1`) |
-| `npm run test:live:login` | Opens the live-test profile in a normal browser window so you can log in to providers |
-| `npm run test:live` | Smoke checks against the real provider sites (manual, not part of CI) |
-
-### Live smoke tests
-
-The live suite catches provider site changes that fixtures cannot. For each provider it opens the real multi-panel page, types into the unified input, and presses **Fill**. It then checks that the text reached the provider's composer and that the send and new-chat selectors still match. Without `PANELIZE_LIVE_SEND` it then clears the composer and reloads the panel to confirm that no test text stays behind as a saved draft. A provider whose composer already holds a draft of yours is skipped, so the test never touches your text.
-
-1. Run `npm run test:live:login` and log in to each provider. If a panel still looks logged out, log in inside that panel on the multi-panel tab, because panel iframes use partitioned storage. Quit the browser when you are done (Cmd+Q on macOS); with more than 12 providers the next batch then opens. The logins are kept in the profile, so this is a one-time step.
-2. Run `npm run test:live`, ideally before every release. By default it opens a visible window, because several sites block headless browsers.
-3. Failures save a screenshot and the provider frame's HTML under `test-results/live/`.
-
-| Variable | Default | Meaning |
-| --- | --- | --- |
-| `PANELIZE_LIVE_PROFILE` | `~/.panelize-live-profile` | Profile directory that keeps the logins |
-| `PANELIZE_LIVE_PROVIDERS` | all providers | Comma-separated ids, e.g. `chatgpt,doubao` |
-| `PANELIZE_LIVE_SEND` | off | `1` actually sends the prompt, which uses provider quota |
-| `PANELIZE_LIVE_HEADLESS` | off | `1` runs headless; expect Cloudflare challenges on some sites |
-
----
-
-## Contributing
-
-Found a bug? Have an idea? Contributions are welcome:
-- 🐛 Report bugs via [GitHub Issues](https://github.com/mazhenzhou1996/Panelize/issues)
-- 💡 Suggest features
-- 🌍 Help translate to more languages
-- 🔧 Submit pull requests
-
-For fixes that also apply to the original project, please consider sending them upstream to [Manho/Panelize](https://github.com/Manho/Panelize).
-
----
-
-## Support
-
-Panelize is free and open source. If this fork saves you time, you can ⭐ star [this repository](https://github.com/mazhenzhou1996/Panelize) to help others find it, or [buy the upstream author a coffee ↗](https://www.creem.io/product/prod_251L781OFoY218MIE84jx1) to support ongoing upstream development.
-
----
-
-## License
-
-MIT License — see [LICENSE](LICENSE) for details.
-
----
+- MIT License — [LICENSE](https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE)
+- [PRIVACY.md](https://github.com/mazhenzhou1996/Panelize/blob/main/PRIVACY.md)
+- No backend server · No telemetry
 
 <p align="center">
-  <strong>Open source &amp; transparent by design</strong><br>
-  Available in 10 languages
-</p>
-
-<p align="center">
-  <sub>Made for everyone who's tired of tab-switching between AI assistants.</sub>
+  <sub>Panelize Enhanced · <a href="https://mazhenzhou1996.github.io/Panelize/en.html">Live showcase</a> · <a href="https://github.com/mazhenzhou1996/Panelize/issues">GitHub ↗</a></sub>
 </p>
