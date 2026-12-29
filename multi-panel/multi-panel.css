@@ -424,7 +424,22 @@ body {
 
 .panel-selector.is-dragging {
   cursor: grabbing;
-  opacity: 0.55;
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+.panel-selector-drag-ghost {
+  position: fixed;
+  z-index: 10000;
+  margin: 0;
+  pointer-events: none;
+  cursor: grabbing;
+  background: var(--surface) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform-origin: center;
+  transition: none;
 }
 
 .panel-selector.is-selector-drop-before {
@@ -689,6 +704,12 @@ body {
   grid-template-rows: 1fr;
 }
 
+.layout-1x20 {
+  grid-template-columns: repeat(20, minmax(var(--panel-min-width), 1fr));
+  --panel-min-width: 320px;
+  grid-template-rows: 1fr;
+}
+
 .layout-2x1 {
   grid-template-columns: 1fr;
   grid-template-rows: 1fr 1fr;
@@ -751,7 +772,8 @@ body {
 .layout-1x9 .panel-item,
 .layout-1x10 .panel-item,
 .layout-1x11 .panel-item,
-.layout-1x12 .panel-item {
+.layout-1x12 .panel-item,
+.layout-1x20 .panel-item {
   scroll-snap-align: start;
 }
 
@@ -1876,7 +1898,7 @@ body {
 
 .layout-width-value {
   flex: none;
-  min-width: 42px;
+  min-width: 82px;
   text-align: right;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
@@ -2099,6 +2121,12 @@ body {
 .layout-1x12-preview {
   grid-template-columns: repeat(12, 1fr);
   grid-template-rows: 1fr;
+}
+
+.layout-1x20-preview {
+  grid-template-columns: repeat(20, 1fr);
+  grid-template-rows: 1fr;
+  gap: 1px;
 }
 
 .layout-2x3-preview {
@@ -3528,4 +3556,17 @@ html.snapshot-hide-cursor *::after {
   .attachment-doc-chip {
     max-width: 100%;
   }
+}
+/* One-click conversation export button (busy feedback only; normal style matches toolbar buttons) */
+#export-all-btn.is-busy {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+#export-all-btn.is-busy .material-symbols-outlined {
+  animation: export-all-spin 0.9s linear infinite;
+}
+
+@keyframes export-all-spin {
+  to { transform: rotate(360deg); }
 }

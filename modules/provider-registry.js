@@ -918,24 +918,20 @@ export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
     capabilities: DEFAULT_BUILTIN_CAPABILITIES
   }),
   freezeDescriptor({
-    id: 'claude',
-    name: 'Claude',
-    url: 'https://claude.ai',
-    topLevelUrl: 'https://claude.ai/new',
-    icon: '/icons/providers/claude.png',
-    iconDark: '/icons/providers/dark/claude.png',
+    id: 'perplexity',
+    name: 'Perplexity',
+    url: 'https://www.perplexity.ai/',
+    topLevelUrl: 'https://www.perplexity.ai/',
+    icon: '/icons/providers/perplexity.png',
+    iconDark: '/icons/providers/dark/perplexity.png',
     enabled: true,
     access: 'builtin',
-    frameOrigins: ['https://claude.ai'],
-    allowedHosts: ['claude.ai'],
+    frameOrigins: ['https://www.perplexity.ai', 'https://perplexity.ai'],
+    allowedHosts: ['www.perplexity.ai', 'perplexity.ai'],
     permissionOrigins: null,
     contentScript: null,
     frameRule: null,
-    tempChat: {
-      url: 'https://claude.ai/new?incognito',
-      normalUrl: 'https://claude.ai/new',
-      retry: false
-    },
+    tempChat: null,
     capabilities: DEFAULT_BUILTIN_CAPABILITIES
   }),
   freezeDescriptor({

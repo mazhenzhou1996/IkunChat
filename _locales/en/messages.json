@@ -195,7 +195,7 @@
     "message": "Customize how Enter and modifier keys work when typing in AI provider input fields."
   },
   "descEnterBehavior2": {
-    "message": "<strong>Applies to:</strong> ChatGPT, Claude, Gemini, Grok, DeepSeek, Kimi, Doubao, 千问, 智谱, Yuanbao, and Google (AI Mode)."
+    "message": "<strong>Applies to:</strong> ChatGPT, Perplexity, Gemini, Grok, DeepSeek, Kimi, Doubao, 千问, 智谱, Yuanbao, and Google (AI Mode)."
   },
   "labelEnableEnterCustomization": {
     "message": "Enable Enter Key Customization"
@@ -1304,10 +1304,10 @@
     "message": "All panels are muted. Unmute at least one panel to share a snapshot."
   },
   "labelPanelWidth": {
-    "message": "Panel Width"
+    "message": "Panels per page"
   },
   "descPanelWidth": {
-    "message": "Adjust the width of each AI panel"
+    "message": "Choose how many whole AI panels to show per page, from 1 to all (no half panels)"
   },
   "btnPanelWidthReset": {
     "message": "Reset"

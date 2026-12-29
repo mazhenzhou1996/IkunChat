@@ -107,6 +107,7 @@
               <option value="1x10">1x10 Ten Columns (10 panels)</option>
               <option value="1x11">1x11 Eleven Columns (11 panels)</option>
               <option value="1x12">1x12 Twelve Columns (12 panels)</option>
+              <option value="1x20">1x20 Twenty Columns (20 panels)</option>
               <option value="2x1">2x1 Stacked (2 panels)</option>
               <option value="2x2">2x2 Grid (4 panels)</option>
               <option value="2x3">2x3 Grid (6 panels)</option>
@@ -121,24 +122,24 @@
           </div>
         </div>
 
-        <!-- 每个 AI 面板的宽度 -->
+        <!-- 每页显示多少个 AI 面板（按固定比例吸附，从 1 个到全部） -->
         <div class="setting-item" id="panel-width-setting">
           <div class="setting-info">
-            <div class="setting-label" data-i18n="labelPanelWidth">Panel Width</div>
-            <div class="setting-description" data-i18n="descPanelWidth">Adjust the width of each AI panel</div>
+            <div class="setting-label" data-i18n="labelPanelWidth">Panels per page</div>
+            <div class="setting-description" data-i18n="descPanelWidth">Choose how many whole AI panels to show per page, from 1 to all</div>
           </div>
           <div class="setting-control panel-width-control">
             <input
               type="range"
               id="panel-width-slider"
               class="panel-width-slider"
-              min="200"
-              max="1200"
-              step="10"
-              value="400"
-              aria-label="Panel Width"
+              min="1"
+              max="20"
+              step="1"
+              value="2"
+              aria-label="Panels per page"
             />
-            <span class="panel-width-value" id="panel-width-value">Auto</span>
+            <span class="panel-width-value" id="panel-width-value">50%（2 个）</span>
             <button type="button" class="btn btn-secondary btn-sm" id="panel-width-reset" data-i18n="btnPanelWidthReset">Reset</button>
           </div>
         </div>

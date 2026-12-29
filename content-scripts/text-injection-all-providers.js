@@ -21,6 +21,8 @@
   const IKUNCHAT_SNAPSHOT_STATE = 'IKUNCHAT_SNAPSHOT_STATE';
   const MULTI_PANEL_SNAPSHOT_CONTEXT = 'multi-panel-snapshot';
   const IKUNCHAT_PAGE_WIDTH = 'IKUNCHAT_PAGE_WIDTH';
+  const IKUNCHAT_SUMMARY_COLLECT = 'IKUNCHAT_SUMMARY_COLLECT';
+  const IKUNCHAT_SUMMARY_RESULT = 'IKUNCHAT_SUMMARY_RESULT';
   // Origin of this extension's own pages, e.g. chrome-extension://<id>. Only
   // the Multi-Panel page embedding this frame may drive it.
   const EXTENSION_ORIGIN = getExtensionOrigin();
@@ -60,7 +62,7 @@
   // not on the page (e.g. typed into the provider directly).
   const SNAPSHOT_USER_TURN_SELECTORS = [
     '[data-message-author-role="user"]', // ChatGPT
-    '[data-testid="user-message"]', // Claude
+    '[data-testid="user-message"]',
     'user-query', // Gemini
     'ms-chat-turn .chat-turn-container.user', // Google AI Studio
     'ms-chat-turn .user-prompt-container', // Google AI Studio
@@ -152,11 +154,13 @@
   // Provider-specific selectors. ChatGPT's composer lookup lives in
   // chatgpt-composer.js, shared with the other ChatGPT content scripts.
   const PROVIDER_SELECTORS = {
-    claude: [
-      '.ProseMirror[role="textbox"]',
-      '.ProseMirror[contenteditable="true"]',
+    perplexity: [
+      '#ask-input[contenteditable="true"]',
+      '#ask-input',
       'div[contenteditable="true"].ProseMirror',
-      'div[contenteditable="true"]'
+      'div[contenteditable="true"][role="textbox"]',
+      'textarea[placeholder*="Ask" i]',
+      'textarea'
     ],
     gemini: ['.ql-editor'],
     grok: ['.tiptap', '.ProseMirror', 'textarea'],
@@ -254,7 +258,7 @@
   // Provider image support configuration
   const PROVIDER_IMAGE_SUPPORT = {
     chatgpt: true,
-    claude: true,
+    perplexity: true,
     gemini: true,
     grok: true,
     deepseek: true,
@@ -287,7 +291,7 @@
       'input[type="file"]:not([capture])',
       'input[type="file"]'
     ],
-    claude: ['input[type="file"]'],
+    perplexity: ['input[type="file"]'],
     gemini: [
       'input.hidden-file-input[type="file"]',
       'input-container input[type="file"]',
@@ -319,7 +323,11 @@
   // Provider-specific upload button selectors (to click before file input)
   const UPLOAD_BUTTON_SELECTORS = {
     chatgpt: ['button[aria-label="Attach files"]', 'button[data-testid="composer-attach-button"]', 'button:has(svg path[d*="M9"])'],
-    claude: ['button[aria-label="Attach file"]', 'button[aria-label="Upload file"]', 'fieldset button:has(svg)'],
+    perplexity: [
+      'button[aria-label*="Attach" i]',
+      'button[aria-label*="Upload" i]',
+      'button[aria-label*="Add" i]'
+    ],
     gemini: [
       'input-container button[aria-label="Upload & tools"]',
       'uploader button[aria-label="Upload & tools"]',
@@ -389,12 +397,10 @@
       'button[aria-label="Send"]',
       'form button[type="submit"]'
     ],
-    claude: [
-      'button[aria-label="Send Message"]',
-      'button[aria-label="Send message"]',
-      'button[aria-label="Send"]',
-      'fieldset button[type="button"]:has(svg)',
-      'button.bg-accent-main-100'
+    perplexity: [
+      'button[type="submit"]',
+      'button[aria-label*="Submit" i]',
+      'button[aria-label*="Send" i]'
     ],
     gemini: [
       'button[aria-label="Send message"]',
@@ -502,12 +508,10 @@
       'aside a[href="/"]',
       '[data-testid="new-chat-button"]'
     ],
-    claude: [
-      'button[aria-label="Start new chat"]',
-      'button[aria-label*="new chat"]',
-      'a[href="/new"]',
-      'a[href="https://claude.ai/new"]',
-      'div[role="button"][aria-label*="New"]'
+    perplexity: [
+      'a[href="/"]',
+      'button[aria-label*="New" i]',
+      'button[aria-label*="新" i]'
     ],
     gemini: [
       'button[aria-label="New chat"]',
@@ -581,7 +585,7 @@
   // Fallback URLs for creating new chat when button not found
   const NEW_CHAT_URLS = {
     chatgpt: 'https://chatgpt.com/',
-    claude: 'https://claude.ai/new',
+    perplexity: 'https://www.perplexity.ai/',
     gemini: 'https://gemini.google.com/app',
     grok: 'https://grok.com/',
     deepseek: 'https://chat.deepseek.com/',
@@ -604,7 +608,6 @@
       'button[aria-label="Turn on temporary chat"]',
       'button[aria-label="Temporary chat"]'
     ],
-    claude: ['button[aria-label="Use incognito"]'],
     gemini: [
       'button[data-test-id="temp-chat-button"]',
       'button[aria-label="Temporary chat"]',
@@ -636,8 +639,8 @@
 
     if (hostname.includes('chatgpt.com') || hostname.includes('openai.com')) {
       return 'chatgpt';
-    } else if (hostname.includes('claude.ai')) {
-      return 'claude';
+    } else if (hostname === 'perplexity.ai' || hostname.endsWith('.perplexity.ai')) {
+      return 'perplexity';
     } else if (hostname.includes('gemini.google.com')) {
       return 'gemini';
     } else if (hostname.includes('grok.com')) {
@@ -2247,7 +2250,8 @@
       provider === 'qwen-cn' ||
       provider === 'qwen-global' ||
       provider === 'chatglm' ||
-      provider === 'zai-global'
+      provider === 'zai-global' ||
+      provider === 'perplexity'
     ) {
       console.log('[Text Injection] Provider send button not found, trying Enter key on input:', provider);
       try {
@@ -2519,8 +2523,6 @@
     switch (provider) {
       case 'chatgpt':
         return currentUrl.searchParams.get('temporary-chat') === 'true';
-      case 'claude':
-        return currentUrl.searchParams.has('incognito');
       case 'grok':
         return currentUrl.hash === '#private' || isTemporaryChatControlActive(control);
       case 'gemini': {
@@ -2616,7 +2618,7 @@
     return false;
   }
 
-  // Links in chat content (e.g. Claude citations to news.sina.com.cn) can match
+  // Links in chat content (e.g. provider citations to news.sina.com.cn) can match
   // loose href selectors; a new-chat control never leaves the provider's origin.
   function isSameOriginNewChatCandidate(element) {
     const anchor = element.closest('a[href]');
@@ -4113,9 +4115,6 @@
     switch (provider) {
       case 'chatgpt':
         result = await injectImageToChatGPT(imageData, { retry });
-        break;
-      case 'claude':
-        result = await injectImageToClaude(imageData);
         break;
       case 'gemini':
         result = await injectImageToGemini(imageData);
@@ -6043,55 +6042,6 @@
     }
   }
 
-  // Claude-specific image & document injection
-  async function injectImageToClaude(imageData) {
-    try {
-      const initial = findMatchingFileInputFromSelectors(FILE_INPUT_SELECTORS.claude, imageData);
-      if (initial.matched) {
-        const file = await createAttachmentFile(imageData);
-        if (!assignFilesToInput(initial.matched, [file])) {
-          return createImageInjectionFailure(IMAGE_INJECTION_REASONS.INJECTION_ERROR);
-        }
-        dispatchFileInputEvents(initial.matched);
-        console.log('[Image Injection] Claude: File input triggered');
-        return createImageInjectionSuccess();
-      }
-
-      // Try clicking the attachment button first
-      const attachBtnSelectors = UPLOAD_BUTTON_SELECTORS.claude;
-      for (const selector of attachBtnSelectors) {
-        const btn = document.querySelector(selector);
-        if (btn) {
-          btn.click();
-          await sleep(300);
-          const afterClick = findMatchingFileInputFromSelectors(FILE_INPUT_SELECTORS.claude, imageData);
-          if (afterClick.matched) {
-            const file = await createAttachmentFile(imageData);
-            if (!assignFilesToInput(afterClick.matched, [file])) {
-              return createImageInjectionFailure(IMAGE_INJECTION_REASONS.INJECTION_ERROR);
-            }
-            dispatchFileInputEvents(afterClick.matched);
-            console.log('[Image Injection] Claude: File input triggered after button click');
-            return createImageInjectionSuccess();
-          }
-          if (afterClick.hadAnyInput && isDocumentAttachmentData(imageData)) {
-            return createImageInjectionSkipped(IMAGE_INJECTION_REASONS.TYPE_NOT_ACCEPTED);
-          }
-        }
-      }
-
-      if (initial.hadAnyInput && isDocumentAttachmentData(imageData)) {
-        return createImageInjectionSkipped(IMAGE_INJECTION_REASONS.TYPE_NOT_ACCEPTED);
-      }
-
-      console.warn('[Image Injection] Claude: No file input found');
-      return createImageInjectionFailure(IMAGE_INJECTION_REASONS.CONTROL_NOT_FOUND);
-    } catch (error) {
-      console.error('[Image Injection] Claude error:', error);
-      return createImageInjectionFailure(IMAGE_INJECTION_REASONS.INJECTION_ERROR);
-    }
-  }
-
   const GEMINI_DISALLOWED_TRIGGER_TESTID_RE = /side-?nav|sidebar|drawer|menu-button|send/i;
   const GEMINI_DISALLOWED_TRIGGER_LABEL_RE =
     /\b(?:open|close|toggle)\s+sidebar\b|\bsidebar\b|\bside\s*nav\b|\bmain\s+menu\b|\bnavigation\b|\bsend\b|侧边栏|导航|发送/i;
@@ -7969,6 +7919,280 @@
     return elements;
   }
 
+  // ===== One-click summary: read currently rendered Q&A turns =====
+  const SUMMARY_ROLE_ATTRS = [
+    'data-message-author-role',
+    'data-turn-role',
+    'data-message-role',
+    'data-author-role'
+  ];
+  const SUMMARY_GENERIC_ASSISTANT_SELECTOR = [
+    '.markdown',
+    '.markdown-body',
+    '.prose',
+    '[class*="markdown"]',
+    '[class*="assistant-message"]',
+    '[class*="assistantMessage"]',
+    '[class*="message-assistant"]',
+    '[class*="ai-message"]',
+    '[class*="aiMessage"]',
+    '[class*="bot-message"]',
+    '[class*="answer-content"]',
+    '[class*="answerContent"]',
+    '[class*="message-content"]',
+    '[class*="messageContent"]',
+    '[class*="assistant-chat"]',
+    '[class*="chat-content-item-assistant"]',
+    '[class*="qwen-chat-message-assistant"]',
+    '[class*="bubble--ai"]',
+    '[class*="agent-chat__bubble--ai"]',
+    '[data-testid*="assistant"]',
+    '[data-testid*="answer"]',
+    'model-response',
+    '[class*="model-response"]'
+  ].join(',');
+  const SUMMARY_GENERIC_USER_SELECTOR = [
+    '[class*="user-message"]',
+    '[class*="userMessage"]',
+    '[class*="message-user"]',
+    '[class*="human-message"]',
+    '[class*="user-turn"]',
+    '[data-testid*="user-message"]',
+    '[data-testid*="userMessage"]'
+  ].join(',');
+
+  function isSummaryElementVisible(element) {
+    if (!element || !element.isConnected) return false;
+    const style = window.getComputedStyle(element);
+    if (!style || style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) {
+      return false;
+    }
+    const rect = element.getBoundingClientRect();
+    return rect.width >= 12 && rect.height >= 6;
+  }
+
+  function isSummaryElementExcluded(element) {
+    return Boolean(element.closest(
+      'script, style, noscript, svg, canvas, nav, aside, footer, form, textarea, input, select, ' +
+      '[contenteditable="true"], [role="navigation"], [role="complementary"], [aria-hidden="true"]'
+    ));
+  }
+
+  function summaryText(element) {
+    return String(element?.innerText || element?.textContent || '')
+      .replace(/\u00a0/g, ' ')
+      .replace(/[ \t]+\n/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
+  function summaryRoleFromHint(value) {
+    const hint = String(value || '').trim().toLowerCase();
+    if (!hint) return '';
+    if (/^(assistant|model|ai|bot|agent|answer)$/.test(hint)
+      || /(assistant[-_ ]?message|message[-_ ]?assistant|from[-_ ]?assistant|bot[-_ ]?message|ai[-_ ]?message|model[-_ ]?response|answer[-_]?content|assistant[-_]?turn)/.test(hint)) {
+      return 'assistant';
+    }
+    if (/^(user|human|question|prompt)$/.test(hint)
+      || /(user[-_ ]?message|message[-_ ]?user|from[-_ ]?user|user[-_ ]?turn|human[-_ ]?message|user[-_]?query|question[-_]?content|prompt[-_]?message)/.test(hint)) {
+      return 'user';
+    }
+    return '';
+  }
+
+  function summaryRoleFromElement(element) {
+    let current = element;
+    for (let depth = 0; current && current !== document.body && depth < 4; depth += 1, current = current.parentElement) {
+      for (const attr of SUMMARY_ROLE_ATTRS) {
+        const value = current.getAttribute(attr);
+        if (value) {
+          const role = summaryRoleFromHint(value);
+          if (role) return role;
+        }
+      }
+      const testId = current.getAttribute('data-testid');
+      if (testId) {
+        const role = summaryRoleFromHint(testId);
+        if (role) return role;
+      }
+      const roleAttr = current.getAttribute('role');
+      if (roleAttr && /^(assistant|user|human)$/i.test(roleAttr)) return summaryRoleFromHint(roleAttr);
+      const identity = `${current.getAttribute('aria-label') || ''} ${typeof current.className === 'string' ? current.className : ''}`;
+      const hinted = summaryRoleFromHint(identity);
+      if (hinted) return hinted;
+    }
+    return '';
+  }
+
+  function collectSummaryRoleNodes() {
+    const entries = [];
+    const seen = new Set();
+    const addEntry = (element, hint) => {
+      if (!element || seen.has(element)) return;
+      const role = summaryRoleFromHint(hint) || summaryRoleFromElement(element);
+      if (role !== 'user' && role !== 'assistant') return;
+      if (!isSummaryElementVisible(element) || isSummaryElementExcluded(element)) return;
+      const text = summaryText(element);
+      if (!text || text.length < 2) return;
+      seen.add(element);
+      entries.push({ element, role, text });
+    };
+
+    // Explicit role values cover ChatGPT and API-style transcripts.
+    for (const attr of SUMMARY_ROLE_ATTRS) {
+      for (const element of document.querySelectorAll(`[${attr}]`)) {
+        addEntry(element, element.getAttribute(attr));
+      }
+    }
+    for (const attr of ['data-role', 'data-author', 'role']) {
+      for (const element of document.querySelectorAll(`[${attr}]`)) {
+        const value = element.getAttribute(attr);
+        if (value && /^(assistant|user|human|model|ai|bot)$/i.test(value.trim())) {
+          addEntry(element, value);
+        }
+      }
+    }
+    for (const element of document.querySelectorAll('[data-testid*="message" i], [data-testid*="turn" i]')) {
+      const hint = `${element.getAttribute('data-testid') || ''}`;
+      if (summaryRoleFromHint(hint)) addEntry(element, hint);
+    }
+    // Gemini uses custom elements rather than ARIA roles.
+    for (const element of document.querySelectorAll('model-response, user-query')) {
+      addEntry(element, element.tagName.toLowerCase() === 'model-response' ? 'assistant' : 'user');
+    }
+    for (const selector of ['.model-response-text', 'user-query-content']) {
+      for (const element of document.querySelectorAll(selector)) {
+        addEntry(element, selector.startsWith('user') ? 'user' : 'assistant');
+      }
+    }
+    return entries;
+  }
+
+  function collectSummaryGenericEntries(assistantEntries, roleEntries) {
+    const entries = [];
+    let assistants = [];
+    if (assistantEntries.length === 0) {
+      const raw = Array.from(document.querySelectorAll(SUMMARY_GENERIC_ASSISTANT_SELECTOR))
+        .slice(0, 2000)
+        .filter((element) => isSummaryElementVisible(element) && !isSummaryElementExcluded(element));
+      // Keep the innermost answer blocks to avoid counting a wrapper and its markdown twice.
+      assistants = raw.filter((element) => !raw.some((other) => other !== element && element.contains(other) && summaryText(other).length >= 24));
+      for (const element of assistants) {
+        if (summaryRoleFromElement(element) === 'user') continue;
+        const text = summaryText(element);
+        if (text.length < 16) continue;
+        entries.push({ element, role: 'assistant', text });
+      }
+    } else {
+      assistants = assistantEntries.map((entry) => entry.element);
+    }
+    if (!roleEntries.some((entry) => entry.role === 'user')) {
+      for (const element of Array.from(document.querySelectorAll(SUMMARY_GENERIC_USER_SELECTOR)).slice(0, 1000)) {
+        if (!isSummaryElementVisible(element) || isSummaryElementExcluded(element)) continue;
+        if (assistants.some((assistant) => assistant === element || assistant.contains(element) || element.contains(assistant))) continue;
+        if (summaryRoleFromElement(element) !== 'user') continue;
+        const text = summaryText(element);
+        if (text.length < 2 || text.length > 8000) continue;
+        entries.push({ element, role: 'user', text });
+      }
+    }
+    return entries;
+  }
+
+  function collectSummaryTurns() {
+    const roleEntries = collectSummaryRoleNodes();
+    // If both a wrapper and its child carry an explicit role, keep the outer one.
+    const explicitEntries = roleEntries.filter((entry) => !roleEntries.some((other) =>
+      other !== entry && other.role === entry.role && other.element.contains(entry.element)));
+    const assistantEntries = explicitEntries.filter((entry) => entry.role === 'assistant');
+    const entries = [...explicitEntries, ...collectSummaryGenericEntries(assistantEntries, explicitEntries)];
+    const uniqueEntries = entries.filter((entry, index) => entries.findIndex((other) =>
+      other.element === entry.element && other.role === entry.role) === index);
+    uniqueEntries.sort((left, right) => {
+      if (left.element === right.element) return 0;
+      const position = left.element.compareDocumentPosition(right.element);
+      if (position & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+      if (position & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+      return 0;
+    });
+
+    const turns = [];
+    let totalChars = 0;
+    for (const entry of uniqueEntries) {
+      const text = entry.text.slice(0, 100000);
+      if (!text) continue;
+      const previous = turns[turns.length - 1];
+      if (previous && previous.role === entry.role && previous.text === text) continue;
+      if (turns.length >= 2000 || totalChars >= 3000000) break;
+      turns.push({ role: entry.role, text });
+      totalChars += text.length;
+    }
+    return turns;
+  }
+
+  function isSummaryProviderGenerating() {
+    const stopSelectors = [
+      CHATGPT_STOP_BUTTON_SELECTOR,
+      'button[data-testid="stop-button"]',
+      '[data-testid="composer-stop-button"]',
+      'button[aria-label*="Stop generating" i]',
+      'button[aria-label*="Stop response" i]',
+      'button[aria-label*="Cancel generation" i]',
+      'button[aria-label*="停止生成"]',
+      'button[aria-label*="停止回答"]',
+      'button[aria-label*="停止响应"]',
+      'button[aria-label*="停止输出"]'
+    ];
+    for (const selector of stopSelectors) {
+      for (const element of document.querySelectorAll(selector)) {
+        if (isSummaryElementVisible(element)) return true;
+      }
+    }
+    const exactStopRe = /^(?:stop(?:\s+(?:generating|response|answering|output|thinking))?|停止(?:生成|回答|响应|输出|思考)?|中止(?:生成|回答)?|取消发送)$/i;
+    const buttons = Array.from(document.querySelectorAll('button, [role="button"]')).slice(0, 400);
+    for (const button of buttons) {
+      if (!isSummaryElementVisible(button)) continue;
+      const label = `${button.getAttribute('aria-label') || ''} ${button.getAttribute('title') || ''} ${(button.innerText || '').trim()}`
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (label.length > 0 && label.length <= 28 && exactStopRe.test(label)) return true;
+    }
+    return false;
+  }
+
+  function handleSummaryCollect(data) {
+    if (!data || data.context !== 'multi-panel' || !data.requestId || window.parent === window) return;
+    let turns = [];
+    let error = '';
+    let status = 'empty';
+    try {
+      turns = collectSummaryTurns();
+      const generating = isSummaryProviderGenerating();
+      const hasAnswer = turns.some((turn) => turn.role === 'assistant');
+      status = generating ? 'generating' : hasAnswer ? 'complete' : 'empty';
+    } catch (collectError) {
+      console.warn('[Summary] Could not read the conversation:', collectError);
+      error = 'extract-failed';
+      status = 'error';
+    }
+    try {
+      window.parent.postMessage({
+        type: IKUNCHAT_SUMMARY_RESULT,
+        context: 'multi-panel',
+        requestId: data.requestId,
+        providerId: data.providerId || detectProvider() || '',
+        status,
+        isGenerating: status === 'generating',
+        turns,
+        url: window.location.href,
+        title: document.title,
+        error
+      }, '*');
+    } catch (postError) {
+      // Ignore a frame that was detached while the summary ran.
+    }
+  }
+
   // Handle text injection message
   function handleTextInjection(event) {
     // Validate event data structure
@@ -7978,6 +8202,11 @@
 
     // Every message type below acts on the page; check the sender first.
     if (!isFromMultiPanelHost(event)) {
+      return;
+    }
+
+    if (event.data.type === IKUNCHAT_SUMMARY_COLLECT && event.data.context === 'multi-panel') {
+      handleSummaryCollect(event.data);
       return;
     }
 

@@ -28,6 +28,7 @@
     IKUNCHAT_SNAPSHOT_PREPARE: 'IKUNCHAT_SNAPSHOT_PREPARE',
     IKUNCHAT_SNAPSHOT_SCROLL: 'IKUNCHAT_SNAPSHOT_SCROLL',
     IKUNCHAT_SNAPSHOT_RESTORE: 'IKUNCHAT_SNAPSHOT_RESTORE',
+    IKUNCHAT_SUMMARY_COLLECT: 'IKUNCHAT_SUMMARY_COLLECT',
   };
 
   const FRAME_TO_HOST = {
@@ -39,6 +40,7 @@
     IKUNCHAT_CUSTOM_FRAME_PONG: 'IKUNCHAT_CUSTOM_FRAME_PONG',
     IKUNCHAT_CUSTOM_SW_RECOVERED: 'IKUNCHAT_CUSTOM_SW_RECOVERED',
     IKUNCHAT_SNAPSHOT_STATE: 'IKUNCHAT_SNAPSHOT_STATE',
+    IKUNCHAT_SUMMARY_RESULT: 'IKUNCHAT_SUMMARY_RESULT',
   };
 
   const SW_RECOVERY_QUERY_PARAM = '__ikunchat_sw_recover';
@@ -3885,6 +3887,181 @@
     postSnapshotState(data.requestId, session, providerId, { restored: true });
   }
 
+  // ===== One-click summary extraction for custom web providers =====
+  function isCustomSummaryVisible(element) {
+    if (!element || !element.isConnected) return false;
+    const style = window.getComputedStyle(element);
+    if (!style || style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return false;
+    const rect = element.getBoundingClientRect();
+    return rect.width >= 12 && rect.height >= 6;
+  }
+
+  function isCustomSummaryExcluded(element) {
+    return Boolean(element.closest(
+      'script, style, noscript, svg, canvas, nav, aside, footer, form, textarea, input, select, ' +
+      '[contenteditable="true"], [role="navigation"], [role="complementary"], [aria-hidden="true"]'
+    ));
+  }
+
+  function customSummaryText(element) {
+    return String(element?.innerText || element?.textContent || '')
+      .replace(/\u00a0/g, ' ')
+      .replace(/[ \t]+\n/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
+  function customSummaryRoleHint(value) {
+    const hint = String(value || '').trim().toLowerCase();
+    if (!hint) return '';
+    if (/^(assistant|model|ai|bot|agent|answer)$/.test(hint)
+      || /(assistant[-_ ]?message|message[-_ ]?assistant|bot[-_ ]?message|ai[-_ ]?message|model[-_ ]?response|answer[-_]?content)/.test(hint)) {
+      return 'assistant';
+    }
+    if (/^(user|human|question|prompt)$/.test(hint)
+      || /(user[-_ ]?message|message[-_ ]?user|user[-_ ]?turn|human[-_ ]?message|user[-_]?query)/.test(hint)) {
+      return 'user';
+    }
+    return '';
+  }
+
+  function customSummaryRoleFor(element) {
+    let current = element;
+    for (let depth = 0; current && current !== document.body && depth < 4; depth += 1, current = current.parentElement) {
+      for (const attr of ['data-message-author-role', 'data-turn-role', 'data-message-role', 'data-author-role', 'data-role', 'data-author', 'role', 'data-testid']) {
+        const value = current.getAttribute(attr);
+        if (!value) continue;
+        if (['data-role', 'data-author', 'role'].includes(attr) && !/^(assistant|user|human|model|ai|bot)$/i.test(value.trim())) continue;
+        const role = customSummaryRoleHint(value);
+        if (role) return role;
+      }
+      const identity = `${current.getAttribute('aria-label') || ''} ${typeof current.className === 'string' ? current.className : ''}`;
+      const hinted = customSummaryRoleHint(identity);
+      if (hinted) return hinted;
+    }
+    return '';
+  }
+
+  function collectCustomSummaryTurns() {
+    const entries = [];
+    const seen = new Set();
+    const add = (element, role) => {
+      if (!element || seen.has(element)) return;
+      if (!role && element.matches?.('model-response')) role = 'assistant';
+      if (!role) role = customSummaryRoleFor(element);
+      if (role !== 'user' && role !== 'assistant') return;
+      if (!isCustomSummaryVisible(element) || isCustomSummaryExcluded(element)) return;
+      const text = customSummaryText(element);
+      if (text.length < 2) return;
+      seen.add(element);
+      entries.push({ element, role, text });
+    };
+
+    for (const attr of ['data-message-author-role', 'data-turn-role', 'data-message-role', 'data-author-role', 'data-role', 'data-author', 'role']) {
+      for (const element of document.querySelectorAll(`[${attr}]`)) {
+        const value = element.getAttribute(attr);
+        if (['data-role', 'data-author', 'role'].includes(attr) && !/^(assistant|user|human|model|ai|bot)$/i.test(String(value || '').trim())) continue;
+        add(element, customSummaryRoleHint(value));
+      }
+    }
+    for (const element of document.querySelectorAll('model-response, user-query')) {
+      add(element, element.tagName.toLowerCase() === 'model-response' ? 'assistant' : 'user');
+    }
+
+    if (!entries.some((entry) => entry.role === 'assistant')) {
+      const selector = [
+        '.markdown', '.markdown-body', '.prose', '[class*="markdown"]',
+        '[class*="assistant-message"]', '[class*="ai-message"]', '[class*="bot-message"]',
+        '[class*="answer-content"]', '[class*="message-content"]', '[class*="assistant-chat"]',
+        '[class*="bubble--ai"]', '[data-testid*="assistant"]', '[data-testid*="answer"]'
+      ].join(',');
+      const raw = Array.from(document.querySelectorAll(selector)).slice(0, 2000)
+        .filter((element) => isCustomSummaryVisible(element) && !isCustomSummaryExcluded(element));
+      for (const element of raw) {
+        if (raw.some((other) => other !== element && element.contains(other) && customSummaryText(other).length >= 24)) continue;
+        if (customSummaryRoleFor(element) === 'user') continue;
+        add(element, 'assistant');
+      }
+    }
+    if (!entries.some((entry) => entry.role === 'user')) {
+      const selector = '[class*="user-message"], [class*="userMessage"], [class*="message-user"], [class*="human-message"], [class*="user-turn"]';
+      const assistantEls = entries.filter((entry) => entry.role === 'assistant').map((entry) => entry.element);
+      for (const element of Array.from(document.querySelectorAll(selector)).slice(0, 1000)) {
+        if (!isCustomSummaryVisible(element) || isCustomSummaryExcluded(element)) continue;
+        if (assistantEls.some((assistant) => assistant === element || assistant.contains(element) || element.contains(assistant))) continue;
+        if (customSummaryRoleFor(element) !== 'user') continue;
+        add(element, 'user');
+      }
+    }
+
+    entries.sort((left, right) => {
+      if (left.element === right.element) return 0;
+      const position = left.element.compareDocumentPosition(right.element);
+      if (position & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+      if (position & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+      return 0;
+    });
+    const turns = [];
+    let totalChars = 0;
+    for (const entry of entries) {
+      const text = entry.text.slice(0, 100000);
+      const previous = turns[turns.length - 1];
+      if (previous && previous.role === entry.role && previous.text === text) continue;
+      if (turns.length >= 2000 || totalChars >= 3000000) break;
+      turns.push({ role: entry.role, text });
+      totalChars += text.length;
+    }
+    return turns;
+  }
+
+  function isCustomSummaryGenerating() {
+    const selectors = [
+      'button[data-testid="stop-button"]', '[data-testid="stop-button"]',
+      'button[aria-label*="Stop generating" i]', 'button[aria-label*="Stop response" i]',
+      'button[aria-label*="停止生成"]', 'button[aria-label*="停止回答"]', 'button[aria-label*="停止输出"]'
+    ];
+    for (const selector of selectors) {
+      for (const element of document.querySelectorAll(selector)) {
+        if (isCustomSummaryVisible(element)) return true;
+      }
+    }
+    const exactStopRe = /^(?:stop(?:\s+(?:generating|response|answering|output))?|停止(?:生成|回答|响应|输出)?|中止(?:生成|回答)?)$/i;
+    for (const button of Array.from(document.querySelectorAll('button, [role="button"]')).slice(0, 300)) {
+      if (!isCustomSummaryVisible(button)) continue;
+      const label = `${button.getAttribute('aria-label') || ''} ${button.getAttribute('title') || ''} ${(button.innerText || '').trim()}`
+        .replace(/\s+/g, ' ').trim();
+      if (label && label.length <= 24 && exactStopRe.test(label)) return true;
+    }
+    return false;
+  }
+
+  function handleSummaryCollect(data, providerId) {
+    let turns = [];
+    let status = 'empty';
+    let error = '';
+    try {
+      turns = collectCustomSummaryTurns();
+      const generating = isCustomSummaryGenerating();
+      status = generating ? 'generating' : turns.some((turn) => turn.role === 'assistant') ? 'complete' : 'empty';
+    } catch (collectError) {
+      console.warn('[Summary] Could not read custom provider conversation:', collectError);
+      status = 'error';
+      error = 'extract-failed';
+    }
+    postToMultiPanelHost({
+      type: FRAME_TO_HOST.IKUNCHAT_SUMMARY_RESULT,
+      context: MULTI_PANEL_CONTEXT,
+      requestId: data.requestId,
+      providerId: providerId || data.providerId || '',
+      status,
+      isGenerating: status === 'generating',
+      turns,
+      url: window.location.href,
+      title: document.title,
+      error,
+    });
+  }
+
   function handleHostMessage(event) {
     if (!event || !event.data || typeof event.data !== 'object') {
       return;
@@ -3903,6 +4080,11 @@
     const providerId = resolveProviderId(event.data);
     if (!hadProviderId && knownProviderId) {
       reportLocationIfChanged(true);
+    }
+
+    if (type === HOST_TO_FRAME.IKUNCHAT_SUMMARY_COLLECT && context === MULTI_PANEL_CONTEXT) {
+      handleSummaryCollect(event.data, providerId);
+      return;
     }
 
     if (

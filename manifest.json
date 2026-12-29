@@ -18,7 +18,8 @@
     "*://chatgpt.com/*",
     "*://chat.openai.com/*",
     "*://auth.openai.com/*",
-    "*://claude.ai/*",
+    "*://*.perplexity.ai/*",
+    "*://perplexity.ai/*",
     "*://gemini.google.com/*",
     "*://grok.com/*",
     "wss://grok.com/*",
@@ -98,15 +99,17 @@
     },
     {
       "matches": [
-        "https://claude.ai/*"
+        "https://www.perplexity.ai/*",
+        "https://perplexity.ai/*"
       ],
       "js": [
+        "content-scripts/button-finder-utils.js",
         "content-scripts/enter-behavior-utils.js",
-        "content-scripts/enter-behavior-claude.js",
+        "content-scripts/enter-behavior-perplexity.js",
         "content-scripts/text-injection-all-providers.js",
         "content-scripts/focus-toggle.js"
       ],
-      "run_at": "document_end",
+      "run_at": "document_start",
       "all_frames": true
     },
     {

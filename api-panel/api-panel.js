@@ -1040,6 +1040,29 @@ export function initApiPanel({ rootWindow = window, rootDocument = document } = 
     if (!data || typeof data !== 'object') {
       return;
     }
+    if (data.context === 'multi-panel' && data.type === 'IKUNCHAT_SUMMARY_COLLECT' && data.requestId) {
+      const generating = Boolean(activeRequestId) || turns.some((turn) => turn.streaming);
+      const collectedTurns = turns
+        .map((turn) => ({
+          role: turn.role === 'user' ? 'user' : 'assistant',
+          text: String(turn.role === 'user' ? (turn.text || '') : (turn.content || '')).trim()
+        }))
+        .filter((turn) => turn.text);
+      const hasAnswer = collectedTurns.some((turn) => turn.role === 'assistant');
+      rootWindow.parent.postMessage({
+        type: 'IKUNCHAT_SUMMARY_RESULT',
+        context: 'multi-panel',
+        requestId: data.requestId,
+        providerId: providerId || data.providerId || '',
+        status: generating ? 'generating' : hasAnswer ? 'complete' : 'empty',
+        isGenerating: generating,
+        turns: collectedTurns,
+        url: rootWindow.location.href,
+        title: rootDocument.title,
+        error: ''
+      }, expectedExtensionOrigin);
+      return;
+    }
     if (data.context === HOST_CONTEXT) {
       handleHostContractMessage(data);
       return;

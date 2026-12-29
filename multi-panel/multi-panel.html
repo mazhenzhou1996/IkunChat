@@ -12,14 +12,14 @@
 
   <!-- DNS prefetch and preconnect for faster loading -->
   <link rel="dns-prefetch" href="https://chatgpt.com">
-  <link rel="dns-prefetch" href="https://claude.ai">
+  <link rel="dns-prefetch" href="https://www.perplexity.ai">
   <link rel="dns-prefetch" href="https://gemini.google.com">
   <link rel="dns-prefetch" href="https://grok.com">
   <link rel="dns-prefetch" href="https://chat.deepseek.com">
   <link rel="dns-prefetch" href="https://www.doubao.com">
 
   <link rel="preconnect" href="https://chatgpt.com">
-  <link rel="preconnect" href="https://claude.ai">
+  <link rel="preconnect" href="https://www.perplexity.ai">
   <link rel="preconnect" href="https://gemini.google.com">
   <link rel="preconnect" href="https://grok.com">
   <link rel="preconnect" href="https://chat.deepseek.com">
@@ -47,8 +47,8 @@
           <span class="material-symbols-outlined">open_in_new</span>
           <span class="btn-text">Mode</span>
         </button>
-        <button id="toggle-toolbar-btn" class="toolbar-btn" title="Collapse Toolbar">
-          <span class="material-symbols-outlined">expand_less</span>
+        <button id="export-all-btn" class="toolbar-btn" title="一键总结" aria-label="一键总结">
+          <span class="material-symbols-outlined" aria-hidden="true">download</span>
         </button>
         <button id="new-chat-btn" class="toolbar-btn" title="New Chat for All">
           <span class="material-symbols-outlined">add_comment</span>
@@ -70,13 +70,6 @@
         </button>
       </div>
     </header>
-
-    <!-- Toolbar Expand Bar (shown when toolbar is collapsed) -->
-    <div id="toolbar-expand-bar" class="hidden">
-      <button id="expand-toolbar-btn" title="Expand Toolbar">
-        <span class="material-symbols-outlined">expand_more</span>
-      </button>
-    </div>
 
     <!-- Main Content Area -->
     <div id="main-content">
@@ -149,11 +142,11 @@
         </div>
         <div class="modal-body">
           <div class="layout-width-section">
-            <div class="layout-width-control" id="layout-width-control" title="1×N 布局的窗口宽度比例（100% 单屏显示 1 个 AI，50% 每页显示 2 个 AI，窗口缩放时保持同比例；双击恢复默认 50%）">
+            <div class="layout-width-control" id="layout-width-control" title="1×N 布局每页显示的 AI 数量（拖动按整数吸附：1 个=100%，2 个=50%，直到全部显示；窗口缩放时比例不变；双击恢复每页 2 个）">
               <div class="layout-width-row">
-                <span class="layout-width-label">窗口宽度</span>
-                <input type="range" id="layout-width-slider" min="20" max="100" step="5" value="50" aria-label="窗口宽度百分比">
-                <span class="layout-width-value" id="layout-width-value">50%</span>
+                <span class="layout-width-label">每页显示</span>
+                <input type="range" id="layout-width-slider" min="1" max="20" step="1" value="2" aria-label="每页显示的 AI 数量">
+                <span class="layout-width-value" id="layout-width-value">50%（2 个）</span>
               </div>
               <button type="button" class="layout-width-reset" id="layout-width-reset" title="恢复默认的 50%（每页显示 2 个 AI）">重置</button>
             </div>
@@ -230,6 +223,12 @@
                 <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
               </div>
               <span>1x12</span>
+            </button>
+            <button class="layout-option" data-layout="1x20" title="1x20 Row">
+              <div class="layout-preview layout-1x20-preview">
+                <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>1x20</span>
             </button>
             <button class="layout-option" data-layout="2x1" title="2x1 Column">
               <div class="layout-preview layout-2x1-preview">

@@ -67,7 +67,8 @@ import {
   isProviderAllowedUrl,
   isProviderCurrentUrl
 } from '../modules/provider-open-url.js';
-import { getSetting, saveSetting } from '../modules/settings.js';
+import { ensureProviderCatalogMigrated, getSetting, saveSetting } from '../modules/settings.js';
+import { setupConversationExport } from '../modules/conversation-export.js';
 import {
   LAYOUT_PANEL_COUNTS,
   getAutoAdjustedLayout,
@@ -158,8 +159,10 @@ import {
 import {
   setupPanelResize,
   DEFAULT_ROW_COLUMN_WIDTH,
-  MIN_ROW_COLUMN_WIDTH,
-  MAX_ROW_COLUMN_WIDTH
+  formatRowColumnWidthPercent,
+  getRowColumnCountForLayout,
+  getRowColumnPanelCountForWidth,
+  getRowColumnWidthForPanelCount
 } from '../modules/panel-resize.js';
 import {
   MULTI_PANEL_MUTED_SLOTS_KEY,
@@ -190,6 +193,7 @@ let panels = []; // Array of { id, providerId, iframe, state }
 // Re-fits pages when their panel changes width (window, layout or drag).
 const panelFitObserver = typeof ResizeObserver === 'function'
   ? new ResizeObserver((entries) => {
+    if (document.body.classList.contains('panel-width-sliding')) return;
     entries.forEach(({ target }) => {
       const panel = panels.find(candidate => candidate.iframe?.parentElement === target);
       if (panel) {
@@ -270,6 +274,45 @@ function syncPanelGridScrollTrust() {
   panelGridTrustedScrollLeft = Math.min(Math.max(0, grid.scrollLeft || 0), max);
 }
 
+// After a manual horizontal scroll (wheel/scrollbar), settle on a whole-panel
+// boundary so the page never comes to rest showing half of an AI panel.
+function snapPanelGridScrollToNearestPanel() {
+  if (document.body.classList.contains('panel-width-sliding') || !isRowLayoutWidthAdjustable()) {
+    return;
+  }
+  const grid = document.getElementById('panel-grid');
+  if (!grid) return;
+  const panelEls = getPanelElementList();
+  if (panelEls.length < 2) return;
+  const panelWidth = panelEls[0].getBoundingClientRect().width;
+  if (!(panelWidth > 0)) return;
+
+  const style = getComputedStyle(grid);
+  const gap = parseFloat(style.columnGap) || 0;
+  const paddingLeft = parseFloat(style.paddingLeft) || 0;
+  const paddingRight = parseFloat(style.paddingRight) || 0;
+  const stride = panelWidth + gap;
+  if (!(stride > 0)) return;
+  const perPage = Math.max(
+    1,
+    Math.round((grid.clientWidth - paddingLeft - paddingRight + gap) / stride)
+  );
+  const maxStart = Math.max(0, panelEls.length - perPage);
+  const index = Math.min(maxStart, Math.max(0, Math.round(grid.scrollLeft / stride)));
+  const targetEl = panelEls[index];
+  const max = Math.max(0, grid.scrollWidth - grid.clientWidth);
+  const target = Math.min(max, Math.max(0, targetEl.offsetLeft - paddingLeft));
+  if (Math.abs(grid.scrollLeft - target) < 0.75) return;
+
+  markPanelGridUserScrollIntent(500);
+  panelGridTrustedScrollLeft = target;
+  if (typeof grid.scrollTo === 'function') {
+    grid.scrollTo({ left: target, behavior: 'smooth' });
+  } else {
+    grid.scrollLeft = target;
+  }
+}
+
 function setupPanelGridScrollGuard() {
   if (panelGridScrollGuardInstalled) return;
   const grid = document.getElementById('panel-grid');
@@ -279,6 +322,18 @@ function setupPanelGridScrollGuard() {
 
   let pointerActive = false;
   let lastPointerActivityAt = 0;
+  let panelGridSnapTimer = 0;
+  const schedulePanelGridSnap = () => {
+    if (!isRowLayoutWidthAdjustable()) return;
+    clearTimeout(panelGridSnapTimer);
+    panelGridSnapTimer = setTimeout(() => {
+      if (pointerActive && performance.now() - lastPointerActivityAt < 5000) {
+        schedulePanelGridSnap();
+        return;
+      }
+      snapPanelGridScrollToNearestPanel();
+    }, 180);
+  };
   const isInsideGrid = (target) => target === grid || (target instanceof Node && grid.contains(target));
   const isGridKeyboardTarget = () => {
     const active = document.activeElement;
@@ -362,6 +417,7 @@ function setupPanelGridScrollGuard() {
     if (userScrolling) {
       if (pointerFresh) lastPointerActivityAt = now;
       panelGridTrustedScrollLeft = Math.min(Math.max(0, current), max);
+      schedulePanelGridSnap();
       return;
     }
     const target = Math.min(Math.max(panelGridTrustedScrollLeft, 0), max);
@@ -387,53 +443,22 @@ function setupPanelGridScrollGuard() {
   }
 }
 
-// Add temporary trailing scroll space in narrow 1xN layouts so even the last
-// panels can be scrolled so their left edge sits at the left of the viewport.
+// Row layouts sized by percentage already end each horizontal scroll stop on
+// a full page of panels with equal outer margins. Keep free scrolling so
+// focus()/scrollIntoView() inside an iframe cannot jump between pages.
 function updatePanelGridScrollTail() {
   const grid = document.getElementById('panel-grid');
   if (!grid) return;
 
   const isRowLayout = /^1x(\d+)$/.test(currentLayout || '') && currentLayout !== '1x1';
-  const panelEls = Array.from(grid.querySelectorAll(':scope > .panel-item'));
-  const lastPanel = panelEls[panelEls.length - 1];
-  let tail = grid.querySelector(':scope > .panel-grid-scroll-tail');
-  if (!tail) {
-    tail = document.createElement('div');
-    tail.className = 'panel-grid-scroll-tail';
-    tail.setAttribute('aria-hidden', 'true');
-    grid.appendChild(tail);
+  const tail = grid.querySelector(':scope > .panel-grid-scroll-tail');
+
+  if (tail) {
+    tail.style.display = 'none';
+    tail.style.width = '0px';
   }
 
-  tail.style.display = 'none';
-  tail.style.width = '0px';
-  grid.style.scrollSnapType = '';
-
-  if (!isRowLayout || !lastPanel || panelEls.length < 2 || maximizedPanelId) {
-    return;
-  }
-
-  const baseScrollWidth = grid.scrollWidth;
-  if (baseScrollWidth <= grid.clientWidth + 1) {
-    return;
-  }
-
-  // In narrow row layouts the grid overflows horizontally. Mandatory snap can
-  // asynchronously re-align the grid after focus()/scrollIntoView() inside an
-  // off-screen iframe, causing a visible jump to later panels. Free scrolling
-  // (top tabs still jump precisely via scrollPanelToLeftEdge) avoids that.
-  grid.style.scrollSnapType = 'none';
-
-  const gridStyle = getComputedStyle(grid);
-  const paddingRight = parseFloat(gridStyle.paddingRight) || 0;
-  const lastPanelWidth = lastPanel.getBoundingClientRect().width;
-  const extra = Math.max(0, grid.clientWidth - lastPanelWidth - paddingRight);
-  if (extra <= 1) {
-    return;
-  }
-
-  tail.style.display = 'block';
-  tail.style.left = '0px';
-  tail.style.width = `${baseScrollWidth + extra}px`;
+  grid.style.scrollSnapType = isRowLayout ? 'none' : '';
 }
 
 // Clicking a top provider tab jumps to that panel window and aligns its left
@@ -452,7 +477,10 @@ function scrollPanelToLeftEdge(panelId) {
   updatePanelGridScrollTail();
   const gridRect = grid.getBoundingClientRect();
   const panelRect = panelEl.getBoundingClientRect();
-  const target = Math.max(0, grid.scrollLeft + panelRect.left - gridRect.left);
+  const gridStyle = getComputedStyle(grid);
+  const paddingLeft = parseFloat(gridStyle.paddingLeft) || 0;
+  // Keep the same gap to the left border as between panels and to the right border.
+  const target = Math.max(0, grid.scrollLeft + panelRect.left - gridRect.left - paddingLeft);
   const max = Math.max(0, grid.scrollWidth - grid.clientWidth);
   const clampedTarget = Math.min(target, max);
 
@@ -543,7 +571,7 @@ let pendingTabAttachmentWindowId = null;
 
 // Default panel configuration
 const DEFAULT_PROVIDERS = DEFAULT_PROVIDER_IDS;
-const MAX_PANELS = 12;
+const MAX_PANELS = 20;
 const PENDING_MULTI_PANEL_ACTION_KEY = 'pendingMultiPanelAction';
 const SEND_FOCUS_RESTORE_DELAYS = [0, 80, 200, 400, 800, 1500, 2500, 4000, 6000, 8000, 10000, 12000];
 const SEND_FOCUS_NO_BUSY_TIMEOUT_MS = 2000;
@@ -600,6 +628,9 @@ async function init() {
   // Detect window type and load mode
   await detectWindowType();
 
+  // Apply one-time provider catalog migration before reading panel settings
+  await ensureProviderCatalogMigrated();
+
   // Restore state if needed (after mode switch)
   await restoreStateIfNeeded();
 
@@ -623,6 +654,11 @@ async function init() {
   setupEventListeners();
   setupRatingPrompt();
   setupShareSnapshot();
+  setupConversationExport({
+    getPanels: () => panels,
+    getProviderName: (providerId) => getProviderById(providerId)?.name || providerId,
+    showToast
+  });
   updateTemporaryChatButtonState();
   focusUnifiedInput({ force: true });
 
@@ -1230,6 +1266,12 @@ function reorderPanelByIndex(fromIndex, toIndex, { restoreFocusHandle = false } 
   return true;
 }
 
+let panelSelectorDragEndedAt = 0;
+
+function removePanelSelectorGhosts() {
+  document.querySelectorAll('.panel-selector-drag-ghost').forEach((el) => el.remove());
+}
+
 function bindPanelSelectorDrag(selectorEl, panelId) {
   if (!selectorEl || selectorEl.dataset.dragBound === 'true') {
     return;
@@ -1255,6 +1297,7 @@ function bindPanelSelectorDrag(selectorEl, panelId) {
     if (fromIndex === -1) {
       return;
     }
+    removePanelSelectorGhosts();
     dragState = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -1263,11 +1306,13 @@ function bindPanelSelectorDrag(selectorEl, panelId) {
       targetIndex: fromIndex,
       chips,
       rects: chips.map((el) => el.getBoundingClientRect()),
-      active: false
+      active: false,
+      ghost: null
     };
     window.addEventListener('pointermove', handleMove, true);
     window.addEventListener('pointerup', handleUp, true);
     window.addEventListener('pointercancel', handleCancel, true);
+    window.addEventListener('blur', handleCancel);
   });
 
   const handleMove = (event) => {
@@ -1283,18 +1328,50 @@ function bindPanelSelectorDrag(selectorEl, panelId) {
       dragState.active = true;
       selectorEl.classList.add('is-dragging');
       document.body.classList.add('panel-reordering');
+
+      const sourceRect = dragState.rects[dragState.fromIndex];
+      const ghost = selectorEl.cloneNode(true);
+      ghost.classList.remove('is-dragging');
+      ghost.classList.add('panel-selector-drag-ghost');
+      ghost.removeAttribute('data-panel-id');
+      ghost.style.width = `${sourceRect.width}px`;
+      ghost.style.height = `${sourceRect.height}px`;
+      ghost.style.left = `${sourceRect.left}px`;
+      ghost.style.top = `${sourceRect.top}px`;
+      document.body.appendChild(ghost);
+      dragState.ghost = ghost;
+
       try {
         selectorEl.setPointerCapture?.(event.pointerId);
       } catch {
         // Synthetic pointer events may not support capture.
       }
     }
-    const targetIndex = resolvePanelDropTargetIndex(
+    event.preventDefault();
+
+    if (dragState.ghost) {
+      const dx = event.clientX - dragState.startX;
+      const dy = event.clientY - dragState.startY;
+      dragState.ghost.style.transform = `translate(${dx}px, ${dy}px) scale(1.04)`;
+    }
+
+    const nearest = resolvePanelDropTargetIndex(
       dragState.rects,
       dragState.fromIndex,
       event.clientX,
       event.clientY
     );
+    let targetIndex = nearest;
+    if (nearest !== dragState.fromIndex) {
+      const rect = dragState.rects[nearest];
+      const beforeCenter = event.clientX < (rect.left + rect.right) / 2;
+      if (beforeCenter) {
+        targetIndex = nearest < dragState.fromIndex ? nearest : nearest - 1;
+      } else {
+        targetIndex = nearest < dragState.fromIndex ? nearest + 1 : nearest;
+      }
+      targetIndex = Math.max(0, Math.min(dragState.chips.length - 1, targetIndex));
+    }
     dragState.targetIndex = targetIndex;
     dragState.chips.forEach((el, idx) => {
       el.classList.toggle(
@@ -1317,14 +1394,21 @@ function bindPanelSelectorDrag(selectorEl, panelId) {
     window.removeEventListener('pointermove', handleMove, true);
     window.removeEventListener('pointerup', handleUp, true);
     window.removeEventListener('pointercancel', handleCancel, true);
+    window.removeEventListener('blur', handleCancel);
     if (!state.active) {
+      removePanelSelectorGhosts();
       return;
     }
     selectorEl.classList.remove('is-dragging');
+    if (state.ghost) {
+      state.ghost.remove();
+    }
+    removePanelSelectorGhosts();
     state.chips.forEach((el) => {
       el.classList.remove('is-selector-drop-before', 'is-selector-drop-after');
     });
     document.body.classList.remove('panel-reordering');
+    panelSelectorDragEndedAt = performance.now();
     if (commit && state.targetIndex !== state.fromIndex) {
       reorderPanelByIndex(state.fromIndex, state.targetIndex);
     }
@@ -1898,6 +1982,24 @@ function registerStorageChangeListener() {
       currentGeminiAccountIndex = normalizeGeminiAccountIndex(
         changes.geminiAccountIndex?.newValue
       );
+    }
+
+    // Settings page changes update an already-open multi-panel window live.
+    if (areaName === 'local' && 'panelRowColumnWidth' in changes && panelResizeController) {
+      const rowColumns = getRowLayoutColumns();
+      if (rowColumns > 1) {
+        const stored = Number(changes.panelRowColumnWidth?.newValue);
+        const nextWidth = Number.isFinite(stored) && stored > 0
+          ? stored
+          : DEFAULT_ROW_COLUMN_WIDTH;
+        const nextCount = getRowColumnPanelCountForWidth(nextWidth, rowColumns);
+        const currentCount = panelResizeController.getRowColumnPanelCount?.();
+        if (nextCount !== currentCount) {
+          applyRowColumnCountFromSlider(nextCount);
+          syncLayoutWidthControl();
+          panels.forEach(updatePanelFit);
+        }
+      }
     }
 
     if (areaName === 'sync') {
@@ -3454,6 +3556,7 @@ function updatePanelSelectors() {
 
     toggleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      if (performance.now() - panelSelectorDragEndedAt < 300) return;
       scrollPanelToLeftEdge(panel.id);
     });
 
@@ -3470,6 +3573,7 @@ function updatePanelSelectors() {
     // Remove button handler
     removeBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      if (performance.now() - panelSelectorDragEndedAt < 300) return;
       if (panels.length > 1) {
         removePanel(panel.id);
       } else {
@@ -3582,20 +3686,6 @@ async function saveProviderConfiguration({ forceOrderMerge = false } = {}) {
     await chrome.storage.sync.set(syncPayload);
   } catch (error) {
     console.error('Error saving provider configuration:', error);
-  }
-}
-
-function toggleToolbar() {
-  const toolbar = document.getElementById('toolbar');
-  const expandBar = document.getElementById('toolbar-expand-bar');
-  const toggleBtn = document.getElementById('toggle-toolbar-btn');
-
-  const isCollapsed = toolbar.classList.toggle('collapsed');
-
-  if (isCollapsed) {
-    expandBar.classList.remove('hidden');
-  } else {
-    expandBar.classList.add('hidden');
   }
 }
 
@@ -5591,6 +5681,9 @@ async function triggerSendButtons({ targetPanels = null, fromPendingSubmit = fal
 
 // ===== Panel Fit =====
 function updatePanelFit(panel) {
+  if (document.body.classList.contains('panel-width-sliding')) {
+    return;
+  }
   const container = panel.iframe?.parentElement;
   if (!container) {
     return;
@@ -5859,9 +5952,7 @@ function setupEventListeners() {
     });
   }
 
-  // Toggle toolbar button and expand bar
-  document.getElementById('toggle-toolbar-btn').addEventListener('click', toggleToolbar);
-  document.getElementById('toolbar-expand-bar').addEventListener('click', toggleToolbar);
+  // One-click conversation export button is wired by setupConversationExport().
 
   // New Chat button
   const newChatBtn = document.getElementById('new-chat-btn');
@@ -6176,7 +6267,17 @@ function isRowLayoutWidthAdjustable(layout = currentLayout) {
   return Boolean(match) && Number(match[1]) > 1;
 }
 
-// Points the layout-modal slider at the current 1xN panel width percentage and
+function getRowLayoutColumns(layout = currentLayout) {
+  return isRowLayoutWidthAdjustable(layout) ? getRowColumnCountForLayout(layout) : 0;
+}
+
+function formatRowColumnSliderValue(count, rowColumns) {
+  const pct = getRowColumnWidthForPanelCount(count, rowColumns);
+  const displayPct = formatRowColumnWidthPercent(pct);
+  return `${displayPct}（${count} 个）`;
+}
+
+// Points the layout-modal slider at the current whole-panel count and
 // disables it on layouts the slider does not apply to (2xN, 3xN, 1x1).
 function syncLayoutWidthControl() {
   const control = document.getElementById('layout-width-control');
@@ -6185,21 +6286,91 @@ function syncLayoutWidthControl() {
   const resetBtn = document.getElementById('layout-width-reset');
   if (!control || !slider) return;
 
-  const adjustable = isRowLayoutWidthAdjustable();
+  const rowColumns = getRowLayoutColumns();
+  const adjustable = rowColumns > 1;
   slider.disabled = !adjustable;
   if (resetBtn) resetBtn.disabled = !adjustable;
   control.classList.toggle('is-disabled', !adjustable);
 
-  // Percentage width scales with the window, so small window and fullscreen
-  // keep the same number of visible panels: 100% = 1 panel, 50% = 2 panels.
-  slider.min = String(MIN_ROW_COLUMN_WIDTH);
-  slider.max = String(MAX_ROW_COLUMN_WIDTH);
-  slider.step = '5';
+  // One slider step = one whole visible panel: 1 (100%) up to all panels
+  // in the selected 1xN layout (100 / N%). Never stops on a half panel.
+  slider.min = '1';
+  slider.step = '1';
+  slider.max = String(Math.max(1, rowColumns));
+  if (!adjustable) {
+    slider.value = '1';
+    if (valueEl) valueEl.textContent = '—';
+    control.title = '仅 1×N（N>1）布局支持调整每页显示的 AI 数量';
+    return;
+  }
+
   const stored = Number(panelResizeController?.getRowColumnWidth?.());
-  const width = Number.isFinite(stored) ? stored : DEFAULT_ROW_COLUMN_WIDTH;
-  const clamped = Math.min(MAX_ROW_COLUMN_WIDTH, Math.max(MIN_ROW_COLUMN_WIDTH, width));
-  slider.value = String(clamped);
-  if (valueEl) valueEl.textContent = `${slider.value}%`;
+  const width = Number.isFinite(stored) && stored > 0 ? stored : DEFAULT_ROW_COLUMN_WIDTH;
+  const count = Number(panelResizeController?.getRowColumnPanelCount?.())
+    || getRowColumnPanelCountForWidth(width, rowColumns);
+  slider.value = String(count);
+  if (valueEl) valueEl.textContent = formatRowColumnSliderValue(count, rowColumns);
+  control.title = `每页显示的 AI 数量：1 个（100%）到 ${rowColumns} 个（${formatRowColumnWidthPercent(getRowColumnWidthForPanelCount(rowColumns, rowColumns))}），按整数吸附，窗口缩放时比例不变；双击恢复每页 2 个（50%）`;
+}
+
+function getPanelElementList() {
+  return panels
+    .map((panel) => document.getElementById(panel.id))
+    .filter(Boolean);
+}
+
+function getFirstVisiblePanelIndex() {
+  const grid = document.getElementById('panel-grid');
+  if (!grid) return 0;
+  const paddingLeft = parseFloat(getComputedStyle(grid).paddingLeft) || 0;
+  const visibleLeft = grid.scrollLeft + paddingLeft;
+  const panelEls = getPanelElementList();
+  for (let index = 0; index < panelEls.length; index += 1) {
+    const el = panelEls[index];
+    if (el.offsetLeft + el.offsetWidth > visibleLeft + 1) {
+      return index;
+    }
+  }
+  return Math.max(0, panelEls.length - 1);
+}
+
+// Keeps the first visible panel anchored after a width change. Because every
+// column has the same width and each page fits an exact whole number of panels,
+// any panel-start index shows complete panels only (no half panel at either edge).
+function alignPanelGridToPanelStart(index) {
+  const grid = document.getElementById('panel-grid');
+  if (!grid) return;
+  const panelEls = getPanelElementList();
+  if (!panelEls.length) return;
+
+  const perPage = Math.max(1, Number(panelResizeController?.getRowColumnPanelCount?.()) || 1);
+  const maxStart = Math.max(0, panelEls.length - perPage);
+  const targetIndex = Math.min(Math.max(0, Math.round(Number(index) || 0)), maxStart);
+  const targetEl = panelEls[targetIndex];
+  const paddingLeft = parseFloat(getComputedStyle(grid).paddingLeft) || 0;
+  const max = Math.max(0, grid.scrollWidth - grid.clientWidth);
+  const target = Math.min(max, Math.max(0, targetEl.offsetLeft - paddingLeft));
+  grid.scrollLeft = target;
+  panelGridTrustedScrollLeft = target;
+}
+
+function applyRowColumnWidthFromSlider(width) {
+  const grid = document.getElementById('panel-grid');
+  const anchorIndex = getFirstVisiblePanelIndex();
+
+  panelResizeController?.setRowColumnWidth?.(width);
+  updatePanelGridScrollTail();
+  if (!grid) return;
+
+  alignPanelGridToPanelStart(anchorIndex);
+  syncPanelGridScrollTrust();
+}
+
+function applyRowColumnCountFromSlider(count) {
+  const rowColumns = getRowLayoutColumns();
+  if (rowColumns <= 1) return;
+  const nextCount = Math.min(rowColumns, Math.max(1, Math.round(Number(count) || 1)));
+  applyRowColumnWidthFromSlider(getRowColumnWidthForPanelCount(nextCount, rowColumns));
 }
 
 function setupLayoutWidthSlider() {
@@ -6209,29 +6380,48 @@ function setupLayoutWidthSlider() {
   const resetBtn = document.getElementById('layout-width-reset');
   if (!slider) return;
 
+  const endSlide = () => {
+    document.body.classList.remove('panel-resizing');
+    if (!document.body.classList.contains('panel-width-sliding')) return;
+    document.body.classList.remove('panel-width-sliding');
+    markPanelGridUserScrollIntent(600);
+    syncPanelGridScrollTrust();
+    requestAnimationFrame(() => panels.forEach(updatePanelFit));
+  };
+  window.addEventListener('pointerup', endSlide, true);
+  window.addEventListener('pointercancel', endSlide, true);
+
+  slider.addEventListener('pointerdown', () => {
+    if (!isRowLayoutWidthAdjustable()) return;
+    // Pause fit-scale feedback while dragging so iframe pages resize once,
+    // not in repeated zoom cycles as the slider moves.
+    document.body.classList.add('panel-width-sliding');
+    markPanelGridUserScrollIntent(1500);
+  });
+
   slider.addEventListener('input', () => {
     if (!isRowLayoutWidthAdjustable()) return;
-    const width = Number(slider.value);
-    if (valueEl) valueEl.textContent = `${width}%`;
-    panelResizeController?.setRowColumnWidth?.(width);
-    updatePanelGridScrollTail();
-    syncPanelGridScrollTrust();
+    const rowColumns = getRowLayoutColumns();
+    const count = Math.min(rowColumns, Math.max(1, Math.round(Number(slider.value) || 1)));
+    if (valueEl) valueEl.textContent = formatRowColumnSliderValue(count, rowColumns);
+    markPanelGridUserScrollIntent(1000);
+    applyRowColumnCountFromSlider(count);
   });
 
   // Double-click or reset restores the default 50% (two panels per page).
   const resetRowColumnWidth = () => {
     if (!isRowLayoutWidthAdjustable()) return;
-    panelResizeController?.setRowColumnWidth?.(null);
-    updatePanelGridScrollTail();
-    syncPanelGridScrollTrust();
+    const rowColumns = getRowLayoutColumns();
+    const defaultCount = Math.min(rowColumns, 2);
+    endSlide();
+    applyRowColumnCountFromSlider(defaultCount);
+    panels.forEach(updatePanelFit);
     syncLayoutWidthControl();
   };
   slider.addEventListener('dblclick', resetRowColumnWidth);
   resetBtn?.addEventListener('click', resetRowColumnWidth);
+  slider.addEventListener('blur', endSlide);
 
-  const stopDrag = () => document.body.classList.remove('panel-resizing');
-  slider.addEventListener('pointerup', stopDrag);
-  slider.addEventListener('change', stopDrag);
   if (control) control.classList.toggle('is-disabled', !isRowLayoutWidthAdjustable());
   if (resetBtn) resetBtn.disabled = !isRowLayoutWidthAdjustable();
 }

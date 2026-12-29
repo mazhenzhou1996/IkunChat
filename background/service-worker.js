@@ -6,7 +6,7 @@ import {
 } from '../modules/custom-providers.js';
 import { migrateEnabledProvidersOnUpdate } from '../modules/provider-defaults.js';
 import { SHARE_SNAPSHOT_ACTION, isMultiPanelTab } from '../modules/share-trigger.js';
-import { removeDeprecatedClaudeModelMode } from '../modules/settings.js';
+import { ensureProviderCatalogMigrated } from '../modules/settings.js';
 import {
   OPTIONAL_PROVIDER_ACCESS_SYNC_ACTION,
   reconcileOptionalProviderAccess
@@ -166,9 +166,7 @@ const scheduleEmbeddedFrameCookieReconcile = createEmbeddedFrameCookieReconcileS
 
 chrome.runtime.onInstalled.addListener(async (details) => {
   await migrateProviderSettingsForUpdate(details);
-  if (details?.reason === 'update') {
-    await removeDeprecatedClaudeModelMode();
-  }
+  await ensureProviderCatalogMigrated();
   await scheduleOptionalProviderReconcile();
   await scheduleEmbeddedFrameCookieReconcile();
   await scheduleGrokWebSocketCookieReconcile();
@@ -178,6 +176,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
 });
 
 chrome.runtime.onStartup.addListener(async () => {
+  await ensureProviderCatalogMigrated();
   await scheduleOptionalProviderReconcile();
   await scheduleEmbeddedFrameCookieReconcile();
   await scheduleGrokWebSocketCookieReconcile();

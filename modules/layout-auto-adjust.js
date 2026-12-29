@@ -16,6 +16,7 @@ export const LAYOUT_PANEL_COUNTS = {
   '1x10': 10,
   '1x11': 11,
   '1x12': 12,
+  '1x20': 20,
   '2x1': 2,
   '2x2': 4,
   '2x3': 6,
@@ -52,6 +53,11 @@ export function getAutoAdjustedLayout(currentLayout, newPanelCount) {
 
   if (currentLayout === '1x7' && newPanelCount === 8) {
     return '4x2';
+  }
+
+  // Adding beyond the 12-column row jumps to the 20-column row layout.
+  if (currentLayout === '1x12' && newPanelCount > 12) {
+    return '1x20';
   }
 
   // Advance to the next 1xN layout.

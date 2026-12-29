@@ -1,7 +1,11 @@
 import { DEFAULT_GEMINI_ACCOUNT_INDEX } from './gemini-account.js';
 import { DEFAULT_GOOGLE_PROVIDER_MODE } from './google-mode.js';
 import { normalizeMultiPanelSlots } from './panel-slots.js';
-import { DEFAULT_PROVIDER_IDS } from './provider-defaults.js';
+import {
+  DEFAULT_PROVIDER_IDS,
+  PROVIDER_CATALOG_REVISION,
+  migrateProviderCatalogSettings
+} from './provider-defaults.js';
 
 const DEFAULT_SETTINGS = {
   enabledProviders: DEFAULT_PROVIDER_IDS,
@@ -95,28 +99,45 @@ export async function saveSettings(settings) {
 }
 
 /**
- * Remove the retired Claude model override preference from browser storage.
- *
- * This is a best-effort upgrade cleanup. Each storage area is handled
- * independently so one unavailable area does not prevent cleaning the other.
+ * Applies the one-time provider catalog migration to synced settings. This
+ * removes retired providers and replaces their first panel slot with the new
+ * provider while preserving the user's ordering and panel count.
  *
  * @returns {Promise<void>}
  */
-export async function removeDeprecatedClaudeModelMode() {
+export async function ensureProviderCatalogMigrated() {
   if (!isChromeApiAvailable()) {
     return;
   }
 
-  const storageAreas = [chrome.storage.sync, chrome.storage.local]
-    .filter(area => typeof area?.remove === 'function');
+  const migrationKeys = {
+    providerCatalogRevision: 0,
+    enabledProviders: null,
+    providerOrder: null,
+    multiPanelSlots: null,
+    multiPanelProviders: null,
+    defaultProvider: null,
+    lastSelectedProvider: null
+  };
 
-  await Promise.all(storageAreas.map(async area => {
+  const storageAreas = [chrome.storage.sync, chrome.storage.local]
+    .filter(area => typeof area?.get === 'function' && typeof area?.set === 'function');
+
+  for (const area of storageAreas) {
     try {
-      await area.remove('claudeModelMode');
+      const current = await area.get(migrationKeys);
+      if ((Number(current?.providerCatalogRevision) || 0) >= PROVIDER_CATALOG_REVISION) {
+        return;
+      }
+      const migrated = migrateProviderCatalogSettings(current);
+      if (migrated) {
+        await area.set(migrated);
+      }
+      return;
     } catch {
-      // Ignore storage errors during best-effort upgrade cleanup.
+      // Try the next available storage area if sync is unavailable.
     }
-  }));
+  }
 }
 
 export async function resetSettings() {

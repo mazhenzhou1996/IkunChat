@@ -141,7 +141,7 @@
     "message": "Passen Sie an, wie die Enter-Taste und Modifikatortasten funktionieren, wenn Sie in KI-Anbieter-Eingabefeldern tippen."
   },
   "descEnterBehavior2": {
-    "message": "<strong>Gilt für:</strong> ChatGPT, Claude, Gemini, Grok, DeepSeek, Kimi, Doubao, 千问, 智谱, Yuanbao, Google (KI-Modus)."
+    "message": "<strong>Gilt für:</strong> ChatGPT, Perplexity, Gemini, Grok, DeepSeek, Kimi, Doubao, 千问, 智谱, Yuanbao, Google (KI-Modus)."
   },
   "labelEnableEnterCustomization": {
     "message": "Enter-Tasten-Anpassung aktivieren"

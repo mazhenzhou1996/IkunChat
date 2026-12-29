@@ -178,8 +178,9 @@ export function isProviderCurrentUrl(providerId, rawUrl) {
   switch (providerId) {
     case 'chatgpt':
       return url.pathname.startsWith('/c/') && url.searchParams.get('temporary-chat') !== 'true';
-    case 'claude':
-      return url.pathname.startsWith('/chat/') && !url.searchParams.has('incognito');
+    case 'perplexity':
+      // Perplexity does not expose a verified stable conversation URL.
+      return false;
     case 'gemini': {
       const geminiPath = stripGoogleAccountPathPrefix(url.pathname);
       return geminiPath.startsWith('/app/') && geminiPath !== '/app/';

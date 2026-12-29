@@ -3,7 +3,7 @@
 **一个窗口，同时问多个 AI · 并排对比回答**  
 Windows 桌面版 + Chrome / Edge 浏览器扩展
 
-IkunChat 把 ChatGPT、Claude、Gemini、Grok、DeepSeek、Kimi、Google（AI 模式）、豆包、千问、智谱、元宝、小红书、Muse 等 AI 放在同一个窗口里，一次提问即可并排查看所有回答。
+IkunChat 把 ChatGPT、Gemini、Grok、DeepSeek、Kimi、Google（AI 模式）、豆包、千问、智谱、元宝、小红书、Perplexity、Muse 等 AI 放在同一个窗口里，一次提问即可并排查看所有回答。
 
 ## 下载
 
@@ -32,8 +32,10 @@ IkunChat 把 ChatGPT、Claude、Gemini、Grok、DeepSeek、Kimi、Google（AI �
 ## 功能
 
 - **桌面版 + 浏览器扩展** — 桌面版基于 Electron，独立窗口运行，无需打开浏览器。
-- **13 个内置 AI 提供商** — ChatGPT · Claude · Gemini · Grok · DeepSeek · Kimi · Google（AI 模式） · 豆包 · 千问 · 智谱 · 元宝 · 小红书 · Muse。
+- **13 个内置 AI 提供商** — ChatGPT · Gemini · Grok · DeepSeek · Kimi · Google（AI 模式） · 豆包 · 千问 · 智谱 · 元宝 · 小红书 · Perplexity · Muse。
 - **官方图标与中文界面** — Gemini、Google 使用官方图标；界面按钮、提示与弹窗均已汉化。
+- **灵活布局与标签栏** — 支持 1×20 布局、百分比面板宽度、两行标签栏和可拖动标签。
+- **一键导出全部对话** — 点击顶部下载图标，将当前所有已打开 AI 面板的对话汇总导出为 Markdown 文件。
 - **简化设置页** — 保留外观、多面板对比、AI 提供商；默认布局下方新增每个 AI 面板的宽度滑块与重置按钮。
 - **隐私优先** — 无后端服务器、无统计埋点，数据仅保存在本机。
 - **自定义 AI 与 OpenAI 兼容 API** — 支持添加自定义 AI 网站，以及 Ollama、LM Studio、OpenRouter、DeepSeek API 等兼容接口。

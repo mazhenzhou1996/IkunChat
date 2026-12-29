@@ -12,7 +12,7 @@ import { normalizeGeminiAccountIndex } from './gemini-account.js';
 import { CUSTOM_PROVIDER_ID_PATTERN, hasProviderDescriptor } from './provider-registry.js';
 
 export const MULTI_PANEL_SLOTS_KEY = 'multiPanelSlots';
-export const DEFAULT_MAX_PANEL_SLOTS = 12;
+export const DEFAULT_MAX_PANEL_SLOTS = 20;
 
 /**
  * Builds a compact, normalized slot object for one panel.

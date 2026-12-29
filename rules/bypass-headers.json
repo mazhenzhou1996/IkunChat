@@ -45,7 +45,7 @@
     }
   },
   {
-    "id": 2,
+    "id": 10,
     "priority": 1,
     "action": {
       "type": "modifyHeaders",
@@ -55,7 +55,22 @@
       ]
     },
     "condition": {
-      "urlFilter": "https://claude.ai/*",
+      "urlFilter": "https://www.perplexity.ai/*",
+      "resourceTypes": ["sub_frame"]
+    }
+  },
+  {
+    "id": 11,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "responseHeaders": [
+        { "header": "X-Frame-Options", "operation": "remove" },
+        { "header": "Content-Security-Policy", "operation": "remove" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "https://perplexity.ai/*",
       "resourceTypes": ["sub_frame"]
     }
   },

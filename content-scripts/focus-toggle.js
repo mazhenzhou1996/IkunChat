@@ -14,10 +14,12 @@ function findProviderInput() {
            document.querySelector('textarea[data-id="root"]');
   }
 
-  // Claude
-  if (host.includes('claude.ai')) {
-    return document.querySelector('[contenteditable="true"].ProseMirror') ||
-           document.querySelector('div[contenteditable="true"]') ||
+  // Perplexity
+  if (host.includes('perplexity.ai')) {
+    return document.querySelector('#ask-input[contenteditable="true"]') ||
+           document.querySelector('#ask-input') ||
+           document.querySelector('div[contenteditable="true"].ProseMirror') ||
+           document.querySelector('div[contenteditable="true"][role="textbox"]') ||
            document.querySelector('textarea');
   }
 
