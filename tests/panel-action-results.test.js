@@ -4,7 +4,7 @@ import {
   PANEL_SUBMIT_ACTION_RESULT_TIMEOUT_MS,
   PANEL_TEXT_FILL_ACTION_RESULT_TIMEOUT_MS,
   PANEL_TEXT_SEND_ACTION_RESULT_TIMEOUT_MS,
-  PANELIZE_ACTION_RESULT,
+  IKUNCHAT_ACTION_RESULT,
   calculatePendingImageIds,
   cleanStalePanelRetryState,
   createBroadcastGate,
@@ -42,7 +42,7 @@ function createActionMessage(source, overrides = {}, origin = PROVIDER_ORIGINS[o
     source,
     origin,
     data: {
-      type: PANELIZE_ACTION_RESULT,
+      type: IKUNCHAT_ACTION_RESULT,
       context: PANEL_ACTION_RESULT_CONTEXT,
       requestId: 'request-current',
       provider: 'grok',
@@ -86,7 +86,7 @@ describe('panel action result protocol', () => {
     ['another site', 'https://evil.example'],
     ['another provider', 'https://chat.deepseek.com'],
     ['plain http', 'http://grok.com'],
-    ['the extension itself', 'chrome-extension://panelize-test-extension-id'],
+    ['the extension itself', 'chrome-extension://ikunchat-test-extension-id'],
     ['an opaque origin', 'null'],
     ['no origin', ''],
   ])('ignores a result from the panel frame on %s', (_label, origin) => {

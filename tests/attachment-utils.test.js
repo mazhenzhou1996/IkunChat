@@ -130,14 +130,14 @@ describe('attachment-utils classification and validation', () => {
   });
 
   it('validates UTF-8 plain text files and rejects binary NUL payloads disguised as .txt', async () => {
-    const validTxt = makeFile('readme.txt', '', 'Hello Panelize\nLine 2');
+    const validTxt = makeFile('readme.txt', '', 'Hello IkunChat\nLine 2');
     const validTxtResult = await validateAttachmentFile(validTxt);
     expect(validTxtResult).toMatchObject({
       ok: true,
       kind: 'document',
       mimeType: 'text/plain',
       isPlainText: true,
-      textContent: 'Hello Panelize\nLine 2'
+      textContent: 'Hello IkunChat\nLine 2'
     });
 
     const binaryTxt = makeFile('binary.txt', 'text/plain', new Uint8Array([0x48, 0x69, 0x00, 0x01]));

@@ -31,9 +31,9 @@ const NEW_CHAT_VIA_URL_IN_PANEL = {
   claude: 'claude.ai hides its sidebar when embedded in an iframe',
 };
 
-const LIVE_TOKEN_PREFIX = 'panelize-live-';
+const LIVE_TOKEN_PREFIX = 'ikunchat-live-';
 
-const LIVE_TOKEN_PATTERN = /panelize-live-[a-z-]+-\d+/g;
+const LIVE_TOKEN_PATTERN = /ikunchat-live-[a-z-]+-\d+/g;
 
 /** Time for a site to save or restore a composer draft (Claude needs over 2s). */
 const DRAFT_SAVE_DELAY_MS = 4000;
@@ -181,7 +181,7 @@ test.describe('Live provider smoke', () => {
         if (!element) {
           return null;
         }
-        element.setAttribute('data-panelize-live-clear', '');
+        element.setAttribute('data-ikunchat-live-clear', '');
         if (element.value !== undefined) {
           return element.value;
         }
@@ -195,19 +195,19 @@ test.describe('Live provider smoke', () => {
       }
       // Select-all + delete must only ever remove test tokens.
       if (withoutLiveTokens(found)) {
-        await panelFrame.evaluate(() => document.querySelector('[data-panelize-live-clear]')
-          ?.removeAttribute('data-panelize-live-clear')).catch(() => {});
+        await panelFrame.evaluate(() => document.querySelector('[data-ikunchat-live-clear]')
+          ?.removeAttribute('data-ikunchat-live-clear')).catch(() => {});
         throw new Error('The composer also holds user text; left it untouched');
       }
       // Key presses go through the element: page.keyboard can land in the
       // unified input when the multi-panel focus restore takes focus back, and
       // fill('') leaves ProseMirror composers (ChatGPT) unchanged.
-      const composer = panelFrame.locator('[data-panelize-live-clear]');
+      const composer = panelFrame.locator('[data-ikunchat-live-clear]');
       try {
         await composer.click({ timeout: 5000 });
         await composer.press('ControlOrMeta+A', { timeout: 5000 });
         await composer.press('Backspace', { timeout: 5000 });
-        await composer.evaluate((element) => element.removeAttribute('data-panelize-live-clear'), null, { timeout: 5000 });
+        await composer.evaluate((element) => element.removeAttribute('data-ikunchat-live-clear'), null, { timeout: 5000 });
       } catch {
         // The composer was replaced; mark the current one on the next attempt.
       }
@@ -306,10 +306,10 @@ test.describe('Live provider smoke', () => {
         // waitForLoadState alone resolves at once with the old document's
         // state, so tag the old document and wait until it is gone.
         await panelFrame.evaluate(() => {
-          window.panelizeLiveBeforeReload = true;
+          window.ikunchatLiveBeforeReload = true;
           location.reload();
         }).catch(() => {});
-        await expect.poll(() => panelFrame.evaluate(() => !window.panelizeLiveBeforeReload).catch(() => false), {
+        await expect.poll(() => panelFrame.evaluate(() => !window.ikunchatLiveBeforeReload).catch(() => false), {
           timeout: 45000,
           message: `${provider.id}: the panel did not reload`,
         }).toBe(true);

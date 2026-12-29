@@ -114,7 +114,7 @@ describe('createSnapshotBridge', () => {
 
   it.each([
     ['another site', 'https://evil.example'],
-    ['the extension itself', 'chrome-extension://panelize-test-extension-id'],
+    ['the extension itself', 'chrome-extension://ikunchat-test-extension-id'],
     ['an opaque origin', 'null'],
     ['no origin', ''],
   ])('ignores replies from the asked frame on %s and times out', async (_label, origin) => {

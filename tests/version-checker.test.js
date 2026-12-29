@@ -6,8 +6,8 @@ import {
   getReleasesUrl
 } from '../modules/version-checker.js';
 
-const RELEASE_URL = 'https://github.com/Manho/Panelize/releases/tag/v1.2.6';
-const DOWNLOAD_URL = 'https://github.com/Manho/Panelize/releases/download/v1.2.6/panelize-1.2.6-release.zip';
+const RELEASE_URL = 'https://github.com/mazhenzhou1996/IkunChat/releases/tag/v1.2.6';
+const DOWNLOAD_URL = 'https://github.com/mazhenzhou1996/IkunChat/releases/download/v1.2.6/ikunchat-1.2.6-release.zip';
 
 function createRelease(overrides = {}) {
   return {
@@ -15,7 +15,7 @@ function createRelease(overrides = {}) {
     html_url: RELEASE_URL,
     assets: [
       {
-        name: 'panelize-1.2.6-release.zip',
+        name: 'ikunchat-1.2.6-release.zip',
         browser_download_url: DOWNLOAD_URL
       }
     ],
@@ -48,7 +48,7 @@ describe('version checker', () => {
       error: null
     });
     expect(fetch).toHaveBeenCalledWith(
-      'https://api.github.com/repos/Manho/Panelize/releases/latest',
+      'https://api.github.com/repos/mazhenzhou1996/IkunChat/releases/latest',
       expect.objectContaining({
         headers: expect.objectContaining({ Accept: 'application/vnd.github+json' })
       })

@@ -1,5 +1,5 @@
 // Persist client-side cookie consent & UI preference writes inside HTTPS custom
-// web provider panels embedded directly by Panelize.
+// web provider panels embedded directly by IkunChat.
 //
 // In cross-site iframes (chrome-extension://<id> -> https://<provider>), Chromium
 // silently rejects any `document.cookie = ...` write that omits `SameSite=None; Secure`
@@ -31,7 +31,7 @@
     return;
   }
 
-  const GUARD_SYMBOL = Symbol.for('panelize.customProviderCookieConsentPatched');
+  const GUARD_SYMBOL = Symbol.for('ikunchat.customProviderCookieConsentPatched');
   if (window[GUARD_SYMBOL]) {
     return;
   }

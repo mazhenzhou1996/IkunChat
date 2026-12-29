@@ -11,12 +11,12 @@ const DEFAULT_SETTINGS = {
   multiPanelSlots: null,
   defaultProvider: 'chatgpt',
   lastSelectedProvider: 'chatgpt',
-  rememberLastProvider: true,  // When true, Panelize opens last selected provider; when false, always opens default provider
+  rememberLastProvider: true,  // When true, IkunChat opens last selected provider; when false, always opens default provider
   theme: 'auto',
   language: null,
   keyboardShortcutEnabled: true,
   openMode: 'tab',  // 'tab' or 'popup'
-  shareWatermarkEnabled: true,  // Adds the "Compared with Panelize" strip to shared snapshots
+  shareWatermarkEnabled: true,  // Adds the "Compared with IkunChat" strip to shared snapshots
   enterKeyBehavior: {
     enabled: true,
     preset: 'default',  // 'default', 'swapped', 'slack', 'discord', 'custom'

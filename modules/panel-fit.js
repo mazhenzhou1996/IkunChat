@@ -1,7 +1,7 @@
 /**
  * Fit-to-width for provider pages that are wider than their panel.
  *
- * The provider frame reports the width its layout needs (PANELIZE_PAGE_WIDTH).
+ * The provider frame reports the width its layout needs (IKUNCHAT_PAGE_WIDTH).
  * When that is wider than the panel, the iframe is given that width and scaled
  * down to the panel, so the page lays out at a real, wider viewport (media
  * queries, vw/vh and fixed elements keep working) and nothing is cut off.

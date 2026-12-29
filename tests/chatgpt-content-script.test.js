@@ -61,8 +61,8 @@ describe('chatgpt content script provider status', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     window.happyDOM.setURL('https://chatgpt.com/c/test');
-    window.localStorage?.removeItem('panelize:chatgpt-sent-drafts');
-    window.sessionStorage?.removeItem('panelize:chatgpt-sent-drafts');
+    window.localStorage?.removeItem('ikunchat:chatgpt-sent-drafts');
+    window.sessionStorage?.removeItem('ikunchat:chatgpt-sent-drafts');
     Object.defineProperty(window, 'parent', {
       configurable: true,
       value: { postMessage: vi.fn() },
@@ -81,7 +81,7 @@ describe('chatgpt content script provider status', () => {
 
     await wait(150);
 
-    expect(getProviderStatusCalls(postMessageSpy, 'PANELIZE_PROVIDER_BUSY')).toHaveLength(0);
+    expect(getProviderStatusCalls(postMessageSpy, 'IKUNCHAT_PROVIDER_BUSY')).toHaveLength(0);
   });
 
   it('reports busy when the ChatGPT stop button appears', async () => {
@@ -98,7 +98,7 @@ describe('chatgpt content script provider status', () => {
     composer.insertAdjacentHTML('beforeend', '<button type="button" data-testid="stop-button" aria-label="Stop streaming">Stop</button>');
     await wait(50);
 
-    const busyCalls = getProviderStatusCalls(postMessageSpy, 'PANELIZE_PROVIDER_BUSY');
+    const busyCalls = getProviderStatusCalls(postMessageSpy, 'IKUNCHAT_PROVIDER_BUSY');
     expect(busyCalls).toHaveLength(1);
     expect(busyCalls[0]).toMatchObject({
       requestId: 'req-busy',
@@ -126,7 +126,7 @@ describe('chatgpt content script provider status', () => {
     getStopButton()?.remove();
     await wait(850);
 
-    const idleCalls = await waitForProviderStatusCall(postMessageSpy, 'PANELIZE_PROVIDER_IDLE');
+    const idleCalls = await waitForProviderStatusCall(postMessageSpy, 'IKUNCHAT_PROVIDER_IDLE');
     expect(idleCalls).toHaveLength(1);
     expect(idleCalls[0]).toMatchObject({
       requestId: 'req-idle',
@@ -158,7 +158,7 @@ describe('chatgpt content script provider status', () => {
 
       composer.insertAdjacentHTML('beforeend', '<button type="button" data-testid="stop-button" aria-label="Stop streaming">Stop</button>');
       notifyMutation();
-      expect(getProviderStatusCalls(postMessageSpy, 'PANELIZE_PROVIDER_BUSY')).toHaveLength(1);
+      expect(getProviderStatusCalls(postMessageSpy, 'IKUNCHAT_PROVIDER_BUSY')).toHaveLength(1);
       getStopButton()?.remove();
       notifyMutation();
       await vi.advanceTimersByTimeAsync(300);
@@ -166,13 +166,13 @@ describe('chatgpt content script provider status', () => {
       notifyMutation();
       await vi.advanceTimersByTimeAsync(650);
 
-      expect(getProviderStatusCalls(postMessageSpy, 'PANELIZE_PROVIDER_IDLE')).toHaveLength(0);
+      expect(getProviderStatusCalls(postMessageSpy, 'IKUNCHAT_PROVIDER_IDLE')).toHaveLength(0);
 
       getStopButton()?.remove();
       notifyMutation();
       await vi.advanceTimersByTimeAsync(800);
 
-      expect(getProviderStatusCalls(postMessageSpy, 'PANELIZE_PROVIDER_IDLE')).toHaveLength(1);
+      expect(getProviderStatusCalls(postMessageSpy, 'IKUNCHAT_PROVIDER_IDLE')).toHaveLength(1);
     } finally {
       vi.useRealTimers();
       vi.unstubAllGlobals();
@@ -193,8 +193,8 @@ describe('chatgpt content script provider status', () => {
     composer.insertAdjacentHTML('beforeend', '<button type="button" data-testid="stop-button" aria-label="Stop streaming">Stop</button>');
     await wait(100);
 
-    expect(getProviderStatusCalls(postMessageSpy, 'PANELIZE_PROVIDER_BUSY')).toHaveLength(0);
-    expect(getProviderStatusCalls(postMessageSpy, 'PANELIZE_PROVIDER_IDLE')).toHaveLength(0);
+    expect(getProviderStatusCalls(postMessageSpy, 'IKUNCHAT_PROVIDER_BUSY')).toHaveLength(0);
+    expect(getProviderStatusCalls(postMessageSpy, 'IKUNCHAT_PROVIDER_IDLE')).toHaveLength(0);
   });
 
   it('reports user interaction for non-chatgpt providers during send tracking', async () => {
@@ -218,7 +218,7 @@ describe('chatgpt content script provider status', () => {
 
     pointerdownHandler({ isTrusted: true });
 
-    const interactionCalls = getProviderStatusCalls(postMessageSpy, 'PANELIZE_PROVIDER_USER_INTERACTION');
+    const interactionCalls = getProviderStatusCalls(postMessageSpy, 'IKUNCHAT_PROVIDER_USER_INTERACTION');
     expect(interactionCalls).toHaveLength(1);
     expect(interactionCalls[0]).toMatchObject({
       requestId: 'req-gemini-user-interaction',
@@ -395,7 +395,7 @@ describe('chatgpt content script provider status', () => {
       expect(desktopClickSpy).not.toHaveBeenCalled();
       expect(drawerClickSpy).not.toHaveBeenCalled();
       expect(editor.textContent).toBe('');
-      expect(window.sessionStorage.getItem('panelize:chatgpt-pending-new-chat-clear')).not.toBeNull();
+      expect(window.sessionStorage.getItem('ikunchat:chatgpt-pending-new-chat-clear')).not.toBeNull();
       expect(window.location.href).toBe('https://chatgpt.com/');
     });
 
@@ -421,7 +421,7 @@ describe('chatgpt content script provider status', () => {
       expect(clickSpy).toHaveBeenCalledOnce();
       expect(
         postMessageSpy.mock.calls.some(
-          ([payload]) => payload?.type === 'PANELIZE_TEMP_CHAT_ENABLED' && payload?.provider === 'chatgpt'
+          ([payload]) => payload?.type === 'IKUNCHAT_TEMP_CHAT_ENABLED' && payload?.provider === 'chatgpt'
         )
       ).toBe(true);
     });
@@ -476,7 +476,7 @@ describe('chatgpt content script provider status', () => {
 
         frameWin.document.body.innerHTML = '<div id="app-loading-shell">Loading...</div>';
         frameWin.sessionStorage.setItem(
-          'panelize:chatgpt-pending-new-chat-clear',
+          'ikunchat:chatgpt-pending-new-chat-clear',
           String(Date.now())
         );
 
@@ -486,7 +486,7 @@ describe('chatgpt content script provider status', () => {
         // Past the old 2000ms cutoff with no composer mounted yet: marker is still retained
         await vi.advanceTimersByTimeAsync(2500);
         expect(
-          frameWin.sessionStorage.getItem('panelize:chatgpt-pending-new-chat-clear')
+          frameWin.sessionStorage.getItem('ikunchat:chatgpt-pending-new-chat-clear')
         ).not.toBeNull();
 
         // At 3200ms ChatGPT mounts its composer with a persisted draft
@@ -512,7 +512,7 @@ describe('chatgpt content script provider status', () => {
         await vi.advanceTimersByTimeAsync(300);
         expect(slowEditor.textContent).toBe('');
         expect(
-          frameWin.sessionStorage.getItem('panelize:chatgpt-pending-new-chat-clear')
+          frameWin.sessionStorage.getItem('ikunchat:chatgpt-pending-new-chat-clear')
         ).toBeNull();
 
         // Late React draft hydration 200ms after mount is also cleared
@@ -609,7 +609,7 @@ describe('chatgpt content script provider status', () => {
           context: 'multi-panel',
         });
         await wait(600);
-        expect(sharedStorage.get('panelize:chatgpt-sent-drafts')).toContain('Hello after reload');
+        expect(sharedStorage.get('ikunchat:chatgpt-sent-drafts')).toContain('Hello after reload');
       } finally {
         await first.frameWin.happyDOM.close();
       }
@@ -646,14 +646,14 @@ describe('chatgpt content script provider status', () => {
           context: 'multi-panel',
         });
         await wait(600);
-        expect(sharedStorage.get('panelize:chatgpt-sent-drafts')).toBeUndefined();
+        expect(sharedStorage.get('ikunchat:chatgpt-sent-drafts')).toBeUndefined();
       } finally {
         await first.frameWin.happyDOM.close();
       }
 
       // Record one real sent prompt, then reload with an unsent draft in the composer.
       sharedStorage.set(
-        'panelize:chatgpt-sent-drafts',
+        'ikunchat:chatgpt-sent-drafts',
         JSON.stringify([{ text: 'Already sent prompt', at: Date.now() }])
       );
       const reloaded = await bootEmbeddedChatgptFrame({ sharedStorage });
@@ -679,7 +679,7 @@ describe('chatgpt content script provider status', () => {
         frame.editor.innerHTML = '<p>Manual panel prompt</p>';
         frame.sendBtn.click();
         await wait(50);
-        expect(sharedStorage.get('panelize:chatgpt-sent-drafts')).toContain('Manual panel prompt');
+        expect(sharedStorage.get('ikunchat:chatgpt-sent-drafts')).toContain('Manual panel prompt');
 
         // Navigate back to '/' via SPA pushState and restore the sent draft
         frame.frameWin.history.pushState({}, '', '/');
@@ -710,7 +710,7 @@ describe('chatgpt content script provider status', () => {
     it('clears a restored sent draft right before a fresh Multi-Panel INJECT_TEXT fill', async () => {
       const sharedStorage = new Map([
         [
-          'panelize:chatgpt-sent-drafts',
+          'ikunchat:chatgpt-sent-drafts',
           JSON.stringify([{ text: 'Old sent prompt', at: Date.now() }]),
         ],
       ]);
@@ -733,7 +733,7 @@ describe('chatgpt content script provider status', () => {
     it('does not let SPA route-change reload clear override an active unconditional New Chat clear', async () => {
       const sharedStorage = new Map([
         [
-          'panelize:chatgpt-sent-drafts',
+          'ikunchat:chatgpt-sent-drafts',
           JSON.stringify([{ text: 'Earlier sent prompt', at: Date.now() }]),
         ],
       ]);
@@ -804,7 +804,7 @@ describe('chatgpt content script provider status', () => {
         });
         streamingFrame.editor.dispatchEvent(enterEvent);
         await wait(200);
-        expect(sharedStorage.get('panelize:chatgpt-sent-drafts')).toBeUndefined();
+        expect(sharedStorage.get('ikunchat:chatgpt-sent-drafts')).toBeUndefined();
       } finally {
         await streamingFrame.frameWin.happyDOM.close();
       }
@@ -827,7 +827,7 @@ describe('chatgpt content script provider status', () => {
     function getActionResults(postMessageSpy) {
       return postMessageSpy.mock.calls
         .map(call => call[0])
-        .filter(payload => payload?.type === 'PANELIZE_ACTION_RESULT' && payload?.context === 'multi-panel-action-result');
+        .filter(payload => payload?.type === 'IKUNCHAT_ACTION_RESULT' && payload?.context === 'multi-panel-action-result');
     }
 
     it('reports succeeded ACK for plain-text Fill and appends on consecutive fills', () => {

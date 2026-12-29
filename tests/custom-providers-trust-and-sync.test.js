@@ -677,7 +677,7 @@ describe('custom providers: exact-origin trust, envelope, foreign-id preservatio
         ],
       ]);
 
-      // Frame -> host PANELIZE_PROVIDER_LOCATION requires data.provider === panel.providerId and exact origin
+      // Frame -> host IKUNCHAT_PROVIDER_LOCATION requires data.provider === panel.providerId and exact origin
       const customIframe = panelEls[1].querySelector('iframe');
       const fakeCustomWindow = { postMessage: vi.fn() };
       Object.defineProperty(customIframe, 'contentWindow', {
@@ -693,7 +693,7 @@ describe('custom providers: exact-origin trust, envelope, foreign-id preservatio
           origin: 'http://localhost:3001',
           data: {
             context: 'multi-panel-provider-status',
-            type: 'PANELIZE_PROVIDER_LOCATION',
+            type: 'IKUNCHAT_PROVIDER_LOCATION',
             provider: 'custom-1111111111',
             url: 'http://localhost:3001/c/evil',
           },
@@ -712,7 +712,7 @@ describe('custom providers: exact-origin trust, envelope, foreign-id preservatio
           origin: 'http://localhost:3000',
           data: {
             context: 'multi-panel-provider-status',
-            type: 'PANELIZE_PROVIDER_LOCATION',
+            type: 'IKUNCHAT_PROVIDER_LOCATION',
             provider: 'chatgpt',
             url: 'http://localhost:3000/c/spoofed',
           },
@@ -731,7 +731,7 @@ describe('custom providers: exact-origin trust, envelope, foreign-id preservatio
           origin: 'http://localhost:3000',
           data: {
             context: 'multi-panel-provider-status',
-            type: 'PANELIZE_PROVIDER_LOCATION',
+            type: 'IKUNCHAT_PROVIDER_LOCATION',
             provider: 'custom-1111111111',
             url: 'http://localhost:3000/c/deep-thread-77',
           },

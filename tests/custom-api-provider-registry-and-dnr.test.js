@@ -33,7 +33,7 @@ import {
 const STATIC_RULES = JSON.parse(
   readFileSync(resolve(process.cwd(), 'rules/bypass-headers.json'), 'utf8')
 );
-const EXTENSION_ID = 'panelizecustomapitestextid';
+const EXTENSION_ID = 'ikunchatcustomapitestextid';
 const EXTENSION_ORIGIN = `chrome-extension://${EXTENSION_ID}`;
 
 const API_RECORD_OLLAMA_A = {

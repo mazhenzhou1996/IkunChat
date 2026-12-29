@@ -16,7 +16,7 @@ import { OPTIONAL_PROVIDER_CONFIGS } from '../../modules/optional-provider-acces
  * storage partition the provider iframes use.
  */
 export const LIVE_PROFILE_ROOT = path.resolve(
-  process.env.PANELIZE_LIVE_PROFILE || path.join(os.homedir(), '.panelize-live-profile')
+  process.env.IKUNCHAT_LIVE_PROFILE || path.join(os.homedir(), '.ikunchat-live-profile')
 );
 export const LIVE_USER_DATA_DIR = path.join(LIVE_PROFILE_ROOT, 'user-data');
 export const LIVE_EXTENSION_PATH = path.join(LIVE_PROFILE_ROOT, 'extension');
@@ -29,18 +29,18 @@ export const LIVE_EXTENSION_PATH = path.join(LIVE_PROFILE_ROOT, 'extension');
  */
 export const LIVE_IGNORED_DEFAULT_ARGS = ['--use-mock-keychain'];
 
-/** PANELIZE_LIVE_SEND=1 really sends the prompt, which uses provider quota. */
-export const LIVE_SEND_ENABLED = process.env.PANELIZE_LIVE_SEND === '1';
+/** IKUNCHAT_LIVE_SEND=1 really sends the prompt, which uses provider quota. */
+export const LIVE_SEND_ENABLED = process.env.IKUNCHAT_LIVE_SEND === '1';
 
 /** Live runs are headed by default because several sites block headless browsers. */
-export const LIVE_HEADLESS = process.env.PANELIZE_LIVE_HEADLESS === '1';
+export const LIVE_HEADLESS = process.env.IKUNCHAT_LIVE_HEADLESS === '1';
 
 /**
- * Providers selected with PANELIZE_LIVE_PROVIDERS (comma separated ids), or all.
+ * Providers selected with IKUNCHAT_LIVE_PROVIDERS (comma separated ids), or all.
  * @returns {typeof PROVIDERS}
  */
 export function getSelectedProviders() {
-  const requested = (process.env.PANELIZE_LIVE_PROVIDERS || '')
+  const requested = (process.env.IKUNCHAT_LIVE_PROVIDERS || '')
     .split(',')
     .map((id) => id.trim())
     .filter(Boolean);
@@ -51,7 +51,7 @@ export function getSelectedProviders() {
   const unknown = requested.filter((id) => !PROVIDERS.some((provider) => provider.id === id));
   if (unknown.length > 0) {
     throw new Error(
-      `Unknown PANELIZE_LIVE_PROVIDERS id(s): ${unknown.join(', ')}. ` +
+      `Unknown IKUNCHAT_LIVE_PROVIDERS id(s): ${unknown.join(', ')}. ` +
       `Known ids: ${PROVIDERS.map((provider) => provider.id).join(', ')}`
     );
   }
@@ -213,5 +213,5 @@ export function readChatgptEditorSelectors() {
   const source = readFileSync(path.join(REPO_EXTENSION_PATH, 'content-scripts/chatgpt-composer.js'), 'utf8');
   const scope = {};
   new Function('window', source)(scope);
-  return [...scope.PanelizeChatgptComposer.EDITOR_SELECTORS];
+  return [...scope.IkunChatChatgptComposer.EDITOR_SELECTORS];
 }

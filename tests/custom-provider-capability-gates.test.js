@@ -583,7 +583,7 @@ describe('B2.3 provider capability gates (inPageNewChat, snapshotStitch, imageUp
                   source: cw,
                   data: failReason
                     ? {
-                        type: 'PANELIZE_ACTION_RESULT',
+                        type: 'IKUNCHAT_ACTION_RESULT',
                         context: 'multi-panel-action-result',
                         requestId: message.requestId,
                         provider: providerId,
@@ -593,7 +593,7 @@ describe('B2.3 provider capability gates (inPageNewChat, snapshotStitch, imageUp
                         succeededImageIds: [],
                       }
                     : {
-                        type: 'PANELIZE_ACTION_RESULT',
+                        type: 'IKUNCHAT_ACTION_RESULT',
                         context: 'multi-panel-action-result',
                         requestId: message.requestId,
                         provider: providerId,
@@ -640,7 +640,7 @@ describe('B2.3 provider capability gates (inPageNewChat, snapshotStitch, imageUp
         expect(document.querySelectorAll('.image-preview-item')).toHaveLength(1);
       });
 
-      document.querySelectorAll('.panelize-toast').forEach((el) => el.remove());
+      document.querySelectorAll('.ikunchat-toast').forEach((el) => el.remove());
 
       // 1. Image-capable custom web panel (e.g. Perplexity) receives full images payload and succeeds with zero skipped toast
       await mpMod.broadcastMessage('Explain this architecture diagram', false);
@@ -659,7 +659,7 @@ describe('B2.3 provider capability gates (inPageNewChat, snapshotStitch, imageUp
       expect(document.getElementById('send-status').textContent).toBe('Filled 3 inputs');
       expect(document.querySelectorAll('.image-preview-item')).toHaveLength(0);
       expect(
-        Array.from(document.querySelectorAll('.panelize-toast')).map((el) => el.textContent)
+        Array.from(document.querySelectorAll('.ikunchat-toast')).map((el) => el.textContent)
       ).not.toContain('Images were not sent to: Local Open WebUI');
 
       // 2. Text-only custom web site replying reason: 'unsupported' triggers localized skipped toast without entering failedFillPanelIds
@@ -680,7 +680,7 @@ describe('B2.3 provider capability gates (inPageNewChat, snapshotStitch, imageUp
       await vi.waitFor(() => {
         expect(document.querySelectorAll('.image-preview-item')).toHaveLength(1);
       });
-      document.querySelectorAll('.panelize-toast').forEach((el) => el.remove());
+      document.querySelectorAll('.ikunchat-toast').forEach((el) => el.remove());
 
       await mpMod.broadcastMessage('Text fallback prompt', false);
 
@@ -689,7 +689,7 @@ describe('B2.3 provider capability gates (inPageNewChat, snapshotStitch, imageUp
       expect(document.getElementById('send-status').textContent).toBe('Filled 3 inputs');
       expect(document.querySelectorAll('.image-preview-item')).toHaveLength(0);
       expect(
-        Array.from(document.querySelectorAll('.panelize-toast')).map((el) => el.textContent)
+        Array.from(document.querySelectorAll('.ikunchat-toast')).map((el) => el.textContent)
       ).toContain('Images were not sent to: Local Open WebUI');
     });
 
@@ -715,7 +715,7 @@ describe('B2.3 provider capability gates (inPageNewChat, snapshotStitch, imageUp
                 origin,
                 source: cw,
                 data: {
-                  type: 'PANELIZE_ACTION_RESULT',
+                  type: 'IKUNCHAT_ACTION_RESULT',
                   context: 'multi-panel-action-result',
                   requestId: message.requestId,
                   provider: providerId,
@@ -810,14 +810,14 @@ describe('B2.3 provider capability gates (inPageNewChat, snapshotStitch, imageUp
         postMessage: vi.fn((message, targetOrigin) => {
           if (targetOrigin !== 'http://127.0.0.1:3000') return;
           sentTypes.push(message.type);
-          if (message.type === 'PANELIZE_CUSTOM_FRAME_PING') {
+          if (message.type === 'IKUNCHAT_CUSTOM_FRAME_PING') {
             queueMicrotask(() => {
               window.dispatchEvent(
                 new MessageEvent('message', {
                   origin: 'http://127.0.0.1:3000',
                   source: cw,
                   data: {
-                    type: 'PANELIZE_CUSTOM_FRAME_PONG',
+                    type: 'IKUNCHAT_CUSTOM_FRAME_PONG',
                     provider: CUSTOM_RECORD.id,
                     requestId: message.requestId,
                     context: 'multi-panel-provider-status',
@@ -832,7 +832,7 @@ describe('B2.3 provider capability gates (inPageNewChat, snapshotStitch, imageUp
                   origin: 'http://127.0.0.1:3000',
                   source: cw,
                   data: {
-                    type: 'PANELIZE_TEMP_CHAT_ENABLED',
+                    type: 'IKUNCHAT_TEMP_CHAT_ENABLED',
                     provider: CUSTOM_RECORD.id,
                     context: 'multi-panel-provider-status',
                   },
@@ -846,7 +846,7 @@ describe('B2.3 provider capability gates (inPageNewChat, snapshotStitch, imageUp
                   origin: 'http://127.0.0.1:3000',
                   source: cw,
                   data: {
-                    type: 'PANELIZE_TEMP_CHAT_DISABLED',
+                    type: 'IKUNCHAT_TEMP_CHAT_DISABLED',
                     provider: CUSTOM_RECORD.id,
                     context: 'multi-panel-provider-status',
                   },
@@ -950,7 +950,7 @@ describe('B2.3 provider capability gates (inPageNewChat, snapshotStitch, imageUp
                   source: cw,
                   data: failUpload
                     ? {
-                        type: 'PANELIZE_ACTION_RESULT',
+                        type: 'IKUNCHAT_ACTION_RESULT',
                         context: 'multi-panel-action-result',
                         requestId: message.requestId,
                         provider: providerId,
@@ -960,7 +960,7 @@ describe('B2.3 provider capability gates (inPageNewChat, snapshotStitch, imageUp
                         succeededImageIds: [],
                       }
                     : {
-                        type: 'PANELIZE_ACTION_RESULT',
+                        type: 'IKUNCHAT_ACTION_RESULT',
                         context: 'multi-panel-action-result',
                         requestId: message.requestId,
                         provider: providerId,
@@ -1009,7 +1009,7 @@ describe('B2.3 provider capability gates (inPageNewChat, snapshotStitch, imageUp
       });
 
       // Clear any earlier toasts before broadcasting
-      document.querySelectorAll('.panelize-toast').forEach((el) => el.remove());
+      document.querySelectorAll('.ikunchat-toast').forEach((el) => el.remove());
 
       await mpMod.broadcastMessage('Explain this architecture diagram', false);
 
@@ -1044,7 +1044,7 @@ describe('B2.3 provider capability gates (inPageNewChat, snapshotStitch, imageUp
       expect(document.getElementById('send-status').textContent).toBe('Filled 3 inputs');
 
       // One localized toast naming the skipped panel was displayed
-      const toasts = Array.from(document.querySelectorAll('.panelize-toast')).map(
+      const toasts = Array.from(document.querySelectorAll('.ikunchat-toast')).map(
         (el) => el.textContent
       );
       expect(toasts).toContain('Images were not sent to: TextOnly AI');
@@ -1068,7 +1068,7 @@ describe('B2.3 provider capability gates (inPageNewChat, snapshotStitch, imageUp
       await vi.waitFor(() => {
         expect(document.querySelectorAll('.image-preview-item')).toHaveLength(1);
       });
-      document.querySelectorAll('.panelize-toast').forEach((el) => el.remove());
+      document.querySelectorAll('.ikunchat-toast').forEach((el) => el.remove());
 
       await mpMod.broadcastMessage('', false);
 

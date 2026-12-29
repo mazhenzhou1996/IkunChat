@@ -53,7 +53,7 @@ function markVisibleAt(element, rect) {
 function getTemporaryChatEnabledCalls(postMessageSpy) {
   return postMessageSpy.mock.calls
     .map(call => call[0])
-    .filter(payload => payload?.type === 'PANELIZE_TEMP_CHAT_ENABLED' && payload?.context === 'multi-panel-provider-status');
+    .filter(payload => payload?.type === 'IKUNCHAT_TEMP_CHAT_ENABLED' && payload?.context === 'multi-panel-provider-status');
 }
 
 describe('temporary chat content script', () => {

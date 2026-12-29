@@ -12,11 +12,11 @@ import {
 } from './live-harness.js';
 
 /**
- * PANELIZE_SHARE_PROVIDERS=chatgpt,gemini,deepseek leaves a provider out,
+ * IKUNCHAT_SHARE_PROVIDERS=chatgpt,gemini,deepseek leaves a provider out,
  * e.g. when its account is close to a usage limit.
  */
-const SHARE_PROVIDERS = process.env.PANELIZE_SHARE_PROVIDERS
-  ? process.env.PANELIZE_SHARE_PROVIDERS.split(',').map((id) => id.trim()).filter(Boolean)
+const SHARE_PROVIDERS = process.env.IKUNCHAT_SHARE_PROVIDERS
+  ? process.env.IKUNCHAT_SHARE_PROVIDERS.split(',').map((id) => id.trim()).filter(Boolean)
   : ['chatgpt', 'claude', 'gemini', 'deepseek'];
 const SHARE_LAYOUT = SHARE_PROVIDERS.length === 4 ? '2x2' : `1x${SHARE_PROVIDERS.length}`;
 
@@ -27,18 +27,18 @@ const LIVE_PROMPT = 'In one sentence: why compare answers from several AI assist
 const ANSWER_WAIT_MS = 30000;
 
 /** Evidence goes next to the Phase 0 spike output; artifacts/ is gitignored. */
-const EVIDENCE_DIR = path.resolve(process.env.PANELIZE_SHARE_EVIDENCE_DIR || 'artifacts/share-snapshot/live');
+const EVIDENCE_DIR = path.resolve(process.env.IKUNCHAT_SHARE_EVIDENCE_DIR || 'artifacts/share-snapshot/live');
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 
 /**
  * Real 2x2 comparison on the logged-in live profile: send one prompt, take a
  * snapshot through Chrome's tab sharing (auto-accepted by a switch), then copy
- * and download it. Sending uses provider quota, so it needs PANELIZE_LIVE_SEND=1.
+ * and download it. Sending uses provider quota, so it needs IKUNCHAT_LIVE_SEND=1.
  * Temporary chat keeps the prompt out of history where the provider supports it.
  */
 test('Share snapshot of a live 2x2 comparison', async () => {
-  test.skip(!LIVE_SEND_ENABLED, 'Set PANELIZE_LIVE_SEND=1: the snapshot needs real answers.');
+  test.skip(!LIVE_SEND_ENABLED, 'Set IKUNCHAT_LIVE_SEND=1: the snapshot needs real answers.');
   test.setTimeout(240000);
   await mkdir(EVIDENCE_DIR, { recursive: true });
 
@@ -103,7 +103,7 @@ test('Share snapshot of a live 2x2 comparison', async () => {
     const downloadPromise = page.waitForEvent('download');
     await page.locator('#share-download-btn').click();
     const download = await downloadPromise;
-    expect(download.suggestedFilename()).toMatch(/^panelize-comparison-\d{8}-\d{6}\.png$/);
+    expect(download.suggestedFilename()).toMatch(/^ikunchat-comparison-\d{8}-\d{6}\.png$/);
     const downloadPath = path.join(EVIDENCE_DIR, download.suggestedFilename());
     await download.saveAs(downloadPath);
     const png = await readFile(downloadPath);
@@ -136,7 +136,7 @@ test('Share snapshot of a live 2x2 comparison', async () => {
 const LONG_PROMPT = 'Explain how HTTPS works in detail, at least 800 words';
 
 /** v2 evidence: both layouts, both modes, the dialog on desktop and phone. */
-const V2_EVIDENCE_DIR = path.resolve(process.env.PANELIZE_SHARE_V2_EVIDENCE_DIR || 'artifacts/share-snapshot/v2');
+const V2_EVIDENCE_DIR = path.resolve(process.env.IKUNCHAT_SHARE_V2_EVIDENCE_DIR || 'artifacts/share-snapshot/v2');
 
 /** Answers count as finished once no panel's text grew for this long. */
 const ANSWER_STABLE_MS = 20000;
@@ -330,7 +330,7 @@ async function readModalState(page) {
       title: document.getElementById('share-title-input').value,
       theme: document.documentElement.getAttribute('data-theme'),
       displayMediaCalls: window.__displayMediaCalls,
-      visibleTabFlag: sessionStorage.getItem('panelize.snapshotVisibleTabCaptured'),
+      visibleTabFlag: sessionStorage.getItem('ikunchat.snapshotVisibleTabCaptured'),
       window: { innerWidth, innerHeight, devicePixelRatio },
     };
   });
@@ -362,10 +362,10 @@ async function captureFull(page) {
  * v2 on the logged-in live profile: a long answer from all four providers,
  * snapshotted silently from the toolbar icon in both modes and both layouts
  * (A light, B dark). Records what each panel reported, so a provider whose
- * page cannot be stitched shows up in the summary. Needs PANELIZE_LIVE_SEND=1.
+ * page cannot be stitched shows up in the summary. Needs IKUNCHAT_LIVE_SEND=1.
  */
 test('Share snapshot v2: layouts and full answers on a live 2x2', async () => {
-  test.skip(!LIVE_SEND_ENABLED, 'Set PANELIZE_LIVE_SEND=1: the snapshot needs real answers.');
+  test.skip(!LIVE_SEND_ENABLED, 'Set IKUNCHAT_LIVE_SEND=1: the snapshot needs real answers.');
   test.setTimeout(900000);
   await mkdir(V2_EVIDENCE_DIR, { recursive: true });
 
@@ -403,7 +403,7 @@ test('Share snapshot v2: layouts and full answers on a live 2x2', async () => {
     });
     page.on('pageerror', (error) => consoleMessages.push({ type: 'pageerror', text: error.message }));
     await page.addInitScript(() => {
-      // Provider frames get this script too; only the Panelize page captures.
+      // Provider frames get this script too; only the IkunChat page captures.
       if (location.protocol !== 'chrome-extension:') return;
       const original = navigator.mediaDevices.getDisplayMedia.bind(navigator.mediaDevices);
       window.__displayMediaCalls = 0;
@@ -500,14 +500,14 @@ test('Share snapshot v2: layouts and full answers on a live 2x2', async () => {
   }
 });
 
-/** v3 runs both prompts Denji tried: PANELIZE_SHARE_PROMPT picks one. */
-const V3_PROVIDERS = process.env.PANELIZE_SHARE_PROVIDERS
+/** v3 runs both prompts Denji tried: IKUNCHAT_SHARE_PROMPT picks one. */
+const V3_PROVIDERS = process.env.IKUNCHAT_SHARE_PROVIDERS
   ? SHARE_PROVIDERS
   : ['chatgpt', 'gemini', 'grok', 'deepseek'];
-const V3_PROMPT = process.env.PANELIZE_SHARE_PROMPT || LONG_PROMPT;
+const V3_PROMPT = process.env.IKUNCHAT_SHARE_PROMPT || LONG_PROMPT;
 const V3_EVIDENCE_DIR = path.resolve(
-  process.env.PANELIZE_SHARE_V3_EVIDENCE_DIR || 'artifacts/share-snapshot/v3',
-  process.env.PANELIZE_SHARE_RUN || 'en'
+  process.env.IKUNCHAT_SHARE_V3_EVIDENCE_DIR || 'artifacts/share-snapshot/v3',
+  process.env.IKUNCHAT_SHARE_RUN || 'en'
 );
 const ALIGNMENT_LOG_PREFIX = '[Multi-Panel] Snapshot alignment: ';
 /** Wall time of each idle CPU sample. */
@@ -596,10 +596,10 @@ async function findBrowserPid() {
  * sharing (pointer over a panel), and the second Share must reuse it; layout B
  * goes through the toolbar icon. Records where each panel started, and the
  * browser's idle CPU with the shared tab kept and after Stop.
- * Needs PANELIZE_LIVE_SEND=1; PANELIZE_LIVE_MOVE_POINTER=1 moves the real pointer.
+ * Needs IKUNCHAT_LIVE_SEND=1; IKUNCHAT_LIVE_MOVE_POINTER=1 moves the real pointer.
  */
 test('Share snapshot v3: latest turn, one tab-sharing grant and clean answers on a live 2x2', async () => {
-  test.skip(!LIVE_SEND_ENABLED, 'Set PANELIZE_LIVE_SEND=1: the snapshot needs real answers.');
+  test.skip(!LIVE_SEND_ENABLED, 'Set IKUNCHAT_LIVE_SEND=1: the snapshot needs real answers.');
   test.setTimeout(1200000);
   await mkdir(V3_EVIDENCE_DIR, { recursive: true });
 
@@ -703,7 +703,7 @@ test('Share snapshot v3: latest turn, one tab-sharing grant and clean answers on
 
     // Layout A: the Share button, through tab sharing, pointer over a panel.
     const modal = page.locator('#share-modal');
-    if (process.env.PANELIZE_LIVE_MOVE_POINTER === '1') {
+    if (process.env.IKUNCHAT_LIVE_MOVE_POINTER === '1') {
       summary.pointer = await movePointerOver(page, page.locator('#panel-grid iframe').first());
     }
     await page.locator('#share-snapshot-btn').click();

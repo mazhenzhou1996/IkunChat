@@ -20,7 +20,7 @@ const UNSAFE_EXTENSION_DEBUGGING = '--enable-unsafe-extension-debugging';
 // recognizable in the composed image.
 const PROVIDER_BACKGROUND = [0, 160, 80];
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
-const VISIBLE_TAB_FLAG = 'panelize.snapshotVisibleTabCaptured';
+const VISIBLE_TAB_FLAG = 'ikunchat.snapshotVisibleTabCaptured';
 
 // Distinct answer block colors, far from the header, composer and page.
 const BLOCK_COLORS = [
@@ -160,7 +160,7 @@ function countDisplayMedia(page) {
 
 const getDisplayMediaCalls = page => page.evaluate(() => window.__displayMediaCalls);
 
-/** Clicks the Panelize toolbar icon on `page`, as the user would. */
+/** Clicks the IkunChat toolbar icon on `page`, as the user would. */
 async function clickToolbarIcon(extension, page) {
   const session = await extension.context.browser().newBrowserCDPSession();
   try {
@@ -320,7 +320,7 @@ async function getExpectedHint(extension) {
   ));
   return shortcut
     ? `Tip: press ${shortcut} on this page to skip Chrome's confirmation`
-    : 'Tip: click the Panelize toolbar icon on this page to skip Chrome\'s confirmation';
+    : 'Tip: click the IkunChat toolbar icon on this page to skip Chrome\'s confirmation';
 }
 
 test('Share falls back to tab sharing with a shortcut hint, then copies and downloads the framed PNG', async ({}, testInfo) => {
@@ -394,7 +394,7 @@ test('Share falls back to tab sharing with a shortcut hint, then copies and down
     const downloadPromise = page.waitForEvent('download');
     await page.locator('#share-download-btn').click();
     const download = await downloadPromise;
-    expect(download.suggestedFilename()).toMatch(/^panelize-comparison-\d{8}-\d{6}\.png$/);
+    expect(download.suggestedFilename()).toMatch(/^ikunchat-comparison-\d{8}-\d{6}\.png$/);
     const downloadPath = testInfo.outputPath(download.suggestedFilename());
     await download.saveAs(downloadPath);
     const png = await readFile(downloadPath);
@@ -562,7 +562,7 @@ test('the options toggle removes the brand row and the dark theme uses layout B'
   }
 });
 
-test('the toolbar icon on the Panelize tab captures silently and the hint never shows', async ({}, testInfo) => {
+test('the toolbar icon on the IkunChat tab captures silently and the hint never shows', async ({}, testInfo) => {
   const extension = await launchExtension({
     viewport: { width: 1280, height: 800 },
     args: [UNSAFE_EXTENSION_DEBUGGING],
@@ -580,7 +580,7 @@ test('the toolbar icon on the Panelize tab captures silently and the hint never 
 
     await clickToolbarIcon(extension, page);
     await expect(page.locator('#share-modal')).toBeVisible();
-    // A snapshot of this page, not a new Panelize tab.
+    // A snapshot of this page, not a new IkunChat tab.
     expect(extension.context.pages().length).toBe(pagesBefore);
     expect(await getDisplayMediaCalls(page)).toBe(0);
     await expect(page.locator('#share-capture-hint')).toBeHidden();
@@ -867,7 +867,7 @@ test('Full answers un-sticks headings and table headers and leaves fades out of 
       heading: getComputedStyle(document.querySelector('.sticky-heading')).position,
       th: getComputedStyle(document.querySelector('th')).position,
       fade: getComputedStyle(document.querySelector('form'), '::before').visibility,
-      marked: document.querySelectorAll('[data-panelize-snapshot-hide]').length,
+      marked: document.querySelectorAll('[data-ikunchat-snapshot-hide]').length,
     }));
     expect(styles).toEqual({ heading: 'sticky', th: 'sticky', fade: 'visible', marked: 0 });
   } finally {
@@ -1320,7 +1320,7 @@ test('a stream that is not this tab is refused instead of cropped', async () => 
     const page = await openChatgptPanel(extension);
     await stubDisplayMedia(page, 'other-surface');
     await page.locator('#share-snapshot-btn').click();
-    await expect(page.getByText('To take a snapshot, share this Panelize tab')).toBeVisible();
+    await expect(page.getByText('To take a snapshot, share this IkunChat tab')).toBeVisible();
     await expect(page.locator('#share-modal')).toBeHidden();
   } finally {
     await extension.close();
@@ -1420,7 +1420,7 @@ test('switching tabs during a silent capture stops it instead of taking the othe
     await other.bringToFront();
     await page.evaluate(() => window.releaseFrame());
 
-    await expect(page.getByText('Snapshot stopped: keep this Panelize tab in front until it is done')).toBeVisible();
+    await expect(page.getByText('Snapshot stopped: keep this IkunChat tab in front until it is done')).toBeVisible();
     await expect(page.locator('#share-preview')).not.toHaveAttribute('src', /./);
   } finally {
     await extension.close();
@@ -1507,9 +1507,9 @@ test('Full answers names a page that keeps putting back its scroll position', as
         let preparedTop = null;
         let left = resets;
         window.addEventListener('message', (event) => {
-          if (event.data?.type === 'PANELIZE_SNAPSHOT_PREPARE') {
+          if (event.data?.type === 'IKUNCHAT_SNAPSHOT_PREPARE') {
             preparedTop = thread.scrollTop;
-          } else if (event.data?.type === 'PANELIZE_SNAPSHOT_SCROLL' && left > 0) {
+          } else if (event.data?.type === 'IKUNCHAT_SNAPSHOT_SCROLL' && left > 0) {
             left -= 1;
             thread.scrollTop = preparedTop;
           }
@@ -1551,7 +1551,7 @@ test('Full answers keeps only what joins up when a page jumps to its bottom', as
         const thread = document.getElementById('thread');
         let left = jumps;
         window.addEventListener('message', (event) => {
-          if (event.data?.type === 'PANELIZE_SNAPSHOT_SCROLL' && event.data.scrollTop > 0 && left > 0) {
+          if (event.data?.type === 'IKUNCHAT_SNAPSHOT_SCROLL' && event.data.scrollTop > 0 && left > 0) {
             left -= 1;
             thread.scrollTop = thread.scrollHeight;
           }

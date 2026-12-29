@@ -121,7 +121,7 @@ describe('deepseek content script integration', () => {
       expect(enterSpy).not.toHaveBeenCalled();
       expect(parentPostMessage).toHaveBeenCalledWith(
         expect.objectContaining({
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           context: 'multi-panel-action-result',
           requestId: 'submit-disabled-deepseek',
           provider: 'deepseek',
@@ -178,7 +178,7 @@ describe('deepseek content script integration', () => {
       expect(enterSpy).not.toHaveBeenCalled();
       expect(parentPostMessage).toHaveBeenCalledWith(
         expect.objectContaining({
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           context: 'multi-panel-action-result',
           requestId: 'submit-disabled-kimi',
           provider: 'kimi',

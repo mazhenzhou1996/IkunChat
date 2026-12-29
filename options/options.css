@@ -1,8 +1,8 @@
-/* T050-T064: Settings Page Styles — Panelize Studio Grid System */
+/* T050-T064: Settings Page Styles — IkunChat Studio Grid System */
 :root {
   color-scheme: light dark;
 
-  /* Surfaces (aligned with panelize.dev daylight paper + crisp panels) */
+  /* Surfaces (aligned with IkunChat daylight paper + crisp panels) */
   --paper: #f6f4f0;
   --paper-2: #eeebe5;
   --surface: #ffffff;
@@ -397,7 +397,7 @@ header p {
   left: 25px;
 }
 
-/* Select Dropdown — Modern Panelize Control with Progressive `base-select` Picker */
+/* Select Dropdown — Modern IkunChat Control with Progressive `base-select` Picker */
 select {
   padding: 8px 34px 8px 12px;
   min-height: 36px;

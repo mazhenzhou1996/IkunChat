@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "short_name": "Panelize",
-  "version": "2.4.2",
+  "short_name": "IkunChat",
+  "version": "2.4.3",
   "description": "__MSG_extensionDescription__",
   "default_locale": "en",
   "permissions": [
@@ -38,8 +38,6 @@
     "https://chatglm.cn/*",
     "http://chatglm.cn/*",
     "https://yuanbao.tencent.com/*",
-    "https://aistudio.google.com/*",
-    "https://alkalimakersuite-pa.clients6.google.com/*",
     "https://www.xiaohongshu.com/*",
     "https://xiaohongshu.com/*",
     "https://muse.ai/*",
@@ -66,7 +64,7 @@
         "default": "Ctrl+Shift+E",
         "mac": "Command+Shift+E"
       },
-      "description": "Open Panelize"
+      "description": "Open IkunChat"
     },
     "open-prompt-library": {
       "suggested_key": {

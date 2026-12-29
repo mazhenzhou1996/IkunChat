@@ -79,9 +79,9 @@ describe('share and rating strings', () => {
   it('keeps the brand and site name in the watermark strings', () => {
     locales.forEach((locale) => {
       const messages = JSON.parse(readFileSync(resolve(LOCALES_DIR, locale, 'messages.json'), 'utf8'));
-      expect(messages.descShareWatermark.message, locale).toContain('Panelize');
-      expect(messages.descShareWatermark.message, locale).toContain('panelize.dev');
-      expect(messages.shareToolbarHint.message, locale).toContain('Panelize');
+      expect(messages.descShareWatermark.message, locale).toContain('IkunChat');
+      expect(messages.descShareWatermark.message, locale).toContain('IkunChat');
+      expect(messages.shareToolbarHint.message, locale).toContain('IkunChat');
     });
   });
 
@@ -111,7 +111,7 @@ describe('share and rating strings', () => {
     const storeNamePattern = /chrome|web\s*store|应用商店|線上應用程式商店|ウェブストア|웹\s*스토어|интернет-магазине/i;
     locales.forEach((locale) => {
       const messages = JSON.parse(readFileSync(resolve(LOCALES_DIR, locale, 'messages.json'), 'utf8'));
-      expect(messages.ratingPromptMessage.message, locale).toContain('Panelize');
+      expect(messages.ratingPromptMessage.message, locale).toContain('IkunChat');
       expect(messages.ratingPromptMessage.message, locale).not.toMatch(storeNamePattern);
     });
 

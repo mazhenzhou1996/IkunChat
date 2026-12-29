@@ -292,7 +292,7 @@ test.describe('Focus protection E2E', () => {
     await expect.poll(async () => (await fixtureState('chatgpt')).sends).toBe(1);
 
     // A trusted click inside the iframe makes the content script report
-    // PANELIZE_PROVIDER_USER_INTERACTION, which must stop the restore loop.
+    // IKUNCHAT_PROVIDER_USER_INTERACTION, which must stop the restore loop.
     await page.frameLocator('iframe').locator('#prompt-textarea').click();
     await page.waitForTimeout(2800);
 

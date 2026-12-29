@@ -45,7 +45,7 @@ describe('rating prompt thresholds', () => {
     expect(RATING_PROMPT_FIRST_THRESHOLD).toBe(20);
     expect(RATING_PROMPT_LATER_INTERVAL).toBe(50);
     expect(RATING_PROMPT_REVIEW_URL).toBe(
-      'https://chromewebstore.google.com/detail/panelize/iokalaafkmjffolodkkgbbccmofbglii/reviews'
+      'https://github.com/mazhenzhou1996/IkunChat'
     );
   });
 
@@ -163,7 +163,7 @@ describe('rating prompt chrome.runtime.id store routing', () => {
 
   it('routes the official Microsoft Edge Add-ons extension ID to the Edge Add-ons URL', () => {
     expect(getRatingPromptReviewUrl(EDGE_EXTENSION_ID)).toBe(
-      'https://microsoftedge.microsoft.com/addons/detail/panelize/ngmejfmhbijfhhbaomijdhnanglepeak'
+      'https://github.com/mazhenzhou1996/IkunChat/ngmejfmhbijfhhbaomijdhnanglepeak'
     );
     expect(shouldShowRatingPromptForRuntime(readyState, EDGE_EXTENSION_ID)).toBe(true);
   });
@@ -195,6 +195,6 @@ describe('rating prompt chrome.runtime.id store routing', () => {
     const edgeId = 'edgeextensionid1234567890abcdefg';
     expect(
       getRatingPromptReviewUrl(edgeId, { cwsId: CWS_EXTENSION_ID, edgeId })
-    ).toBe(`https://microsoftedge.microsoft.com/addons/detail/panelize/${edgeId}`);
+    ).toBe(`https://github.com/mazhenzhou1996/IkunChat/${edgeId}`);
   });
 });

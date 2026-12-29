@@ -87,7 +87,7 @@ describe('modules/custom-sw-recovery.js', () => {
     expect(onLoadSettled).toHaveBeenCalledTimes(1);
     expect(dnr.updateSessionRules).not.toHaveBeenCalled();
     expect(reloadPanel).not.toHaveBeenCalled();
-    expect(doc.querySelectorAll('iframe[data-panelize-sw-probe="true"]').length).toBe(0);
+    expect(doc.querySelectorAll('iframe[data-ikunchat-sw-probe="true"]').length).toBe(0);
     controller.dispose();
   });
 
@@ -146,7 +146,7 @@ describe('modules/custom-sw-recovery.js', () => {
 
     // Observe hidden probe iframe insertion and respond with CUSTOM_SW_RECOVERED_MESSAGE
     const observer = new win.MutationObserver(() => {
-      const probe = doc.querySelector('iframe[data-panelize-sw-probe="true"]');
+      const probe = doc.querySelector('iframe[data-ikunchat-sw-probe="true"]');
       if (!probe || probe.dataset.responded === 'true') {
         return;
       }
@@ -192,7 +192,7 @@ describe('modules/custom-sw-recovery.js', () => {
       isRecoveryReload: true,
     });
     // Probe iframe and session DNR rule are both cleaned up after recovery
-    expect(doc.querySelectorAll('iframe[data-panelize-sw-probe="true"]').length).toBe(0);
+    expect(doc.querySelectorAll('iframe[data-ikunchat-sw-probe="true"]').length).toBe(0);
     expect(sessionRulesState).toEqual([]);
 
     // Simulate the post-recovery reload ALSO failing (e.g. server genuinely offline):

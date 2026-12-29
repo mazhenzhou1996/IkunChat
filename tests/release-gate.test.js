@@ -103,7 +103,7 @@ describe('release gate', () => {
       '## 1.2.6 - 2026-07-17\n- Fixed updates\n'
     );
     expect(buildReleaseNotes(changelog, '1.2.6')).toContain(
-      'Chrome Web Store package: `panelize-1.2.6-cws.zip`'
+      'Chrome Web Store package: `ikunchat-1.2.6-cws.zip`'
     );
   });
 });

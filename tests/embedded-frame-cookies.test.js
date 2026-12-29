@@ -28,7 +28,7 @@ import {
   setCustomProviderDescriptors,
 } from '../modules/provider-registry.js';
 
-const EXTENSION_ID = 'panelizeembeddedcookietestid';
+const EXTENSION_ID = 'ikunchatembeddedcookietestid';
 const EXTENSION_TOP_SITE = `chrome-extension://${EXTENSION_ID}`;
 
 function createJwt(payload) {

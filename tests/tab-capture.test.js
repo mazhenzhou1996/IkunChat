@@ -421,7 +421,7 @@ describe('tab sharing kept between snapshots', () => {
 
   it('refuses a kept stream that no longer shows this tab', async () => {
     const source = await createDisplayMediaSource();
-    capturedHandle = 'panelize-snapshot-another-page';
+    capturedHandle = 'ikunchat-snapshot-another-page';
 
     await expect(source.start()).rejects.toMatchObject({ code: TAB_CAPTURE_ERRORS.WRONG_SURFACE });
     await expect(source.grab()).rejects.toMatchObject({ code: TAB_CAPTURE_ERRORS.WRONG_SURFACE });

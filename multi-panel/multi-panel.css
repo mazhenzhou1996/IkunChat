@@ -1,7 +1,7 @@
 :root {
   color-scheme: light dark;
 
-  /* Shared Panelize Studio Grid System tokens (aligned with options/options.css) */
+  /* Shared IkunChat Studio Grid System tokens (aligned with options/options.css) */
   --paper: #f6f4f0;
   --paper-2: #eeebe5;
   --surface: #ffffff;
@@ -3000,7 +3000,7 @@ body {
 
 /* Keep the share dialog and toasts out of the captured frames. */
 body.snapshot-capturing #share-modal,
-body.snapshot-capturing .panelize-toast {
+body.snapshot-capturing .ikunchat-toast {
   visibility: hidden;
 }
 

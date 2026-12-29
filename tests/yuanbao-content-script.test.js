@@ -112,7 +112,7 @@ function createYuanbaoDom({ previewDelayMs = 0 } = {}) {
 function getActionResultCalls() {
   return window.parent.postMessage.mock.calls
     .map(([payload]) => payload)
-    .filter(payload => payload?.type === 'PANELIZE_ACTION_RESULT');
+    .filter(payload => payload?.type === 'IKUNCHAT_ACTION_RESULT');
 }
 
 describe('Yuanbao content script integration', () => {
@@ -153,14 +153,14 @@ describe('Yuanbao content script integration', () => {
 
     dispatchMultiPanelMessage({
       type: 'INJECT_TEXT',
-      text: ' + panelize',
+      text: ' + ikunchat',
       autoSubmit: false,
     });
     dispatchMultiPanelMessage({ type: 'TRIGGER_SEND' });
 
     const value = editor.tagName === 'TEXTAREA' ? editor.value : editor.textContent;
     expect(value).toContain('draft');
-    expect(value).toContain('panelize');
+    expect(value).toContain('ikunchat');
     expect(sendSpy).toHaveBeenCalledTimes(1);
   });
 
@@ -212,7 +212,7 @@ describe('Yuanbao content script integration', () => {
 
     expect(window.parent.postMessage).toHaveBeenCalledWith(
       expect.objectContaining({
-        type: 'PANELIZE_TEMP_CHAT_ENABLED',
+        type: 'IKUNCHAT_TEMP_CHAT_ENABLED',
         provider: 'yuanbao',
       }),
       EXTENSION_ORIGIN
@@ -234,7 +234,7 @@ describe('Yuanbao content script integration', () => {
 
       expect(clickSpy).not.toHaveBeenCalled();
       expect(window.parent.postMessage).toHaveBeenCalledWith(
-        expect.objectContaining({ type: 'PANELIZE_TEMP_CHAT_ENABLED', provider: 'yuanbao' }),
+        expect.objectContaining({ type: 'IKUNCHAT_TEMP_CHAT_ENABLED', provider: 'yuanbao' }),
         EXTENSION_ORIGIN
       );
     }
@@ -267,7 +267,7 @@ describe('Yuanbao content script integration', () => {
 
     expect(clickSpy).toHaveBeenCalledTimes(1);
     expect(window.parent.postMessage).toHaveBeenCalledWith(
-      expect.objectContaining({ type: 'PANELIZE_TEMP_CHAT_ENABLED', provider: 'yuanbao' }),
+      expect.objectContaining({ type: 'IKUNCHAT_TEMP_CHAT_ENABLED', provider: 'yuanbao' }),
       EXTENSION_ORIGIN
     );
   });

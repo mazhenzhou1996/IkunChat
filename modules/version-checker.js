@@ -4,8 +4,8 @@
 import { t } from './i18n.js';
 import { compareVersions } from './version-utils.js';
 
-const GITHUB_LATEST_RELEASE_URL = 'https://api.github.com/repos/Manho/Panelize/releases/latest';
-const GITHUB_RELEASES_URL = 'https://github.com/Manho/Panelize/releases/latest';
+const GITHUB_LATEST_RELEASE_URL = 'https://api.github.com/repos/mazhenzhou1996/IkunChat/releases/latest';
+const GITHUB_RELEASES_URL = 'https://github.com/mazhenzhou1996/IkunChat/releases/latest';
 
 /**
  * @typedef {Object} LatestReleaseInfo
@@ -72,7 +72,7 @@ export async function fetchLatestRelease() {
     }
 
     const version = versionMatch[1];
-    const expectedAssetName = `panelize-${version}-release.zip`;
+    const expectedAssetName = `ikunchat-${version}-release.zip`;
     const releaseAsset = Array.isArray(release.assets)
       ? release.assets.find(asset => asset?.name === expectedAssetName)
       : null;

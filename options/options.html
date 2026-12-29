@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title data-i18n="optionsPageTitle">Panelize - Settings</title>
+  <title data-i18n="optionsPageTitle">IkunChat - Settings</title>
   <link rel="stylesheet" href="../libs/material-symbols/material-symbols-outlined.css">
   <link rel="stylesheet" href="options.css">
 </head>
@@ -14,7 +14,7 @@
       <div class="page-header-brand">
         <img class="page-header-logo" src="../icons/icon-48.png" alt="" width="36" height="36" aria-hidden="true">
         <div class="page-header-copy">
-          <h1 data-i18n="headerSettingsTitle">Settings: Panelize</h1>
+          <h1 data-i18n="headerSettingsTitle">Settings: IkunChat</h1>
           <p data-i18n="headerSettingsSubtitle">Customize your multi-AI comparison experience</p>
         </div>
       </div>
@@ -78,7 +78,7 @@
         <div class="setting-item">
           <div class="setting-info">
             <div class="setting-label" data-i18n="labelOpenMode">Open Mode</div>
-            <div class="setting-description" data-i18n="descOpenMode">Choose how to open Panelize when clicking the icon or using shortcuts</div>
+            <div class="setting-description" data-i18n="descOpenMode">Choose how to open IkunChat when clicking the icon or using shortcuts</div>
           </div>
           <div class="setting-control">
             <select id="open-mode-select">
@@ -121,11 +121,33 @@
           </div>
         </div>
 
+        <!-- 每个 AI 面板的宽度 -->
+        <div class="setting-item" id="panel-width-setting">
+          <div class="setting-info">
+            <div class="setting-label" data-i18n="labelPanelWidth">Panel Width</div>
+            <div class="setting-description" data-i18n="descPanelWidth">Adjust the width of each AI panel</div>
+          </div>
+          <div class="setting-control panel-width-control">
+            <input
+              type="range"
+              id="panel-width-slider"
+              class="panel-width-slider"
+              min="200"
+              max="1200"
+              step="10"
+              value="400"
+              aria-label="Panel Width"
+            />
+            <span class="panel-width-value" id="panel-width-value">Auto</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="panel-width-reset" data-i18n="btnPanelWidthReset">Reset</button>
+          </div>
+        </div>
+
         <div class="setting-item">
           <div class="setting-info">
             <div class="setting-label" data-i18n="labelShareWatermark">Show watermark on shared images</div>
             <div class="setting-description" data-i18n="descShareWatermark">
-              Add a "Compared with Panelize · panelize.dev" strip to snapshots taken with the Share button
+              Add a "Compared with IkunChat · IkunChat" strip to snapshots taken with the Share button
             </div>
           </div>
           <div class="setting-control">
@@ -165,7 +187,7 @@
             <a
               class="custom-provider-guide-link"
               id="custom-provider-guide-link"
-              href="https://panelize.dev/guides/add-custom-ai-and-api/"
+              href="https://github.com/mazhenzhou1996/IkunChat"
               target="_blank"
               rel="noopener noreferrer"
               data-i18n="linkCustomProviderGuide"
@@ -304,299 +326,6 @@
             <p class="custom-provider-origin-preview" id="custom-provider-origin-preview" hidden></p>
             <p class="custom-provider-error" id="custom-provider-error" role="alert" hidden></p>
           </form>
-        </div>
-      </section>
-
-      <!-- Keyboard Settings -->
-      <section class="section">
-        <h2 class="section-title" data-i18n="sectionKeyboard">Keyboard</h2>
-
-        <div class="setting-item">
-          <div class="setting-info">
-            <div class="setting-label" data-i18n="labelEnableKeyboardShortcut">Enable Keyboard Shortcut</div>
-            <div class="setting-description" data-i18n="descEnableKeyboardShortcut">
-              Toggle the global shortcut that opens Panelize from anywhere in the browser.
-            </div>
-          </div>
-          <div class="setting-control">
-            <label class="switch">
-              <input type="checkbox" id="keyboard-shortcut-toggle" checked />
-              <span class="slider"></span>
-            </label>
-          </div>
-        </div>
-
-        <div class="setting-item">
-          <div class="setting-info">
-            <div class="setting-label" data-i18n="labelDefaultShortcuts">Default Shortcuts</div>
-            <div class="setting-description" data-i18n-html="descDefaultShortcuts">
-              Command+Shift+E (Ctrl+Shift+E on Windows/Linux) opens Panelize.<br>
-              Command+Shift+L (Ctrl+Shift+L on Windows/Linux) opens Prompt Library.
-            </div>
-          </div>
-          <div class="setting-control">
-            <button class="btn btn-secondary" id="open-shortcuts-btn" data-i18n="btnOpenShortcuts">Open Shortcuts</button>
-          </div>
-        </div>
-
-        <div class="setting-item" id="edge-shortcut-helper" style="display: none;">
-          <div class="setting-info">
-            <div class="setting-label" data-i18n="labelEdgeShortcutHelper">Confirm in Microsoft Edge</div>
-            <div class="setting-description" data-i18n="descEdgeShortcutHelper">
-              Edge requires you to confirm the shortcut once. Click configure to jump straight to the Edge shortcuts page.
-            </div>
-          </div>
-          <div class="setting-control">
-            <button class="btn btn-secondary" id="open-edge-shortcuts-btn" data-i18n="btnConfigureEdge">Configure in Edge</button>
-          </div>
-        </div>
-
-        <!-- Enter Key Behavior -->
-        <p class="section-description section-description--spaced" data-i18n="descEnterBehavior1">
-          Customize how Enter and modifier keys work when typing in AI provider input fields.
-        </p>
-        <p class="section-subdescription" data-i18n-html="descEnterBehavior2">
-          <strong>Applies to:</strong> ChatGPT, Claude, Gemini, Grok, DeepSeek, Kimi, Doubao, Qwen (China), Qwen (Global), Zhipu (China), Z.ai (Global), Yuanbao, Google AI Studio, and Google (AI Mode).
-        </p>
-
-        <div class="setting-item">
-          <div class="setting-info">
-            <div class="setting-label" data-i18n="labelEnableEnterCustom">Enable Enter Key Customization</div>
-            <div class="setting-description" data-i18n="descEnableEnterCustom">
-              When enabled, modifies Enter key behavior across all supported AI providers
-            </div>
-          </div>
-          <div class="setting-control">
-            <label class="switch">
-              <input type="checkbox" id="enter-behavior-toggle" checked />
-              <span class="slider"></span>
-            </label>
-          </div>
-        </div>
-
-        <div id="enter-behavior-settings">
-          <div class="setting-item">
-            <div class="setting-info">
-              <div class="setting-label" data-i18n="labelPreset">Preset</div>
-              <div class="setting-description" data-i18n="descPreset">Choose a common key combination pattern</div>
-            </div>
-            <div class="setting-control">
-              <select id="enter-preset-select">
-                <option value="default" selected data-i18n="presetDefault">Default (Enter=Send, Shift+Enter=Newline)</option>
-                <option value="swapped" data-i18n="presetSwapped">Swapped (Enter=Newline, Shift+Enter=Send)</option>
-                <option value="slack" data-i18n="presetSlack">Slack-style (Enter=Send, Ctrl+Enter=Newline)</option>
-                <option value="discord" data-i18n="presetDiscord">Discord-style (Enter=Newline, Ctrl+Enter=Send)</option>
-                <option value="custom" data-i18n="presetCustom">Custom</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="custom-enter-settings" style="display: none;">
-            <div class="key-mapping-card">
-              <h3 data-i18n="labelInsertNewline">Insert Newline</h3>
-              <div class="key-mapping-controls">
-                <label>
-                  <input type="checkbox" id="newline-shift" /> <span data-i18n="keyShift">Shift</span>
-                </label>
-                <label>
-                  <input type="checkbox" id="newline-ctrl" /> <span data-i18n="keyCtrl">Ctrl</span>
-                </label>
-                <label>
-                  <input type="checkbox" id="newline-alt" /> <span data-i18n="keyAlt">Alt</span>
-                </label>
-                <label>
-                  <input type="checkbox" id="newline-meta" /> <span data-i18n="keyMeta">⌘/Win</span>
-                </label>
-                <span style="margin-left: auto;" data-i18n="keyPlusEnter">+ Enter</span>
-              </div>
-            </div>
-
-            <div class="key-mapping-card">
-              <h3 data-i18n="labelSendMessage">Send Message</h3>
-              <div class="key-mapping-controls">
-                <label>
-                  <input type="checkbox" id="send-shift" /> <span data-i18n="keyShift">Shift</span>
-                </label>
-                <label>
-                  <input type="checkbox" id="send-ctrl" /> <span data-i18n="keyCtrl">Ctrl</span>
-                </label>
-                <label>
-                  <input type="checkbox" id="send-alt" /> <span data-i18n="keyAlt">Alt</span>
-                </label>
-                <label>
-                  <input type="checkbox" id="send-meta" /> <span data-i18n="keyMeta">⌘/Win</span>
-                </label>
-                <span style="margin-left: auto;" data-i18n="keyPlusEnter">+ Enter</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- Prompt Library -->
-      <section class="section">
-        <h2 class="section-title" data-i18n="sectionPromptLibrary">Prompt Library</h2>
-        <p class="section-description" data-i18n="descPromptLibrary">
-          Import curated meta-prompts for AI workflows, research, coding, and analysis
-        </p>
-
-        <div class="library-import-card">
-          <div class="library-header">
-            <div class="library-title-group">
-              <span class="library-header-icon" aria-hidden="true">
-                <span class="material-symbols-outlined">auto_awesome</span>
-              </span>
-              <h3 data-i18n="labelDefaultPromptLibrary">Default Prompt Library</h3>
-            </div>
-          </div>
-          <p class="library-description" data-i18n="descDefaultPromptLibrary">
-            Meta-prompts for prompt refinement, planning, coding, testing, research, writing, and more.
-            Includes variables support for dynamic templates.
-          </p>
-          <div class="btn-group library-actions-primary">
-            <button class="btn btn-primary" id="import-default-library" data-i18n="btnImportDefault">Import Default Prompts</button>
-            <button class="btn btn-secondary" id="import-custom-library" data-i18n="btnImportCustom">Import Custom Prompts</button>
-          </div>
-          <div class="library-resources">
-            <p class="library-helper" data-i18n="descCustomPromptGuide">
-              Need help formatting custom prompts? Open the guide or download a JSON template.
-            </p>
-            <div class="btn-group library-actions-secondary">
-              <button class="btn btn-ghost" id="open-custom-prompt-guide" type="button" data-i18n="btnOpenPromptGuide">Open Guide</button>
-              <button class="btn btn-ghost" id="download-custom-prompt-template" type="button" data-i18n="btnDownloadPromptTemplate">Download Template</button>
-            </div>
-          </div>
-          <input type="file" id="import-custom-library-file" accept=".json" style="display: none;" />
-        </div>
-      </section>
-
-      <!-- Content Sending Settings -->
-      <section class="section">
-        <h2 class="section-title" data-i18n="sectionContentSending">Content Sending</h2>
-
-        <div class="setting-item">
-          <div class="setting-info">
-            <div class="setting-label" data-i18n="labelSourceUrlPlacement">Source URL Placement</div>
-            <div class="setting-description" data-i18n="descSourceUrlPlacement">
-              Choose where to place the source URL when sending selected text or page content to AI providers
-            </div>
-          </div>
-          <div class="setting-control">
-            <select id="source-url-placement-select">
-              <option value="none" data-i18n="urlPlacementNone">Don't include URL</option>
-              <option value="end" data-i18n="urlPlacementEnd">At end (after content)</option>
-              <option value="beginning" data-i18n="urlPlacementBeginning">At beginning (before content)</option>
-            </select>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- T056-T064: Data Management -->
-      <section class="section">
-        <h2 class="section-title" data-i18n="sectionDataManagement">Data Management</h2>
-
-        <div class="data-stats" id="data-stats">
-          <div class="data-stat-item">
-            <span class="data-stat-label" data-i18n="statPrompts">Prompts</span>
-            <span class="data-stat-value" id="stat-prompts">0</span>
-          </div>
-          <div class="data-stat-item">
-            <span class="data-stat-label" data-i18n="statStorageUsed">Storage Used</span>
-            <span class="data-stat-value" id="stat-storage">~0 KB</span>
-          </div>
-        </div>
-
-        <div class="setting-item">
-          <div class="setting-info">
-            <div class="setting-label" data-i18n="labelExportData">Export Data</div>
-            <div class="setting-description" data-i18n="descExportData">Download all prompts and settings as JSON</div>
-          </div>
-          <div class="setting-control">
-            <button class="btn btn-secondary" id="export-btn" data-i18n="btnExport">Export</button>
-          </div>
-        </div>
-
-        <div class="setting-item">
-          <div class="setting-info">
-            <div class="setting-label" data-i18n="labelImportData">Import Data</div>
-            <div class="setting-description" data-i18n="descImportData">Restore prompts and settings from JSON file</div>
-          </div>
-          <div class="setting-control">
-            <input type="file" id="import-file" accept=".json" style="display: none;" />
-            <button class="btn btn-secondary" id="import-btn" data-i18n="btnImport">Import</button>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- Danger Zone -->
-      <section class="section section-danger">
-        <h2 class="section-title section-title--danger" data-i18n="sectionDangerZone">Danger Zone</h2>
-        <p class="section-description section-description--danger" data-i18n="descDangerZone">
-          These actions cannot be undone. Use with caution.
-        </p>
-
-        <div class="setting-item">
-          <div class="setting-info">
-            <div class="setting-label" data-i18n="labelClearPrompts">Clear Prompts</div>
-            <div class="setting-description" data-i18n="descClearPrompts">Delete all prompts from your library</div>
-          </div>
-          <div class="setting-control">
-            <button class="btn btn-danger" id="clear-prompts-btn" data-i18n="btnClear">Clear</button>
-          </div>
-        </div>
-
-        <div class="setting-item">
-          <div class="setting-info">
-            <div class="setting-label" data-i18n="labelResetSettings">Reset Settings</div>
-            <div class="setting-description" data-i18n="descResetSettings">Reset all settings to defaults</div>
-          </div>
-          <div class="setting-control">
-            <button class="btn btn-danger" id="reset-settings-btn" data-i18n="btnReset">Reset</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- About Section -->
-      <section class="section">
-        <h2 class="section-title" data-i18n="sectionAbout">About</h2>
-
-        <div class="about-info">
-          <div class="version-display">
-            <div class="version" id="version">Version 1.0.0</div>
-            <div class="commit-hash" id="commit-hash" data-i18n="labelLoading">Loading...</div>
-          </div>
-
-          <div class="version-actions">
-            <button class="btn btn-secondary" id="check-updates-btn" data-i18n="btnCheckUpdates">Check for Updates</button>
-          </div>
-
-          <div id="update-status" class="update-status" style="display: none;"></div>
-
-          <div class="version-download">
-            <a href="https://github.com/Manho/Panelize/releases/latest"
-               id="download-latest-link"
-               target="_blank"
-               rel="noopener noreferrer"
-               data-i18n="linkDownloadLatest">Download Latest Version</a>
-          </div>
-
-          <p class="about-description" data-i18n="descAbout1">
-            Panelize lets you compare multiple AI chatbots side-by-side in one window.
-          </p>
-          <p class="about-footnote" data-i18n="descAbout2">
-            Built with privacy-first architecture. All data stored locally.
-          </p>
-
-          <div class="about-links">
-            <a href="https://www.creem.io/product/prod_251L781OFoY218MIE84jx1"
-               id="support-panelize-link"
-               target="_blank"
-               rel="noopener noreferrer"
-               data-i18n="linkSupportPanelize">Buy me a coffee ↗</a>
-          </div>
         </div>
       </section>
     </div>

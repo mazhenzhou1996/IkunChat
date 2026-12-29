@@ -225,7 +225,7 @@ describe('multi-panel Gemini account selector & Send All cleared-panel retry', (
     window.dispatchEvent(
       new MessageEvent('message', {
         data: {
-          type: 'PANELIZE_PROVIDER_LOCATION',
+          type: 'IKUNCHAT_PROVIDER_LOCATION',
           context: 'multi-panel-provider-status',
           provider: 'gemini',
           url: 'https://gemini.google.com/u/2/app?pageId=none',
@@ -262,7 +262,7 @@ describe('multi-panel Gemini account selector & Send All cleared-panel retry', (
           window.dispatchEvent(
             new MessageEvent('message', {
               data: {
-                type: 'PANELIZE_ACTION_RESULT',
+                type: 'IKUNCHAT_ACTION_RESULT',
                 context: 'multi-panel-action-result',
                 requestId: msg.requestId,
                 provider: 'deepseek',
@@ -281,7 +281,7 @@ describe('multi-panel Gemini account selector & Send All cleared-panel retry', (
           window.dispatchEvent(
             new MessageEvent('message', {
               data: {
-                type: 'PANELIZE_ACTION_RESULT',
+                type: 'IKUNCHAT_ACTION_RESULT',
                 context: 'multi-panel-action-result',
                 requestId: msg.requestId,
                 provider: 'deepseek',
@@ -304,7 +304,7 @@ describe('multi-panel Gemini account selector & Send All cleared-panel retry', (
           window.dispatchEvent(
             new MessageEvent('message', {
               data: {
-                type: 'PANELIZE_ACTION_RESULT',
+                type: 'IKUNCHAT_ACTION_RESULT',
                 context: 'multi-panel-action-result',
                 requestId: msg.requestId,
                 provider: 'kimi',
@@ -462,7 +462,7 @@ describe('multi-panel Gemini account selector & Send All cleared-panel retry', (
           window.dispatchEvent(
             new MessageEvent('message', {
               data: {
-                type: 'PANELIZE_ACTION_RESULT',
+                type: 'IKUNCHAT_ACTION_RESULT',
                 context: 'multi-panel-action-result',
                 requestId: msg.requestId,
                 provider: 'deepseek',
@@ -480,7 +480,7 @@ describe('multi-panel Gemini account selector & Send All cleared-panel retry', (
           window.dispatchEvent(
             new MessageEvent('message', {
               data: {
-                type: 'PANELIZE_ACTION_RESULT',
+                type: 'IKUNCHAT_ACTION_RESULT',
                 context: 'multi-panel-action-result',
                 requestId: msg.requestId,
                 provider: 'deepseek',
@@ -499,7 +499,7 @@ describe('multi-panel Gemini account selector & Send All cleared-panel retry', (
           window.dispatchEvent(
             new MessageEvent('message', {
               data: {
-                type: 'PANELIZE_ACTION_RESULT',
+                type: 'IKUNCHAT_ACTION_RESULT',
                 context: 'multi-panel-action-result',
                 requestId: msg.requestId,
                 provider: 'deepseek',

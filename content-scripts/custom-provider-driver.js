@@ -6,7 +6,7 @@
   // custom-provider subset of modules/panel-message-contract.js with strict
   // extension-parent origin and framing checks.
 
-  const DRIVER_LOADED_SYMBOL = Symbol.for('panelize.customProviderDriverLoaded');
+  const DRIVER_LOADED_SYMBOL = Symbol.for('ikunchat.customProviderDriverLoaded');
   if (window[DRIVER_LOADED_SYMBOL]) {
     return;
   }
@@ -23,25 +23,25 @@
     ENABLE_TEMP_CHAT: 'ENABLE_TEMP_CHAT',
     DISABLE_TEMP_CHAT: 'DISABLE_TEMP_CHAT',
     CLEAR_INPUT: 'CLEAR_INPUT',
-    PANELIZE_RESTORE_USER_FOCUS: 'PANELIZE_RESTORE_USER_FOCUS',
-    PANELIZE_CUSTOM_FRAME_PING: 'PANELIZE_CUSTOM_FRAME_PING',
-    PANELIZE_SNAPSHOT_PREPARE: 'PANELIZE_SNAPSHOT_PREPARE',
-    PANELIZE_SNAPSHOT_SCROLL: 'PANELIZE_SNAPSHOT_SCROLL',
-    PANELIZE_SNAPSHOT_RESTORE: 'PANELIZE_SNAPSHOT_RESTORE',
+    IKUNCHAT_RESTORE_USER_FOCUS: 'IKUNCHAT_RESTORE_USER_FOCUS',
+    IKUNCHAT_CUSTOM_FRAME_PING: 'IKUNCHAT_CUSTOM_FRAME_PING',
+    IKUNCHAT_SNAPSHOT_PREPARE: 'IKUNCHAT_SNAPSHOT_PREPARE',
+    IKUNCHAT_SNAPSHOT_SCROLL: 'IKUNCHAT_SNAPSHOT_SCROLL',
+    IKUNCHAT_SNAPSHOT_RESTORE: 'IKUNCHAT_SNAPSHOT_RESTORE',
   };
 
   const FRAME_TO_HOST = {
-    PANELIZE_ACTION_RESULT: 'PANELIZE_ACTION_RESULT',
-    PANELIZE_PROVIDER_LOCATION: 'PANELIZE_PROVIDER_LOCATION',
-    PANELIZE_PROVIDER_USER_INTERACTION: 'PANELIZE_PROVIDER_USER_INTERACTION',
-    PANELIZE_TEMP_CHAT_ENABLED: 'PANELIZE_TEMP_CHAT_ENABLED',
-    PANELIZE_TEMP_CHAT_DISABLED: 'PANELIZE_TEMP_CHAT_DISABLED',
-    PANELIZE_CUSTOM_FRAME_PONG: 'PANELIZE_CUSTOM_FRAME_PONG',
-    PANELIZE_CUSTOM_SW_RECOVERED: 'PANELIZE_CUSTOM_SW_RECOVERED',
-    PANELIZE_SNAPSHOT_STATE: 'PANELIZE_SNAPSHOT_STATE',
+    IKUNCHAT_ACTION_RESULT: 'IKUNCHAT_ACTION_RESULT',
+    IKUNCHAT_PROVIDER_LOCATION: 'IKUNCHAT_PROVIDER_LOCATION',
+    IKUNCHAT_PROVIDER_USER_INTERACTION: 'IKUNCHAT_PROVIDER_USER_INTERACTION',
+    IKUNCHAT_TEMP_CHAT_ENABLED: 'IKUNCHAT_TEMP_CHAT_ENABLED',
+    IKUNCHAT_TEMP_CHAT_DISABLED: 'IKUNCHAT_TEMP_CHAT_DISABLED',
+    IKUNCHAT_CUSTOM_FRAME_PONG: 'IKUNCHAT_CUSTOM_FRAME_PONG',
+    IKUNCHAT_CUSTOM_SW_RECOVERED: 'IKUNCHAT_CUSTOM_SW_RECOVERED',
+    IKUNCHAT_SNAPSHOT_STATE: 'IKUNCHAT_SNAPSHOT_STATE',
   };
 
-  const SW_RECOVERY_QUERY_PARAM = '__panelize_sw_recover';
+  const SW_RECOVERY_QUERY_PARAM = '__ikunchat_sw_recover';
 
   const ACTION_FAILURE_REASONS = {
     UNSUPPORTED: 'unsupported',
@@ -243,7 +243,7 @@
   if (swRecoveryNonce !== null) {
     void sanitizeFramingServiceWorkerAndCaches().then((summary) => {
       postToMultiPanelHost({
-        type: FRAME_TO_HOST.PANELIZE_CUSTOM_SW_RECOVERED,
+        type: FRAME_TO_HOST.IKUNCHAT_CUSTOM_SW_RECOVERED,
         nonce: swRecoveryNonce,
         origin: window.location ? window.location.origin : '',
         unregisteredCount: summary.unregisteredCount,
@@ -289,7 +289,7 @@
     }
     lastReportedUrl = currentUrl;
     postToMultiPanelHost({
-      type: FRAME_TO_HOST.PANELIZE_PROVIDER_LOCATION,
+      type: FRAME_TO_HOST.IKUNCHAT_PROVIDER_LOCATION,
       provider: knownProviderId,
       url: currentUrl,
       context: MULTI_PANEL_PROVIDER_STATUS_CONTEXT,
@@ -429,7 +429,7 @@
       }
       rememberUserFocus(ev);
       postToMultiPanelHost({
-        type: FRAME_TO_HOST.PANELIZE_PROVIDER_USER_INTERACTION,
+        type: FRAME_TO_HOST.IKUNCHAT_PROVIDER_USER_INTERACTION,
         requestId: tracking.requestId,
         provider: tracking.providerId,
         status: 'user-interaction',
@@ -456,7 +456,7 @@
       result.includeAttachmentProtocol || isSkipped || hasSkippedAttachments
     );
     const message = {
-      type: FRAME_TO_HOST.PANELIZE_ACTION_RESULT,
+      type: FRAME_TO_HOST.IKUNCHAT_ACTION_RESULT,
       context: MULTI_PANEL_ACTION_RESULT_CONTEXT,
       requestId,
       provider: providerId,
@@ -1451,7 +1451,7 @@
   async function handleEnableTempChat(providerId) {
     const initial = inspectTempChatState();
     if (initial.status === 'active') {
-      postTempChatStatus(FRAME_TO_HOST.PANELIZE_TEMP_CHAT_ENABLED, providerId);
+      postTempChatStatus(FRAME_TO_HOST.IKUNCHAT_TEMP_CHAT_ENABLED, providerId);
       return;
     }
     if (initial.status !== 'inactive' || !initial.control) {
@@ -1463,7 +1463,7 @@
     if (!initial.hasExplicitState) {
       neutralTempChatClickedOnDocument = true;
       await sleep(60);
-      postTempChatStatus(FRAME_TO_HOST.PANELIZE_TEMP_CHAT_ENABLED, providerId);
+      postTempChatStatus(FRAME_TO_HOST.IKUNCHAT_TEMP_CHAT_ENABLED, providerId);
       return;
     }
 
@@ -1471,7 +1471,7 @@
     while (Date.now() < deadline) {
       await sleep(40);
       if (inspectTempChatState().status === 'active') {
-        postTempChatStatus(FRAME_TO_HOST.PANELIZE_TEMP_CHAT_ENABLED, providerId);
+        postTempChatStatus(FRAME_TO_HOST.IKUNCHAT_TEMP_CHAT_ENABLED, providerId);
         return;
       }
     }
@@ -1480,7 +1480,7 @@
   async function handleDisableTempChat(providerId) {
     const initial = inspectTempChatState();
     if (initial.status === 'inactive') {
-      postTempChatStatus(FRAME_TO_HOST.PANELIZE_TEMP_CHAT_DISABLED, providerId);
+      postTempChatStatus(FRAME_TO_HOST.IKUNCHAT_TEMP_CHAT_DISABLED, providerId);
       return;
     }
     if (initial.status !== 'active' || !initial.control) {
@@ -1492,7 +1492,7 @@
 
     if (!initial.hasExplicitState) {
       await sleep(60);
-      postTempChatStatus(FRAME_TO_HOST.PANELIZE_TEMP_CHAT_DISABLED, providerId);
+      postTempChatStatus(FRAME_TO_HOST.IKUNCHAT_TEMP_CHAT_DISABLED, providerId);
       return;
     }
 
@@ -1500,7 +1500,7 @@
     while (Date.now() < deadline) {
       await sleep(40);
       if (inspectTempChatState().status !== 'active') {
-        postTempChatStatus(FRAME_TO_HOST.PANELIZE_TEMP_CHAT_DISABLED, providerId);
+        postTempChatStatus(FRAME_TO_HOST.IKUNCHAT_TEMP_CHAT_DISABLED, providerId);
         return;
       }
     }
@@ -2762,15 +2762,15 @@
   const SNAPSHOT_ALIGN_TOLERANCE_PX = 2;
   const SNAPSHOT_RESTORE_ATTEMPTS = 10;
   const SNAPSHOT_UNSTICK_PROPERTIES = ['position', 'top', 'right', 'bottom', 'left'];
-  const SNAPSHOT_HIDE_PSEUDO_ATTRIBUTE = 'data-panelize-snapshot-hide';
-  const SNAPSHOT_HIDE_CURSOR_ATTRIBUTE = 'data-panelize-snapshot-cursor';
+  const SNAPSHOT_HIDE_PSEUDO_ATTRIBUTE = 'data-ikunchat-snapshot-hide';
+  const SNAPSHOT_HIDE_CURSOR_ATTRIBUTE = 'data-ikunchat-snapshot-cursor';
   const SNAPSHOT_STYLE_RULES = `
     [${SNAPSHOT_HIDE_PSEUDO_ATTRIBUTE}~="before"]::before,
     [${SNAPSHOT_HIDE_PSEUDO_ATTRIBUTE}~="after"]::after { visibility: hidden !important; }
     [${SNAPSHOT_HIDE_CURSOR_ATTRIBUTE}], [${SNAPSHOT_HIDE_CURSOR_ATTRIBUTE}] *,
     [${SNAPSHOT_HIDE_CURSOR_ATTRIBUTE}] *::before, [${SNAPSHOT_HIDE_CURSOR_ATTRIBUTE}] *::after { cursor: none !important; }
   `;
-  const SNAPSHOT_STYLE_ELEMENT_ID = 'panelize-snapshot-style';
+  const SNAPSHOT_STYLE_ELEMENT_ID = 'ikunchat-snapshot-style';
 
   let snapshotSession = null;
   let snapshotStyleSheet = null;
@@ -3685,7 +3685,7 @@
   function postSnapshotState(requestId, session, providerId, extra = {}) {
     const container = session?.container || null;
     postToMultiPanelHost({
-      type: FRAME_TO_HOST.PANELIZE_SNAPSHOT_STATE,
+      type: FRAME_TO_HOST.IKUNCHAT_SNAPSHOT_STATE,
       context: MULTI_PANEL_SNAPSHOT_CONTEXT,
       requestId,
       sessionId: session?.id || null,
@@ -3906,15 +3906,15 @@
     }
 
     if (
-      (type === HOST_TO_FRAME.PANELIZE_SNAPSHOT_PREPARE ||
-        type === HOST_TO_FRAME.PANELIZE_SNAPSHOT_SCROLL ||
-        type === HOST_TO_FRAME.PANELIZE_SNAPSHOT_RESTORE) &&
+      (type === HOST_TO_FRAME.IKUNCHAT_SNAPSHOT_PREPARE ||
+        type === HOST_TO_FRAME.IKUNCHAT_SNAPSHOT_SCROLL ||
+        type === HOST_TO_FRAME.IKUNCHAT_SNAPSHOT_RESTORE) &&
       context === MULTI_PANEL_CONTEXT
     ) {
       const handler =
-        type === HOST_TO_FRAME.PANELIZE_SNAPSHOT_PREPARE
+        type === HOST_TO_FRAME.IKUNCHAT_SNAPSHOT_PREPARE
           ? handleSnapshotPrepare
-          : type === HOST_TO_FRAME.PANELIZE_SNAPSHOT_SCROLL
+          : type === HOST_TO_FRAME.IKUNCHAT_SNAPSHOT_SCROLL
             ? handleSnapshotScroll
             : handleSnapshotRestore;
       handler(event.data, providerId).catch(() => {
@@ -3923,10 +3923,10 @@
       return;
     }
 
-    if (type === HOST_TO_FRAME.PANELIZE_CUSTOM_FRAME_PING && context === MULTI_PANEL_CONTEXT) {
+    if (type === HOST_TO_FRAME.IKUNCHAT_CUSTOM_FRAME_PING && context === MULTI_PANEL_CONTEXT) {
       if (providerId && typeof event.data.requestId === 'string' && event.data.requestId.length > 0) {
         postToMultiPanelHost({
-          type: FRAME_TO_HOST.PANELIZE_CUSTOM_FRAME_PONG,
+          type: FRAME_TO_HOST.IKUNCHAT_CUSTOM_FRAME_PONG,
           provider: providerId,
           requestId: event.data.requestId,
           context: MULTI_PANEL_PROVIDER_STATUS_CONTEXT,
@@ -3935,7 +3935,7 @@
       return;
     }
 
-    if (type === HOST_TO_FRAME.PANELIZE_RESTORE_USER_FOCUS && context === MULTI_PANEL_CONTEXT) {
+    if (type === HOST_TO_FRAME.IKUNCHAT_RESTORE_USER_FOCUS && context === MULTI_PANEL_CONTEXT) {
       restoreUserFocus();
       return;
     }

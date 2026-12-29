@@ -77,9 +77,9 @@ import {
 const DEFAULT_ENABLED_PROVIDERS = DEFAULT_PROVIDER_IDS;
 
 export const CUSTOM_PROVIDER_GUIDE_URL =
-  'https://panelize.dev/guides/add-custom-ai-and-api/';
+  'https://github.com/mazhenzhou1996/IkunChat';
 export const CUSTOM_PROVIDER_GUIDE_URL_ZH =
-  'https://panelize.dev/zh/guides/add-custom-ai-and-api/';
+  'https://github.com/mazhenzhou1996/IkunChat';
 
 export const CUSTOM_PROVIDER_MODE_CONFIG = Object.freeze({
   web: Object.freeze({
@@ -2990,7 +2990,7 @@ export function cleanupOptionsPage() {
     boundCustomProviderHashListener = null;
   }
   if (boundThemeChangeListener) {
-    document.removeEventListener('panelize:themechange', boundThemeChangeListener);
+    document.removeEventListener('ikunchat:themechange', boundThemeChangeListener);
     boundThemeChangeListener = null;
   }
   if (boundCustomProvidersUnsubscribe) {
@@ -3751,14 +3751,14 @@ async function getDefaultLibraryLanguage() {
 // T057-T064: Setup event listeners
 function setupEventListeners() {
   if (boundThemeChangeListener) {
-    document.removeEventListener('panelize:themechange', boundThemeChangeListener);
+    document.removeEventListener('ikunchat:themechange', boundThemeChangeListener);
   }
   boundThemeChangeListener = () => {
     renderProviderList().catch((error) => {
       console.error('Failed to refresh provider icons after theme change:', error);
     });
   };
-  document.addEventListener('panelize:themechange', boundThemeChangeListener);
+  document.addEventListener('ikunchat:themechange', boundThemeChangeListener);
 
   // Theme change
   document.getElementById('theme-select').addEventListener('change', async (e) => {
@@ -3808,26 +3808,27 @@ function setupEventListeners() {
     });
   }
 
-  // Export data
-  document.getElementById('export-btn').addEventListener('click', exportData);
+  // Export data（数据管理分区已移除，保留判空）
+  document.getElementById('export-btn')?.addEventListener('click', exportData);
 
   // Import data
-  document.getElementById('import-btn').addEventListener('click', () => {
+  document.getElementById('import-btn')?.addEventListener('click', () => {
     const fileInput = document.getElementById('import-file');
+    if (!fileInput) return;
     fileInput.value = ''; // Reset file input before opening to allow re-importing same file
     fileInput.click();
   });
 
-  document.getElementById('import-file').addEventListener('change', async (e) => {
+  document.getElementById('import-file')?.addEventListener('change', async (e) => {
     const file = e.target.files[0];
     if (file) {
       await importData(file);
     }
   });
 
-  // Danger Zone - Clear buttons
-  document.getElementById('clear-prompts-btn').addEventListener('click', clearPrompts);
-  document.getElementById('reset-settings-btn').addEventListener('click', resetSettingsOnly);
+  // Danger Zone - Clear buttons（危险区域分区已移除，保留判空）
+  document.getElementById('clear-prompts-btn')?.addEventListener('click', clearPrompts);
+  document.getElementById('reset-settings-btn')?.addEventListener('click', resetSettingsOnly);
 
   // Default library import button
   document.getElementById('import-default-library')?.addEventListener('click', importDefaultLibraryHandler);
@@ -3938,6 +3939,44 @@ function setupEventListeners() {
       showStatus('success', t('msgLayoutUpdated') || 'Layout updated');
     });
   }
+
+  // Multi-Panel: Panel width slider（每个 AI 面板的宽度，存入 panelRowColumnWidth）
+  const panelWidthSlider = document.getElementById('panel-width-slider');
+  const panelWidthValue = document.getElementById('panel-width-value');
+  const panelWidthReset = document.getElementById('panel-width-reset');
+  if (panelWidthSlider) {
+    const DEFAULT_PANEL_WIDTH = 400;
+    const renderPanelWidth = (width) => {
+      const numeric = Number(width);
+      const hasWidth = Number.isFinite(numeric) && numeric > 0;
+      if (hasWidth) {
+        const min = Number(panelWidthSlider.min) || 200;
+        const max = Number(panelWidthSlider.max) || 1200;
+        panelWidthSlider.value = String(Math.min(max, Math.max(min, Math.round(numeric))));
+      } else {
+        panelWidthSlider.value = String(DEFAULT_PANEL_WIDTH);
+      }
+      if (panelWidthValue) {
+        panelWidthValue.textContent = hasWidth
+          ? `${panelWidthSlider.value}px`
+          : t('valuePanelWidthAuto') || 'Auto';
+      }
+    };
+    chrome.storage.local.get({ panelRowColumnWidth: null }).then((result) => {
+      renderPanelWidth(result ? result.panelRowColumnWidth : null);
+    });
+    panelWidthSlider.addEventListener('input', async () => {
+      const width = Number(panelWidthSlider.value);
+      if (panelWidthValue) panelWidthValue.textContent = `${width}px`;
+      await chrome.storage.local.set({ panelRowColumnWidth: width });
+      showStatus('success', t('msgPanelWidthUpdated') || 'Panel width updated');
+    });
+    panelWidthReset?.addEventListener('click', async () => {
+      await chrome.storage.local.set({ panelRowColumnWidth: null });
+      renderPanelWidth(null);
+      showStatus('success', t('msgPanelWidthReset') || 'Panel width reset');
+    });
+  }
 }
 
 // T057: Export all data
@@ -3962,7 +4001,7 @@ async function exportData() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `panelize-backup-${Date.now()}.json`;
+    a.download = `ikunchat-backup-${Date.now()}.json`;
     a.click();
     URL.revokeObjectURL(url);
 
@@ -4324,17 +4363,29 @@ function updateCustomEnterSettingsVisibility(preset) {
 }
 
 function loadCustomEnterSettings(enterBehavior) {
-  // Load newline modifiers
-  document.getElementById('newline-shift').checked = enterBehavior.newlineModifiers.shift || false;
-  document.getElementById('newline-ctrl').checked = enterBehavior.newlineModifiers.ctrl || false;
-  document.getElementById('newline-alt').checked = enterBehavior.newlineModifiers.alt || false;
-  document.getElementById('newline-meta').checked = enterBehavior.newlineModifiers.meta || false;
+  const newlineShift = document.getElementById('newline-shift');
+  const newlineCtrl = document.getElementById('newline-ctrl');
+  const newlineAlt = document.getElementById('newline-alt');
+  const newlineMeta = document.getElementById('newline-meta');
+  const sendShift = document.getElementById('send-shift');
+  const sendCtrl = document.getElementById('send-ctrl');
+  const sendAlt = document.getElementById('send-alt');
+  const sendMeta = document.getElementById('send-meta');
+  if (!newlineShift || !newlineCtrl || !newlineAlt || !newlineMeta ||
+      !sendShift || !sendCtrl || !sendAlt || !sendMeta) {
+    return;
+  }
+  const newlineModifiers = enterBehavior.newlineModifiers || {};
+  const sendModifiers = enterBehavior.sendModifiers || {};
+  newlineShift.checked = newlineModifiers.shift || false;
+  newlineCtrl.checked = newlineModifiers.ctrl || false;
+  newlineAlt.checked = newlineModifiers.alt || false;
+  newlineMeta.checked = newlineModifiers.meta || false;
 
-  // Load send modifiers
-  document.getElementById('send-shift').checked = enterBehavior.sendModifiers.shift || false;
-  document.getElementById('send-ctrl').checked = enterBehavior.sendModifiers.ctrl || false;
-  document.getElementById('send-alt').checked = enterBehavior.sendModifiers.alt || false;
-  document.getElementById('send-meta').checked = enterBehavior.sendModifiers.meta || false;
+  sendShift.checked = sendModifiers.shift || false;
+  sendCtrl.checked = sendModifiers.ctrl || false;
+  sendAlt.checked = sendModifiers.alt || false;
+  sendMeta.checked = sendModifiers.meta || false;
 }
 
 async function applyEnterKeyPreset(preset) {
@@ -4374,21 +4425,33 @@ async function applyEnterKeyPreset(preset) {
 }
 
 async function saveCustomEnterSettings() {
+  const newlineShift = document.getElementById('newline-shift');
+  const newlineCtrl = document.getElementById('newline-ctrl');
+  const newlineAlt = document.getElementById('newline-alt');
+  const newlineMeta = document.getElementById('newline-meta');
+  const sendShift = document.getElementById('send-shift');
+  const sendCtrl = document.getElementById('send-ctrl');
+  const sendAlt = document.getElementById('send-alt');
+  const sendMeta = document.getElementById('send-meta');
+  if (!newlineShift || !newlineCtrl || !newlineAlt || !newlineMeta ||
+      !sendShift || !sendCtrl || !sendAlt || !sendMeta) {
+    return;
+  }
   const settings = await getSettings();
   const enterBehavior = settings.enterKeyBehavior || {};
 
   enterBehavior.preset = 'custom';
   enterBehavior.newlineModifiers = {
-    shift: document.getElementById('newline-shift').checked,
-    ctrl: document.getElementById('newline-ctrl').checked,
-    alt: document.getElementById('newline-alt').checked,
-    meta: document.getElementById('newline-meta').checked
+    shift: newlineShift.checked,
+    ctrl: newlineCtrl.checked,
+    alt: newlineAlt.checked,
+    meta: newlineMeta.checked
   };
   enterBehavior.sendModifiers = {
-    shift: document.getElementById('send-shift').checked,
-    ctrl: document.getElementById('send-ctrl').checked,
-    alt: document.getElementById('send-alt').checked,
-    meta: document.getElementById('send-meta').checked
+    shift: sendShift.checked,
+    ctrl: sendCtrl.checked,
+    alt: sendAlt.checked,
+    meta: sendMeta.checked
   };
 
   await saveSetting('enterKeyBehavior', enterBehavior);
@@ -4407,6 +4470,10 @@ async function loadVersionDisplay(shouldCheckForUpdates = true) {
   const versionInfo = await loadVersionInfo();
   const versionEl = document.getElementById('version');
   const commitHashEl = document.getElementById('commit-hash');
+  // 关于模块已移除时不再执行版本检查
+  if (!versionEl) {
+    return;
+  }
   if (!versionInfo) {
     if (versionEl) {
       versionEl.textContent = t('msgVersionUnknown');
@@ -4434,6 +4501,10 @@ async function performVersionCheck() {
   const button = document.getElementById('check-updates-btn');
   const statusDiv = document.getElementById('update-status');
   const downloadLink = document.getElementById('download-latest-link');
+
+  if (!button || !statusDiv) {
+    return;
+  }
 
   try {
     button.disabled = true;

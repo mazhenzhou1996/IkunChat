@@ -183,7 +183,7 @@ describe('service-worker', () => {
         })
       }));
 
-      const response = await fetch('https://api.github.com/repos/Manho/Panelize/commits/main');
+      const response = await fetch('https://api.github.com/repos/mazhenzhou1996/IkunChat/commits/main');
       const data = await response.json();
 
       expect(data.sha).toBe('abc123def456');
@@ -196,7 +196,7 @@ describe('service-worker', () => {
         status: 404
       }));
 
-      const response = await fetch('https://api.github.com/repos/Manho/Panelize/commits/main');
+      const response = await fetch('https://api.github.com/repos/mazhenzhou1996/IkunChat/commits/main');
 
       expect(response.ok).toBe(false);
       expect(response.status).toBe(404);

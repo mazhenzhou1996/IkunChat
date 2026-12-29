@@ -8,7 +8,7 @@
  * Security invariants:
  * 1. Each recovery probe generates a fresh 128-bit CSPRNG nonce (`crypto.getRandomValues`)
  *    and anchors the temporary session DNR rule strictly to the exact one-time probe URL
- *    (`|${origin}/robots.txt?__panelize_sw_recover=${nonce}`), removing the rule immediately
+ *    (`|${origin}/robots.txt?__ikunchat_sw_recover=${nonce}`), removing the rule immediately
  *    in `finally`. No third-party origin can know or guess the in-flight nonce.
  * 2. Across all DNR resourceTypes (covering both direct browser `sub_frame` loads and
  *    Service-Worker-internal `other`/`xmlhttprequest` passthrough `fetch()` calls where
@@ -21,10 +21,10 @@
  *    so genuinely unreachable servers never loop.
  */
 
-export const CUSTOM_FRAME_PING_MESSAGE = 'PANELIZE_CUSTOM_FRAME_PING';
-export const CUSTOM_FRAME_PONG_MESSAGE = 'PANELIZE_CUSTOM_FRAME_PONG';
-export const CUSTOM_SW_RECOVERED_MESSAGE = 'PANELIZE_CUSTOM_SW_RECOVERED';
-export const CUSTOM_SW_RECOVERY_PARAM = '__panelize_sw_recover';
+export const CUSTOM_FRAME_PING_MESSAGE = 'IKUNCHAT_CUSTOM_FRAME_PING';
+export const CUSTOM_FRAME_PONG_MESSAGE = 'IKUNCHAT_CUSTOM_FRAME_PONG';
+export const CUSTOM_SW_RECOVERED_MESSAGE = 'IKUNCHAT_CUSTOM_SW_RECOVERED';
+export const CUSTOM_SW_RECOVERY_PARAM = '__ikunchat_sw_recover';
 
 const MULTI_PANEL_CONTEXT = 'multi-panel';
 const MULTI_PANEL_PROVIDER_STATUS_CONTEXT = 'multi-panel-provider-status';
@@ -253,7 +253,7 @@ export function createCustomSwRecoveryController({
     }
 
     const probeIframe = hostDocument.createElement('iframe');
-    probeIframe.dataset.panelizeSwProbe = 'true';
+    probeIframe.dataset.ikunchatSwProbe = 'true';
     probeIframe.setAttribute('aria-hidden', 'true');
     probeIframe.setAttribute('sandbox', 'allow-same-origin allow-scripts');
     probeIframe.tabIndex = -1;

@@ -1,6 +1,6 @@
 // Invoking the extension on the Multi-Panel page itself (toolbar icon, its
 // shortcut or the context menu) takes a snapshot there instead of opening
-// another Panelize tab. That same gesture gives the page Chrome's activeTab
+// another IkunChat tab. That same gesture gives the page Chrome's activeTab
 // grant, so the capture needs no confirmation dialog.
 
 export const SHARE_SNAPSHOT_ACTION = 'shareSnapshot';

@@ -348,7 +348,7 @@ describe('provider image upload adapters', () => {
     await finishSuccessfulInjection();
 
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'fill-request-grok-portal-preview',
       provider: 'grok',
@@ -416,7 +416,7 @@ describe('provider image upload adapters', () => {
     await finishSuccessfulInjection();
 
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'fill-request-deepseek-portal-preview',
       provider: 'deepseek',
@@ -504,7 +504,7 @@ describe('provider image upload adapters', () => {
     await finishTimedOutInjection();
 
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'fill-request-kimi-error-thumbnail',
       provider: 'kimi',
@@ -528,7 +528,7 @@ describe('provider image upload adapters', () => {
     expect(uploadedNames).toEqual([]);
     expect(document.querySelectorAll('.image-thumbnail.loading')).toHaveLength(1);
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'fill-request-kimi-pending-timeout',
       provider: 'kimi',
@@ -556,7 +556,7 @@ describe('provider image upload adapters', () => {
     expect(document.querySelectorAll('.image-thumbnail.success')).toHaveLength(1);
     expect(document.querySelector('.chat-input-editor').textContent).toBe('keep this text');
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'fill-request-kimi-late-success',
       provider: 'kimi',
@@ -578,7 +578,7 @@ describe('provider image upload adapters', () => {
     expect(document.querySelectorAll('.image-thumbnail.success')).toHaveLength(1);
     expect(document.querySelector('.chat-input-editor').textContent).toBe('keep this text');
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'fill-request-kimi-late-success-retry',
       provider: 'kimi',
@@ -605,7 +605,7 @@ describe('provider image upload adapters', () => {
 
     expect(uploadedNames).toEqual([]);
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'fill-request-kimi-unrelated-1',
       provider: 'kimi',
@@ -627,7 +627,7 @@ describe('provider image upload adapters', () => {
 
     expect(uploadedNames).toEqual(['sample-one.png']);
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'fill-request-kimi-unrelated-2',
       provider: 'kimi',
@@ -669,7 +669,7 @@ describe('provider image upload adapters', () => {
     await finishSuccessfulInjection();
 
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'fill-request-success',
       provider: 'grok',
@@ -687,7 +687,7 @@ describe('provider image upload adapters', () => {
     await finishSuccessfulInjection();
 
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'fill-request-unsupported',
       provider: 'kimi',
@@ -712,7 +712,7 @@ describe('provider image upload adapters', () => {
     await finishTimedOutInjection();
 
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'fill-request-timeout',
       provider: 'deepseek',
@@ -738,7 +738,7 @@ describe('provider image upload adapters', () => {
 
     expect(document.querySelector('.tiptap').textContent).toBe('retry text only');
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'text-only-retry-req',
       provider: 'grok',
@@ -772,7 +772,7 @@ describe('provider image upload adapters', () => {
     expect(uploadedNames).toEqual(['sample-one.png', 'sample-two.png']);
     expect(textarea.value).toBe('Restored DeepSeek prompt');
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'deepseek-cleared-retry-req',
       provider: 'deepseek',
@@ -803,7 +803,7 @@ describe('provider image upload adapters', () => {
     expect(uploadedNames).toEqual([]);
     expect(textarea.value).toBe('Already filled prompt');
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'deepseek-untouched-retry-req',
       provider: 'deepseek',
@@ -890,7 +890,7 @@ describe('provider image upload adapters', () => {
     // Must recognize `<p>Alpha line</p><p>Beta line</p>` as ending with `Alpha line\nBeta line`
     expect(editor.innerHTML).toBe('<p>Alpha line</p><p>Beta line</p>');
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'kimi-block-multiline-retry',
       provider: 'kimi',
@@ -934,7 +934,7 @@ describe('provider image upload adapters', () => {
     expect(uploadedNames).toEqual(['sample-one.png']);
     expect(composer.querySelector('textarea').value).toBe('Fresh prompt after clear');
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'deepseek-history-filename-req',
       provider: 'deepseek',
@@ -1021,7 +1021,7 @@ describe('provider image upload adapters', () => {
       expect(uploadedImages).toEqual(['sample-one.png']);
       expect(document.querySelector('.cdk-overlay-pane')).toBeNull();
       expect(window.parent.postMessage).toHaveBeenCalledWith({
-        type: 'PANELIZE_ACTION_RESULT',
+        type: 'IKUNCHAT_ACTION_RESULT',
         context: 'multi-panel-action-result',
         requestId: 'gemini-hydrogen-image-only',
         provider: 'gemini',
@@ -1039,7 +1039,7 @@ describe('provider image upload adapters', () => {
   const getLastActionResult = () =>
     window.parent.postMessage.mock.calls
       .map(([msg]) => msg)
-      .filter((msg) => msg?.type === 'PANELIZE_ACTION_RESULT')
+      .filter((msg) => msg?.type === 'IKUNCHAT_ACTION_RESULT')
       .at(-1);
 
   it('Qwen Global: an existing document card never masks a newly pasted image preview', async () => {

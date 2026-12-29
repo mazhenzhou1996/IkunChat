@@ -67,7 +67,7 @@ describe('parent page sendToPanel & broadcastMessage production implementation w
       window.dispatchEvent(
         new MessageEvent('message', {
           data: {
-            type: 'PANELIZE_ACTION_RESULT',
+            type: 'IKUNCHAT_ACTION_RESULT',
             context: 'multi-panel-action-result',
             requestId: 'send-focus-123',
             provider: 'grok',
@@ -116,7 +116,7 @@ describe('parent page sendToPanel & broadcastMessage production implementation w
         window.dispatchEvent(
           new MessageEvent('message', {
             data: {
-              type: 'PANELIZE_ACTION_RESULT',
+              type: 'IKUNCHAT_ACTION_RESULT',
               context: 'multi-panel-action-result',
               requestId: 'fill-req-fail',
               provider: 'grok',
@@ -243,7 +243,7 @@ describe('parent page sendToPanel & broadcastMessage production implementation w
       window.dispatchEvent(
         new MessageEvent('message', {
           data: {
-            type: 'PANELIZE_ACTION_RESULT',
+            type: 'IKUNCHAT_ACTION_RESULT',
             context: 'multi-panel-action-result',
             requestId: 'send-focus-456',
             provider: 'grok',
@@ -301,7 +301,7 @@ describe('parent page sendToPanel & broadcastMessage production implementation w
       window.dispatchEvent(
         new MessageEvent('message', {
           data: {
-            type: 'PANELIZE_ACTION_RESULT',
+            type: 'IKUNCHAT_ACTION_RESULT',
             context: 'multi-panel-action-result',
             requestId: 'fill-action-789',
             provider: 'grok',
@@ -456,7 +456,7 @@ describe('parent page sendToPanel & broadcastMessage production implementation w
                     source: fakeWindow,
                     origin: behavior.origin,
                     data: {
-                      type: 'PANELIZE_ACTION_RESULT',
+                      type: 'IKUNCHAT_ACTION_RESULT',
                       context: 'multi-panel-action-result',
                       requestId: message.requestId,
                       provider: providerId,

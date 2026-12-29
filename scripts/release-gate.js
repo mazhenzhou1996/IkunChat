@@ -156,7 +156,7 @@ export function buildReleaseNotes(changelog, version) {
   return [
     extractChangelogSection(changelog, version).trimEnd(),
     '',
-    `Chrome Web Store package: \`panelize-${version}-cws.zip\``,
+    `Chrome Web Store package: \`ikunchat-${version}-cws.zip\``,
     ''
   ].join('\n');
 }

@@ -696,7 +696,7 @@ export function initApiPanel({ rootWindow = window, rootDocument = document } = 
 
     const payload = {
       context: ACTION_RESULT_CONTEXT,
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       requestId,
       provider: providerId,
       action: 'fill',
@@ -725,7 +725,7 @@ export function initApiPanel({ rootWindow = window, rootDocument = document } = 
     const maxScrollTop = Math.max(0, scrollHeight - clientHeight);
     return {
       context: SNAPSHOT_STATE_CONTEXT,
-      type: 'PANELIZE_SNAPSHOT_STATE',
+      type: 'IKUNCHAT_SNAPSHOT_STATE',
       requestId: data.requestId,
       sessionId: data.sessionId,
       provider: providerId,
@@ -753,7 +753,7 @@ export function initApiPanel({ rootWindow = window, rootDocument = document } = 
       return;
     }
 
-    if (data.type === 'PANELIZE_SNAPSHOT_PREPARE') {
+    if (data.type === 'IKUNCHAT_SNAPSHOT_PREPARE') {
       if (snapshotOriginalScrollTop === null) {
         snapshotOriginalScrollTop = messagesScrollEl.scrollTop;
       }
@@ -796,7 +796,7 @@ export function initApiPanel({ rootWindow = window, rootDocument = document } = 
       return;
     }
 
-    if (data.type === 'PANELIZE_SNAPSHOT_SCROLL') {
+    if (data.type === 'IKUNCHAT_SNAPSHOT_SCROLL') {
       if (Number.isFinite(data.scrollTop)) {
         messagesScrollEl.scrollTop = Math.max(0, data.scrollTop);
       }
@@ -806,7 +806,7 @@ export function initApiPanel({ rootWindow = window, rootDocument = document } = 
       return;
     }
 
-    if (data.type === 'PANELIZE_SNAPSHOT_RESTORE') {
+    if (data.type === 'IKUNCHAT_SNAPSHOT_RESTORE') {
       if (snapshotOriginalScrollTop !== null) {
         messagesScrollEl.scrollTop = snapshotOriginalScrollTop;
         snapshotOriginalScrollTop = null;
@@ -835,7 +835,7 @@ export function initApiPanel({ rootWindow = window, rootDocument = document } = 
           if (data.requestId && providerId) {
             postToHost({
               context: ACTION_RESULT_CONTEXT,
-              type: 'PANELIZE_ACTION_RESULT',
+              type: 'IKUNCHAT_ACTION_RESULT',
               requestId: data.requestId,
               provider: providerId,
               action: data.action === 'fill' ? 'fill' : 'submit',
@@ -911,7 +911,7 @@ export function initApiPanel({ rootWindow = window, rootDocument = document } = 
         if (data.requestId && providerId) {
           postToHost({
             context: ACTION_RESULT_CONTEXT,
-            type: 'PANELIZE_ACTION_RESULT',
+            type: 'IKUNCHAT_ACTION_RESULT',
             requestId: data.requestId,
             provider: providerId,
             action: 'submit',
@@ -937,9 +937,9 @@ export function initApiPanel({ rootWindow = window, rootDocument = document } = 
         resetConversation();
         break;
       }
-      case 'PANELIZE_SNAPSHOT_PREPARE':
-      case 'PANELIZE_SNAPSHOT_SCROLL':
-      case 'PANELIZE_SNAPSHOT_RESTORE': {
+      case 'IKUNCHAT_SNAPSHOT_PREPARE':
+      case 'IKUNCHAT_SNAPSHOT_SCROLL':
+      case 'IKUNCHAT_SNAPSHOT_RESTORE': {
         handleSnapshotMessage(data);
         break;
       }

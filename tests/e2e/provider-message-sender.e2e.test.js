@@ -92,7 +92,7 @@ test('a third-party page cannot type or send prompts in a ChatGPT tab it opened'
     await multiPanel.evaluate(() => {
       window.__panelLocations = [];
       window.addEventListener('message', (event) => {
-        if (event.data?.type === 'PANELIZE_PROVIDER_LOCATION') {
+        if (event.data?.type === 'IKUNCHAT_PROVIDER_LOCATION') {
           window.__panelLocations.push({ origin: event.origin, url: event.data.url });
         }
       });

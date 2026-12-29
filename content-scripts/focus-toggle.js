@@ -10,7 +10,7 @@ function findProviderInput() {
 
   // ChatGPT
   if (host.includes('chatgpt.com') || host.includes('chat.openai.com')) {
-    return window.PanelizeChatgptComposer?.findEditor() ||
+    return window.IkunChatChatgptComposer?.findEditor() ||
            document.querySelector('textarea[data-id="root"]');
   }
 

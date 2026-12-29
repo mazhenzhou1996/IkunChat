@@ -653,14 +653,14 @@ describe('characterization: multi-panel provider predicates, special cases, and 
       });
     });
 
-    it('accepts PANELIZE_PROVIDER_LOCATION only from matching panel window+origin+provider and opens current conversation URL in new tab', async () => {
+    it('accepts IKUNCHAT_PROVIDER_LOCATION only from matching panel window+origin+provider and opens current conversation URL in new tab', async () => {
       const { handleByProvider } = await bootMultiPanel(['chatgpt', 'aistudio']);
 
       //Spoofed provider field is ignored
       window.dispatchEvent(
         new MessageEvent('message', {
           data: {
-            type: 'PANELIZE_PROVIDER_LOCATION',
+            type: 'IKUNCHAT_PROVIDER_LOCATION',
             context: 'multi-panel-provider-status',
             provider: 'aistudio',
             url: 'https://aistudio.google.com/prompts/1SavedPromptId',
@@ -679,7 +679,7 @@ describe('characterization: multi-panel provider predicates, special cases, and 
       window.dispatchEvent(
         new MessageEvent('message', {
           data: {
-            type: 'PANELIZE_PROVIDER_LOCATION',
+            type: 'IKUNCHAT_PROVIDER_LOCATION',
             context: 'multi-panel-provider-status',
             provider: 'aistudio',
             url: 'https://aistudio.google.com/prompts/1SavedPromptId',
@@ -695,7 +695,7 @@ describe('characterization: multi-panel provider predicates, special cases, and 
       });
     });
 
-    it('keeps send-focus tracking alive past 12s on PANELIZE_PROVIDER_BUSY only for chatgpt and aistudio, and posts PANELIZE_RESTORE_USER_FOCUS to exact origins', async () => {
+    it('keeps send-focus tracking alive past 12s on IKUNCHAT_PROVIDER_BUSY only for chatgpt and aistudio, and posts IKUNCHAT_RESTORE_USER_FOCUS to exact origins', async () => {
       const { handleByProvider } = await bootMultiPanel(['chatgpt', 'claude', 'aistudio']);
       vi.useFakeTimers();
 
@@ -711,7 +711,7 @@ describe('characterization: multi-panel provider predicates, special cases, and 
         handle.clearCalls();
       }
 
-      // Send PANELIZE_PROVIDER_BUSY from claude (untracked) and aistudio (tracked)
+      // Send IKUNCHAT_PROVIDER_BUSY from claude (untracked) and aistudio (tracked)
       for (const [providerId, origin] of [
         ['claude', 'https://claude.ai'],
         ['aistudio', 'https://aistudio.google.com'],
@@ -719,7 +719,7 @@ describe('characterization: multi-panel provider predicates, special cases, and 
         window.dispatchEvent(
           new MessageEvent('message', {
             data: {
-              type: 'PANELIZE_PROVIDER_BUSY',
+              type: 'IKUNCHAT_PROVIDER_BUSY',
               context: 'multi-panel-provider-status',
               provider: providerId,
               requestId,
@@ -735,11 +735,11 @@ describe('characterization: multi-panel provider predicates, special cases, and 
       await vi.advanceTimersByTimeAsync(15000);
       unifiedInput.focus();
 
-      // User interaction in aistudio cancels send focus restore and posts PANELIZE_RESTORE_USER_FOCUS
+      // User interaction in aistudio cancels send focus restore and posts IKUNCHAT_RESTORE_USER_FOCUS
       window.dispatchEvent(
         new MessageEvent('message', {
           data: {
-            type: 'PANELIZE_PROVIDER_USER_INTERACTION',
+            type: 'IKUNCHAT_PROVIDER_USER_INTERACTION',
             context: 'multi-panel-provider-status',
             provider: 'aistudio',
             requestId,
@@ -751,12 +751,12 @@ describe('characterization: multi-panel provider predicates, special cases, and 
 
       expect(handleByProvider.aistudio.calls()).toEqual([
         [
-          { type: 'PANELIZE_RESTORE_USER_FOCUS', context: 'multi-panel' },
+          { type: 'IKUNCHAT_RESTORE_USER_FOCUS', context: 'multi-panel' },
           'https://aistudio.google.com',
         ],
       ]);
 
-      // Repeat with ONLY claude sending PANELIZE_PROVIDER_BUSY -> untracked, so session expires at 12000ms
+      // Repeat with ONLY claude sending IKUNCHAT_PROVIDER_BUSY -> untracked, so session expires at 12000ms
       document.getElementById('send-all-btn').click();
       await Promise.resolve();
       const claudeReqId = handleByProvider.claude.calls()[0][0].requestId;
@@ -767,7 +767,7 @@ describe('characterization: multi-panel provider predicates, special cases, and 
       window.dispatchEvent(
         new MessageEvent('message', {
           data: {
-            type: 'PANELIZE_PROVIDER_BUSY',
+            type: 'IKUNCHAT_PROVIDER_BUSY',
             context: 'multi-panel-provider-status',
             provider: 'claude',
             requestId: claudeReqId,
@@ -783,7 +783,7 @@ describe('characterization: multi-panel provider predicates, special cases, and 
       window.dispatchEvent(
         new MessageEvent('message', {
           data: {
-            type: 'PANELIZE_PROVIDER_USER_INTERACTION',
+            type: 'IKUNCHAT_PROVIDER_USER_INTERACTION',
             context: 'multi-panel-provider-status',
             provider: 'claude',
             requestId: claudeReqId,

@@ -193,7 +193,7 @@ describe('B3b origin badge start-truncation invariants, title tooltip, and liter
         json: () =>
           Promise.resolve({
             tag_name: 'v2.1.0',
-            html_url: 'https://github.com/Manho/Panelize/releases/tag/v2.1.0',
+            html_url: 'https://github.com/mazhenzhou1996/IkunChat/releases/tag/v2.1.0',
           }),
       })
     );

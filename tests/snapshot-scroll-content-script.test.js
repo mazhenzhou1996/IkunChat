@@ -100,7 +100,7 @@ function sendSnapshotMessage(data, { source = multiPanelHost } = {}) {
   const requestId = `request-${nextRequestId += 1}`;
   const reply = new Promise((resolvePromise) => {
     const listener = (event) => {
-      if (event.data?.type === 'PANELIZE_SNAPSHOT_STATE' && event.data.requestId === requestId) {
+      if (event.data?.type === 'IKUNCHAT_SNAPSHOT_STATE' && event.data.requestId === requestId) {
         window.removeEventListener('message', listener);
         resolvePromise(event.data);
       }
@@ -112,7 +112,7 @@ function sendSnapshotMessage(data, { source = multiPanelHost } = {}) {
 }
 
 const prepare = (prompt, extra = {}) => sendSnapshotMessage({
-  type: 'PANELIZE_SNAPSHOT_PREPARE', sessionId: 'session-1', prompt, align: true, ...extra
+  type: 'IKUNCHAT_SNAPSHOT_PREPARE', sessionId: 'session-1', prompt, align: true, ...extra
 });
 
 describe('snapshot scroll protocol in provider frames', () => {
@@ -270,16 +270,16 @@ describe('snapshot scroll protocol in provider frames', () => {
     setScrollTop(77);
     await prepare('Explain how HTTPS works');
 
-    const scrolled = await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_SCROLL', sessionId: 'session-1', scrollTop: 2000 });
+    const scrolled = await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_SCROLL', sessionId: 'session-1', scrollTop: 2000 });
     expect(scrolled.scrollTop).toBe(2000);
-    const clamped = await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_SCROLL', sessionId: 'session-1', scrollTop: 99999 });
+    const clamped = await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_SCROLL', sessionId: 'session-1', scrollTop: 99999 });
     expect(clamped.scrollTop).toBe(CONTAINER.scrollHeight - CONTAINER.height);
 
-    const restored = await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+    const restored = await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
     expect(restored).toMatchObject({ restored: true, scrollTop: 77 });
     expect(getScrollTop()).toBe(77);
 
-    const stale = await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_SCROLL', sessionId: 'session-1', scrollTop: 10 });
+    const stale = await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_SCROLL', sessionId: 'session-1', scrollTop: 10 });
     expect(stale.error).toBe('no-session');
     expect(getScrollTop()).toBe(77);
   });
@@ -336,7 +336,7 @@ describe('snapshot scroll protocol in provider frames', () => {
 
       expect(state).toMatchObject({ matched: false, alignedBy: 'user-turn', originalScrollTop: 3300 });
       expect(getScrollTop()).toBe(1800 - 56 - 16);
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
       expect(getScrollTop()).toBe(3300);
     });
 
@@ -348,7 +348,7 @@ describe('snapshot scroll protocol in provider frames', () => {
 
       expect(state).toMatchObject({ matched: false, alignedBy: 'top', scrollTop: 0, originalScrollTop: 3300 });
       expect(getScrollTop()).toBe(0);
-      const restored = await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      const restored = await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
       expect(restored.scrollTop).toBe(3300);
     });
 
@@ -360,7 +360,7 @@ describe('snapshot scroll protocol in provider frames', () => {
 
       expect(state.alignedBy).toBe('top');
       expect(getScrollTop()).toBe(0);
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
     });
   });
 
@@ -398,7 +398,7 @@ describe('snapshot scroll protocol in provider frames', () => {
 
       expect(state.error).toBe('unaligned');
       expect(state.sessionId).toBe('session-1');
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
       expect(getScrollTop()).toBe(CONTAINER.scrollHeight - CONTAINER.height);
     });
 
@@ -411,7 +411,7 @@ describe('snapshot scroll protocol in provider frames', () => {
 
       expect(state).toMatchObject({ matched: false, alignedBy: null, scrollTop: CONTAINER.scrollHeight - CONTAINER.height });
       expect(state.error).toBeUndefined();
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
     });
 
     it('starts at the prompt when the page goes back only once', async () => {
@@ -424,7 +424,7 @@ describe('snapshot scroll protocol in provider frames', () => {
       expect(state.error).toBeUndefined();
       expect(state).toMatchObject({ alignedBy: 'prompt', scrollTop: 300 - 56 - 16 });
       expect(getScrollTop()).toBe(300 - 56 - 16);
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
     });
   });
 
@@ -433,13 +433,13 @@ describe('snapshot scroll protocol in provider frames', () => {
     const root = document.documentElement;
 
     await prepare('Explain how HTTPS works', { hideCursor: true });
-    expect(root.hasAttribute('data-panelize-snapshot-cursor')).toBe(true);
-    const sheets = document.adoptedStyleSheets.length + document.querySelectorAll('#panelize-snapshot-style').length;
+    expect(root.hasAttribute('data-ikunchat-snapshot-cursor')).toBe(true);
+    const sheets = document.adoptedStyleSheets.length + document.querySelectorAll('#ikunchat-snapshot-style').length;
     expect(sheets).toBe(1);
 
-    await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
-    expect(root.hasAttribute('data-panelize-snapshot-cursor')).toBe(false);
-    expect(document.adoptedStyleSheets.length + document.querySelectorAll('#panelize-snapshot-style').length).toBe(0);
+    await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+    expect(root.hasAttribute('data-ikunchat-snapshot-cursor')).toBe(false);
+    expect(document.adoptedStyleSheets.length + document.querySelectorAll('#ikunchat-snapshot-style').length).toBe(0);
   });
 
   describe('while stitching full answers', () => {
@@ -519,7 +519,7 @@ describe('snapshot scroll protocol in provider frames', () => {
       expect(badge.style.getPropertyValue('visibility')).toBe('');
       expect(background.style.getPropertyValue('visibility')).toBe('');
 
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
 
       expect(button.style.getPropertyValue('visibility')).toBe('');
       expect(label.style.getPropertyValue('visibility')).toBe('');
@@ -554,7 +554,7 @@ describe('snapshot scroll protocol in provider frames', () => {
       expect(state.clip.top).toBe(CONTAINER.top + 56);
       expect(state.clip.bottom).toBe(CLIP_BOTTOM);
 
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
 
       expect(heading.style.position).toBe('sticky');
       expect(heading.style.top).toBe('56px');
@@ -578,11 +578,11 @@ describe('snapshot scroll protocol in provider frames', () => {
       };
       try {
         await prepare('Explain how HTTPS works', { stitch: true });
-        expect(composerBox.getAttribute('data-panelize-snapshot-hide')).toBe('before');
-        expect(container.hasAttribute('data-panelize-snapshot-hide')).toBe(false);
+        expect(composerBox.getAttribute('data-ikunchat-snapshot-hide')).toBe('before');
+        expect(container.hasAttribute('data-ikunchat-snapshot-hide')).toBe(false);
 
-        await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
-        expect(composerBox.hasAttribute('data-panelize-snapshot-hide')).toBe(false);
+        await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+        expect(composerBox.hasAttribute('data-ikunchat-snapshot-hide')).toBe(false);
       } finally {
         window.getComputedStyle = getComputedStyle;
       }
@@ -604,7 +604,7 @@ describe('snapshot scroll protocol in provider frames', () => {
         expect(element.style.getPropertyValue('visibility')).toBe('');
       }
 
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
 
       expect(notice.style.getPropertyValue('visibility')).toBe('');
     });
@@ -619,7 +619,7 @@ describe('snapshot scroll protocol in provider frames', () => {
       await prepare('Explain how HTTPS works', { stitch: true });
 
       expect(notice.style.getPropertyValue('visibility')).toBe('');
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
     });
 
     it('leaves floating elements alone when not asked to hide them', async () => {
@@ -630,7 +630,7 @@ describe('snapshot scroll protocol in provider frames', () => {
 
       expect(button.style.getPropertyValue('visibility')).toBe('');
       expect(fade.style.getPropertyValue('visibility')).toBe('');
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
     });
 
     it('hides floating controls for a current view, keeping the composer, pinned text and stuck headings', async () => {
@@ -660,7 +660,7 @@ describe('snapshot scroll protocol in provider frames', () => {
       expect(heading.style.getPropertyValue('position')).toBe('sticky');
       expect(heading.style.getPropertyPriority('position')).toBe('');
 
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
       for (const element of [button, fade, notice]) {
         expect(element.style.getPropertyValue('visibility')).toBe('');
       }
@@ -675,10 +675,10 @@ describe('snapshot scroll protocol in provider frames', () => {
       expect(button.style.getPropertyValue('visibility')).toBe('');
 
       button.style.display = '';
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_SCROLL', sessionId: 'session-1', scrollTop: 2000 });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_SCROLL', sessionId: 'session-1', scrollTop: 2000 });
       expect(button.style.getPropertyValue('visibility')).toBe('hidden');
 
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
       expect(button.style.getPropertyValue('visibility')).toBe('');
     });
 
@@ -692,7 +692,7 @@ describe('snapshot scroll protocol in provider frames', () => {
       await prepare('Explain how HTTPS works', { stitch: true });
       expect(wrapper.style.getPropertyValue('mask-image')).toBe('none');
 
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
       expect(wrapper.style.getPropertyValue('mask-image')).toBe('linear-gradient(transparent 0px, black 40px)');
     });
 
@@ -703,13 +703,13 @@ describe('snapshot scroll protocol in provider frames', () => {
 
       await prepare('Explain how HTTPS works', { stitch: true });
       expect(container.style.getPropertyValue('scrollbar-width')).toBe('none');
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
       expect(container.style.getPropertyValue('scrollbar-width')).toBe('');
 
       offsetWidth = CONTAINER.width + 15;
       await prepare('Explain how HTTPS works', { stitch: true });
       expect(container.style.getPropertyValue('scrollbar-width')).toBe('');
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
     });
 
     it('puts hidden elements back when a new capture starts without a restore', async () => {
@@ -721,7 +721,7 @@ describe('snapshot scroll protocol in provider frames', () => {
 
       await prepare('Explain how HTTPS works', { sessionId: 'session-2' });
       expect(button.style.getPropertyValue('visibility')).toBe('');
-      await sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-2' });
+      await sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-2' });
     });
   });
 
@@ -744,7 +744,7 @@ describe('snapshot scroll protocol in provider frames', () => {
 
     async function restoreWhileTheRangeIsShort(list) {
       list.setScrollHeight(CONTAINER.scrollHeight - 400);
-      const restored = sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      const restored = sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
       setTimeout(() => list.setScrollHeight(CONTAINER.scrollHeight), 250);
       return restored;
     }
@@ -772,7 +772,7 @@ describe('snapshot scroll protocol in provider frames', () => {
       await prepare('Explain how TCP works', { stitch: true, hideFloating: true });
 
       list.setScrollHeight(CONTAINER.scrollHeight - 400);
-      const restored = sendSnapshotMessage({ type: 'PANELIZE_SNAPSHOT_RESTORE', sessionId: 'session-1' });
+      const restored = sendSnapshotMessage({ type: 'IKUNCHAT_SNAPSHOT_RESTORE', sessionId: 'session-1' });
       // Held at 2900 by the range, then the page scrolls up on its own.
       setTimeout(() => list.setScrollTop(1000), 50);
       setTimeout(() => list.setScrollHeight(CONTAINER.scrollHeight), 250);
@@ -785,12 +785,12 @@ describe('snapshot scroll protocol in provider frames', () => {
     const { getScrollTop } = createConversation([{ text: 'Explain how HTTPS works', offset: 1500 }]);
     const replies = [];
     const listener = (event) => {
-      if (event.data?.type === 'PANELIZE_SNAPSHOT_STATE') replies.push(event.data);
+      if (event.data?.type === 'IKUNCHAT_SNAPSHOT_STATE') replies.push(event.data);
     };
     window.addEventListener('message', listener);
 
     dispatchMultiPanelMessage(
-      { type: 'PANELIZE_SNAPSHOT_PREPARE', context: 'multi-panel', requestId: 'x', sessionId: 's', prompt: 'Explain how HTTPS works', align: true },
+      { type: 'IKUNCHAT_SNAPSHOT_PREPARE', context: 'multi-panel', requestId: 'x', sessionId: 's', prompt: 'Explain how HTTPS works', align: true },
       { source: null }
     );
     await new Promise((resolvePromise) => setTimeout(resolvePromise, 600));

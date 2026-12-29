@@ -1,6 +1,6 @@
 /**
  * Attachment validation, MIME normalization, HTML `accept` matching,
- * formatting helpers, and Open Mode handoff guards for Panelize.
+ * formatting helpers, and Open Mode handoff guards for IkunChat.
  *
  * Supports mixed image + document uploads with zero runtime dependencies.
  */

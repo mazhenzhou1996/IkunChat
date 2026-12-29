@@ -1,21 +1,21 @@
 {
   "extensionName": {
-    "message": "Panelize - 多個 AI 並排比較"
+    "message": "IkunChat - 多個 AI 並排比較"
   },
   "extensionDescription": {
     "message": "一次提問，並排比較多個AI聊天助手。內建平台直連自有帳號、免費開源、免API Key，並支援新增自訂AI網站與API介面。"
   },
   "commandOpenSidebar": {
-    "message": "開啟 Panelize"
+    "message": "開啟 IkunChat"
   },
   "commandOpenPromptLibrary": {
     "message": "開啟提示詞庫"
   },
   "actionDefaultTitle": {
-    "message": "開啟 Panelize"
+    "message": "開啟 IkunChat"
   },
   "settingsTitle": {
-    "message": "設定： Panelize"
+    "message": "設定： IkunChat"
   },
   "settingsSubtitle": {
     "message": "自訂您的多 AI 比較體驗"
@@ -96,13 +96,13 @@
     "message": "啟用鍵盤快速鍵"
   },
   "descEnableShortcut": {
-    "message": "切換可在瀏覽器任何位置開啟 Panelize 的全域快速鍵。"
+    "message": "切換可在瀏覽器任何位置開啟 IkunChat 的全域快速鍵。"
   },
   "labelDefaultShortcuts": {
     "message": "預設快速鍵"
   },
   "descDefaultShortcuts": {
-    "message": "Command+Shift+E（Windows/Linux 為 Ctrl+Shift+E）開啟 Panelize。<br>Command+Shift+L（Windows/Linux 為 Ctrl+Shift+L）開啟提示詞庫。<br>安裝後可能需要在 chrome://extensions/shortcuts 中確認或設定快捷鍵。"
+    "message": "Command+Shift+E（Windows/Linux 為 Ctrl+Shift+E）開啟 IkunChat。<br>Command+Shift+L（Windows/Linux 為 Ctrl+Shift+L）開啟提示詞庫。<br>安裝後可能需要在 chrome://extensions/shortcuts 中確認或設定快捷鍵。"
   },
   "btnOpenShortcuts": {
     "message": "開啟快速鍵設定"
@@ -141,7 +141,7 @@
     "message": "自訂在 AI 提供者輸入欄位中輸入時 Enter 鍵和修飾鍵的工作方式。"
   },
   "descEnterBehavior2": {
-    "message": "<strong>適用於:</strong> ChatGPT、Claude、Gemini、Grok、DeepSeek、Kimi、Doubao、千问、智谱、Yuanbao、Google AI Studio 和 Google(AI 模式)。"
+    "message": "<strong>適用於:</strong> ChatGPT、Claude、Gemini、Grok、DeepSeek、Kimi、Doubao、千问、智谱、Yuanbao、Google(AI 模式)。"
   },
   "labelEnableEnterCustomization": {
     "message": "啟用 Enter 鍵自訂"
@@ -275,11 +275,11 @@
   "linkDownloadLatest": {
     "message": "下載最新版本"
   },
-  "linkSupportPanelize": {
+  "linkSupportIkunChat": {
     "message": "請作者喝杯咖啡 ↗"
   },
   "descAbout1": {
-    "message": "Panelize 讓您在一個視窗中並排比較多個 AI 聊天機器人。"
+    "message": "IkunChat 讓您在一個視窗中並排比較多個 AI 聊天機器人。"
   },
   "descAbout2": {
     "message": "採用隱私優先架構建置。所有資料本機儲存。"
@@ -493,7 +493,7 @@
     "message": "您確定要將所有設定重設為預設值嗎？\n\n這將重設：\n- 主題設定\n- 預設提供者\n- 鍵盤快速鍵\n- 所有其他偏好設定\n\n您的提示詞不會受到影響。\n\n此操作無法復原！"
   },
   "contextMenuSendTo": {
-    "message": "發送到 Panelize"
+    "message": "發送到 IkunChat"
   },
   "sidebarPromptGenie": {
     "message": "提示詞精靈"
@@ -598,10 +598,10 @@
     "message": "載入中..."
   },
   "optionsPageTitle": {
-    "message": "Panelize - 設定"
+    "message": "IkunChat - 設定"
   },
   "headerSettingsTitle": {
-    "message": "設定： Panelize"
+    "message": "設定： IkunChat"
   },
   "headerSettingsSubtitle": {
     "message": "自訂您的多 AI 比較體驗"
@@ -610,7 +610,7 @@
     "message": "啟用鍵盤快速鍵"
   },
   "descEnableKeyboardShortcut": {
-    "message": "切換可在瀏覽器任何位置開啟 Panelize 的全域快速鍵。"
+    "message": "切換可在瀏覽器任何位置開啟 IkunChat 的全域快速鍵。"
   },
   "labelEdgeShortcutHelper": {
     "message": "在 Microsoft Edge 中確認"
@@ -798,7 +798,7 @@
     "message": "開啟模式"
   },
   "descOpenMode": {
-    "message": "選擇點擊圖示或使用快捷鍵時如何開啟 Panelize"
+    "message": "選擇點擊圖示或使用快捷鍵時如何開啟 IkunChat"
   },
   "optionTabMode": {
     "message": "分頁（新分頁）"
@@ -836,7 +836,7 @@
     }
   },
   "ratingPromptMessage": {
-    "message": "喜歡 Panelize 嗎？歡迎為它評分"
+    "message": "喜歡 IkunChat 嗎？歡迎為它評分"
   },
   "ratingPromptRate": {
     "message": "去評分"
@@ -878,10 +878,10 @@
     "message": "已取消截圖"
   },
   "shareCaptureWrongSurface": {
-    "message": "要截圖，請選擇分享目前的 Panelize 分頁"
+    "message": "要截圖，請選擇分享目前的 IkunChat 分頁"
   },
   "shareCaptureTabHidden": {
-    "message": "截圖已停止：完成前請保持在此 Panelize 分頁"
+    "message": "截圖已停止：完成前請保持在此 IkunChat 分頁"
   },
   "shareCaptureFailed": {
     "message": "無法擷取比較畫面"
@@ -935,7 +935,7 @@
     "message": "提示：在此頁面按 $1 即可略過 Chrome 的確認"
   },
   "shareToolbarHint": {
-    "message": "提示：在此頁面點擊工具列中的 Panelize 圖示即可略過 Chrome 的確認"
+    "message": "提示：在此頁面點擊工具列中的 IkunChat 圖示即可略過 Chrome 的確認"
   },
   "shareProgressPreparing": {
     "message": "正在準備截圖…"
@@ -959,7 +959,7 @@
     "message": "在分享圖片上顯示浮水印"
   },
   "descShareWatermark": {
-    "message": "在「分享」按鈕產生的截圖上顯示 Panelize 名稱、panelize.dev 和日期。標題和外框一律保留。"
+    "message": "在「分享」按鈕產生的截圖上顯示 IkunChat 名稱、IkunChat 和日期。標題和外框一律保留。"
   },
   "msgShareWatermarkEnabled": {
     "message": "已開啟分享圖片浮水印"
@@ -989,7 +989,7 @@
     "message": "新增"
   },
   "msgCustomProviderOriginPreview": {
-    "message": "Panelize將請求存取$1的權限"
+    "message": "IkunChat將請求存取$1的權限"
   },
   "msgCustomProviderUnsupportedChrome": {
     "message": "新增或啟用自訂AI網站需要Chrome 145或更新版本。"
@@ -1076,7 +1076,7 @@
     "message": "隱藏"
   },
   "msgCustomApiEndpointPreview": {
-    "message": "Panelize將請求存取$1 · 端點：$2"
+    "message": "IkunChat將請求存取$1 · 端點：$2"
   },
   "noteCustomApiLocalOnly": {
     "message": "API金鑰僅儲存在此裝置上，不會同步或匯出，且僅傳送至你設定的端點網址。"

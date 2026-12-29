@@ -19,11 +19,11 @@ const CHROMIUM_EXECUTABLE_RELATIVE_PATHS = [
 
 /**
  * E2E browsers run headless by default so test runs never open windows or
- * steal focus. Set PANELIZE_E2E_HEADED=1 to watch a run while debugging.
+ * steal focus. Set IKUNCHAT_E2E_HEADED=1 to watch a run while debugging.
  * @returns {boolean}
  */
 export function isHeadedRun() {
-  return process.env.PANELIZE_E2E_HEADED === '1';
+  return process.env.IKUNCHAT_E2E_HEADED === '1';
 }
 
 function findRevisionDirectory(executablePath) {
@@ -68,13 +68,13 @@ function findNewestCachedChromium(cacheDirectory) {
 
 /**
  * Picks the full Chromium build used by every E2E launch. Order:
- * PANELIZE_E2E_EXTENSION_BROWSER, the revision this Playwright version expects,
+ * IKUNCHAT_E2E_EXTENSION_BROWSER, the revision this Playwright version expects,
  * then the newest complete Chromium in the Playwright cache. The system Google
  * Chrome is never used, so tests cannot take over the user's browser.
  * @returns {{ executablePath?: string, channel?: string }}
  */
 function resolveChromiumLaunch() {
-  const override = process.env.PANELIZE_E2E_EXTENSION_BROWSER;
+  const override = process.env.IKUNCHAT_E2E_EXTENSION_BROWSER;
   if (override) {
     return { executablePath: override };
   }
@@ -97,7 +97,7 @@ function resolveChromiumLaunch() {
 
   throw new Error(
     'No complete Playwright Chromium install was found. ' +
-    'Run "npx playwright install chromium" or set PANELIZE_E2E_EXTENSION_BROWSER.'
+    'Run "npx playwright install chromium" or set IKUNCHAT_E2E_EXTENSION_BROWSER.'
   );
 }
 

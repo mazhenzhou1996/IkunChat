@@ -125,7 +125,7 @@ export const HOST_TO_FRAME_MESSAGES = Object.freeze([
     ]
   }),
   freezeContractEntry({
-    type: 'PANELIZE_RESTORE_USER_FOCUS',
+    type: 'IKUNCHAT_RESTORE_USER_FOCUS',
     action: null,
     direction: 'host-to-frame',
     payloadFields: ['type', 'context'],
@@ -136,7 +136,7 @@ export const HOST_TO_FRAME_MESSAGES = Object.freeze([
     ]
   }),
   freezeContractEntry({
-    type: 'PANELIZE_SNAPSHOT_PREPARE',
+    type: 'IKUNCHAT_SNAPSHOT_PREPARE',
     action: null,
     direction: 'host-to-frame',
     payloadFields: [
@@ -157,7 +157,7 @@ export const HOST_TO_FRAME_MESSAGES = Object.freeze([
     ]
   }),
   freezeContractEntry({
-    type: 'PANELIZE_SNAPSHOT_SCROLL',
+    type: 'IKUNCHAT_SNAPSHOT_SCROLL',
     action: null,
     direction: 'host-to-frame',
     payloadFields: ['type', 'context', 'requestId', 'sessionId', 'scrollTop'],
@@ -168,7 +168,7 @@ export const HOST_TO_FRAME_MESSAGES = Object.freeze([
     ]
   }),
   freezeContractEntry({
-    type: 'PANELIZE_SNAPSHOT_RESTORE',
+    type: 'IKUNCHAT_SNAPSHOT_RESTORE',
     action: null,
     direction: 'host-to-frame',
     payloadFields: ['type', 'context', 'requestId', 'sessionId'],
@@ -182,7 +182,7 @@ export const HOST_TO_FRAME_MESSAGES = Object.freeze([
 
 export const FRAME_TO_HOST_MESSAGES = Object.freeze([
   freezeContractEntry({
-    type: 'PANELIZE_ACTION_RESULT',
+    type: 'IKUNCHAT_ACTION_RESULT',
     action: 'fill',
     direction: 'frame-to-host',
     payloadFields: [
@@ -206,7 +206,7 @@ export const FRAME_TO_HOST_MESSAGES = Object.freeze([
     receiverFiles: ['modules/panel-action-results.js']
   }),
   freezeContractEntry({
-    type: 'PANELIZE_ACTION_RESULT',
+    type: 'IKUNCHAT_ACTION_RESULT',
     action: 'submit',
     direction: 'frame-to-host',
     payloadFields: [
@@ -226,7 +226,7 @@ export const FRAME_TO_HOST_MESSAGES = Object.freeze([
     receiverFiles: ['modules/panel-action-results.js', 'multi-panel/multi-panel.js']
   }),
   freezeContractEntry({
-    type: 'PANELIZE_PROVIDER_LOCATION',
+    type: 'IKUNCHAT_PROVIDER_LOCATION',
     action: null,
     direction: 'frame-to-host',
     payloadFields: ['type', 'provider', 'url', 'context'],
@@ -237,7 +237,7 @@ export const FRAME_TO_HOST_MESSAGES = Object.freeze([
     receiverFiles: ['multi-panel/multi-panel.js']
   }),
   freezeContractEntry({
-    type: 'PANELIZE_PAGE_WIDTH',
+    type: 'IKUNCHAT_PAGE_WIDTH',
     action: null,
     direction: 'frame-to-host',
     payloadFields: ['type', 'provider', 'neededWidth', 'context'],
@@ -245,7 +245,7 @@ export const FRAME_TO_HOST_MESSAGES = Object.freeze([
     receiverFiles: ['multi-panel/multi-panel.js']
   }),
   freezeContractEntry({
-    type: 'PANELIZE_PROVIDER_BUSY',
+    type: 'IKUNCHAT_PROVIDER_BUSY',
     action: null,
     direction: 'frame-to-host',
     payloadFields: ['type', 'requestId', 'provider', 'phase', 'context'],
@@ -253,7 +253,7 @@ export const FRAME_TO_HOST_MESSAGES = Object.freeze([
     receiverFiles: ['multi-panel/multi-panel.js']
   }),
   freezeContractEntry({
-    type: 'PANELIZE_PROVIDER_IDLE',
+    type: 'IKUNCHAT_PROVIDER_IDLE',
     action: null,
     direction: 'frame-to-host',
     payloadFields: ['type', 'requestId', 'provider', 'phase', 'context'],
@@ -261,7 +261,7 @@ export const FRAME_TO_HOST_MESSAGES = Object.freeze([
     receiverFiles: ['multi-panel/multi-panel.js']
   }),
   freezeContractEntry({
-    type: 'PANELIZE_PROVIDER_USER_INTERACTION',
+    type: 'IKUNCHAT_PROVIDER_USER_INTERACTION',
     action: null,
     direction: 'frame-to-host',
     payloadFields: ['type', 'requestId', 'provider', 'phase', 'context'],
@@ -272,7 +272,7 @@ export const FRAME_TO_HOST_MESSAGES = Object.freeze([
     receiverFiles: ['multi-panel/multi-panel.js']
   }),
   freezeContractEntry({
-    type: 'PANELIZE_TEMP_CHAT_ENABLED',
+    type: 'IKUNCHAT_TEMP_CHAT_ENABLED',
     action: null,
     direction: 'frame-to-host',
     payloadFields: ['type', 'provider', 'context'],
@@ -283,7 +283,7 @@ export const FRAME_TO_HOST_MESSAGES = Object.freeze([
     receiverFiles: ['multi-panel/multi-panel.js']
   }),
   freezeContractEntry({
-    type: 'PANELIZE_TEMP_CHAT_DISABLED',
+    type: 'IKUNCHAT_TEMP_CHAT_DISABLED',
     action: null,
     direction: 'frame-to-host',
     payloadFields: ['type', 'provider', 'context'],
@@ -291,7 +291,7 @@ export const FRAME_TO_HOST_MESSAGES = Object.freeze([
     receiverFiles: ['multi-panel/multi-panel.js']
   }),
   freezeContractEntry({
-    type: 'PANELIZE_SNAPSHOT_STATE',
+    type: 'IKUNCHAT_SNAPSHOT_STATE',
     action: null,
     direction: 'frame-to-host',
     payloadFields: [

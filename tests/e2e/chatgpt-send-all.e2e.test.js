@@ -18,11 +18,11 @@ test('Send All supports the current ChatGPT composer without a legacy id', async
       return frame ? frame.evaluate(() => window.__fixture).catch(() => null) : null;
     };
 
-    await page.locator('#unified-input').fill('Panelize current composer regression');
+    await page.locator('#unified-input').fill('IkunChat current composer regression');
     await page.locator('#send-all-btn').click();
 
     await expect.poll(async () => (await readFixture())?.sentTexts)
-      .toEqual(['Panelize current composer regression']);
+      .toEqual(['IkunChat current composer regression']);
     expect((await readFixture()).straySends).toEqual([]);
     await expect(editor).toHaveText('');
     await expect(panel.locator('[data-composer-placement="home"] [data-composer-markdown]')).toHaveText('');

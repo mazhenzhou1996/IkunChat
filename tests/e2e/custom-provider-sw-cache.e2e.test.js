@@ -154,7 +154,7 @@ function renderThirdPartyFramingPage() {
   <head><meta charset="utf-8"><title>Third Party Framing Probe</title></head>
   <body>
     <iframe id="frame-main" src="${SW_PROVIDER_ORIGIN}/"></iframe>
-    <iframe id="frame-probe" src="${SW_PROVIDER_ORIGIN}/robots.txt?q=1&__panelize_sw_recover=1"></iframe>
+    <iframe id="frame-probe" src="${SW_PROVIDER_ORIGIN}/robots.txt?q=1&__ikunchat_sw_recover=1"></iframe>
     <script>
       window.loadedCount = 0;
       document.querySelectorAll('iframe').forEach((frame) => {
@@ -166,7 +166,7 @@ function renderThirdPartyFramingPage() {
 }
 
 async function startSwTlsServer() {
-  const certDir = await mkdtemp(path.join(os.tmpdir(), 'panelize-sw-tls-'));
+  const certDir = await mkdtemp(path.join(os.tmpdir(), 'ikunchat-sw-tls-'));
   const keyPath = path.join(certDir, 'key.pem');
   const certPath = path.join(certDir, 'cert.pem');
   execFileSync(
@@ -368,7 +368,7 @@ test.describe('Custom web AI Service Worker poisoned CacheStorage framing recove
         .toBe('Perplexity SW Fixture Ready');
 
       // No leftover recovery probe iframes in DOM
-      await expect(mpPage.locator('iframe[data-panelize-sw-probe="true"]')).toHaveCount(0);
+      await expect(mpPage.locator('iframe[data-ikunchat-sw-probe="true"]')).toHaveCount(0);
 
       // 4. Cookies and localStorage on the provider origin are 100% preserved
       const preservedSession = await (await iframeHandle.contentFrame()).evaluate(() => ({
@@ -403,7 +403,7 @@ test.describe('Custom web AI Service Worker poisoned CacheStorage framing recove
       await expect
         .poll(() => readRenderedFrameText(iframeHandle, '#fixture-ready'), { timeout: 15_000 })
         .toBe('Perplexity SW Fixture Ready');
-      await expect(mpPage.locator('iframe[data-panelize-sw-probe="true"]')).toHaveCount(0);
+      await expect(mpPage.locator('iframe[data-ikunchat-sw-probe="true"]')).toHaveCount(0);
       await expect(customPanel.frameLocator('iframe').locator('#cookie-banner')).toBeHidden();
 
       await mpPage.reload({ waitUntil: 'domcontentloaded' });

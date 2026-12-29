@@ -203,7 +203,7 @@ function renderKimiFixture({ failFirstImageUpload = false } = {}) {
 </html>`;
 }
 
-test('Gemini multi-account selector and in-frame /u/1/app account link stay inside Panelize without opening a new tab', async ({}, testInfo) => {
+test('Gemini multi-account selector and in-frame /u/1/app account link stay inside IkunChat without opening a new tab', async ({}, testInfo) => {
   const extension = await launchExtension({ viewport: { width: 1280, height: 800 } });
   const pageErrors = [];
   try {

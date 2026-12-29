@@ -251,7 +251,7 @@ test('connects Grok WebSockets in an embedded panel with SameSite session cookie
     await topLevel.goto(fixture.grokUrl('top'));
     await expect(topLevel.locator('#ws-state')).toHaveText('OK:fixture-session-1');
 
-    // Embedded Grok panel inside Panelize must also establish its WebSocket.
+    // Embedded Grok panel inside IkunChat must also establish its WebSocket.
     const page = await openMultiPanel(extension, { providers: ['grok'] });
     const panelState = page.frameLocator('iframe').locator('#ws-state');
     await expect(panelState).toHaveText('OK:fixture-session-1');

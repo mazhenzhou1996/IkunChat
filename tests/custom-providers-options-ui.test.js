@@ -114,7 +114,7 @@ function installChromeEnv({
     }),
   });
 
-  chrome.runtime.id = 'panelize-test-extension-id';
+  chrome.runtime.id = 'ikunchat-test-extension-id';
   chrome.runtime.getManifest = vi.fn(() => ({ version: '2.1.0' }));
   chrome.declarativeNetRequest = scopedFrameRules
     ? { RuleConditionKeys: { TOP_DOMAINS: 'topDomains' } }
@@ -312,7 +312,7 @@ describe('B3.2 custom web providers in Options', () => {
 
     expect(preview.hidden).toBe(false);
     expect(preview.children.length).toBe(0);
-    expect(preview.textContent).toBe('Panelize will ask for access to http://localhost:3000');
+    expect(preview.textContent).toBe('IkunChat will ask for access to http://localhost:3000');
 
     let microtaskTickedBeforeRequest = false;
     let requestCalledSynchronously = false;
@@ -1279,7 +1279,7 @@ describe('B3.2 custom web providers in Options', () => {
     optionsMod.cleanupOptionsPage();
     const listContainer = document.getElementById('provider-list');
     listContainer.replaceChildren();
-    document.dispatchEvent(new CustomEvent('panelize:themechange', { detail: { theme: 'dark' } }));
+    document.dispatchEvent(new CustomEvent('ikunchat:themechange', { detail: { theme: 'dark' } }));
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(listContainer.querySelectorAll('.provider-item')).toHaveLength(0);
 

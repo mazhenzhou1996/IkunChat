@@ -8,7 +8,7 @@ import {
   startFixtureServer,
 } from './extension-harness.js';
 
-const SCREENSHOT_DIR = '/tmp/panelize-item5-screenshots';
+const SCREENSHOT_DIR = '/tmp/ikunchat-item5-screenshots';
 
 const PNG_BYTES = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
@@ -231,7 +231,7 @@ test.describe('Document upload E2E (Issue #118 Item #5)', () => {
         dt.items.add(new File([new Uint8Array([0x50, 0x4b, 0x03, 0x04])], 'archive.zip', { type: 'application/zip' }));
         wrapper.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt }));
       });
-      await expect(page.locator('.panelize-toast').last()).toContainText('archive.zip');
+      await expect(page.locator('.ikunchat-toast').last()).toContainText('archive.zip');
       await expect(page.locator('#image-preview-container .attachment-doc-chip')).toHaveCount(3);
 
       // Remove one document chip cleanly

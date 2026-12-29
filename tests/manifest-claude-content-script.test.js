@@ -25,7 +25,7 @@ describe('manifest Claude content script coverage', () => {
     expect(claudeRegistrations.some(({ world }) => world === 'MAIN')).toBe(false);
   });
 
-  it('does not render the retired Panelize model selector or warning banner', () => {
+  it('does not render the retired IkunChat model selector or warning banner', () => {
     expect(multiPanelSource).not.toContain('panel-claude-model-select');
     expect(multiPanelSource).not.toContain('embedded-model-limit-notice');
     expect(multiPanelStyles).not.toContain('.panel-claude-model-select');

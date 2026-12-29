@@ -346,7 +346,7 @@ describe('Issue #133 Multi-Panel integration: Mute, Maximize overlay, Escape gua
                   source: fakeWindow,
                   origin: targetOrigin,
                   data: {
-                    type: 'PANELIZE_ACTION_RESULT',
+                    type: 'IKUNCHAT_ACTION_RESULT',
                     context: 'multi-panel-action-result',
                     requestId: message.requestId,
                     provider: providerId,
@@ -466,7 +466,7 @@ describe('Issue #133 Multi-Panel integration: Mute, Maximize overlay, Escape gua
             window.dispatchEvent(
               new MessageEvent('message', {
                 data: {
-                  type: 'PANELIZE_ACTION_RESULT',
+                  type: 'IKUNCHAT_ACTION_RESULT',
                   context: 'multi-panel-action-result',
                   requestId: msg.requestId,
                   provider: handle.providerId,

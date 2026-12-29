@@ -41,7 +41,7 @@ function makeDocxAttachment(id = 'doc-docx-1', name = 'spec.docx') {
 }
 
 function makeTxtAttachment(id = 'doc-txt-1', name = 'notes.txt') {
-  const textContent = 'Hello Panelize document upload!';
+  const textContent = 'Hello IkunChat document upload!';
   const bytes = new TextEncoder().encode(textContent).buffer;
   return {
     id,
@@ -165,7 +165,7 @@ describe('provider document upload adapters (Tier A + Tier B)', () => {
     expect(uploaded).toEqual([{ name: 'paper.pdf', type: 'application/pdf', size: pdf.size }]);
     expect(window.parent.postMessage).toHaveBeenCalledWith(
       expect.objectContaining({
-        type: 'PANELIZE_ACTION_RESULT',
+        type: 'IKUNCHAT_ACTION_RESULT',
         requestId: 'chatgpt-pdf',
         provider: 'chatgpt',
         status: 'succeeded',
@@ -1901,7 +1901,7 @@ describe('provider document upload adapters (Tier A + Tier B)', () => {
   const getLastActionResult = () =>
     window.parent.postMessage.mock.calls
       .map(([msg]) => msg)
-      .filter((msg) => msg?.type === 'PANELIZE_ACTION_RESULT')
+      .filter((msg) => msg?.type === 'IKUNCHAT_ACTION_RESULT')
       .at(-1);
 
   const dispatchRetryWithFallback = (requestId, ...fallbackAttachments) =>

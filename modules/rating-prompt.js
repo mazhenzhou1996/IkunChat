@@ -1,5 +1,5 @@
 // Store rating prompt: counts successful "Send All" actions locally and decides
-// when the comparison page should ask the user to rate Panelize. Nothing leaves
+// when the comparison page should ask the user to rate IkunChat. Nothing leaves
 // the device; the state lives in chrome.storage.local.
 
 export const RATING_PROMPT_STORAGE_KEY = 'ratingPrompt';
@@ -12,14 +12,14 @@ export const RATING_PROMPT_LATER_INTERVAL = 50;
 
 export const CWS_EXTENSION_ID = 'iokalaafkmjffolodkkgbbccmofbglii';
 
-/** Official Microsoft Edge Add-ons extension ID for Panelize. */
+/** Official Microsoft Edge Add-ons extension ID for IkunChat. */
 export const EDGE_EXTENSION_ID = 'ngmejfmhbijfhhbaomijdhnanglepeak';
 
 export const RATING_PROMPT_REVIEW_URL =
-  'https://chromewebstore.google.com/detail/panelize/iokalaafkmjffolodkkgbbccmofbglii/reviews';
+  'https://github.com/mazhenzhou1996/IkunChat';
 
 const EDGE_REVIEW_URL_BASE =
-  'https://microsoftedge.microsoft.com/addons/detail/panelize';
+  'https://github.com/mazhenzhou1996/IkunChat';
 
 /**
  * Resolves the store review URL strictly from the extension's runtime ID

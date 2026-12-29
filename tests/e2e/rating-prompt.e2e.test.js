@@ -136,7 +136,7 @@ test('the store-neutral rating banner appears on the 20th Send All (including at
 
     await expect.poll(async () => (await readRatingState(extension))?.sendCount).toBe(20);
     await expect(banner).toBeVisible();
-    await expect(banner).toContainText('Enjoying Panelize? Leave a quick rating');
+    await expect(banner).toContainText('Enjoying IkunChat? Leave a quick rating');
     await expect(banner).not.toContainText(/Chrome Web Store/i);
     await page.screenshot({ path: testInfo.outputPath('rating-banner.png') });
 
@@ -197,7 +197,7 @@ test('"Rate" opens the Microsoft Edge Add-ons detail page when running under the
     const tabsBefore = await getTabUrls(page);
     await page.locator('#rating-rate-btn').click();
     await expect.poll(async () => (await getTabUrls(page)).filter(url => !tabsBefore.includes(url)))
-      .toEqual([`https://microsoftedge.microsoft.com/addons/detail/panelize/${patched.expectedExtensionId}`]);
+      .toEqual([`https://github.com/mazhenzhou1996/IkunChat/${patched.expectedExtensionId}`]);
 
     await expect(banner).toBeHidden();
     await expect.poll(async () => (await readRatingState(extension))?.dismissed).toBe(true);

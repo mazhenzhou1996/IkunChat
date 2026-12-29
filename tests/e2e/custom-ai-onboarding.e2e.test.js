@@ -96,7 +96,7 @@ test.describe('Custom AI onboarding flow from Multi-Panel menus to Settings', ()
       const guideLink = optionsPage.locator('#custom-provider-guide-link');
       await expect(guideLink).toHaveAttribute(
         'href',
-        'https://panelize.dev/guides/add-custom-ai-and-api/'
+        'https://github.com/mazhenzhou1996/IkunChat'
       );
 
       // 3. Verify all 3 connection modes update hints, placeholders, and example chips

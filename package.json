@@ -1,27 +1,18 @@
 {
-  "name": "panelize",
-  "version": "2.4.2",
-  "description": "Compare AI chatbots side-by-side",
+  "name": "ikunchat",
+  "version": "2.4.3",
+  "description": "IkunChat - 多款 AI 同屏对比（桌面版 + Chrome 扩展）",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Manho/Panelize"
+    "url": "https://github.com/mazhenzhou1996/IkunChat"
   },
   "private": true,
   "type": "module",
   "scripts": {
     "lint": "web-ext lint --source-dir .",
-    "release:package": "node scripts/package-release.js",
-    "release:prepare": "node scripts/prepare-release.js",
-    "release:prepare:dry-run": "node scripts/prepare-release.js --dry-run",
-    "release:prep": "npm run release:prepare && npm run release:package",
     "test": "vitest",
     "test:watch": "vitest --watch",
-    "test:coverage": "vitest --coverage",
-    "test:ui": "vitest --ui",
-    "test:e2e": "playwright test tests/e2e",
-    "test:e2e:headed": "PANELIZE_E2E_HEADED=1 playwright test tests/e2e",
-    "test:live": "playwright test --config playwright.live.config.js",
-    "test:live:login": "node tests/live/login.js"
+    "test:e2e": "playwright test tests/e2e"
   },
   "devDependencies": {
     "@playwright/test": "^1.62.1",

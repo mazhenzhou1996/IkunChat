@@ -1,21 +1,21 @@
 {
   "extensionName": {
-    "message": "Panelize - KI-Chatbots nebeneinander vergleichen"
+    "message": "IkunChat - KI-Chatbots nebeneinander vergleichen"
   },
   "extensionDescription": {
     "message": "Mehrere KI-Chatbots zugleich fragen, Antworten per Login vergleichen. Gratis, Open Source, ohne API-Key. Eigene KI-Seiten & APIs."
   },
   "commandOpenSidebar": {
-    "message": "Panelize mit Standard-Anbieter öffnen"
+    "message": "IkunChat mit Standard-Anbieter öffnen"
   },
   "commandOpenPromptLibrary": {
-    "message": "Panelize Prompt-Bibliothek öffnen"
+    "message": "IkunChat Prompt-Bibliothek öffnen"
   },
   "actionDefaultTitle": {
-    "message": "Panelize öffnen"
+    "message": "IkunChat öffnen"
   },
   "settingsTitle": {
-    "message": "Einstellungen: Panelize"
+    "message": "Einstellungen: IkunChat"
   },
   "settingsSubtitle": {
     "message": "Passen Sie Ihre Multi-KI-Seitenleiste an"
@@ -96,7 +96,7 @@
     "message": "Tastaturkürzel aktivieren"
   },
   "descEnableShortcut": {
-    "message": "Schalten Sie das globale Tastaturkürzel um, das Panelize von überall im Browser öffnet."
+    "message": "Schalten Sie das globale Tastaturkürzel um, das IkunChat von überall im Browser öffnet."
   },
   "labelDefaultShortcuts": {
     "message": "Standard-Tastaturkürzel"
@@ -141,7 +141,7 @@
     "message": "Passen Sie an, wie die Enter-Taste und Modifikatortasten funktionieren, wenn Sie in KI-Anbieter-Eingabefeldern tippen."
   },
   "descEnterBehavior2": {
-    "message": "<strong>Gilt für:</strong> ChatGPT, Claude, Gemini, Grok, DeepSeek, Kimi, Doubao, 千问, 智谱, Yuanbao, Google AI Studio und Google (KI-Modus)."
+    "message": "<strong>Gilt für:</strong> ChatGPT, Claude, Gemini, Grok, DeepSeek, Kimi, Doubao, 千问, 智谱, Yuanbao, Google (KI-Modus)."
   },
   "labelEnableEnterCustomization": {
     "message": "Enter-Tasten-Anpassung aktivieren"
@@ -275,11 +275,11 @@
   "linkDownloadLatest": {
     "message": "Neueste Version herunterladen"
   },
-  "linkSupportPanelize": {
+  "linkSupportIkunChat": {
     "message": "Einen Kaffee ausgeben ↗"
   },
   "descAbout1": {
-    "message": "Panelize bietet schnellen Zugriff auf mehrere KI-Assistenten in einer praktischen Seitenleiste."
+    "message": "IkunChat bietet schnellen Zugriff auf mehrere KI-Assistenten in einer praktischen Seitenleiste."
   },
   "descAbout2": {
     "message": "Entwickelt mit datenschutzorientierter Architektur. Alle Daten werden lokal gespeichert."
@@ -499,7 +499,7 @@
     "message": "Sind Sie sicher, dass Sie ALLE Einstellungen auf Standardwerte zurücksetzen möchten?\n\nDies setzt zurück:\n- Design-Einstellungen\n- Standard-Anbieter\n- Tastaturkürzel\n- Alle anderen Einstellungen\n\nIhre Prompts werden NICHT betroffen sein.\n\nDiese Aktion kann NICHT rückgängig gemacht werden!"
   },
   "contextMenuSendTo": {
-    "message": "An Panelize senden"
+    "message": "An IkunChat senden"
   },
   "sidebarPromptGenie": {
     "message": "Prompt-Genie"
@@ -604,10 +604,10 @@
     "message": "Lädt..."
   },
   "optionsPageTitle": {
-    "message": "Panelize - Einstellungen"
+    "message": "IkunChat - Einstellungen"
   },
   "headerSettingsTitle": {
-    "message": "Einstellungen: Panelize"
+    "message": "Einstellungen: IkunChat"
   },
   "headerSettingsSubtitle": {
     "message": "Passen Sie Ihre Multi-KI-Seitenleiste an"
@@ -616,7 +616,7 @@
     "message": "Tastaturkürzel aktivieren"
   },
   "descEnableKeyboardShortcut": {
-    "message": "Schalten Sie das globale Tastaturkürzel um, das Panelize von überall im Browser öffnet."
+    "message": "Schalten Sie das globale Tastaturkürzel um, das IkunChat von überall im Browser öffnet."
   },
   "labelEdgeShortcutHelper": {
     "message": "In Microsoft Edge bestätigen"
@@ -804,7 +804,7 @@
     "message": "Öffnungsmodus"
   },
   "descOpenMode": {
-    "message": "Wählen Sie, wie Panelize geöffnet werden soll, wenn Sie auf das Symbol klicken oder Tastenkürzel verwenden"
+    "message": "Wählen Sie, wie IkunChat geöffnet werden soll, wenn Sie auf das Symbol klicken oder Tastenkürzel verwenden"
   },
   "optionTabMode": {
     "message": "Tab (Neuer Tab)"
@@ -842,7 +842,7 @@
     }
   },
   "ratingPromptMessage": {
-    "message": "Gefällt dir Panelize? Hinterlasse eine kurze Bewertung"
+    "message": "Gefällt dir IkunChat? Hinterlasse eine kurze Bewertung"
   },
   "ratingPromptRate": {
     "message": "Bewerten"
@@ -884,10 +884,10 @@
     "message": "Schnappschuss abgebrochen"
   },
   "shareCaptureWrongSurface": {
-    "message": "Teile diesen Panelize-Tab, um einen Schnappschuss zu erstellen"
+    "message": "Teile diesen IkunChat-Tab, um einen Schnappschuss zu erstellen"
   },
   "shareCaptureTabHidden": {
-    "message": "Aufnahme abgebrochen: Lass diesen Panelize-Tab im Vordergrund, bis sie fertig ist"
+    "message": "Aufnahme abgebrochen: Lass diesen IkunChat-Tab im Vordergrund, bis sie fertig ist"
   },
   "shareCaptureFailed": {
     "message": "Der Vergleich konnte nicht aufgenommen werden"
@@ -941,7 +941,7 @@
     "message": "Tipp: Drücke $1 auf dieser Seite, um die Bestätigung von Chrome zu überspringen"
   },
   "shareToolbarHint": {
-    "message": "Tipp: Klicke auf dieser Seite auf das Panelize-Symbol in der Symbolleiste, um die Bestätigung von Chrome zu überspringen"
+    "message": "Tipp: Klicke auf dieser Seite auf das IkunChat-Symbol in der Symbolleiste, um die Bestätigung von Chrome zu überspringen"
   },
   "shareProgressPreparing": {
     "message": "Schnappschuss wird vorbereitet…"
@@ -965,7 +965,7 @@
     "message": "Wasserzeichen auf geteilten Bildern anzeigen"
   },
   "descShareWatermark": {
-    "message": "Zeigt den Namen Panelize, panelize.dev und das Datum auf Schnappschüssen über die Teilen-Schaltfläche. Überschrift und Rahmen bleiben immer erhalten."
+    "message": "Zeigt den Namen IkunChat, IkunChat und das Datum auf Schnappschüssen über die Teilen-Schaltfläche. Überschrift und Rahmen bleiben immer erhalten."
   },
   "msgShareWatermarkEnabled": {
     "message": "Wasserzeichen auf geteilten Bildern aktiviert"
@@ -995,7 +995,7 @@
     "message": "Hinzufügen"
   },
   "msgCustomProviderOriginPreview": {
-    "message": "Panelize fragt nach Zugriff auf $1"
+    "message": "IkunChat fragt nach Zugriff auf $1"
   },
   "msgCustomProviderUnsupportedChrome": {
     "message": "Zum Hinzufügen oder Aktivieren eigener KI-Seiten ist Chrome 145 oder neuer erforderlich."
@@ -1082,7 +1082,7 @@
     "message": "Ausblenden"
   },
   "msgCustomApiEndpointPreview": {
-    "message": "Panelize fragt Zugriff auf $1 an · Endpunkt: $2"
+    "message": "IkunChat fragt Zugriff auf $1 an · Endpunkt: $2"
   },
   "noteCustomApiLocalOnly": {
     "message": "API-Schlüssel verbleiben ausschließlich lokal auf diesem Gerät, werden niemals synchronisiert oder exportiert und nur an den konfigurierten Endpunkt gesendet."

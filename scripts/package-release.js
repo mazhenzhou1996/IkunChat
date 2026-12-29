@@ -29,8 +29,8 @@ async function main() {
   ensureCommandExists('unzip');
 
   const outputDir = path.join(repoRoot, 'dist', `release-${version}`);
-  const releaseZipPath = path.join(outputDir, `panelize-${version}-release.zip`);
-  const cwsZipPath = path.join(outputDir, `panelize-${version}-cws.zip`);
+  const releaseZipPath = path.join(outputDir, `ikunchat-${version}-release.zip`);
+  const cwsZipPath = path.join(outputDir, `ikunchat-${version}-cws.zip`);
   const stagingDir = path.join(outputDir, 'staging');
 
   await fs.rm(outputDir, { recursive: true, force: true });

@@ -12,7 +12,7 @@ const contentScriptSource = readFileSync(
 function getLocationReports(postMessageSpy) {
   return postMessageSpy.mock.calls
     .map(call => call[0])
-    .filter(payload => payload?.type === 'PANELIZE_PROVIDER_LOCATION' && payload?.context === 'multi-panel-provider-status');
+    .filter(payload => payload?.type === 'IKUNCHAT_PROVIDER_LOCATION' && payload?.context === 'multi-panel-provider-status');
 }
 
 describe('provider location reporting content script', () => {

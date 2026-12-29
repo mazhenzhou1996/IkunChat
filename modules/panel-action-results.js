@@ -1,6 +1,6 @@
 import { isProviderFrameOrigin } from './provider-open-url.js';
 
-export const PANELIZE_ACTION_RESULT = 'PANELIZE_ACTION_RESULT';
+export const IKUNCHAT_ACTION_RESULT = 'IKUNCHAT_ACTION_RESULT';
 export const PANEL_ACTION_RESULT_CONTEXT = 'multi-panel-action-result';
 export const PANEL_ACTION_RESULT_TIMEOUT_MS = 8000;
 export const PANEL_SUBMIT_ACTION_RESULT_TIMEOUT_MS = 3000;
@@ -82,7 +82,7 @@ export function isMatchingPanelActionResult(event, panel, requestId, action = 'f
   return Boolean(
     data &&
     typeof data === 'object' &&
-    data.type === PANELIZE_ACTION_RESULT &&
+    data.type === IKUNCHAT_ACTION_RESULT &&
     data.context === PANEL_ACTION_RESULT_CONTEXT &&
     data.requestId === requestId &&
     data.provider === panel.providerId &&

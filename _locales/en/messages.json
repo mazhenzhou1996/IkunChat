@@ -1,12 +1,12 @@
 {
   "extensionName": {
-    "message": "Panelize - Compare AI Chatbots Side by Side"
+    "message": "IkunChat - Compare AI Chatbots Side by Side"
   },
   "extensionDescription": {
     "message": "Ask multiple AI chatbots at once and compare answers using your logins. Free, open source, no API keys. Add custom AI sites & APIs."
   },
   "commandOpenSidebar": {
-    "message": "Open Panelize"
+    "message": "Open IkunChat"
   },
   "commandOpenPromptLibrary": {
     "message": "Open Prompt Library"
@@ -30,7 +30,7 @@
     "message": "Open Mode"
   },
   "descOpenMode": {
-    "message": "Choose how to open Panelize when clicking the icon or using shortcuts"
+    "message": "Choose how to open IkunChat when clicking the icon or using shortcuts"
   },
   "optionTabMode": {
     "message": "Tab (New Tab)"
@@ -66,10 +66,10 @@
     "message": "Choose the default panel arrangement"
   },
   "actionDefaultTitle": {
-    "message": "Open Panelize"
+    "message": "Open IkunChat"
   },
   "settingsTitle": {
-    "message": "Settings: Panelize"
+    "message": "Settings: IkunChat"
   },
   "settingsSubtitle": {
     "message": "Customize your multi-AI comparison experience"
@@ -150,13 +150,13 @@
     "message": "Enable Keyboard Shortcut"
   },
   "descEnableShortcut": {
-    "message": "Toggle the global shortcut that opens Panelize from anywhere in the browser."
+    "message": "Toggle the global shortcut that opens IkunChat from anywhere in the browser."
   },
   "labelDefaultShortcuts": {
     "message": "Default Shortcuts"
   },
   "descDefaultShortcuts": {
-    "message": "Command+Shift+E (Ctrl+Shift+E on Windows/Linux) opens Panelize.<br>Command+Shift+L (Ctrl+Shift+L on Windows/Linux) opens Prompt Library.<br>After installing, confirm or set shortcuts in chrome://extensions/shortcuts."
+    "message": "Command+Shift+E (Ctrl+Shift+E on Windows/Linux) opens IkunChat.<br>Command+Shift+L (Ctrl+Shift+L on Windows/Linux) opens Prompt Library.<br>After installing, confirm or set shortcuts in chrome://extensions/shortcuts."
   },
   "btnOpenShortcuts": {
     "message": "Open Shortcuts"
@@ -195,7 +195,7 @@
     "message": "Customize how Enter and modifier keys work when typing in AI provider input fields."
   },
   "descEnterBehavior2": {
-    "message": "<strong>Applies to:</strong> ChatGPT, Claude, Gemini, Grok, DeepSeek, Kimi, Doubao, 千问, 智谱, Yuanbao, Google AI Studio, and Google (AI Mode)."
+    "message": "<strong>Applies to:</strong> ChatGPT, Claude, Gemini, Grok, DeepSeek, Kimi, Doubao, 千问, 智谱, Yuanbao, and Google (AI Mode)."
   },
   "labelEnableEnterCustomization": {
     "message": "Enable Enter Key Customization"
@@ -329,11 +329,11 @@
   "linkDownloadLatest": {
     "message": "Download Latest Version"
   },
-  "linkSupportPanelize": {
+  "linkSupportIkunChat": {
     "message": "Buy me a coffee ↗"
   },
   "descAbout1": {
-    "message": "Panelize lets you compare multiple AI chatbots side-by-side in one window."
+    "message": "IkunChat lets you compare multiple AI chatbots side-by-side in one window."
   },
   "descAbout2": {
     "message": "Built with privacy-first architecture. All data stored locally."
@@ -555,7 +555,7 @@
     "message": "Are you sure you want to reset ALL settings to defaults?\n\nThis will reset:\n- Theme settings\n- Default provider\n- Keyboard shortcuts\n- All other preferences\n\nYour prompts will NOT be affected.\n\nThis action CANNOT be undone!"
   },
   "contextMenuSendTo": {
-    "message": "Send to Panelize"
+    "message": "Send to IkunChat"
   },
   "sidebarPromptGenie": {
     "message": "Prompt Genie"
@@ -660,10 +660,10 @@
     "message": "Loading..."
   },
   "optionsPageTitle": {
-    "message": "Panelize - Settings"
+    "message": "IkunChat - Settings"
   },
   "headerSettingsTitle": {
-    "message": "Settings: Panelize"
+    "message": "Settings: IkunChat"
   },
   "headerSettingsSubtitle": {
     "message": "Customize your multi-AI comparison experience"
@@ -672,7 +672,7 @@
     "message": "Enable Keyboard Shortcut"
   },
   "descEnableKeyboardShortcut": {
-    "message": "Toggle the global shortcut that opens Panelize from anywhere in the browser."
+    "message": "Toggle the global shortcut that opens IkunChat from anywhere in the browser."
   },
   "labelEdgeShortcutHelper": {
     "message": "Confirm in Microsoft Edge"
@@ -857,7 +857,7 @@
     }
   },
   "ratingPromptMessage": {
-    "message": "Enjoying Panelize? Leave a quick rating"
+    "message": "Enjoying IkunChat? Leave a quick rating"
   },
   "ratingPromptRate": {
     "message": "Rate"
@@ -899,10 +899,10 @@
     "message": "Snapshot cancelled"
   },
   "shareCaptureWrongSurface": {
-    "message": "To take a snapshot, share this Panelize tab"
+    "message": "To take a snapshot, share this IkunChat tab"
   },
   "shareCaptureTabHidden": {
-    "message": "Snapshot stopped: keep this Panelize tab in front until it is done"
+    "message": "Snapshot stopped: keep this IkunChat tab in front until it is done"
   },
   "shareCaptureFailed": {
     "message": "Couldn't capture the comparison"
@@ -956,7 +956,7 @@
     "message": "Tip: press $1 on this page to skip Chrome's confirmation"
   },
   "shareToolbarHint": {
-    "message": "Tip: click the Panelize toolbar icon on this page to skip Chrome's confirmation"
+    "message": "Tip: click the IkunChat toolbar icon on this page to skip Chrome's confirmation"
   },
   "shareProgressPreparing": {
     "message": "Preparing snapshot…"
@@ -980,7 +980,7 @@
     "message": "Show watermark on shared images"
   },
   "descShareWatermark": {
-    "message": "Show the Panelize name, panelize.dev and the date on snapshots taken with the Share button. The headline and frame stay either way."
+    "message": "Show the IkunChat name, IkunChat and the date on snapshots taken with the Share button. The headline and frame stay either way."
   },
   "msgShareWatermarkEnabled": {
     "message": "Watermark on shared images enabled"
@@ -1010,7 +1010,7 @@
     "message": "Add"
   },
   "msgCustomProviderOriginPreview": {
-    "message": "Panelize will ask for access to $1"
+    "message": "IkunChat will ask for access to $1"
   },
   "msgCustomProviderUnsupportedChrome": {
     "message": "Adding or activating custom AI sites requires Chrome 145 or newer."
@@ -1097,7 +1097,7 @@
     "message": "Hide"
   },
   "msgCustomApiEndpointPreview": {
-    "message": "Panelize will request access to $1 · Endpoint: $2"
+    "message": "IkunChat will request access to $1 · Endpoint: $2"
   },
   "noteCustomApiLocalOnly": {
     "message": "API keys stay locally on this device only, are never synced or exported, and are sent solely to your configured endpoint."
@@ -1302,5 +1302,23 @@
   },
   "msgAllPanelsMutedShare": {
     "message": "All panels are muted. Unmute at least one panel to share a snapshot."
+  },
+  "labelPanelWidth": {
+    "message": "Panel Width"
+  },
+  "descPanelWidth": {
+    "message": "Adjust the width of each AI panel"
+  },
+  "btnPanelWidthReset": {
+    "message": "Reset"
+  },
+  "valuePanelWidthAuto": {
+    "message": "Auto"
+  },
+  "msgPanelWidthUpdated": {
+    "message": "Panel width updated"
+  },
+  "msgPanelWidthReset": {
+    "message": "Panel width reset to auto"
   }
 }

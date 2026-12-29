@@ -204,7 +204,7 @@ describe('Issue #134 attachment Fill -> Submit state, partial recovery, per-pane
           window.dispatchEvent(
             new MessageEvent('message', {
               data: {
-                type: 'PANELIZE_ACTION_RESULT',
+                type: 'IKUNCHAT_ACTION_RESULT',
                 context: 'multi-panel-action-result',
                 requestId: msg.requestId,
                 provider: handle.providerId,
@@ -230,7 +230,7 @@ describe('Issue #134 attachment Fill -> Submit state, partial recovery, per-pane
           window.dispatchEvent(
             new MessageEvent('message', {
               data: {
-                type: 'PANELIZE_ACTION_RESULT',
+                type: 'IKUNCHAT_ACTION_RESULT',
                 context: 'multi-panel-action-result',
                 requestId: msg.requestId,
                 provider: handle.providerId,

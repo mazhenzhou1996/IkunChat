@@ -270,7 +270,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(env.document.getElementById('composer').value).toBe('Once only');
       expect(sendClicks).toBe(1);
       const actionResults = env.parent.postMessage.mock.calls.filter(
-        ([msg]) => msg.type === 'PANELIZE_ACTION_RESULT'
+        ([msg]) => msg.type === 'IKUNCHAT_ACTION_RESULT'
       );
       expect(actionResults).toHaveLength(1);
     } finally {
@@ -339,7 +339,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
 
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_PROVIDER_LOCATION',
+          type: 'IKUNCHAT_PROVIDER_LOCATION',
           provider: CUSTOM_PROVIDER_ID,
           url: 'http://127.0.0.1:3000/chat',
           context: 'multi-panel-provider-status',
@@ -348,7 +348,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       );
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           context: 'multi-panel-action-result',
           requestId: 'req-fill-1',
           provider: CUSTOM_PROVIDER_ID,
@@ -364,7 +364,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       await wait(30);
       expect(env.parent.postMessage).toHaveBeenLastCalledWith(
         {
-          type: 'PANELIZE_PROVIDER_LOCATION',
+          type: 'IKUNCHAT_PROVIDER_LOCATION',
           provider: CUSTOM_PROVIDER_ID,
           url: 'http://127.0.0.1:3000/chat/c-99',
           context: 'multi-panel-provider-status',
@@ -653,7 +653,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(composer.value).toBe('Caption still injected');
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           context: 'multi-panel-action-result',
           requestId: 'req-img-unsupported',
           provider: CUSTOM_PROVIDER_ID,
@@ -688,7 +688,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(composer.value).toBe('Text-only fill via image envelope');
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           context: 'multi-panel-action-result',
           requestId: 'req-img-empty',
           provider: CUSTOM_PROVIDER_ID,
@@ -747,7 +747,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(sendClickSpy).not.toHaveBeenCalled();
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           context: 'multi-panel-action-result',
           requestId: 'req-paste-rejected',
           provider: CUSTOM_PROVIDER_ID,
@@ -793,7 +793,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(editor.textContent).toBe('');
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           context: 'multi-panel-action-result',
           requestId: 'req-beforeinput-rejected',
           provider: CUSTOM_PROVIDER_ID,
@@ -850,7 +850,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(pasteSpy).not.toHaveBeenCalled();
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           context: 'multi-panel-action-result',
           requestId: 'req-markdown-autoformat',
           provider: CUSTOM_PROVIDER_ID,
@@ -865,7 +865,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
     }
   });
 
-  it('replies to PANELIZE_CUSTOM_FRAME_PING and purges only framing-blocked CacheStorage entries inside extension frames', async () => {
+  it('replies to IKUNCHAT_CUSTOM_FRAME_PING and purges only framing-blocked CacheStorage entries inside extension frames', async () => {
     const unregisterMock = vi.fn().mockResolvedValue(true);
     const deleteEntryMock = vi.fn().mockResolvedValue(true);
     const env = createDriverEnvironment({
@@ -918,7 +918,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(deleteEntryMock).not.toHaveBeenCalledWith(safeReq);
 
       env.postFromHost({
-        type: 'PANELIZE_CUSTOM_FRAME_PING',
+        type: 'IKUNCHAT_CUSTOM_FRAME_PING',
         context: 'multi-panel',
         providerId: CUSTOM_PROVIDER_ID,
         requestId: 'ping-1',
@@ -926,7 +926,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
 
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_CUSTOM_FRAME_PONG',
+          type: 'IKUNCHAT_CUSTOM_FRAME_PONG',
           provider: CUSTOM_PROVIDER_ID,
           requestId: 'ping-1',
           context: 'multi-panel-provider-status',
@@ -935,7 +935,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       );
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_PROVIDER_LOCATION',
+          type: 'IKUNCHAT_PROVIDER_LOCATION',
           provider: CUSTOM_PROVIDER_ID,
           url: 'https://www.perplexity.ai/',
           context: 'multi-panel-provider-status',
@@ -947,11 +947,11 @@ describe('content-scripts/custom-provider-driver.js', () => {
     }
   });
 
-  it('cleans Service Workers and poisoned CacheStorage on __panelize_sw_recover probe URL and reports completion', async () => {
+  it('cleans Service Workers and poisoned CacheStorage on __ikunchat_sw_recover probe URL and reports completion', async () => {
     const unregisterMock = vi.fn().mockResolvedValue(true);
     const deleteEntryMock = vi.fn().mockResolvedValue(true);
     const env = createDriverEnvironment({
-      url: 'https://www.perplexity.ai/robots.txt?q=1&__panelize_sw_recover=nonce-42',
+      url: 'https://www.perplexity.ai/robots.txt?q=1&__ikunchat_sw_recover=nonce-42',
       ancestorOrigins: [EXTENSION_ORIGIN],
     });
 
@@ -986,7 +986,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(deleteEntryMock).toHaveBeenCalledWith(poisonedReq);
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         expect.objectContaining({
-          type: 'PANELIZE_CUSTOM_SW_RECOVERED',
+          type: 'IKUNCHAT_CUSTOM_SW_RECOVERED',
           nonce: 'nonce-42',
           origin: 'https://www.perplexity.ai',
           context: 'multi-panel-provider-status',
@@ -1000,10 +1000,10 @@ describe('content-scripts/custom-provider-driver.js', () => {
 
   it('never touches Service Workers or CacheStorage when unframed or framed by a third-party page', async () => {
     for (const opts of [
-      { framed: false, url: 'https://www.perplexity.ai/robots.txt?q=1&__panelize_sw_recover=1' },
+      { framed: false, url: 'https://www.perplexity.ai/robots.txt?q=1&__ikunchat_sw_recover=1' },
       {
         framed: true,
-        url: 'https://www.perplexity.ai/robots.txt?q=1&__panelize_sw_recover=1',
+        url: 'https://www.perplexity.ai/robots.txt?q=1&__ikunchat_sw_recover=1',
         ancestorOrigins: ['https://evil.example'],
       },
     ]) {
@@ -1109,10 +1109,10 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(clickCount).toBe(1);
       expect(isIncognito).toBe(false);
       expect(
-        env.parent.postMessage.mock.calls.some(([msg]) => msg.type === 'PANELIZE_TEMP_CHAT_ENABLED')
+        env.parent.postMessage.mock.calls.some(([msg]) => msg.type === 'IKUNCHAT_TEMP_CHAT_ENABLED')
       ).toBe(false);
 
-      // 2. Hydrated retry activates incognito and reports PANELIZE_TEMP_CHAT_ENABLED
+      // 2. Hydrated retry activates incognito and reports IKUNCHAT_TEMP_CHAT_ENABLED
       hydrated = true;
       env.postFromHost({
         type: 'ENABLE_TEMP_CHAT',
@@ -1125,7 +1125,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(privacyClickSpy).not.toHaveBeenCalled();
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_TEMP_CHAT_ENABLED',
+          type: 'IKUNCHAT_TEMP_CHAT_ENABLED',
           provider: CUSTOM_PROVIDER_ID,
           context: 'multi-panel-provider-status',
         },
@@ -1144,14 +1144,14 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(isIncognito).toBe(true);
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_TEMP_CHAT_ENABLED',
+          type: 'IKUNCHAT_TEMP_CHAT_ENABLED',
           provider: CUSTOM_PROVIDER_ID,
           context: 'multi-panel-provider-status',
         },
         EXTENSION_ORIGIN
       );
 
-      // 4. DISABLE_TEMP_CHAT clicks Exit incognito, clears sticky state, and reports PANELIZE_TEMP_CHAT_DISABLED
+      // 4. DISABLE_TEMP_CHAT clicks Exit incognito, clears sticky state, and reports IKUNCHAT_TEMP_CHAT_DISABLED
       env.parent.postMessage.mockClear();
       env.postFromHost({
         type: 'DISABLE_TEMP_CHAT',
@@ -1164,7 +1164,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(incognitoBtn.getAttribute('aria-label')).toContain('Use incognito');
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_TEMP_CHAT_DISABLED',
+          type: 'IKUNCHAT_TEMP_CHAT_DISABLED',
           provider: CUSTOM_PROVIDER_ID,
           context: 'multi-panel-provider-status',
         },
@@ -1183,7 +1183,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(isIncognito).toBe(false);
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_TEMP_CHAT_DISABLED',
+          type: 'IKUNCHAT_TEMP_CHAT_DISABLED',
           provider: CUSTOM_PROVIDER_ID,
           context: 'multi-panel-provider-status',
         },
@@ -1234,7 +1234,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(tempSwitch.getAttribute('aria-checked')).toBe('true');
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_TEMP_CHAT_ENABLED',
+          type: 'IKUNCHAT_TEMP_CHAT_ENABLED',
           provider: CUSTOM_PROVIDER_ID,
           context: 'multi-panel-provider-status',
         },
@@ -1251,7 +1251,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(tempSwitch.getAttribute('aria-checked')).toBe('false');
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_TEMP_CHAT_DISABLED',
+          type: 'IKUNCHAT_TEMP_CHAT_DISABLED',
           provider: CUSTOM_PROVIDER_ID,
           context: 'multi-panel-provider-status',
         },
@@ -1364,7 +1364,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       // Must NOT resolve early at 90ms while previewBtn.disabled is still true
       await wait(90);
       expect(
-        env.parent.postMessage.mock.calls.some(([msg]) => msg.type === 'PANELIZE_ACTION_RESULT')
+        env.parent.postMessage.mock.calls.some(([msg]) => msg.type === 'IKUNCHAT_ACTION_RESULT')
       ).toBe(false);
 
       await wait(260);
@@ -1372,7 +1372,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(composer.value).toBe('Compare these two charts');
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           context: 'multi-panel-action-result',
           requestId: 'req-pplx-multi-img',
           provider: CUSTOM_PROVIDER_ID,
@@ -1466,7 +1466,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(pastedFileNames).toEqual(['pasted.png']);
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           context: 'multi-panel-action-result',
           requestId: 'req-paste-image-only',
           provider: CUSTOM_PROVIDER_ID,
@@ -1481,7 +1481,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
     }
   });
 
-  it('rejects PANELIZE_SNAPSHOT_PREPARE, SCROLL, and RESTORE from untrusted origins, sources, or contexts', async () => {
+  it('rejects IKUNCHAT_SNAPSHOT_PREPARE, SCROLL, and RESTORE from untrusted origins, sources, or contexts', async () => {
     const env = createDriverEnvironment({
       url: 'https://www.perplexity.ai/search/test',
       ancestorOrigins: [EXTENSION_ORIGIN],
@@ -1512,9 +1512,9 @@ describe('content-scripts/custom-provider-driver.js', () => {
       env.parent.postMessage.mockClear();
 
       for (const messageType of [
-        'PANELIZE_SNAPSHOT_PREPARE',
-        'PANELIZE_SNAPSHOT_SCROLL',
-        'PANELIZE_SNAPSHOT_RESTORE',
+        'IKUNCHAT_SNAPSHOT_PREPARE',
+        'IKUNCHAT_SNAPSHOT_SCROLL',
+        'IKUNCHAT_SNAPSHOT_RESTORE',
       ]) {
         env.postFromHost(
           {
@@ -1676,7 +1676,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
 
       // 1. PREPARE (stitch: true, align: true)
       env.postFromHost({
-        type: 'PANELIZE_SNAPSHOT_PREPARE',
+        type: 'IKUNCHAT_SNAPSHOT_PREPARE',
         context: 'multi-panel',
         providerId: CUSTOM_PROVIDER_ID,
         requestId: 'snap-prep-1',
@@ -1691,12 +1691,12 @@ describe('content-scripts/custom-provider-driver.js', () => {
       await wait(280);
 
       const prepCall = env.parent.postMessage.mock.calls.find(
-        ([msg]) => msg.type === 'PANELIZE_SNAPSHOT_STATE' && msg.requestId === 'snap-prep-1'
+        ([msg]) => msg.type === 'IKUNCHAT_SNAPSHOT_STATE' && msg.requestId === 'snap-prep-1'
       );
       expect(prepCall).toBeTruthy();
       expect(prepCall[1]).toBe(EXTENSION_ORIGIN);
       expect(prepCall[0]).toMatchObject({
-        type: 'PANELIZE_SNAPSHOT_STATE',
+        type: 'IKUNCHAT_SNAPSHOT_STATE',
         context: 'multi-panel-snapshot',
         requestId: 'snap-prep-1',
         sessionId: 'sess-pplx-1',
@@ -1723,14 +1723,14 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(midHeading.style.getPropertyValue('box-shadow')).toBe('none');
       expect(stickyTh.style.getPropertyValue('position')).toBe('relative');
       expect(composerDock.style.getPropertyValue('position')).toBe('sticky');
-      expect(env.document.documentElement.hasAttribute('data-panelize-snapshot-cursor')).toBe(
+      expect(env.document.documentElement.hasAttribute('data-ikunchat-snapshot-cursor')).toBe(
         true
       );
 
       // 2. SCROLL step to next screen and then clamp to maxScrollTop
       env.parent.postMessage.mockClear();
       env.postFromHost({
-        type: 'PANELIZE_SNAPSHOT_SCROLL',
+        type: 'IKUNCHAT_SNAPSHOT_SCROLL',
         context: 'multi-panel',
         providerId: CUSTOM_PROVIDER_ID,
         requestId: 'snap-scroll-1',
@@ -1741,7 +1741,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
 
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         expect.objectContaining({
-          type: 'PANELIZE_SNAPSHOT_STATE',
+          type: 'IKUNCHAT_SNAPSHOT_STATE',
           requestId: 'snap-scroll-1',
           sessionId: 'sess-pplx-1',
           scrollTop: 1060,
@@ -1755,7 +1755,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       // Mismatched sessionId returns error: 'no-session' without scrolling
       env.parent.postMessage.mockClear();
       env.postFromHost({
-        type: 'PANELIZE_SNAPSHOT_SCROLL',
+        type: 'IKUNCHAT_SNAPSHOT_SCROLL',
         context: 'multi-panel',
         providerId: CUSTOM_PROVIDER_ID,
         requestId: 'snap-scroll-bad-session',
@@ -1766,7 +1766,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(currentScrollTop).toBe(1060);
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         expect.objectContaining({
-          type: 'PANELIZE_SNAPSHOT_STATE',
+          type: 'IKUNCHAT_SNAPSHOT_STATE',
           requestId: 'snap-scroll-bad-session',
           error: 'no-session',
         }),
@@ -1776,7 +1776,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       // 3. RESTORE puts back original scrollTop (at end -> 1688) and all styles
       env.parent.postMessage.mockClear();
       env.postFromHost({
-        type: 'PANELIZE_SNAPSHOT_RESTORE',
+        type: 'IKUNCHAT_SNAPSHOT_RESTORE',
         context: 'multi-panel',
         providerId: CUSTOM_PROVIDER_ID,
         requestId: 'snap-restore-1',
@@ -1792,12 +1792,12 @@ describe('content-scripts/custom-provider-driver.js', () => {
       );
       expect(midHeading.style.getPropertyValue('position')).toBe('sticky');
       expect(stickyTh.style.getPropertyValue('position')).toBe('sticky');
-      expect(env.document.documentElement.hasAttribute('data-panelize-snapshot-cursor')).toBe(
+      expect(env.document.documentElement.hasAttribute('data-ikunchat-snapshot-cursor')).toBe(
         false
       );
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         expect.objectContaining({
-          type: 'PANELIZE_SNAPSHOT_STATE',
+          type: 'IKUNCHAT_SNAPSHOT_STATE',
           requestId: 'snap-restore-1',
           sessionId: 'sess-pplx-1',
           provider: CUSTOM_PROVIDER_ID,
@@ -1871,7 +1871,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(uploadCount).toBe(0);
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           context: 'multi-panel-action-result',
           requestId: 'req-img-only-fallback-untouched',
           provider: CUSTOM_PROVIDER_ID,
@@ -1904,7 +1904,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(uploadCount).toBe(1);
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         {
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           context: 'multi-panel-action-result',
           requestId: 'req-img-only-fallback-cleared',
           provider: CUSTOM_PROVIDER_ID,
@@ -1975,7 +1975,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(composer.value).toBe('Summarize PDF');
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         expect.objectContaining({
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           requestId: 'req-custom-pdf-ok',
           provider: CUSTOM_PROVIDER_ID,
           status: 'succeeded',
@@ -2033,7 +2033,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(changeSpy).not.toHaveBeenCalled();
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         expect.objectContaining({
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           requestId: 'req-custom-pdf-skipped',
           provider: CUSTOM_PROVIDER_ID,
           status: 'skipped',
@@ -2072,7 +2072,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
       expect(changeSpy).not.toHaveBeenCalled();
       expect(env.parent.postMessage).toHaveBeenCalledWith(
         expect.objectContaining({
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           requestId: 'req-custom-text-plus-pdf-skipped',
           provider: CUSTOM_PROVIDER_ID,
           status: 'succeeded',
@@ -2102,7 +2102,7 @@ describe('content-scripts/custom-provider-driver.js', () => {
 
   function findActionResult(env, requestId) {
     const call = env.parent.postMessage.mock.calls.find(
-      ([msg]) => msg?.type === 'PANELIZE_ACTION_RESULT' && msg.requestId === requestId
+      ([msg]) => msg?.type === 'IKUNCHAT_ACTION_RESULT' && msg.requestId === requestId
     );
     return call ? call[0] : undefined;
   }

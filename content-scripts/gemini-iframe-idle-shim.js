@@ -5,7 +5,7 @@
 (() => {
   'use strict';
 
-  const SHIM_GUARD_KEY = Symbol.for('panelize.geminiIframeIdleShimInstalled');
+  const SHIM_GUARD_KEY = Symbol.for('ikunchat.geminiIframeIdleShimInstalled');
   const DEFAULT_IDLE_TIMEOUT_MS = 250;
 
   let isTopFrame = false;
@@ -30,7 +30,7 @@
 
   const nativeRequestIdleCallback = window.requestIdleCallback.bind(window);
 
-  window.requestIdleCallback = function panelizeBoundedRequestIdleCallback(callback, options) {
+  window.requestIdleCallback = function ikunchatBoundedRequestIdleCallback(callback, options) {
     if (
       options &&
       typeof options === 'object' &&

@@ -8,19 +8,19 @@
   const GOOGLE_PROVIDER_MODE_SEARCH = 'search';
   const MULTI_PANEL_PROVIDER_STATUS_CONTEXT = 'multi-panel-provider-status';
   const MULTI_PANEL_ACTION_RESULT_CONTEXT = 'multi-panel-action-result';
-  const PANELIZE_ACTION_RESULT = 'PANELIZE_ACTION_RESULT';
-  const PANELIZE_PROVIDER_BUSY = 'PANELIZE_PROVIDER_BUSY';
-  const PANELIZE_PROVIDER_IDLE = 'PANELIZE_PROVIDER_IDLE';
-  const PANELIZE_PROVIDER_USER_INTERACTION = 'PANELIZE_PROVIDER_USER_INTERACTION';
-  const PANELIZE_TEMP_CHAT_ENABLED = 'PANELIZE_TEMP_CHAT_ENABLED';
-  const PANELIZE_PROVIDER_LOCATION = 'PANELIZE_PROVIDER_LOCATION';
-  const PANELIZE_RESTORE_USER_FOCUS = 'PANELIZE_RESTORE_USER_FOCUS';
-  const PANELIZE_SNAPSHOT_PREPARE = 'PANELIZE_SNAPSHOT_PREPARE';
-  const PANELIZE_SNAPSHOT_SCROLL = 'PANELIZE_SNAPSHOT_SCROLL';
-  const PANELIZE_SNAPSHOT_RESTORE = 'PANELIZE_SNAPSHOT_RESTORE';
-  const PANELIZE_SNAPSHOT_STATE = 'PANELIZE_SNAPSHOT_STATE';
+  const IKUNCHAT_ACTION_RESULT = 'IKUNCHAT_ACTION_RESULT';
+  const IKUNCHAT_PROVIDER_BUSY = 'IKUNCHAT_PROVIDER_BUSY';
+  const IKUNCHAT_PROVIDER_IDLE = 'IKUNCHAT_PROVIDER_IDLE';
+  const IKUNCHAT_PROVIDER_USER_INTERACTION = 'IKUNCHAT_PROVIDER_USER_INTERACTION';
+  const IKUNCHAT_TEMP_CHAT_ENABLED = 'IKUNCHAT_TEMP_CHAT_ENABLED';
+  const IKUNCHAT_PROVIDER_LOCATION = 'IKUNCHAT_PROVIDER_LOCATION';
+  const IKUNCHAT_RESTORE_USER_FOCUS = 'IKUNCHAT_RESTORE_USER_FOCUS';
+  const IKUNCHAT_SNAPSHOT_PREPARE = 'IKUNCHAT_SNAPSHOT_PREPARE';
+  const IKUNCHAT_SNAPSHOT_SCROLL = 'IKUNCHAT_SNAPSHOT_SCROLL';
+  const IKUNCHAT_SNAPSHOT_RESTORE = 'IKUNCHAT_SNAPSHOT_RESTORE';
+  const IKUNCHAT_SNAPSHOT_STATE = 'IKUNCHAT_SNAPSHOT_STATE';
   const MULTI_PANEL_SNAPSHOT_CONTEXT = 'multi-panel-snapshot';
-  const PANELIZE_PAGE_WIDTH = 'PANELIZE_PAGE_WIDTH';
+  const IKUNCHAT_PAGE_WIDTH = 'IKUNCHAT_PAGE_WIDTH';
   // Origin of this extension's own pages, e.g. chrome-extension://<id>. Only
   // the Multi-Panel page embedding this frame may drive it.
   const EXTENSION_ORIGIN = getExtensionOrigin();
@@ -85,15 +85,15 @@
   const SNAPSHOT_UNSTICK_PROPERTIES = ['position', 'top', 'right', 'bottom', 'left'];
   // Marks pseudo-elements to hide (e.g. "before after") and the document
   // whose pointer is hidden; styled by SNAPSHOT_STYLE_RULES.
-  const SNAPSHOT_HIDE_PSEUDO_ATTRIBUTE = 'data-panelize-snapshot-hide';
-  const SNAPSHOT_HIDE_CURSOR_ATTRIBUTE = 'data-panelize-snapshot-cursor';
+  const SNAPSHOT_HIDE_PSEUDO_ATTRIBUTE = 'data-ikunchat-snapshot-hide';
+  const SNAPSHOT_HIDE_CURSOR_ATTRIBUTE = 'data-ikunchat-snapshot-cursor';
   const SNAPSHOT_STYLE_RULES = `
     [${SNAPSHOT_HIDE_PSEUDO_ATTRIBUTE}~="before"]::before,
     [${SNAPSHOT_HIDE_PSEUDO_ATTRIBUTE}~="after"]::after { visibility: hidden !important; }
     [${SNAPSHOT_HIDE_CURSOR_ATTRIBUTE}], [${SNAPSHOT_HIDE_CURSOR_ATTRIBUTE}] *,
     [${SNAPSHOT_HIDE_CURSOR_ATTRIBUTE}] *::before, [${SNAPSHOT_HIDE_CURSOR_ATTRIBUTE}] *::after { cursor: none !important; }
   `;
-  const SNAPSHOT_STYLE_ELEMENT_ID = 'panelize-snapshot-style';
+  const SNAPSHOT_STYLE_ELEMENT_ID = 'ikunchat-snapshot-style';
   const USER_FOCUS_RESTORE_WINDOW_MS = 2000;
   const CHATGPT_STOP_BUTTON_SELECTOR = 'button[data-testid="stop-button"]';
   const AISTUDIO_STOP_BUTTON_SELECTORS = [
@@ -813,7 +813,7 @@
     );
 
     const message = {
-      type: PANELIZE_ACTION_RESULT,
+      type: IKUNCHAT_ACTION_RESULT,
       context: MULTI_PANEL_ACTION_RESULT_CONTEXT,
       requestId,
       provider,
@@ -852,7 +852,7 @@
     }
 
     postToMultiPanelHost({
-      type: PANELIZE_TEMP_CHAT_ENABLED,
+      type: IKUNCHAT_TEMP_CHAT_ENABLED,
       provider,
       context: MULTI_PANEL_PROVIDER_STATUS_CONTEXT
     });
@@ -864,7 +864,7 @@
     }
 
     postToMultiPanelHost({
-      type: PANELIZE_PROVIDER_LOCATION,
+      type: IKUNCHAT_PROVIDER_LOCATION,
       provider,
       url: window.location.href,
       context: MULTI_PANEL_PROVIDER_STATUS_CONTEXT
@@ -1170,7 +1170,7 @@
       }
       lastReported = neededWidth;
       postToMultiPanelHost({
-        type: PANELIZE_PAGE_WIDTH,
+        type: IKUNCHAT_PAGE_WIDTH,
         provider,
         neededWidth,
         context: MULTI_PANEL_PROVIDER_STATUS_CONTEXT
@@ -1313,7 +1313,7 @@
 
       rememberUserFocus();
       postMultiPanelProviderStatus(
-        PANELIZE_PROVIDER_USER_INTERACTION,
+        IKUNCHAT_PROVIDER_USER_INTERACTION,
         tracking.requestId,
         'user-interaction',
         tracking.provider
@@ -1409,7 +1409,7 @@
     chatgptSendTracking = null;
 
     if (reportIdle) {
-      postMultiPanelProviderStatus(PANELIZE_PROVIDER_IDLE, requestId, phase, provider);
+      postMultiPanelProviderStatus(IKUNCHAT_PROVIDER_IDLE, requestId, phase, provider);
     }
   }
 
@@ -1434,7 +1434,7 @@
 
       if (tracking.phase !== 'busy') {
         tracking.phase = 'busy';
-        postMultiPanelProviderStatus(PANELIZE_PROVIDER_BUSY, tracking.requestId, tracking.phase, provider);
+        postMultiPanelProviderStatus(IKUNCHAT_PROVIDER_BUSY, tracking.requestId, tracking.phase, provider);
       }
       return;
     }
@@ -1571,7 +1571,7 @@
     if (element._valueTracker && typeof element._valueTracker.setValue === 'function') {
       try {
         element._valueTracker.setValue(
-          previousValue === value ? (value === '' ? '__panelize_cleared__' : '') : previousValue
+          previousValue === value ? (value === '' ? '__ikunchat_cleared__' : '') : previousValue
         );
       } catch {
         // Ignore React tracker errors
@@ -2002,7 +2002,7 @@
   }
 
   function getChatgptComposer() {
-    const composer = window.PanelizeChatgptComposer;
+    const composer = window.IkunChatChatgptComposer;
     if (!composer) {
       console.warn('[Text Injection] ChatGPT composer lookup missing; chatgpt-composer.js did not load');
       return null;
@@ -2649,9 +2649,9 @@
   // hydration window, stopping once the user types.
   const CHATGPT_NEW_CHAT_CLEAR_DELAYS_MS = [0, 150, 400, 900, 1800, 3500];
   const CHATGPT_NEW_CHAT_MOUNT_POLL_MS = 250;
-  const CHATGPT_PENDING_NEW_CHAT_CLEAR_KEY = 'panelize:chatgpt-pending-new-chat-clear';
+  const CHATGPT_PENDING_NEW_CHAT_CLEAR_KEY = 'ikunchat:chatgpt-pending-new-chat-clear';
   const CHATGPT_PENDING_NEW_CHAT_CLEAR_TTL_MS = 15000;
-  const CHATGPT_SENT_DRAFTS_KEY = 'panelize:chatgpt-sent-drafts';
+  const CHATGPT_SENT_DRAFTS_KEY = 'ikunchat:chatgpt-sent-drafts';
   const CHATGPT_SENT_DRAFTS_MAX = 20;
   const CHATGPT_SENT_DRAFTS_TTL_MS = 24 * 60 * 60 * 1000;
   const CHATGPT_RELOAD_CLEAR_WINDOW_MS = 15000;
@@ -5627,7 +5627,7 @@
   }
 
   function getChatgptComposerForm() {
-    return window.PanelizeChatgptComposer?.findForm() || null;
+    return window.IkunChatChatgptComposer?.findForm() || null;
   }
 
   /**
@@ -7985,7 +7985,7 @@
       return;
     }
 
-    if (event.data.type === PANELIZE_RESTORE_USER_FOCUS && event.data.context === 'multi-panel') {
+    if (event.data.type === IKUNCHAT_RESTORE_USER_FOCUS && event.data.context === 'multi-panel') {
       restoreUserFocus();
       return;
     }
@@ -9097,7 +9097,7 @@
   function postSnapshotState(requestId, session, extra = {}) {
     const container = session?.container || null;
     postToMultiPanelHost({
-      type: PANELIZE_SNAPSHOT_STATE,
+      type: IKUNCHAT_SNAPSHOT_STATE,
       context: MULTI_PANEL_SNAPSHOT_CONTEXT,
       requestId,
       sessionId: session?.id || null,
@@ -9310,16 +9310,16 @@
   /** Returns true when the message belonged to the snapshot protocol. */
   function handleSnapshotMessage(event) {
     const type = event.data.type;
-    if (type !== PANELIZE_SNAPSHOT_PREPARE && type !== PANELIZE_SNAPSHOT_SCROLL && type !== PANELIZE_SNAPSHOT_RESTORE) {
+    if (type !== IKUNCHAT_SNAPSHOT_PREPARE && type !== IKUNCHAT_SNAPSHOT_SCROLL && type !== IKUNCHAT_SNAPSHOT_RESTORE) {
       return false;
     }
     // Only the page embedding this frame may scroll it.
     if (event.data.context !== 'multi-panel' || event.source !== window.parent) {
       return true;
     }
-    const handler = type === PANELIZE_SNAPSHOT_PREPARE
+    const handler = type === IKUNCHAT_SNAPSHOT_PREPARE
       ? handleSnapshotPrepare
-      : type === PANELIZE_SNAPSHOT_SCROLL ? handleSnapshotScroll : handleSnapshotRestore;
+      : type === IKUNCHAT_SNAPSHOT_SCROLL ? handleSnapshotScroll : handleSnapshotRestore;
     handler(event.data).catch((error) => {
       console.warn('[Snapshot] Could not prepare the conversation:', error);
       postSnapshotState(event.data.requestId, null, { error: 'failed' });
@@ -9357,14 +9357,14 @@
     if (window.parent === window) return;
     const notify = () => {
       try {
-        window.parent.postMessage({ type: 'PANELIZE_PANEL_SCROLL_INTENT' }, '*');
+        window.parent.postMessage({ type: 'IKUNCHAT_PANEL_SCROLL_INTENT' }, '*');
       } catch {
         // Ignore cross-origin failures.
       }
     };
     const notifyPointerUp = () => {
       try {
-        window.parent.postMessage({ type: 'PANELIZE_PANEL_SCROLL_POINTER_UP' }, '*');
+        window.parent.postMessage({ type: 'IKUNCHAT_PANEL_SCROLL_POINTER_UP' }, '*');
       } catch {
         // Ignore cross-origin failures.
       }

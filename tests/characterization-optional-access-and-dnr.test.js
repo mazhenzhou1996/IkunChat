@@ -24,7 +24,7 @@ const STATIC_RULES = JSON.parse(
   readFileSync(resolve(process.cwd(), 'rules/bypass-headers.json'), 'utf8')
 );
 
-const EXTENSION_ID = 'panelize-characterization-ext-id';
+const EXTENSION_ID = 'ikunchat-characterization-ext-id';
 
 const EXPECTED_REMOVE_HEADERS_ACTION = {
   type: 'modifyHeaders',

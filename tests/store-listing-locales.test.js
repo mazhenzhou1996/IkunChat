@@ -24,7 +24,7 @@ describe('store listing locales', () => {
   it('localizes the manifest name and description', () => {
     expect(manifest.name).toBe('__MSG_extensionName__');
     expect(manifest.description).toBe('__MSG_extensionDescription__');
-    expect(manifest.short_name).toBe('Panelize');
+    expect(manifest.short_name).toBe('IkunChat');
   });
 
   it.each(locales)('%s keeps the store name and summary within limits', (locale) => {
@@ -32,7 +32,7 @@ describe('store listing locales', () => {
     const name = messages.extensionName?.message;
     const description = messages.extensionDescription?.message;
 
-    expect(name, locale).toMatch(/^Panelize\b/);
+    expect(name, locale).toMatch(/^IkunChat\b/);
     expect([...name].length, locale).toBeLessThanOrEqual(MAX_NAME_LENGTH);
     expect([...description].length, locale).toBeLessThanOrEqual(MAX_DESCRIPTION_LENGTH);
     expect(`${name} ${description}`, locale).not.toMatch(THIRD_PARTY_NAMES);

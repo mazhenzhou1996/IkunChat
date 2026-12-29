@@ -1,11 +1,11 @@
-// Share snapshot composition: frames a captured comparison in the Panelize
+// Share snapshot composition: frames a captured comparison in the IkunChat
 // share layout (light theme "A", dark theme "B") and draws it on a 2D canvas
 // context. Everything is pure or takes its canvas from the caller, so the
 // layout can be unit tested without a browser.
 
-export const SNAPSHOT_SITE_LABEL = 'panelize.dev';
+export const SNAPSHOT_SITE_LABEL = 'IkunChat';
 
-export const SNAPSHOT_BRAND_NAME = 'Panelize';
+export const SNAPSHOT_BRAND_NAME = 'IkunChat';
 
 /** Longest title kept before measuring; the headline shows a few lines at most. */
 export const SNAPSHOT_MAX_PROMPT_CHARS = 400;
@@ -865,10 +865,10 @@ function pad(value) {
 
 /**
  * @param {Date} [date]
- * @returns {string} e.g. panelize-comparison-20261020-213005.png
+ * @returns {string} e.g. ikunchat-comparison-20261020-213005.png
  */
 export function getSnapshotFileName(date = new Date()) {
   const day = `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}`;
   const time = `${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
-  return `panelize-comparison-${day}-${time}.png`;
+  return `ikunchat-comparison-${day}-${time}.png`;
 }

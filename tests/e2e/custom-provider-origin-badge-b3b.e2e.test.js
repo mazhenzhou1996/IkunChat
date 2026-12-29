@@ -43,7 +43,7 @@ function renderCustomChatFixtureHtml(titleText = 'Custom WebUI Fixture') {
 }
 
 async function startLocalTlsFixtureServer(titleText) {
-  const directory = await mkdtemp(path.join(os.tmpdir(), 'panelize-b3b-tls-'));
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'ikunchat-b3b-tls-'));
   const keyPath = path.join(directory, 'key.pem');
   const certPath = path.join(directory, 'cert.pem');
   execFileSync(

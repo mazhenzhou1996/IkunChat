@@ -141,7 +141,7 @@ function dispatchFill({
 
 function getActionResult(requestId) {
   const call = window.parent.postMessage.mock.calls.find(
-    ([message]) => message?.type === 'PANELIZE_ACTION_RESULT' && message.requestId === requestId
+    ([message]) => message?.type === 'IKUNCHAT_ACTION_RESULT' && message.requestId === requestId
   );
   return call ? call[0] : null;
 }

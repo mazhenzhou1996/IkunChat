@@ -37,7 +37,7 @@ test('switching between Tab Mode and Popup Mode preserves live chat state withou
       page.frames().find((candidate) => candidate.url().startsWith('https://chatgpt.com/'));
 
     const initialMeta = await page.evaluate(async () => {
-      window.__panelizeHostSessionToken = 'host-session-alive';
+      window.__ikunchatHostSessionToken = 'host-session-alive';
       const [win, tab] = await Promise.all([
         chrome.windows.getCurrent(),
         chrome.tabs.getCurrent()
@@ -79,7 +79,7 @@ test('switching between Tab Mode and Popup Mode preserves live chat state withou
       const hasPreservedState = (obj) =>
         Object.keys(obj || {}).some((key) => key === 'preservedState' || key.startsWith('preservedState:'));
       return {
-        hostToken: window.__panelizeHostSessionToken,
+        hostToken: window.__ikunchatHostSessionToken,
         windowType: win.type,
         windowId: win.id,
         tabId: tab.id,
@@ -126,7 +126,7 @@ test('switching between Tab Mode and Popup Mode preserves live chat state withou
         chrome.tabs.getCurrent()
       ]);
       return {
-        hostToken: window.__panelizeHostSessionToken,
+        hostToken: window.__ikunchatHostSessionToken,
         windowType: win.type,
         windowId: win.id,
         tabId: tab.id
@@ -177,7 +177,7 @@ test('returning from Popup Mode to Tab Mode creates a normal window without relo
       page.frames().find((candidate) => candidate.url().startsWith('https://chatgpt.com/'));
 
     await page.evaluate(() => {
-      window.__panelizeHostSessionToken = 'solo-popup-alive';
+      window.__ikunchatHostSessionToken = 'solo-popup-alive';
     });
     await getProviderFrame().evaluate(() => {
       window.__providerChatSessionToken = 'solo-iframe-alive';
@@ -207,7 +207,7 @@ test('returning from Popup Mode to Tab Mode creates a normal window without relo
       openMode: 'tab'
     });
 
-    const hostToken = await page.evaluate(() => window.__panelizeHostSessionToken);
+    const hostToken = await page.evaluate(() => window.__ikunchatHostSessionToken);
     const frameToken = await getProviderFrame().evaluate(() => window.__providerChatSessionToken);
 
     expect(hostToken).toBe('solo-popup-alive');

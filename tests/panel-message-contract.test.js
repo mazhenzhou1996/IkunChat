@@ -41,7 +41,7 @@ function containsQuotedLiteral(source, literal) {
 function extractStringConstants(source) {
   const constants = new Map();
 
-  // Simple string constants: `const PANELIZE_FOO = 'PANELIZE_FOO';`
+  // Simple string constants: `const IKUNCHAT_FOO = 'IKUNCHAT_FOO';`
   const simpleConstRegex = /\bconst\s+([A-Z][A-Z0-9_]*)\s*=\s*['"]([^'"]+)['"]/g;
   for (const match of source.matchAll(simpleConstRegex)) {
     constants.set(match[1], match[2]);
@@ -193,13 +193,13 @@ describe('panel-message-contract', () => {
     }
   });
 
-  it('documents attachment and tri-state skip fields on INJECT_TEXT_WITH_IMAGES and PANELIZE_ACTION_RESULT', () => {
+  it('documents attachment and tri-state skip fields on INJECT_TEXT_WITH_IMAGES and IKUNCHAT_ACTION_RESULT', () => {
     const fillEntry = HOST_TO_FRAME_MESSAGES.find((entry) => entry.type === 'INJECT_TEXT_WITH_IMAGES');
     expect(fillEntry?.payloadFields).toEqual(
       expect.arrayContaining(['images', 'fallbackImages', 'attachments', 'fallbackAttachments'])
     );
 
-    const resultEntry = FRAME_TO_HOST_MESSAGES.find((entry) => entry.type === 'PANELIZE_ACTION_RESULT');
+    const resultEntry = FRAME_TO_HOST_MESSAGES.find((entry) => entry.type === 'IKUNCHAT_ACTION_RESULT');
     expect(resultEntry?.payloadFields).toEqual(
       expect.arrayContaining([
         'succeededImageIds',

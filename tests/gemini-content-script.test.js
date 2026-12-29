@@ -264,7 +264,7 @@ describe('Gemini content script integration', () => {
     expect(clickSpy).not.toHaveBeenCalled();
     expect(fakeHost.postMessage).toHaveBeenCalledWith(
       expect.objectContaining({
-        type: 'PANELIZE_ACTION_RESULT',
+        type: 'IKUNCHAT_ACTION_RESULT',
         requestId: 'req-stop-guard',
         provider: 'gemini',
         action: 'submit',
@@ -333,7 +333,7 @@ describe('Gemini content script integration', () => {
     await vi.advanceTimersByTimeAsync(500);
     expect(sendClickSpy).toHaveBeenCalledTimes(1);
     expect(fakeHost.postMessage).not.toHaveBeenCalledWith(
-      expect.objectContaining({ type: 'PANELIZE_ACTION_RESULT', requestId: 'req-gemini-land-ok' }),
+      expect.objectContaining({ type: 'IKUNCHAT_ACTION_RESULT', requestId: 'req-gemini-land-ok' }),
       expect.any(String)
     );
 
@@ -341,7 +341,7 @@ describe('Gemini content script integration', () => {
     await vi.advanceTimersByTimeAsync(300);
     expect(fakeHost.postMessage).toHaveBeenCalledWith(
       expect.objectContaining({
-        type: 'PANELIZE_ACTION_RESULT',
+        type: 'IKUNCHAT_ACTION_RESULT',
         requestId: 'req-gemini-land-ok',
         provider: 'gemini',
         action: 'submit',
@@ -378,7 +378,7 @@ describe('Gemini content script integration', () => {
     // Still waiting before 2000ms verification timeout expires
     await vi.advanceTimersByTimeAsync(1500);
     expect(fakeHost.postMessage).not.toHaveBeenCalledWith(
-      expect.objectContaining({ type: 'PANELIZE_ACTION_RESULT', requestId: 'req-gemini-stuck-inject' }),
+      expect.objectContaining({ type: 'IKUNCHAT_ACTION_RESULT', requestId: 'req-gemini-stuck-inject' }),
       expect.any(String)
     );
 
@@ -387,7 +387,7 @@ describe('Gemini content script integration', () => {
     expect(sendClickSpy).toHaveBeenCalledTimes(1);
     expect(fakeHost.postMessage).toHaveBeenCalledWith(
       expect.objectContaining({
-        type: 'PANELIZE_ACTION_RESULT',
+        type: 'IKUNCHAT_ACTION_RESULT',
         requestId: 'req-gemini-stuck-inject',
         provider: 'gemini',
         action: 'submit',
@@ -411,7 +411,7 @@ describe('Gemini content script integration', () => {
     expect(sendClickSpy).toHaveBeenCalledTimes(1);
     expect(fakeHost.postMessage).toHaveBeenCalledWith(
       expect.objectContaining({
-        type: 'PANELIZE_ACTION_RESULT',
+        type: 'IKUNCHAT_ACTION_RESULT',
         requestId: 'req-gemini-stuck-trigger',
         provider: 'gemini',
         action: 'submit',
@@ -455,7 +455,7 @@ describe('Gemini content script integration', () => {
     expect(submittedTexts).toEqual(['Single copy prompt']);
     expect(fakeHost.postMessage).toHaveBeenCalledWith(
       expect.objectContaining({
-        type: 'PANELIZE_ACTION_RESULT',
+        type: 'IKUNCHAT_ACTION_RESULT',
         requestId: 'req-gemini-retry-dedupe',
         provider: 'gemini',
         action: 'submit',
@@ -523,14 +523,14 @@ describe('Gemini content script integration', () => {
     // Must NOT immediately falsely succeed because #unrelated-cancel already existed before click
     await vi.advanceTimersByTimeAsync(500);
     expect(fakeHost.postMessage).not.toHaveBeenCalledWith(
-      expect.objectContaining({ type: 'PANELIZE_ACTION_RESULT', requestId: 'req-preexisting-stop' }),
+      expect.objectContaining({ type: 'IKUNCHAT_ACTION_RESULT', requestId: 'req-preexisting-stop' }),
       expect.any(String)
     );
 
     await vi.advanceTimersByTimeAsync(1600);
     expect(fakeHost.postMessage).toHaveBeenCalledWith(
       expect.objectContaining({
-        type: 'PANELIZE_ACTION_RESULT',
+        type: 'IKUNCHAT_ACTION_RESULT',
         requestId: 'req-preexisting-stop',
         provider: 'gemini',
         action: 'submit',

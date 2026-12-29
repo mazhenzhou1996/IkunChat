@@ -87,7 +87,7 @@ function renderGeminiFixture() {
 }
 
 async function launchBrandedChromeWithExtension(brandedChromePath, extensionPath = REPO_EXTENSION_PATH) {
-  const userDataDir = await mkdtemp(path.join(os.tmpdir(), 'panelize-branded-chrome-'));
+  const userDataDir = await mkdtemp(path.join(os.tmpdir(), 'ikunchat-branded-chrome-'));
   const context = await chromium.launchPersistentContext(userDataDir, {
     executablePath: brandedChromePath,
     headless: !isHeadedRun(),

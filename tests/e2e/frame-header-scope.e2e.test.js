@@ -28,9 +28,9 @@ const REFUSING_HOSTS = new Set([...Object.values(PROVIDER_HOSTS), CHATGPT_ALTERN
 const ALL_HOSTS = [...REFUSING_HOSTS, THIRD_PARTY_HOST, OPEN_CONTROL_HOST];
 
 const STATIC_RULESET_ID = 'bypass_headers';
-// A custom browser (PANELIZE_E2E_EXTENSION_BROWSER) may predate topDomains;
+// A custom browser (IKUNCHAT_E2E_EXTENSION_BROWSER) may predate topDomains;
 // the bundled Chromium never does.
-const CUSTOM_BROWSER = Boolean(process.env.PANELIZE_E2E_EXTENSION_BROWSER);
+const CUSTOM_BROWSER = Boolean(process.env.IKUNCHAT_E2E_EXTENSION_BROWSER);
 // Older Chrome for Testing builds start a lot slower than the bundled one.
 test.describe.configure({ timeout: CUSTOM_BROWSER ? 120_000 : 30_000 });
 
@@ -47,12 +47,12 @@ function renderThirdPartyPage() {
 }
 
 async function startTlsFixtureServer() {
-  const directory = await mkdtemp(path.join(os.tmpdir(), 'panelize-tls-'));
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'ikunchat-tls-'));
   const keyPath = path.join(directory, 'key.pem');
   const certPath = path.join(directory, 'cert.pem');
   execFileSync('openssl', [
     'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1',
-    '-subj', '/CN=panelize-e2e', '-keyout', keyPath, '-out', certPath,
+    '-subj', '/CN=ikunchat-e2e', '-keyout', keyPath, '-out', certPath,
   ], { stdio: 'ignore' });
   const server = https.createServer({ key: await readFile(keyPath), cert: await readFile(certPath) }, (request, response) => {
     const host = (request.headers.host || '').split(':')[0];

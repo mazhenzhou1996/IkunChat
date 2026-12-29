@@ -269,7 +269,7 @@ function createFrameTrigger() {
 }
 
 function createCaptureHandle() {
-  return `panelize-snapshot-${crypto.randomUUID()}`;
+  return `ikunchat-snapshot-${crypto.randomUUID()}`;
 }
 
 /**

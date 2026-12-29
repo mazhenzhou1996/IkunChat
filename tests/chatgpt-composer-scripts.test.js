@@ -95,7 +95,7 @@ describe('ChatGPT composer content scripts', () => {
     const { form, editor } = getThreadComposer();
     hideHomeComposer();
 
-    const composer = testWindow.PanelizeChatgptComposer;
+    const composer = testWindow.IkunChatChatgptComposer;
     expect(composer.findEditor()).toBe(editor);
     expect(composer.findForm()).toBe(form);
     expect(composer.isEditor(editor)).toBe(true);
@@ -198,8 +198,8 @@ describe('ChatGPT composer content scripts', () => {
     const mobileClick = vi.spyOn(mobileSendBtn, 'click');
     const otherClick = vi.spyOn(otherSendBtn, 'click');
 
-    expect(testWindow.PanelizeChatgptComposer.findEditor()).toBe(mobileTextarea);
-    expect(testWindow.PanelizeChatgptComposer.findForm()).toBe(mobileForm);
+    expect(testWindow.IkunChatChatgptComposer.findEditor()).toBe(mobileTextarea);
+    expect(testWindow.IkunChatChatgptComposer.findForm()).toBe(mobileForm);
 
     mobileTextarea.focus();
     const newlineEvent = trustedEnter({ shiftKey: true });
@@ -222,7 +222,7 @@ describe('ChatGPT composer content scripts', () => {
     const hiddenTextarea = document.getElementById('prompt-textarea');
     Object.defineProperty(hiddenTextarea, 'offsetParent', { configurable: true, get: () => null });
 
-    expect(testWindow.PanelizeChatgptComposer.findEditor()).toBeNull();
+    expect(testWindow.IkunChatChatgptComposer.findEditor()).toBeNull();
   });
 
   it('skips a hidden prompt-textarea and falls back to a visible ProseMirror composer inside main form when private attributes are absent', () => {
@@ -244,11 +244,11 @@ describe('ChatGPT composer content scripts', () => {
     Object.defineProperty(hiddenTextarea, 'offsetParent', { configurable: true, get: () => null });
     const visibleProseMirror = document.querySelector('main > form .ProseMirror');
 
-    expect(testWindow.PanelizeChatgptComposer.findEditor()).toBe(visibleProseMirror);
-    expect(testWindow.PanelizeChatgptComposer.isEditor(visibleProseMirror)).toBe(true);
-    expect(testWindow.PanelizeChatgptComposer.isEditor(document.querySelector('nav .ProseMirror'))).toBe(false);
-    expect(testWindow.PanelizeChatgptComposer.isEditor(document.querySelector('dialog .ProseMirror'))).toBe(false);
-    expect(testWindow.PanelizeChatgptComposer.isEditor(document.querySelector('[data-message-author-role="user"] textarea'))).toBe(false);
+    expect(testWindow.IkunChatChatgptComposer.findEditor()).toBe(visibleProseMirror);
+    expect(testWindow.IkunChatChatgptComposer.isEditor(visibleProseMirror)).toBe(true);
+    expect(testWindow.IkunChatChatgptComposer.isEditor(document.querySelector('nav .ProseMirror'))).toBe(false);
+    expect(testWindow.IkunChatChatgptComposer.isEditor(document.querySelector('dialog .ProseMirror'))).toBe(false);
+    expect(testWindow.IkunChatChatgptComposer.isEditor(document.querySelector('[data-message-author-role="user"] textarea'))).toBe(false);
   });
 
   it('rejects visibility:hidden and 0x0 editors in real layout while accepting visible position:fixed editors', () => {
@@ -270,6 +270,6 @@ describe('ChatGPT composer content scripts', () => {
     Object.defineProperty(fixedVisible, 'offsetParent', { configurable: true, get: () => null });
     fixedVisible.getBoundingClientRect = () => ({ width: 500, height: 40, top: 700, left: 100, right: 600, bottom: 740 });
 
-    expect(testWindow.PanelizeChatgptComposer.findEditor()).toBe(fixedVisible);
+    expect(testWindow.IkunChatChatgptComposer.findEditor()).toBe(fixedVisible);
   });
 });

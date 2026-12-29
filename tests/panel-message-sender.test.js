@@ -72,7 +72,7 @@ const MESSAGE_CASES = [
       return {
         text: dom.prompt.textContent,
         sends: dom.clicks.send,
-        results: parentMessagesOfType('PANELIZE_ACTION_RESULT').length,
+        results: parentMessagesOfType('IKUNCHAT_ACTION_RESULT').length,
       };
     },
     untouched: { text: '', sends: 0, results: 0 },
@@ -116,7 +116,7 @@ const MESSAGE_CASES = [
     untouched: { text: 'Draft the user is writing' },
   },
   {
-    type: 'PANELIZE_RESTORE_USER_FOCUS',
+    type: 'IKUNCHAT_RESTORE_USER_FOCUS',
     async run(_dom, sender) {
       const chosen = document.createElement('button');
       const elsewhere = document.createElement('button');
@@ -131,13 +131,13 @@ const MESSAGE_CASES = [
       chosen.dispatchEvent(pointerdown);
       chosen.focus();
       elsewhere.focus();
-      dispatchMultiPanelMessage({ type: 'PANELIZE_RESTORE_USER_FOCUS', context: 'multi-panel' }, sender);
+      dispatchMultiPanelMessage({ type: 'IKUNCHAT_RESTORE_USER_FOCUS', context: 'multi-panel' }, sender);
       await wait(50);
       return { focusRestored: document.activeElement === chosen };
     },
     untouched: { focusRestored: false },
   },
-  ...['PANELIZE_SNAPSHOT_PREPARE', 'PANELIZE_SNAPSHOT_SCROLL', 'PANELIZE_SNAPSHOT_RESTORE'].map(type => ({
+  ...['IKUNCHAT_SNAPSHOT_PREPARE', 'IKUNCHAT_SNAPSHOT_SCROLL', 'IKUNCHAT_SNAPSHOT_RESTORE'].map(type => ({
     type,
     async run(_dom, sender) {
       dispatchMultiPanelMessage({
@@ -145,7 +145,7 @@ const MESSAGE_CASES = [
         prompt: '', align: false, scrollTop: 0,
       }, sender);
       await wait(700);
-      return { replies: parentMessagesOfType('PANELIZE_SNAPSHOT_STATE').length };
+      return { replies: parentMessagesOfType('IKUNCHAT_SNAPSHOT_STATE').length };
     },
     untouched: { replies: 0 },
   })),
@@ -183,7 +183,7 @@ describe('panel messages are accepted only from the Multi-Panel page', () => {
   });
 
   it('derives the trusted origin from chrome.runtime.getURL', () => {
-    expect(EXTENSION_ORIGIN).toBe('chrome-extension://panelize-test-extension-id');
+    expect(EXTENSION_ORIGIN).toBe('chrome-extension://ikunchat-test-extension-id');
   });
 
   describe.each(MESSAGE_CASES)('$type', (messageCase) => {

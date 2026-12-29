@@ -279,7 +279,7 @@ describe('getSnapshotFrameLayout', () => {
 });
 
 describe('getSnapshotFrameStyle', () => {
-  it('follows the Panelize theme', () => {
+  it('follows the IkunChat theme', () => {
     expect(getSnapshotFrameStyle('dark')).toBe(SNAPSHOT_FRAME_STYLES.dark);
     expect(getSnapshotFrameStyle('light')).toBe(SNAPSHOT_FRAME_STYLES.light);
     expect(getSnapshotFrameStyle(undefined)).toBe(SNAPSHOT_FRAME_STYLES.light);
@@ -516,6 +516,6 @@ describe('format helpers', () => {
 
 describe('getSnapshotFileName', () => {
   it('uses a sortable local timestamp', () => {
-    expect(getSnapshotFileName(new Date(2026, 9, 20, 9, 5, 3))).toBe('panelize-comparison-20261020-090503.png');
+    expect(getSnapshotFileName(new Date(2026, 9, 20, 9, 5, 3))).toBe('ikunchat-comparison-20261020-090503.png');
   });
 });

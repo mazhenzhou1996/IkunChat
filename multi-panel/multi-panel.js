@@ -244,8 +244,8 @@ let hasExternalOrderChange = false;
 // inside an iframe can make the browser scroll #panel-grid to the last panel
 // even when the user did not scroll. Keep the grid at the user's position
 // unless a real scroll gesture is in progress.
-const PANEL_SCROLL_INTENT_MESSAGE_TYPE = 'PANELIZE_PANEL_SCROLL_INTENT';
-const PANELIZE_PANEL_SCROLL_POINTER_UP_MESSAGE_TYPE = 'PANELIZE_PANEL_SCROLL_POINTER_UP';
+const PANEL_SCROLL_INTENT_MESSAGE_TYPE = 'IKUNCHAT_PANEL_SCROLL_INTENT';
+const IKUNCHAT_PANEL_SCROLL_POINTER_UP_MESSAGE_TYPE = 'IKUNCHAT_PANEL_SCROLL_POINTER_UP';
 let panelGridTrustedScrollLeft = 0;
 let panelGridUserScrollUntil = 0;
 let panelGridScrollGuardInstalled = false;
@@ -336,7 +336,7 @@ function setupPanelGridScrollGuard() {
   // this document, so the content script forwards an intent message.
   window.addEventListener('message', (event) => {
     if (!Array.isArray(panels) || !panels.some((panel) => panel?.iframe?.contentWindow === event.source)) return;
-    if (event?.data?.type === PANELIZE_PANEL_SCROLL_POINTER_UP_MESSAGE_TYPE) {
+    if (event?.data?.type === IKUNCHAT_PANEL_SCROLL_POINTER_UP_MESSAGE_TYPE) {
       endPointer();
       return;
     }
@@ -544,13 +544,13 @@ const SEND_FOCUS_RESTORE_DELAYS = [0, 80, 200, 400, 800, 1500, 2500, 4000, 6000,
 const SEND_FOCUS_NO_BUSY_TIMEOUT_MS = 2000;
 const SEND_FOCUS_HARD_TIMEOUT_MS = 90000;
 const MULTI_PANEL_PROVIDER_STATUS_CONTEXT = 'multi-panel-provider-status';
-const PANELIZE_PROVIDER_BUSY = 'PANELIZE_PROVIDER_BUSY';
-const PANELIZE_PROVIDER_IDLE = 'PANELIZE_PROVIDER_IDLE';
-const PANELIZE_PROVIDER_USER_INTERACTION = 'PANELIZE_PROVIDER_USER_INTERACTION';
-const PANELIZE_TEMP_CHAT_ENABLED = 'PANELIZE_TEMP_CHAT_ENABLED';
-const PANELIZE_TEMP_CHAT_DISABLED = 'PANELIZE_TEMP_CHAT_DISABLED';
-const PANELIZE_PROVIDER_LOCATION = 'PANELIZE_PROVIDER_LOCATION';
-const PANELIZE_PAGE_WIDTH = 'PANELIZE_PAGE_WIDTH';
+const IKUNCHAT_PROVIDER_BUSY = 'IKUNCHAT_PROVIDER_BUSY';
+const IKUNCHAT_PROVIDER_IDLE = 'IKUNCHAT_PROVIDER_IDLE';
+const IKUNCHAT_PROVIDER_USER_INTERACTION = 'IKUNCHAT_PROVIDER_USER_INTERACTION';
+const IKUNCHAT_TEMP_CHAT_ENABLED = 'IKUNCHAT_TEMP_CHAT_ENABLED';
+const IKUNCHAT_TEMP_CHAT_DISABLED = 'IKUNCHAT_TEMP_CHAT_DISABLED';
+const IKUNCHAT_PROVIDER_LOCATION = 'IKUNCHAT_PROVIDER_LOCATION';
+const IKUNCHAT_PAGE_WIDTH = 'IKUNCHAT_PAGE_WIDTH';
 const TEMP_CHAT_RETRY_DELAYS = [1200, 2500, 4000];
 const CUSTOM_TEMP_CHAT_RETRY_DELAYS = [150, 800, 2000];
 const TEMP_CHAT_OPERATION_TIMEOUT_MS = 5000;
@@ -570,7 +570,7 @@ function handleHostThemeChanged() {
 
 // ===== Initialization =====
 async function init() {
-  document.addEventListener('panelize:themechange', handleHostThemeChanged);
+  document.addEventListener('ikunchat:themechange', handleHostThemeChanged);
   await loadCustomProviders();
   await applyTheme();
   customApiHostBridge?.dispose();
@@ -2355,9 +2355,9 @@ function handleProviderStatusMessage(event) {
   }
 
   const isTempChatMessage =
-    data.type === PANELIZE_TEMP_CHAT_ENABLED || data.type === PANELIZE_TEMP_CHAT_DISABLED;
-  const isLocationMessage = data.type === PANELIZE_PROVIDER_LOCATION;
-  const isPageWidthMessage = data.type === PANELIZE_PAGE_WIDTH;
+    data.type === IKUNCHAT_TEMP_CHAT_ENABLED || data.type === IKUNCHAT_TEMP_CHAT_DISABLED;
+  const isLocationMessage = data.type === IKUNCHAT_PROVIDER_LOCATION;
+  const isPageWidthMessage = data.type === IKUNCHAT_PAGE_WIDTH;
   if (data.context !== MULTI_PANEL_PROVIDER_STATUS_CONTEXT
     || (!data.requestId && !isTempChatMessage && !isLocationMessage && !isPageWidthMessage)) {
     return;
@@ -2369,7 +2369,7 @@ function handleProviderStatusMessage(event) {
   }
 
   switch (data.type) {
-    case PANELIZE_PROVIDER_LOCATION:
+    case IKUNCHAT_PROVIDER_LOCATION:
       if (!isProviderAllowedUrl(panel.providerId, data.url)) {
         return;
       }
@@ -2388,26 +2388,26 @@ function handleProviderStatusMessage(event) {
         }
       }
       break;
-    case PANELIZE_PAGE_WIDTH:
+    case IKUNCHAT_PAGE_WIDTH:
       if (!Number.isFinite(data.neededWidth) || data.neededWidth < 0) {
         return;
       }
       panel.pageNeededWidth = data.neededWidth;
       updatePanelFit(panel);
       break;
-    case PANELIZE_PROVIDER_BUSY:
+    case IKUNCHAT_PROVIDER_BUSY:
       if (!isSendFocusTrackedProvider(panel.providerId)) {
         return;
       }
       handleSendFocusProviderBusy(panel, data.requestId);
       break;
-    case PANELIZE_PROVIDER_IDLE:
+    case IKUNCHAT_PROVIDER_IDLE:
       if (!isSendFocusTrackedProvider(panel.providerId)) {
         return;
       }
       handleSendFocusProviderIdle(panel, data.requestId);
       break;
-    case PANELIZE_PROVIDER_USER_INTERACTION:
+    case IKUNCHAT_PROVIDER_USER_INTERACTION:
       if (data.requestId === activeSendFocusRequestId) {
         cancelUnifiedInputFocusRestoreAfterSend();
         // The click that moved focus into the panel also blurred the unified
@@ -2416,20 +2416,20 @@ function handleProviderStatusMessage(event) {
         if (document.activeElement === document.getElementById('unified-input')) {
           panel.iframe.focus({ preventScroll: true });
           postToPanelFrame(panel, {
-            type: 'PANELIZE_RESTORE_USER_FOCUS',
+            type: 'IKUNCHAT_RESTORE_USER_FOCUS',
             context: 'multi-panel'
           });
         }
       }
       break;
-    case PANELIZE_TEMP_CHAT_ENABLED:
+    case IKUNCHAT_TEMP_CHAT_ENABLED:
       if (!tempChatPendingPanelIds.has(panel.id)) {
         return;
       }
       clearTemporaryChatRetriesForPanel(panel.id);
       tempChatPendingPanelIds.delete(panel.id);
       break;
-    case PANELIZE_TEMP_CHAT_DISABLED:
+    case IKUNCHAT_TEMP_CHAT_DISABLED:
       if (!tempChatDeactivationPendingPanelIds.has(panel.id)) {
         return;
       }
@@ -4447,7 +4447,7 @@ function setupRatingPrompt() {
 
 // ===== Share Snapshot =====
 
-// Prompt shown above the shared panels: the last one Panelize sent or filled.
+// Prompt shown above the shared panels: the last one IkunChat sent or filled.
 let lastSnapshotPrompt = '';
 let currentSnapshot = null;
 let isCapturingSnapshot = false;
@@ -4478,7 +4478,7 @@ let currentTabIdPromise = null;
 const SNAPSHOT_TITLE_RENDER_DELAY_MS = 250;
 // Set once captureVisibleTab worked in this tab. The activeTab grant then
 // lasts for the life of the page, so the shortcut tip is no longer needed.
-const SNAPSHOT_VISIBLE_TAB_FLAG = 'panelize.snapshotVisibleTabCaptured';
+const SNAPSHOT_VISIBLE_TAB_FLAG = 'ikunchat.snapshotVisibleTabCaptured';
 
 function rememberSnapshotPrompt(text) {
   if (typeof text === 'string' && text.trim()) {
@@ -6808,7 +6808,7 @@ function escapeHtml(text) {
 
 function showToast(message) {
   const toast = document.createElement('div');
-  toast.className = 'panelize-toast';
+  toast.className = 'ikunchat-toast';
   toast.textContent = message;
   toast.style.cssText = `
     position: fixed;

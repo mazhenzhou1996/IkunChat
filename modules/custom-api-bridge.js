@@ -10,17 +10,17 @@ import { streamChatCompletion } from './openai-chat-client.js';
 import { findMessageSourcePanel } from './provider-open-url.js';
 import { getProviderDescriptor } from './provider-registry.js';
 
-export const API_PANEL_CONTEXT = 'panelize-api-panel';
+export const API_PANEL_CONTEXT = 'ikunchat-api-panel';
 
 export const API_PANEL_MESSAGES = Object.freeze({
-  READY: 'PANELIZE_API_PANEL_READY',
-  INIT: 'PANELIZE_API_PANEL_INIT',
-  THEME_UPDATE: 'PANELIZE_API_THEME_UPDATE',
-  CHAT_REQUEST: 'PANELIZE_API_CHAT_REQUEST',
-  CHAT_ABORT: 'PANELIZE_API_CHAT_ABORT',
-  CHAT_DELTA: 'PANELIZE_API_CHAT_DELTA',
-  CHAT_DONE: 'PANELIZE_API_CHAT_DONE',
-  CHAT_ERROR: 'PANELIZE_API_CHAT_ERROR'
+  READY: 'IKUNCHAT_API_PANEL_READY',
+  INIT: 'IKUNCHAT_API_PANEL_INIT',
+  THEME_UPDATE: 'IKUNCHAT_API_THEME_UPDATE',
+  CHAT_REQUEST: 'IKUNCHAT_API_CHAT_REQUEST',
+  CHAT_ABORT: 'IKUNCHAT_API_CHAT_ABORT',
+  CHAT_DELTA: 'IKUNCHAT_API_CHAT_DELTA',
+  CHAT_DONE: 'IKUNCHAT_API_CHAT_DONE',
+  CHAT_ERROR: 'IKUNCHAT_API_CHAT_ERROR'
 });
 
 function isCustomApiDescriptor(descriptor) {

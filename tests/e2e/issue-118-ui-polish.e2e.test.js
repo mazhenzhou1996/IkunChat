@@ -251,7 +251,7 @@ test.describe('Issue #118 UI Polish & Standalone postMessage Fix E2E', () => {
         route.fulfill({
           status: 200,
           contentType: 'application/json',
-          body: JSON.stringify({ tag_name: 'v2.2.4', html_url: 'https://github.com/Manho/Panelize/releases/latest' }),
+          body: JSON.stringify({ tag_name: 'v2.2.4', html_url: 'https://github.com/mazhenzhou1996/IkunChat/releases/latest' }),
         })
       );
       await extension.serviceWorker.evaluate(async () => {

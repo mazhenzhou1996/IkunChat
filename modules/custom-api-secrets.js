@@ -1,9 +1,9 @@
 import { CUSTOM_PROVIDER_ID_PATTERN } from './provider-registry.js';
 
-export const CUSTOM_API_SECRETS_DB_NAME = 'PanelizeCustomApiSecretsDB';
+export const CUSTOM_API_SECRETS_DB_NAME = 'IkunChatCustomApiSecretsDB';
 export const CUSTOM_API_SECRETS_DB_VERSION = 1;
 export const CUSTOM_API_SECRETS_STORE = 'apiSecrets';
-export const CUSTOM_API_SECRETS_CHANNEL = 'panelize:custom-api-secrets';
+export const CUSTOM_API_SECRETS_CHANNEL = 'ikunchat:custom-api-secrets';
 export const MAX_CUSTOM_API_KEY_LENGTH = 4096;
 
 let cachedDb = null;
@@ -209,7 +209,7 @@ function runStoreRequest(mode, executor) {
 
 /**
  * Stores or clears the local-only API key for a Custom API provider inside
- * extension-origin IndexedDB (`PanelizeCustomApiSecretsDB`).
+ * extension-origin IndexedDB (`IkunChatCustomApiSecretsDB`).
  *
  * Passing an empty/whitespace string deletes any stored secret for `providerId`.
  * When `options.endpointUrl` is supplied, the stored credential record is bound

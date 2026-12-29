@@ -1,21 +1,21 @@
 {
   "extensionName": {
-    "message": "Panelize - 여러 AI 챗봇을 나란히 비교"
+    "message": "IkunChat - 여러 AI 챗봇을 나란히 비교"
   },
   "extensionDescription": {
     "message": "여러 AI 챗봇에 한 번에 질문하고 답변을 나란히 비교하세요. 기존 로그인으로 무료·오픈소스·API 키 불필요, 맞춤 AI 사이트·API 추가 지원."
   },
   "commandOpenSidebar": {
-    "message": "기본 제공자로 Panelize 열기"
+    "message": "기본 제공자로 IkunChat 열기"
   },
   "commandOpenPromptLibrary": {
-    "message": "Panelize 프롬프트 라이브러리 열기"
+    "message": "IkunChat 프롬프트 라이브러리 열기"
   },
   "actionDefaultTitle": {
-    "message": "Panelize 열기"
+    "message": "IkunChat 열기"
   },
   "settingsTitle": {
-    "message": "설정: Panelize"
+    "message": "설정: IkunChat"
   },
   "settingsSubtitle": {
     "message": "멀티 AI 사이드바 경험을 사용자 지정하세요"
@@ -96,7 +96,7 @@
     "message": "키보드 단축키 활성화"
   },
   "descEnableShortcut": {
-    "message": "브라우저 어디에서나 Panelize 를 여는 전역 단축키를 전환합니다."
+    "message": "브라우저 어디에서나 IkunChat 를 여는 전역 단축키를 전환합니다."
   },
   "labelDefaultShortcuts": {
     "message": "기본 단축키"
@@ -141,7 +141,7 @@
     "message": "AI 제공자 입력 필드에서 Enter 키와 수정 키가 작동하는 방식을 사용자 지정합니다."
   },
   "descEnterBehavior2": {
-    "message": "<strong>적용 대상:</strong> ChatGPT, Claude, Gemini, Grok, DeepSeek, Kimi, Doubao, 千问, 智谱, Yuanbao, Google AI Studio 및 Google (AI 모드)."
+    "message": "<strong>적용 대상:</strong> ChatGPT, Claude, Gemini, Grok, DeepSeek, Kimi, Doubao, 千问, 智谱, Yuanbao, Google (AI 모드)."
   },
   "labelEnableEnterCustomization": {
     "message": "Enter 키 사용자 지정 활성화"
@@ -275,11 +275,11 @@
   "linkDownloadLatest": {
     "message": "최신 버전 다운로드"
   },
-  "linkSupportPanelize": {
+  "linkSupportIkunChat": {
     "message": "커피 한 잔 사주기 ↗"
   },
   "descAbout1": {
-    "message": "Panelize 는 하나의 편리한 사이드바에서 여러 AI 어시스턴트에 빠르게 접근할 수 있습니다."
+    "message": "IkunChat 는 하나의 편리한 사이드바에서 여러 AI 어시스턴트에 빠르게 접근할 수 있습니다."
   },
   "descAbout2": {
     "message": "개인 정보 보호 우선 아키텍처로 구축되었습니다. 모든 데이터는 로컬에 저장됩니다."
@@ -499,7 +499,7 @@
     "message": "모든 설정을 기본값으로 재설정하시겠습니까?\n\n다음이 재설정됩니다:\n- 테마 설정\n- 기본 제공자\n- 키보드 단축키\n- 기타 모든 기본 설정\n\n프롬프트는 영향을 받지 않습니다.\n\n이 작업은 취소할 수 없습니다!"
   },
   "contextMenuSendTo": {
-    "message": "Panelize 로 보내기"
+    "message": "IkunChat 로 보내기"
   },
   "sidebarPromptGenie": {
     "message": "프롬프트 지니"
@@ -604,10 +604,10 @@
     "message": "로딩 중..."
   },
   "optionsPageTitle": {
-    "message": "Panelize - 설정"
+    "message": "IkunChat - 설정"
   },
   "headerSettingsTitle": {
-    "message": "설정: Panelize"
+    "message": "설정: IkunChat"
   },
   "headerSettingsSubtitle": {
     "message": "멀티 AI 사이드바 경험을 사용자 지정하세요"
@@ -616,7 +616,7 @@
     "message": "키보드 단축키 활성화"
   },
   "descEnableKeyboardShortcut": {
-    "message": "브라우저 어디에서나 Panelize 를 여는 전역 단축키를 전환합니다."
+    "message": "브라우저 어디에서나 IkunChat 를 여는 전역 단축키를 전환합니다."
   },
   "labelEdgeShortcutHelper": {
     "message": "Microsoft Edge 에서 확인"
@@ -804,7 +804,7 @@
     "message": "열기 모드"
   },
   "descOpenMode": {
-    "message": "아이콘을 클릭하거나 단축키를 사용할 때 Panelize를 여는 방법을 선택하세요"
+    "message": "아이콘을 클릭하거나 단축키를 사용할 때 IkunChat를 여는 방법을 선택하세요"
   },
   "optionTabMode": {
     "message": "탭 (새 탭)"
@@ -842,7 +842,7 @@
     }
   },
   "ratingPromptMessage": {
-    "message": "Panelize가 마음에 드시나요? 간단히 평가해 주세요"
+    "message": "IkunChat가 마음에 드시나요? 간단히 평가해 주세요"
   },
   "ratingPromptRate": {
     "message": "평가하기"
@@ -884,10 +884,10 @@
     "message": "스냅샷이 취소되었습니다"
   },
   "shareCaptureWrongSurface": {
-    "message": "스냅샷을 찍으려면 이 Panelize 탭을 공유하세요"
+    "message": "스냅샷을 찍으려면 이 IkunChat 탭을 공유하세요"
   },
   "shareCaptureTabHidden": {
-    "message": "스냅샷이 중단됨: 완료될 때까지 이 Panelize 탭을 앞에 두세요"
+    "message": "스냅샷이 중단됨: 완료될 때까지 이 IkunChat 탭을 앞에 두세요"
   },
   "shareCaptureFailed": {
     "message": "비교 화면을 캡처할 수 없습니다"
@@ -941,7 +941,7 @@
     "message": "팁: 이 페이지에서 $1 키를 누르면 Chrome 확인을 건너뛸 수 있습니다"
   },
   "shareToolbarHint": {
-    "message": "팁: 이 페이지에서 도구 모음의 Panelize 아이콘을 클릭하면 Chrome 확인을 건너뛸 수 있습니다"
+    "message": "팁: 이 페이지에서 도구 모음의 IkunChat 아이콘을 클릭하면 Chrome 확인을 건너뛸 수 있습니다"
   },
   "shareProgressPreparing": {
     "message": "스냅샷 준비 중…"
@@ -965,7 +965,7 @@
     "message": "공유 이미지에 워터마크 표시"
   },
   "descShareWatermark": {
-    "message": "공유 버튼으로 만든 스냅샷에 Panelize 이름, panelize.dev, 날짜를 표시합니다. 헤드라인과 프레임은 항상 유지됩니다."
+    "message": "공유 버튼으로 만든 스냅샷에 IkunChat 이름, IkunChat, 날짜를 표시합니다. 헤드라인과 프레임은 항상 유지됩니다."
   },
   "msgShareWatermarkEnabled": {
     "message": "공유 이미지 워터마크가 켜졌습니다"
@@ -995,7 +995,7 @@
     "message": "추가"
   },
   "msgCustomProviderOriginPreview": {
-    "message": "Panelize가 $1 에 대한 접근 권한을 요청합니다"
+    "message": "IkunChat가 $1 에 대한 접근 권한을 요청합니다"
   },
   "msgCustomProviderUnsupportedChrome": {
     "message": "커스텀 AI 사이트를 추가하거나 활성화하려면 Chrome 145 이상이 필요합니다."
@@ -1082,7 +1082,7 @@
     "message": "숨기기"
   },
   "msgCustomApiEndpointPreview": {
-    "message": "Panelize가 $1 접근 권한을 요청합니다 · 엔드포인트: $2"
+    "message": "IkunChat가 $1 접근 권한을 요청합니다 · 엔드포인트: $2"
   },
   "noteCustomApiLocalOnly": {
     "message": "API 키는 이 기기에만 로컬로 저장되며 동기화되거나 내보내지지 않고, 설정한 엔드포인트로만 전송됩니다."

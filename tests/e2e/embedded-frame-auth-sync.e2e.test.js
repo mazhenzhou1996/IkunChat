@@ -49,7 +49,7 @@ function escapeHtml(text) {
 }
 
 async function startAuthTlsFixtureServer() {
-  const certDir = await mkdtemp(path.join(os.tmpdir(), 'panelize-auth-tls-'));
+  const certDir = await mkdtemp(path.join(os.tmpdir(), 'ikunchat-auth-tls-'));
   const keyPath = path.join(certDir, 'key.pem');
   const certPath = path.join(certDir, 'cert.pem');
 

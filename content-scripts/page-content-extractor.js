@@ -8,10 +8,10 @@
 (function() {
   'use strict';
 
-  if (window.__panelizePageExtractorLoaded) {
+  if (window.__ikunchatPageExtractorLoaded) {
     return;
   }
-  window.__panelizePageExtractorLoaded = true;
+  window.__ikunchatPageExtractorLoaded = true;
 
   /**
    * Extract page content using Readability.js

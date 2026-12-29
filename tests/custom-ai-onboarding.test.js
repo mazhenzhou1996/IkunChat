@@ -130,7 +130,7 @@ function installOptionsChromeEnv({
   };
   const activeMessages = localeMap[uiLanguage] || EN_MESSAGES;
 
-  chrome.runtime.id = 'panelize-test-extension-id';
+  chrome.runtime.id = 'ikunchat-test-extension-id';
   chrome.runtime.getManifest = vi.fn(() => ({ version: '2.2.0' }));
   chrome.runtime.sendMessage = vi.fn(() => Promise.resolve({ success: true }));
   chrome.declarativeNetRequest = scopedFrameRules
@@ -328,7 +328,7 @@ describe('Custom AI onboarding locales, Settings UI, and Multi-Panel menu action
       });
 
       const guideLink = document.getElementById('custom-provider-guide-link');
-      expect(guideLink.getAttribute('href')).toBe('https://panelize.dev/guides/add-custom-ai-and-api/');
+      expect(guideLink.getAttribute('href')).toBe('https://github.com/mazhenzhou1996/IkunChat');
       expect(guideLink.getAttribute('target')).toBe('_blank');
       expect(guideLink.getAttribute('rel')).toBe('noopener noreferrer');
 
@@ -452,7 +452,7 @@ describe('Custom AI onboarding locales, Settings UI, and Multi-Panel menu action
         expect(document.getElementById('version')?.textContent).toContain('2.2.0');
         expect(document.querySelectorAll('#provider-list .provider-item').length).toBeGreaterThan(0);
         expect(document.getElementById('custom-provider-guide-link').getAttribute('href')).toBe(
-          'https://panelize.dev/zh/guides/add-custom-ai-and-api/'
+          'https://github.com/mazhenzhou1996/IkunChat'
         );
       });
 
@@ -603,9 +603,9 @@ describe('Custom AI onboarding locales, Settings UI, and Multi-Panel menu action
         sync: cloneValue(syncInitial),
       };
 
-      chrome.runtime.id = 'panelize-test-extension-id';
+      chrome.runtime.id = 'ikunchat-test-extension-id';
       chrome.runtime.getURL = vi.fn(
-        (path) => `chrome-extension://panelize-test-extension-id/${String(path).replace(/^\//, '')}`
+        (path) => `chrome-extension://ikunchat-test-extension-id/${String(path).replace(/^\//, '')}`
       );
       chrome.runtime.sendMessage = vi.fn(() => Promise.resolve({ success: true }));
       chrome.runtime.openOptionsPage = vi.fn(() => Promise.resolve());
@@ -693,7 +693,7 @@ describe('Custom AI onboarding locales, Settings UI, and Multi-Panel menu action
       });
 
       // No toast saying 'All providers are already in use'
-      expect(document.querySelector('.panelize-toast')).toBeNull();
+      expect(document.querySelector('.ikunchat-toast')).toBeNull();
 
       const addMenu = document.querySelector('.add-panel-menu');
       expect(addMenu.getAttribute('role')).toBe('menu');
@@ -721,7 +721,7 @@ describe('Custom AI onboarding locales, Settings UI, and Multi-Panel menu action
       expect(document.querySelector('.add-panel-menu')).toBeNull();
       await vi.waitFor(() => {
         expect(chrome.tabs.create).toHaveBeenCalledWith({
-          url: 'chrome-extension://panelize-test-extension-id/options/options.html#custom-provider-card',
+          url: 'chrome-extension://ikunchat-test-extension-id/options/options.html#custom-provider-card',
         });
         expect(chrome.windows.update).toHaveBeenCalledWith(5, { focused: true });
       });
@@ -811,7 +811,7 @@ describe('Custom AI onboarding locales, Settings UI, and Multi-Panel menu action
       expect(document.querySelector('.provider-switcher-menu')).toBeNull();
       await vi.waitFor(() => {
         expect(chrome.tabs.create).toHaveBeenCalledWith({
-          url: 'chrome-extension://panelize-test-extension-id/options/options.html#custom-provider-card',
+          url: 'chrome-extension://ikunchat-test-extension-id/options/options.html#custom-provider-card',
         });
       });
     });
@@ -826,7 +826,7 @@ describe('Custom AI onboarding locales, Settings UI, and Multi-Panel menu action
           multiPanelProviders: ['chatgpt'],
           currentLayout: '1x1',
         },
-        tabsQueryResult: [{ id: 42, windowId: 7, url: 'chrome-extension://panelize-test-extension-id/options/options.html' }],
+        tabsQueryResult: [{ id: 42, windowId: 7, url: 'chrome-extension://ikunchat-test-extension-id/options/options.html' }],
       });
 
       const mpMod = await import('../multi-panel/multi-panel.js');
@@ -849,7 +849,7 @@ describe('Custom AI onboarding locales, Settings UI, and Multi-Panel menu action
       expect(document.querySelector('.provider-switcher-menu')).toBeNull();
       await vi.waitFor(() => {
         expect(chrome.tabs.update).toHaveBeenCalledWith(42, {
-          url: 'chrome-extension://panelize-test-extension-id/options/options.html#custom-provider-card',
+          url: 'chrome-extension://ikunchat-test-extension-id/options/options.html#custom-provider-card',
           active: true,
         });
       });
@@ -867,14 +867,14 @@ describe('Custom AI onboarding locales, Settings UI, and Multi-Panel menu action
             frameId: 0,
             tabId: 88,
             windowId: 9,
-            documentUrl: 'chrome-extension://panelize-test-extension-id/options/options.html',
+            documentUrl: 'chrome-extension://ikunchat-test-extension-id/options/options.html',
           },
         ])
       );
       await mpMod.openCustomProviderSettings();
       expect(chrome.runtime.getContexts).toHaveBeenCalledWith({ contextTypes: ['TAB'] });
       expect(chrome.tabs.update).toHaveBeenCalledWith(88, {
-        url: 'chrome-extension://panelize-test-extension-id/options/options.html#custom-provider-card',
+        url: 'chrome-extension://ikunchat-test-extension-id/options/options.html#custom-provider-card',
         active: true,
       });
       expect(chrome.windows.update).toHaveBeenCalledWith(9, { focused: true });

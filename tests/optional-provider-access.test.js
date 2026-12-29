@@ -314,9 +314,9 @@ describe('optional provider access', () => {
     ]);
 
     let dynamicRules = [];
-    chrome.runtime.id = 'panelizeupgradetestid';
+    chrome.runtime.id = 'ikunchatupgradetestid';
     chrome.runtime.getURL = vi.fn(
-      (path = '') => `chrome-extension://panelizeupgradetestid/${String(path).replace(/^\/+/, '')}`
+      (path = '') => `chrome-extension://ikunchatupgradetestid/${String(path).replace(/^\/+/, '')}`
     );
     chrome.declarativeNetRequest = {
       RuleConditionKeys: { TOP_DOMAINS: 'topDomains' },

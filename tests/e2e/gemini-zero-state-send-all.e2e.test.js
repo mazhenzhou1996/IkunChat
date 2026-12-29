@@ -61,11 +61,11 @@ test('Gemini iframe idle shim bounds timeout-less requestIdleCallback and async 
 
     const geminiFrame = page.frames().find((f) => f.url().startsWith('https://gemini.google.com/'));
     const shimActive = await geminiFrame.evaluate(() => ({
-      guardInstalled: Boolean(window[Symbol.for('panelize.geminiIframeIdleShimInstalled')]),
+      guardInstalled: Boolean(window[Symbol.for('ikunchat.geminiIframeIdleShimInstalled')]),
       fnName: window.requestIdleCallback?.name || '',
     }));
     expect(shimActive.guardInstalled).toBe(true);
-    expect(shimActive.fnName).toBe('panelizeBoundedRequestIdleCallback');
+    expect(shimActive.fnName).toBe('ikunchatBoundedRequestIdleCallback');
 
     await page.locator('#unified-input').fill('Reply with OK only');
     await page.locator('#send-all-btn').click();

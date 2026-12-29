@@ -1,6 +1,6 @@
 // Shared lookup for ChatGPT's main composer, used by every ChatGPT content script.
 // Loaded before the other ChatGPT scripts (see manifest.json), so they can read
-// window.PanelizeChatgptComposer when they need the composer.
+// window.IkunChatChatgptComposer when they need the composer.
 
 (function() {
   'use strict';
@@ -107,7 +107,7 @@
     return editor?.closest('form') || null;
   }
 
-  window.PanelizeChatgptComposer = Object.freeze({
+  window.IkunChatChatgptComposer = Object.freeze({
     EDITOR_SELECTORS,
     isEditor,
     findEditor,

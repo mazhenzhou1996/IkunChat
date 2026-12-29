@@ -26,7 +26,7 @@ import { getEnabledProviders } from '../modules/providers.js';
 const STATIC_RULES = JSON.parse(
   readFileSync(resolve(process.cwd(), 'rules/bypass-headers.json'), 'utf8')
 );
-const EXTENSION_ID = 'panelize-b2-test-ext-id';
+const EXTENSION_ID = 'ikunchat-b2-test-ext-id';
 
 const CUSTOM_RECORD_A = {
   id: 'custom-0123456789',

@@ -49,7 +49,7 @@ function handleEnterSwap(event) {
   // Check if this is ChatGPT's input area:
   // 1. Main prompt: desktop contenteditable or narrow mobile textarea (see chatgpt-composer.js)
   // 2. Editing area: Regular textarea element (appears when editing old messages)
-  const isMainPrompt = Boolean(window.PanelizeChatgptComposer?.isEditor(activeElement));
+  const isMainPrompt = Boolean(window.IkunChatChatgptComposer?.isEditor(activeElement));
 
   const isEditingTextarea = activeElement &&
                            activeElement.tagName === "TEXTAREA" &&
@@ -82,7 +82,7 @@ function handleEnterSwap(event) {
 
     // Find and click the Send button (more reliable for both element types).
     // The main prompt's own form holds its button, so another form's Send is never clicked.
-    const composerForm = isMainPrompt ? window.PanelizeChatgptComposer.findForm(activeElement) : null;
+    const composerForm = isMainPrompt ? window.IkunChatChatgptComposer.findForm(activeElement) : null;
     const sendButton = findSendButton(composerForm || document);
 
     if (sendButton && !sendButton.disabled) {

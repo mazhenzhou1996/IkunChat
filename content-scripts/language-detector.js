@@ -51,16 +51,16 @@
    * Save button tooltip text in different languages
    */
   const SAVE_TOOLTIP_TEXT = {
-    'en': 'Save this conversation to Panelize',
-    'zh_CN': '保存此对话到 Panelize',
-    'zh_TW': '保存此對話到 Panelize',
-    'ja': 'この会話を Panelize に保存',
-    'ko': '이 대화를 Panelize에 저장',
-    'ru': 'Сохранить этот разговор в Panelize',
-    'es': 'Guardar esta conversación en Panelize',
-    'fr': 'Enregistrer cette conversation dans Panelize',
-    'de': 'Dieses Gespräch in Panelize speichern',
-    'it': 'Salva questa conversazione su Panelize'
+    'en': 'Save this conversation to IkunChat',
+    'zh_CN': '保存此对话到 IkunChat',
+    'zh_TW': '保存此對話到 IkunChat',
+    'ja': 'この会話を IkunChat に保存',
+    'ko': '이 대화를 IkunChat에 저장',
+    'ru': 'Сохранить этот разговор в IkunChat',
+    'es': 'Guardar esta conversación en IkunChat',
+    'fr': 'Enregistrer cette conversation dans IkunChat',
+    'de': 'Dieses Gespräch in IkunChat speichern',
+    'it': 'Salva questa conversazione su IkunChat'
   };
 
   /**

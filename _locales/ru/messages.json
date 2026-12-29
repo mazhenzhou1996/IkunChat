@@ -1,21 +1,21 @@
 {
   "extensionName": {
-    "message": "Panelize - сравнивайте ИИ-чатботы рядом"
+    "message": "IkunChat - сравнивайте ИИ-чатботы рядом"
   },
   "extensionDescription": {
     "message": "Спросите сразу несколько ИИ-чатботов и сравните ответы в своих аккаунтах. Бесплатно, открытый код, без API-ключей. Свои сайты и API."
   },
   "commandOpenSidebar": {
-    "message": "Открыть Panelize с провайдером по умолчанию"
+    "message": "Открыть IkunChat с провайдером по умолчанию"
   },
   "commandOpenPromptLibrary": {
-    "message": "Открыть библиотеку промптов Panelize"
+    "message": "Открыть библиотеку промптов IkunChat"
   },
   "actionDefaultTitle": {
-    "message": "Открыть Panelize"
+    "message": "Открыть IkunChat"
   },
   "settingsTitle": {
-    "message": "Настройки: Panelize"
+    "message": "Настройки: IkunChat"
   },
   "settingsSubtitle": {
     "message": "Настройте вашу боковую панель с несколькими ИИ"
@@ -96,7 +96,7 @@
     "message": "Включить горячие клавиши"
   },
   "descEnableShortcut": {
-    "message": "Переключить глобальное сочетание клавиш для открытия Panelize из любого места браузера."
+    "message": "Переключить глобальное сочетание клавиш для открытия IkunChat из любого места браузера."
   },
   "labelDefaultShortcuts": {
     "message": "Горячие клавиши по умолчанию"
@@ -141,7 +141,7 @@
     "message": "Настройте, как работают клавиша Enter и модификаторы при вводе в полях ввода провайдеров ИИ."
   },
   "descEnterBehavior2": {
-    "message": "<strong>Применяется к:</strong> ChatGPT, Claude, Gemini, Grok, DeepSeek, Kimi, Doubao, 千问, 智谱, Yuanbao, Google AI Studio и Google (AI Mode)."
+    "message": "<strong>Применяется к:</strong> ChatGPT, Claude, Gemini, Grok, DeepSeek, Kimi, Doubao, 千问, 智谱, Yuanbao, Google (AI Mode)."
   },
   "labelEnableEnterCustomization": {
     "message": "Включить настройку клавиши Enter"
@@ -275,11 +275,11 @@
   "linkDownloadLatest": {
     "message": "Скачать последнюю версию"
   },
-  "linkSupportPanelize": {
+  "linkSupportIkunChat": {
     "message": "Угостить кофе ↗"
   },
   "descAbout1": {
-    "message": "Panelize предоставляет быстрый доступ к нескольким ИИ-помощникам в одной удобной боковой панели."
+    "message": "IkunChat предоставляет быстрый доступ к нескольким ИИ-помощникам в одной удобной боковой панели."
   },
   "descAbout2": {
     "message": "Создан с приоритетом конфиденциальности. Все данные хранятся локально."
@@ -499,7 +499,7 @@
     "message": "Вы уверены, что хотите сбросить ВСЕ настройки на значения по умолчанию?\n\nБудет сброшено:\n- Настройки темы\n- Провайдер по умолчанию\n- Горячие клавиши\n- Все остальные параметры\n\nВаши промпты НЕ будут затронуты.\n\nЭто действие НЕЛЬЗЯ отменить!"
   },
   "contextMenuSendTo": {
-    "message": "Отправить в Panelize"
+    "message": "Отправить в IkunChat"
   },
   "sidebarPromptGenie": {
     "message": "Мастер промптов"
@@ -604,10 +604,10 @@
     "message": "Загрузка..."
   },
   "optionsPageTitle": {
-    "message": "Panelize — Настройки"
+    "message": "IkunChat — Настройки"
   },
   "headerSettingsTitle": {
-    "message": "Настройки: Panelize"
+    "message": "Настройки: IkunChat"
   },
   "headerSettingsSubtitle": {
     "message": "Настройте вашу боковую панель с несколькими ИИ"
@@ -616,7 +616,7 @@
     "message": "Включить горячие клавиши"
   },
   "descEnableKeyboardShortcut": {
-    "message": "Переключить глобальное сочетание клавиш для открытия Panelize из любого места браузера."
+    "message": "Переключить глобальное сочетание клавиш для открытия IkunChat из любого места браузера."
   },
   "labelEdgeShortcutHelper": {
     "message": "Подтвердить в Microsoft Edge"
@@ -804,7 +804,7 @@
     "message": "Режим открытия"
   },
   "descOpenMode": {
-    "message": "Выберите, как открывать Panelize при нажатии на значок или использовании ярлыков"
+    "message": "Выберите, как открывать IkunChat при нажатии на значок или использовании ярлыков"
   },
   "optionTabMode": {
     "message": "Вкладка (Новая вкладка)"
@@ -842,7 +842,7 @@
     }
   },
   "ratingPromptMessage": {
-    "message": "Нравится Panelize? Оставьте короткую оценку"
+    "message": "Нравится IkunChat? Оставьте короткую оценку"
   },
   "ratingPromptRate": {
     "message": "Оценить"
@@ -884,10 +884,10 @@
     "message": "Снимок отменён"
   },
   "shareCaptureWrongSurface": {
-    "message": "Чтобы сделать снимок, выберите эту вкладку Panelize"
+    "message": "Чтобы сделать снимок, выберите эту вкладку IkunChat"
   },
   "shareCaptureTabHidden": {
-    "message": "Снимок прерван: не уходите с этой вкладки Panelize, пока он не будет готов"
+    "message": "Снимок прерван: не уходите с этой вкладки IkunChat, пока он не будет готов"
   },
   "shareCaptureFailed": {
     "message": "Не удалось сделать снимок сравнения"
@@ -941,7 +941,7 @@
     "message": "Совет: нажмите $1 на этой странице, чтобы пропустить подтверждение Chrome"
   },
   "shareToolbarHint": {
-    "message": "Совет: нажмите на значок Panelize на панели инструментов на этой странице, чтобы пропустить подтверждение Chrome"
+    "message": "Совет: нажмите на значок IkunChat на панели инструментов на этой странице, чтобы пропустить подтверждение Chrome"
   },
   "shareProgressPreparing": {
     "message": "Подготовка снимка…"
@@ -965,7 +965,7 @@
     "message": "Показывать водяной знак на изображениях"
   },
   "descShareWatermark": {
-    "message": "Показывать название Panelize, panelize.dev и дату на снимках, созданных кнопкой «Поделиться». Заголовок и рамка остаются всегда."
+    "message": "Показывать название IkunChat, IkunChat и дату на снимках, созданных кнопкой «Поделиться». Заголовок и рамка остаются всегда."
   },
   "msgShareWatermarkEnabled": {
     "message": "Водяной знак на изображениях включён"
@@ -995,7 +995,7 @@
     "message": "Добавить"
   },
   "msgCustomProviderOriginPreview": {
-    "message": "Panelize запросит доступ к $1"
+    "message": "IkunChat запросит доступ к $1"
   },
   "msgCustomProviderUnsupportedChrome": {
     "message": "Для добавления или включения пользовательских сайтов ИИ требуется Chrome 145 или новее."
@@ -1082,7 +1082,7 @@
     "message": "Скрыть"
   },
   "msgCustomApiEndpointPreview": {
-    "message": "Panelize запросит доступ к $1 · Эндпоинт: $2"
+    "message": "IkunChat запросит доступ к $1 · Эндпоинт: $2"
   },
   "noteCustomApiLocalOnly": {
     "message": "API-ключи хранятся локально только на этом устройстве, никогда не синхронизируются и не экспортируются, и отправляются исключительно на указанный вами адрес."

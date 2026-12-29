@@ -240,7 +240,7 @@ describe('Qwen content script integration', () => {
     expect(document.getElementById('qwen-cn-file')).toBeNull();
     expect(composer.querySelectorAll('img[alt="avatar"]')).toHaveLength(1);
     expect(window.parent.postMessage).toHaveBeenCalledWith({
-      type: 'PANELIZE_ACTION_RESULT',
+      type: 'IKUNCHAT_ACTION_RESULT',
       context: 'multi-panel-action-result',
       requestId: 'fill-request-qwen-cn-drop',
       provider: 'qwen-cn',

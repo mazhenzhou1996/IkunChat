@@ -27,7 +27,7 @@ import { createOptionsPageLoader } from './helpers/options-page-loader.js';
 const ROOT = process.cwd();
 const LOCALES_DIR = resolve(ROOT, '_locales');
 const EN_MESSAGES = JSON.parse(readFileSync(resolve(LOCALES_DIR, 'en/messages.json'), 'utf8'));
-const EXTENSION_ID = 'panelizeapitestextensionid';
+const EXTENSION_ID = 'ikunchatapitestextensionid';
 const EXTENSION_ORIGIN = `chrome-extension://${EXTENSION_ID}`;
 
 function extractBodyInnerHtml(filePath) {
@@ -507,7 +507,7 @@ describe('M3 Custom API Options UI, secret isolation, and built-in API compariso
 
     // Ensure no orphaned secret remains in IndexedDB
     const db = await new Promise((res, rej) => {
-      const req = globalThis.indexedDB.open('PanelizeCustomApiSecretsDB');
+      const req = globalThis.indexedDB.open('IkunChatCustomApiSecretsDB');
       req.onsuccess = () => res(req.result);
       req.onerror = () => rej(req.error);
     });
@@ -1359,7 +1359,7 @@ describe('M3 Custom API Options UI, secret isolation, and built-in API compariso
       expect(childDoc.querySelectorAll('#staged-images .staged-image-item')).toHaveLength(1);
       expect(hostReceivedMessages).toContainEqual({
         context: 'multi-panel-action-result',
-        type: 'PANELIZE_ACTION_RESULT',
+        type: 'IKUNCHAT_ACTION_RESULT',
         requestId: 'fill-req-1',
         provider: PROVIDER_ID,
         action: 'fill',
@@ -1390,7 +1390,7 @@ describe('M3 Custom API Options UI, secret isolation, and built-in API compariso
       expect(childDoc.querySelectorAll('#staged-images .staged-image-item')).toHaveLength(1);
       expect(hostReceivedMessages).toContainEqual({
         context: 'multi-panel-action-result',
-        type: 'PANELIZE_ACTION_RESULT',
+        type: 'IKUNCHAT_ACTION_RESULT',
         requestId: 'fill-req-untouched-retry',
         provider: PROVIDER_ID,
         action: 'fill',
@@ -1426,7 +1426,7 @@ describe('M3 Custom API Options UI, secret isolation, and built-in API compariso
       expect(childDoc.querySelectorAll('#staged-images .staged-image-item')).toHaveLength(1);
       expect(hostReceivedMessages).toContainEqual({
         context: 'multi-panel-action-result',
-        type: 'PANELIZE_ACTION_RESULT',
+        type: 'IKUNCHAT_ACTION_RESULT',
         requestId: 'fill-req-cleared-retry',
         provider: PROVIDER_ID,
         action: 'fill',
@@ -1476,7 +1476,7 @@ describe('M3 Custom API Options UI, secret isolation, and built-in API compariso
       // Snapshot prepare / scroll / restore contract
       sendHostMessage({
         context: 'multi-panel',
-        type: 'PANELIZE_SNAPSHOT_PREPARE',
+        type: 'IKUNCHAT_SNAPSHOT_PREPARE',
         requestId: 'snap-1',
         sessionId: 'sess-1',
         align: true,
@@ -1486,11 +1486,11 @@ describe('M3 Custom API Options UI, secret isolation, and built-in API compariso
       });
 
       const snapPrepare = hostReceivedMessages.find(
-        (m) => m.type === 'PANELIZE_SNAPSHOT_STATE' && m.requestId === 'snap-1'
+        (m) => m.type === 'IKUNCHAT_SNAPSHOT_STATE' && m.requestId === 'snap-1'
       );
       expect(snapPrepare).toMatchObject({
         context: 'multi-panel-snapshot',
-        type: 'PANELIZE_SNAPSHOT_STATE',
+        type: 'IKUNCHAT_SNAPSHOT_STATE',
         requestId: 'snap-1',
         sessionId: 'sess-1',
         provider: PROVIDER_ID,
@@ -1501,20 +1501,20 @@ describe('M3 Custom API Options UI, secret isolation, and built-in API compariso
 
       sendHostMessage({
         context: 'multi-panel',
-        type: 'PANELIZE_SNAPSHOT_SCROLL',
+        type: 'IKUNCHAT_SNAPSHOT_SCROLL',
         requestId: 'snap-2',
         sessionId: 'sess-1',
         scrollTop: 250,
       });
       expect(
         hostReceivedMessages.find(
-          (m) => m.type === 'PANELIZE_SNAPSHOT_STATE' && m.requestId === 'snap-2'
+          (m) => m.type === 'IKUNCHAT_SNAPSHOT_STATE' && m.requestId === 'snap-2'
         )?.scrollTop
       ).toBe(250);
 
       sendHostMessage({
         context: 'multi-panel',
-        type: 'PANELIZE_SNAPSHOT_RESTORE',
+        type: 'IKUNCHAT_SNAPSHOT_RESTORE',
         requestId: 'snap-3',
         sessionId: 'sess-1',
       });
@@ -2026,7 +2026,7 @@ describe('M3 Custom API Options UI, secret isolation, and built-in API compariso
 
       expect(hostReceivedMessages).toContainEqual(
         expect.objectContaining({
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           requestId: 'api-pure-pdf-skip',
           provider: PROVIDER_ID,
           status: 'skipped',
@@ -2079,7 +2079,7 @@ describe('M3 Custom API Options UI, secret isolation, and built-in API compariso
       expect(childDoc.querySelector('#staged-images .staged-doc-chip').textContent).toContain('scores.csv');
       expect(hostReceivedMessages).toContainEqual(
         expect.objectContaining({
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           requestId: 'api-mixed-csv-pdf',
           status: 'succeeded',
           succeededAttachmentIds: ['doc-csv-1'],
@@ -2132,7 +2132,7 @@ describe('M3 Custom API Options UI, secret isolation, and built-in API compariso
 
       expect(hostReceivedMessages).toContainEqual(
         expect.objectContaining({
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           requestId: 'api-oversized-txt',
           status: 'skipped',
           reason: 'too-large',
@@ -2184,7 +2184,7 @@ describe('M3 Custom API Options UI, secret isolation, and built-in API compariso
       });
       expect(hostReceivedMessages).toContainEqual(
         expect.objectContaining({
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           requestId: 'api-plain-fill',
           action: 'fill',
           status: 'succeeded',
@@ -2203,7 +2203,7 @@ describe('M3 Custom API Options UI, secret isolation, and built-in API compariso
       });
       expect(hostReceivedMessages).toContainEqual(
         expect.objectContaining({
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           requestId: 'api-plain-send-ok',
           action: 'submit',
           status: 'succeeded',
@@ -2222,7 +2222,7 @@ describe('M3 Custom API Options UI, secret isolation, and built-in API compariso
       });
       expect(hostReceivedMessages).toContainEqual(
         expect.objectContaining({
-          type: 'PANELIZE_ACTION_RESULT',
+          type: 'IKUNCHAT_ACTION_RESULT',
           requestId: 'api-plain-send-fail',
           action: 'submit',
           status: 'failed',

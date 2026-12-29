@@ -943,8 +943,8 @@ export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
     name: 'Gemini',
     url: 'https://gemini.google.com',
     topLevelUrl: 'https://gemini.google.com/app',
-    icon: '/icons/providers/gemini.png',
-    iconDark: '/icons/providers/dark/gemini.png',
+    icon: '/icons/providers/gemini.svg',
+    iconDark: '/icons/providers/dark/gemini.svg',
     enabled: true,
     access: 'builtin',
     frameOrigins: ['https://gemini.google.com'],
@@ -1115,37 +1115,6 @@ export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
       url: null,
       normalUrl: YUANBAO_DEFAULT_URL,
       retry: true
-    },
-    capabilities: DEFAULT_BUILTIN_CAPABILITIES
-  }),
-  freezeDescriptor({
-    id: 'aistudio',
-    name: 'Google AI Studio',
-    // Explicit opt-out: AI Studio keeps temporary mode sticky after ?temporary=true.
-    url: 'https://aistudio.google.com/prompts/new_chat?temporary=false',
-    topLevelUrl: 'https://aistudio.google.com/prompts/new_chat',
-    icon: '/icons/providers/aistudio.svg',
-    iconDark: '/icons/providers/dark/aistudio.svg',
-    enabled: true,
-    access: 'optional',
-    frameOrigins: ['https://aistudio.google.com'],
-    allowedHosts: ['aistudio.google.com'],
-    permissionOrigins: [
-      'https://aistudio.google.com/*',
-      'https://alkalimakersuite-pa.clients6.google.com/*'
-    ],
-    contentScript: createOptionalContentScriptSpec(
-      'https://aistudio.google.com/*',
-      'content-scripts/enter-behavior-aistudio.js'
-    ),
-    frameRule: {
-      id: 1005,
-      urlFilter: 'https://aistudio.google.com/*'
-    },
-    tempChat: {
-      url: 'https://aistudio.google.com/prompts/new_chat?temporary=true',
-      normalUrl: 'https://aistudio.google.com/prompts/new_chat?temporary=false',
-      retry: false
     },
     capabilities: DEFAULT_BUILTIN_CAPABILITIES
   }),

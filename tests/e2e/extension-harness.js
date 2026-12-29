@@ -35,7 +35,7 @@ export async function createPatchedExtensionCopy(patchManifest, { destination } 
     extensionPath = path.resolve(destination);
     await rm(extensionPath, { recursive: true, force: true });
   } else {
-    extensionPath = await mkdtemp(path.join(os.tmpdir(), 'panelize-e2e-extension-'));
+    extensionPath = await mkdtemp(path.join(os.tmpdir(), 'ikunchat-e2e-extension-'));
   }
   await cp(REPO_EXTENSION_PATH, extensionPath, {
     recursive: true,
@@ -129,7 +129,7 @@ export async function launchExtension({
   ignoreDefaultArgs,
 } = {}) {
   const userDataDir = persistentUserDataDir
-    || await mkdtemp(path.join(os.tmpdir(), 'panelize-e2e-'));
+    || await mkdtemp(path.join(os.tmpdir(), 'ikunchat-e2e-'));
   const context = await chromium.launchPersistentContext(
     userDataDir,
     getBrowserLaunchOptions({

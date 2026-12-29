@@ -99,7 +99,7 @@ describe('isProviderFrameOrigin', () => {
     ['a port', 'chatgpt', 'https://chatgpt.com:8443'],
     ['a trailing slash', 'chatgpt', 'https://chatgpt.com/'],
     ['another provider', 'claude', 'https://chatgpt.com'],
-    ['the extension origin', 'chatgpt', 'chrome-extension://panelize-test-extension-id'],
+    ['the extension origin', 'chatgpt', 'chrome-extension://ikunchat-test-extension-id'],
     ['an opaque origin', 'chatgpt', 'null'],
     ['an empty origin', 'chatgpt', ''],
     ['a missing origin', 'chatgpt', undefined],
@@ -136,7 +136,7 @@ describe('findMessageSourcePanel', () => {
     ['another site', 'https://evil.example'],
     ["another panel's provider", 'https://claude.ai'],
     ['plain http', 'http://chatgpt.com'],
-    ['the extension origin', 'chrome-extension://panelize-test-extension-id'],
+    ['the extension origin', 'chrome-extension://ikunchat-test-extension-id'],
     ['an opaque origin', 'null'],
     ['no origin', undefined],
   ])('ignores a panel frame that messages from %s', (_label, origin) => {

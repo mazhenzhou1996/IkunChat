@@ -25,7 +25,7 @@ describe('provider open URL helpers', () => {
 
   it('accepts current Google pages for both AI Mode and Search', () => {
     expect(isProviderCurrentUrl('google', 'https://www.google.com/search?udm=50')).toBe(true);
-    expect(isProviderCurrentUrl('google', 'https://www.google.com/search?q=panelize')).toBe(true);
+    expect(isProviderCurrentUrl('google', 'https://www.google.com/search?q=ikunchat')).toBe(true);
     expect(isProviderCurrentUrl('google', 'https://www.google.com/')).toBe(true);
   });
 

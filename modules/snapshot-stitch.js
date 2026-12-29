@@ -43,7 +43,7 @@ export function getStitchStep(clipHeight) {
 
 /**
  * Starts tracking one panel.
- * @param {object} state - First PANELIZE_SNAPSHOT_STATE of the panel.
+ * @param {object} state - First IKUNCHAT_SNAPSHOT_STATE of the panel.
  * @param {{top: number, bottom: number}} state.clip - Frame viewport pixels.
  * @param {number} state.scrollTop
  * @param {number} state.maxScrollTop

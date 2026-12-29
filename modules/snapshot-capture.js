@@ -2,7 +2,7 @@
 // conversation up on the shared prompt and takes one frame. "Full answers"
 // scrolls all panels in lock-step, takes one frame per step and stitches
 // each panel's conversation, laid out like the grid on screen. Provider
-// pages are scrolled through the content script's PANELIZE_SNAPSHOT_*
+// pages are scrolled through the content script's IKUNCHAT_SNAPSHOT_*
 // messages and put back afterwards.
 
 import {
@@ -34,10 +34,10 @@ export const SNAPSHOT_MODES = Object.freeze({
 });
 
 export const SNAPSHOT_MESSAGES = Object.freeze({
-  PREPARE: 'PANELIZE_SNAPSHOT_PREPARE',
-  SCROLL: 'PANELIZE_SNAPSHOT_SCROLL',
-  RESTORE: 'PANELIZE_SNAPSHOT_RESTORE',
-  STATE: 'PANELIZE_SNAPSHOT_STATE'
+  PREPARE: 'IKUNCHAT_SNAPSHOT_PREPARE',
+  SCROLL: 'IKUNCHAT_SNAPSHOT_SCROLL',
+  RESTORE: 'IKUNCHAT_SNAPSHOT_RESTORE',
+  STATE: 'IKUNCHAT_SNAPSHOT_STATE'
 });
 
 const HOST_CONTEXT = 'multi-panel';
@@ -245,7 +245,7 @@ export function getCaptureArea(panels, visibleGrid) {
  * @param {object} options
  * @param {DOMRectReadOnly} options.panelRect - The .panel-item.
  * @param {DOMRectReadOnly} options.iframeRect
- * @param {object} options.state - The frame's PANELIZE_SNAPSHOT_STATE.
+ * @param {object} options.state - The frame's IKUNCHAT_SNAPSHOT_STATE.
  * @param {ReturnType<typeof toRect>} options.visibleGrid
  * @returns {{left: number, right: number, top: number, headBottom: number,
  *   contentLeft: number, contentRight: number, zoom: number}}
