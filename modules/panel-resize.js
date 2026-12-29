@@ -8,8 +8,13 @@
  */
 
 export const PANEL_COLUMN_WEIGHTS_KEY = 'panelColumnWeights';
-/** Uniform column width (px) for 1xN row layouts, null for auto fit. */
+/** Uniform column width percentage for 1xN row layouts (50 = 2 panels per page). */
 export const PANEL_ROW_COLUMN_WIDTH_KEY = 'panelRowColumnWidth';
+/** Default row-layout width: 50% shows two AI panels per page at any window size. */
+export const DEFAULT_ROW_COLUMN_WIDTH = 50;
+/** Allowed percentage range for the row-layout width slider (100% = one panel). */
+export const MIN_ROW_COLUMN_WIDTH = 20;
+export const MAX_ROW_COLUMN_WIDTH = 100;
 /** Columns are not dragged narrower than this (or than they already are). */
 export const PANEL_RESIZE_MIN_WIDTH = 200;
 /** Arrow keys move a focused handle this far. */
@@ -107,14 +112,24 @@ export async function setupPanelResize({ grid, getLayout, storage, label }) {
     return;
   }
   let weightsByLayout = {};
-  let rowColumnWidth = null;
+  let rowColumnWidth = DEFAULT_ROW_COLUMN_WIDTH;
   try {
     const stored = await storage.get(PANEL_COLUMN_WEIGHTS_KEY);
     weightsByLayout = stored?.[PANEL_COLUMN_WEIGHTS_KEY] || {};
     const storedRowWidth = await storage.get(PANEL_ROW_COLUMN_WIDTH_KEY);
     const rowWidthValue = Number(storedRowWidth?.[PANEL_ROW_COLUMN_WIDTH_KEY]);
-    if (Number.isFinite(rowWidthValue) && rowWidthValue > 0) {
+    // Values above 100 are legacy fixed-pixel widths; fall back to 50%.
+    if (
+      Number.isFinite(rowWidthValue)
+      && rowWidthValue >= MIN_ROW_COLUMN_WIDTH
+      && rowWidthValue <= MAX_ROW_COLUMN_WIDTH
+    ) {
       rowColumnWidth = Math.round(rowWidthValue);
+    } else if (Number.isFinite(rowWidthValue) && rowWidthValue > MAX_ROW_COLUMN_WIDTH) {
+      rowColumnWidth = DEFAULT_ROW_COLUMN_WIDTH;
+      storage.set({ [PANEL_ROW_COLUMN_WIDTH_KEY]: DEFAULT_ROW_COLUMN_WIDTH }).catch((error) => {
+        console.warn('[Panel resize] Could not migrate legacy row width:', error);
+      });
     }
   } catch (error) {
     console.warn('[Panel resize] Could not load column widths:', error);
@@ -170,10 +185,14 @@ export async function setupPanelResize({ grid, getLayout, storage, label }) {
   const applyLayout = () => {
     grid.style.gridTemplateColumns = '';
     const rowColumns = getRowColumnCount();
-    if (rowColumns > 1 && rowColumnWidth) {
-      // Uniform fixed width for every panel of a 1xN layout; the grid scrolls
-      // sideways when the columns no longer fit the window.
-      grid.style.gridTemplateColumns = `repeat(${rowColumns}, ${rowColumnWidth}px)`;
+    if (rowColumns > 1) {
+      // Percentage width keeps the same proportion when the window is resized
+      // or maximized: 50% shows exactly two panels, 100% fills with one panel.
+      // The gap compensation makes N panels fit exactly, with no third peek.
+      const pct = Math.max(MIN_ROW_COLUMN_WIDTH, Math.min(MAX_ROW_COLUMN_WIDTH, rowColumnWidth));
+      const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+      const gapOffset = round(gap * (1 - pct / 100), 2);
+      grid.style.gridTemplateColumns = `repeat(${rowColumns}, calc(${pct}% - ${gapOffset}px))`;
       renderHandles();
       return;
     }
@@ -183,7 +202,10 @@ export async function setupPanelResize({ grid, getLayout, storage, label }) {
   };
 
   const setRowColumnWidth = (width) => {
-    const next = Number.isFinite(Number(width)) && Number(width) > 0 ? Math.round(Number(width)) : null;
+    const numeric = Number(width);
+    const next = Number.isFinite(numeric) && numeric > 0
+      ? Math.round(Math.max(MIN_ROW_COLUMN_WIDTH, Math.min(MAX_ROW_COLUMN_WIDTH, numeric)))
+      : DEFAULT_ROW_COLUMN_WIDTH;
     rowColumnWidth = next;
     applyLayout();
     storage.set({ [PANEL_ROW_COLUMN_WIDTH_KEY]: next }).catch((error) => {

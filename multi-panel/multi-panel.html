@@ -149,13 +149,13 @@
         </div>
         <div class="modal-body">
           <div class="layout-width-section">
-            <div class="layout-width-control" id="layout-width-control" title="1×N 布局的窗口宽度（最小为原始大小，拉到最右单屏显示一个 AI，双击恢复自适应）">
+            <div class="layout-width-control" id="layout-width-control" title="1×N 布局的窗口宽度比例（100% 单屏显示 1 个 AI，50% 每页显示 2 个 AI，窗口缩放时保持同比例；双击恢复默认 50%）">
               <div class="layout-width-row">
                 <span class="layout-width-label">窗口宽度</span>
-                <input type="range" id="layout-width-slider" min="200" max="2000" step="10" value="400" aria-label="窗口宽度">
-                <span class="layout-width-value" id="layout-width-value">400px</span>
+                <input type="range" id="layout-width-slider" min="20" max="100" step="5" value="50" aria-label="窗口宽度百分比">
+                <span class="layout-width-value" id="layout-width-value">50%</span>
               </div>
-              <button type="button" class="layout-width-reset" id="layout-width-reset" title="恢复默认的自适应宽度">重置</button>
+              <button type="button" class="layout-width-reset" id="layout-width-reset" title="恢复默认的 50%（每页显示 2 个 AI）">重置</button>
             </div>
           </div>
           <div class="layout-options">

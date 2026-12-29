@@ -155,7 +155,12 @@ import {
   getPanelFitScale,
   updatePanelFitState
 } from '../modules/panel-fit.js';
-import { setupPanelResize } from '../modules/panel-resize.js';
+import {
+  setupPanelResize,
+  DEFAULT_ROW_COLUMN_WIDTH,
+  MIN_ROW_COLUMN_WIDTH,
+  MAX_ROW_COLUMN_WIDTH
+} from '../modules/panel-resize.js';
 import {
   MULTI_PANEL_MUTED_SLOTS_KEY,
   matchRestoredMutedPanelIds,
@@ -6166,15 +6171,13 @@ function resizeTextarea() {
 }
 
 // ===== Modal Functions =====
-const LAYOUT_WIDTH_SLIDER_DEFAULT = 400;
-
 function isRowLayoutWidthAdjustable(layout = currentLayout) {
   const match = /^1x(\d+)$/.exec(layout || '');
   return Boolean(match) && Number(match[1]) > 1;
 }
 
-// Points the layout-modal slider at the current 1xN panel width and disables
-// it on layouts the slider does not apply to (2xN, 3xN, 1x1).
+// Points the layout-modal slider at the current 1xN panel width percentage and
+// disables it on layouts the slider does not apply to (2xN, 3xN, 1x1).
 function syncLayoutWidthControl() {
   const control = document.getElementById('layout-width-control');
   const slider = document.getElementById('layout-width-slider');
@@ -6187,48 +6190,16 @@ function syncLayoutWidthControl() {
   if (resetBtn) resetBtn.disabled = !adjustable;
   control.classList.toggle('is-disabled', !adjustable);
 
-  // The slider bottom is the layout's original panel width (fit-to-window,
-  // but never below the layout's CSS minimum); its top follows the grid's
-  // usable width, so at the far right one panel fills the page.
-  const grid = document.getElementById('panel-grid');
-  const layoutMatch = /^1x(\d+)$/.exec(currentLayout || '');
-  const columnCount = layoutMatch ? Number(layoutMatch[1]) : 0;
-  let minWidth = 200;
-  let maxWidth = 2000;
-  if (grid) {
-    const gridStyle = getComputedStyle(grid);
-    const padding = (parseFloat(gridStyle.paddingLeft) || 0) + (parseFloat(gridStyle.paddingRight) || 0);
-    const usable = Math.round(grid.clientWidth - padding);
-    const step = Number(slider.step) || 10;
-    if (columnCount > 1) {
-      const gap = parseFloat(gridStyle.columnGap) || 0;
-      const cssMin = parseFloat(gridStyle.getPropertyValue('--panel-min-width')) || 200;
-      const availableForColumns = usable - gap * (columnCount - 1);
-      minWidth = Math.max(Math.round(cssMin), Math.round(availableForColumns / columnCount));
-      minWidth = Math.max(200, minWidth);
-      slider.min = String(minWidth);
-      if (usable > minWidth) {
-        maxWidth = minWidth + Math.floor((usable - minWidth) / step) * step;
-      } else {
-        maxWidth = minWidth;
-      }
-    } else if (usable > minWidth) {
-      maxWidth = minWidth + Math.floor((usable - minWidth) / step) * step;
-    }
-  }
-  slider.max = String(maxWidth);
-
-  let width = panelResizeController?.getRowColumnWidth?.();
-  if (!width) {
-    const columns = grid
-      ? getComputedStyle(grid).gridTemplateColumns.split(' ').map(parseFloat).filter(Number.isFinite)
-      : [];
-    width = columns.length ? Math.round(columns[0]) : LAYOUT_WIDTH_SLIDER_DEFAULT;
-  }
-  const clamped = Math.min(Number(slider.max), Math.max(Number(slider.min), width));
+  // Percentage width scales with the window, so small window and fullscreen
+  // keep the same number of visible panels: 100% = 1 panel, 50% = 2 panels.
+  slider.min = String(MIN_ROW_COLUMN_WIDTH);
+  slider.max = String(MAX_ROW_COLUMN_WIDTH);
+  slider.step = '5';
+  const stored = Number(panelResizeController?.getRowColumnWidth?.());
+  const width = Number.isFinite(stored) ? stored : DEFAULT_ROW_COLUMN_WIDTH;
+  const clamped = Math.min(MAX_ROW_COLUMN_WIDTH, Math.max(MIN_ROW_COLUMN_WIDTH, width));
   slider.value = String(clamped);
-  // The range input snaps to its step, so show the value it actually holds.
-  if (valueEl) valueEl.textContent = `${slider.value}px`;
+  if (valueEl) valueEl.textContent = `${slider.value}%`;
 }
 
 function setupLayoutWidthSlider() {
@@ -6241,13 +6212,13 @@ function setupLayoutWidthSlider() {
   slider.addEventListener('input', () => {
     if (!isRowLayoutWidthAdjustable()) return;
     const width = Number(slider.value);
-    if (valueEl) valueEl.textContent = `${width}px`;
+    if (valueEl) valueEl.textContent = `${width}%`;
     panelResizeController?.setRowColumnWidth?.(width);
     updatePanelGridScrollTail();
     syncPanelGridScrollTrust();
   });
 
-  // Double-click restores the default fit-to-window behaviour.
+  // Double-click or reset restores the default 50% (two panels per page).
   const resetRowColumnWidth = () => {
     if (!isRowLayoutWidthAdjustable()) return;
     panelResizeController?.setRowColumnWidth?.(null);
