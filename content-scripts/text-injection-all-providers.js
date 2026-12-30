@@ -1262,7 +1262,10 @@
         return;
       }
       const provider = detectProvider();
-      const neededWidth = measurePageNeededWidth();
+      // Google search / AI Mode layout has fixed min-width wrappers that make
+      // fit-to-width shrink the entire page, leaving text far smaller than a
+      // normal browser tab. Report 0 so the panel keeps native text size.
+      const neededWidth = provider === 'google' ? 0 : measurePageNeededWidth();
       if (!provider || neededWidth === lastReported) {
         return;
       }

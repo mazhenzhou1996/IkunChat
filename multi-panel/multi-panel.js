@@ -5852,9 +5852,14 @@ function updatePanelFit(panel) {
   if (!container) {
     return;
   }
+  // Google pages report fixed min-width wrappers; scaling the whole page down
+  // to fit makes text render far smaller than a normal browser view. Google
+  // layouts are responsive, so keep them at native size and let the iframe
+  // scroll instead.
+  const needed = panel.providerId === 'google' ? 0 : (panel.pageNeededWidth || 0);
   panel.fit = updatePanelFitState(panel.fit || createPanelFitState(), {
     available: container.clientWidth,
-    needed: panel.pageNeededWidth || 0,
+    needed,
     now: performance.now()
   });
   applyPanelFitScale(panel.iframe, getPanelFitScale(panel.fit));
