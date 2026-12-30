@@ -2432,7 +2432,7 @@
     const composerRoot = root || getGeminiComposerRoot(findProviderInput('gemini')) || document;
     const candidates = composerRoot.querySelectorAll('button, gem-icon-button');
     for (const candidate of candidates) {
-      if (isVisibleElement(candidate) && isGeminiStopOrCancelButton(candidate)) {
+      if (isSummaryControlActuallyVisible(candidate) && isGeminiStopOrCancelButton(candidate)) {
         return true;
       }
     }
@@ -8412,7 +8412,33 @@
     return turns;
   }
 
+  function isSummaryControlActuallyVisible(element) {
+    if (!element || !element.isConnected) return false;
+    if (element.closest('[hidden], [inert], [aria-hidden="true"]')) return false;
+    for (let node = element; node && node.nodeType === 1; node = node.parentElement) {
+      const style = window.getComputedStyle(node);
+      if (!style) continue;
+      if (style.display === 'none'
+        || style.visibility === 'hidden'
+        || style.visibility === 'collapse'
+        || Number(style.opacity) === 0) {
+        return false;
+      }
+    }
+    const rect = element.getBoundingClientRect();
+    if (rect.width < 12 || rect.height < 6) return false;
+    const viewportWidth = window.innerWidth || document.documentElement?.clientWidth || 0;
+    const viewportHeight = window.innerHeight || document.documentElement?.clientHeight || 0;
+    if (viewportWidth > 0 && (rect.right <= 0 || rect.left >= viewportWidth)) return false;
+    if (viewportHeight > 0 && (rect.bottom <= 0 || rect.top >= viewportHeight)) return false;
+    return true;
+  }
+
   function isSummaryProviderGenerating() {
+    const provider = detectProvider();
+    if (provider === 'gemini' && hasGeminiStopOrCancelControl()) {
+      return true;
+    }
     const stopSelectors = [
       CHATGPT_STOP_BUTTON_SELECTOR,
       'button[data-testid="stop-button"]',
@@ -8427,17 +8453,18 @@
     ];
     for (const selector of stopSelectors) {
       for (const element of document.querySelectorAll(selector)) {
-        if (isSummaryElementVisible(element)) return true;
+        if (isSummaryControlActuallyVisible(element)) return true;
       }
     }
-    const exactStopRe = /^(?:stop(?:\s+(?:generating|response|answering|output|thinking))?|停止(?:生成|回答|响应|输出|思考)?|中止(?:生成|回答)?|取消发送)$/i;
-    const buttons = Array.from(document.querySelectorAll('button, [role="button"]')).slice(0, 400);
+    const exactStopRe = /^(?:stop(?:\s+(?:generating|response|answering|output|thinking|streaming))?|停止(?:生成|回答|响应|输出|思考)?|中止(?:生成|回答)?|取消发送)$/i;
+    const buttons = Array.from(document.querySelectorAll('button, [role="button"], gem-icon-button')).slice(0, 400);
     for (const button of buttons) {
-      if (!isSummaryElementVisible(button)) continue;
-      const label = `${button.getAttribute('aria-label') || ''} ${button.getAttribute('title') || ''} ${(button.innerText || '').trim()}`
+      if (!isSummaryControlActuallyVisible(button)) continue;
+      if (button.disabled || button.getAttribute('aria-disabled') === 'true') continue;
+      const label = `${button.getAttribute('aria-label') || ''} ${button.getAttribute('mattooltip') || ''} ${button.getAttribute('matTooltip') || ''} ${button.getAttribute('title') || ''} ${(button.innerText || '').trim()}`
         .replace(/\s+/g, ' ')
         .trim();
-      if (label.length > 0 && label.length <= 28 && exactStopRe.test(label)) return true;
+      if (label.length > 0 && label.length <= 40 && exactStopRe.test(label)) return true;
     }
     return false;
   }

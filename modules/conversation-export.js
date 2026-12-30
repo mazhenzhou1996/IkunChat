@@ -13,8 +13,9 @@ const COLLECT_TIMEOUT_MS = 8000;
 const MAX_TURN_CHARS = 100000;
 const PROGRESS_POLL_ACTIVE_MS = 700;
 const PROGRESS_POLL_IDLE_MS = 1800;
-const PROGRESS_REQUEST_TIMEOUT_MS = 1100;
+const PROGRESS_REQUEST_TIMEOUT_MS = 2500;
 const PROGRESS_FALLBACK_CONFIRM_MS = 2200;
+const PROGRESS_SETTLE_MS = 6000;
 
 let deps = null;
 let initialized = false;
@@ -328,10 +329,6 @@ function recalculateCompletionProgress() {
           if (!progressRound.panelIds.has(id)) progressRound.baseline.delete(id);
         }
       }
-      const finished = progressRound.completed.size >= progressRound.panelIds.size;
-      if (finished && validIds.some((id) => progressStatuses.get(id)?.status !== 'complete')) {
-        progressRound = null;
-      }
     }
   }
 
@@ -369,6 +366,13 @@ function updateProgressRoundFromResponse(panelId, status, signature, now) {
   if (status === 'generating') {
     progressRound.observedGenerating.add(panelId);
     progressRound.completed.delete(panelId);
+    progressRound.pendingSignature.delete(panelId);
+    return;
+  }
+  if (status === 'error' || status === 'empty') {
+    // A single slow/timed-out status poll must not undo an answer that has
+    // already been confirmed complete. Empty/error panels that stay settled
+    // are counted after the grace period in pollCompletionProgress().
     progressRound.pendingSignature.delete(panelId);
     return;
   }
@@ -440,6 +444,20 @@ async function pollCompletionProgress() {
       nextStatuses.set(panel.panelId, { status, signature, updatedAt: now });
       updateProgressRoundFromResponse(panel.panelId, status, signature, now);
     });
+    if (progressRound) {
+      const anyGenerating = Array.from(nextStatuses.values()).some((entry) => entry.status === 'generating');
+      const elapsed = now - progressRound.startedAt;
+      if (!anyGenerating && elapsed >= PROGRESS_SETTLE_MS) {
+        for (const id of progressRound.panelIds) {
+          if (progressRound.completed.has(id)) continue;
+          const status = nextStatuses.get(id)?.status;
+          if (status === 'empty' || status === 'error') {
+            progressRound.completed.add(id);
+            progressRound.pendingSignature.delete(id);
+          }
+        }
+      }
+    }
     progressStatuses = nextStatuses;
     recalculateCompletionProgress();
   } catch (error) {
