@@ -11,6 +11,10 @@ const COLLECT_REQUEST_TYPE = 'IKUNCHAT_SUMMARY_COLLECT';
 const COLLECT_RESULT_TYPE = 'IKUNCHAT_SUMMARY_RESULT';
 const COLLECT_TIMEOUT_MS = 8000;
 const MAX_TURN_CHARS = 100000;
+const PROGRESS_POLL_ACTIVE_MS = 700;
+const PROGRESS_POLL_IDLE_MS = 1800;
+const PROGRESS_REQUEST_TIMEOUT_MS = 1100;
+const PROGRESS_FALLBACK_CONFIRM_MS = 2200;
 
 let deps = null;
 let initialized = false;
@@ -18,6 +22,12 @@ let buttonEl = null;
 let busy = false;
 let runToken = 0;
 const pendingRequests = new Map();
+let progressEl = null;
+let progressPollTimer = null;
+let progressPollRunning = false;
+let progressCycle = 0;
+let progressStatuses = new Map();
+let progressRound = null;
 
 function pad2(value) {
   return String(value).padStart(2, '0');
@@ -31,18 +41,20 @@ function formatFileTimestamp(date) {
   return `${date.getFullYear()}${pad2(date.getMonth() + 1)}${pad2(date.getDate())}-${pad2(date.getHours())}${pad2(date.getMinutes())}${pad2(date.getSeconds())}`;
 }
 
-function collectPanelInfos() {
-  const sourcePanels = (deps && typeof deps.getPanels === 'function' ? deps.getPanels() : []) || [];
+function collectPanelInfos(sourcePanels) {
+  const source = sourcePanels || ((deps && typeof deps.getPanels === 'function' ? deps.getPanels() : []) || []);
   const usedNames = new Map();
-  return sourcePanels
+  return source
     .map((panel, index) => {
       if (!panel || !panel.iframe) return null;
       const providerId = panel.providerId || '';
       const baseName = (deps.getProviderName && deps.getProviderName(providerId)) || providerId || `AI ${index + 1}`;
       const seen = usedNames.get(baseName) || 0;
       usedNames.set(baseName, seen + 1);
+      const key = `${panel.id || 'panel'}-${index}`;
       return {
-        key: `${panel.id || 'panel'}-${index}`,
+        key,
+        panelId: String(panel.id || key),
         providerId,
         name: seen > 0 ? `${baseName} ${seen + 1}` : baseName,
         iframe: panel.iframe,
@@ -169,18 +181,19 @@ function handleCollectionMessage(event) {
   pending.resolve({ payload: data, timedOut: false, failed: '' });
 }
 
-function requestPanelConversation(panelInfo, token, requestId) {
+function requestPanelConversation(panelInfo, token, requestId, options = {}) {
   return new Promise((resolve) => {
     if (!panelInfo.iframe || !panelInfo.iframe.contentWindow) {
       resolve({ payload: null, timedOut: false, failed: 'no-frame' });
       return;
     }
+    const timeoutMs = options.timeoutMs || COLLECT_TIMEOUT_MS;
     const timerId = setTimeout(() => {
       if (pendingRequests.has(requestId)) {
         pendingRequests.delete(requestId);
         resolve({ payload: null, timedOut: true, failed: 'timeout' });
       }
-    }, COLLECT_TIMEOUT_MS);
+    }, timeoutMs);
     pendingRequests.set(requestId, {
       iframe: panelInfo.iframe,
       token,
@@ -188,12 +201,14 @@ function requestPanelConversation(panelInfo, token, requestId) {
       resolve: (value) => resolve({ ...value, token }),
     });
     try {
-      panelInfo.iframe.contentWindow.postMessage({
+      const request = {
         type: COLLECT_REQUEST_TYPE,
         context: 'multi-panel',
         requestId,
         providerId: panelInfo.providerId,
-      }, '*');
+      };
+      if (options.statusOnly) request.statusOnly = true;
+      panelInfo.iframe.contentWindow.postMessage(request, '*');
     } catch (error) {
       clearTimeout(timerId);
       pendingRequests.delete(requestId);
@@ -264,11 +279,229 @@ async function exportAllConversations() {
   }
 }
 
+function getProgressPanels() {
+  const activePanels = deps && typeof deps.getActivePanels === 'function' ? deps.getActivePanels() : null;
+  return collectPanelInfos(Array.isArray(activePanels) ? activePanels : null);
+}
+
+function updateProgressDisplay(percent, detail, active = false, standby = false) {
+  if (!progressEl) return;
+  const value = Math.max(0, Math.min(100, Math.round(Number(percent) || 0)));
+  const isComplete = value >= 100;
+  const isActive = active && !isComplete;
+  const isStandby = standby && !isComplete && !isActive;
+  progressEl.textContent = `${value}% ${isActive ? '进行中' : isStandby ? '待定' : '已完成'}`;
+  progressEl.dataset.progress = String(value);
+  progressEl.classList.toggle('is-complete', isComplete);
+  progressEl.classList.toggle('is-active', isActive);
+  progressEl.classList.toggle('is-standby', isStandby);
+  const label = detail || `AI 回答完成进度：${value}%`;
+  progressEl.title = label;
+  progressEl.setAttribute('aria-label', label);
+}
+
+function recalculateCompletionProgress() {
+  const currentIds = Array.from(progressStatuses.keys());
+  if (!currentIds.length) {
+    progressRound = null;
+    updateProgressDisplay(0, 'AI 回答完成进度：当前没有可监控的面板', false, true);
+    return;
+  }
+
+  if (progressRound) {
+    const validIds = Array.from(progressRound.panelIds).filter((id) => progressStatuses.has(id));
+    if (!validIds.length) {
+      progressRound = null;
+    } else {
+      if (validIds.length !== progressRound.panelIds.size) {
+        progressRound.panelIds = new Set(validIds);
+        for (const id of [...progressRound.completed]) {
+          if (!progressRound.panelIds.has(id)) progressRound.completed.delete(id);
+        }
+        for (const id of [...progressRound.observedGenerating]) {
+          if (!progressRound.panelIds.has(id)) progressRound.observedGenerating.delete(id);
+        }
+        for (const id of [...progressRound.pendingSignature.keys()]) {
+          if (!progressRound.panelIds.has(id)) progressRound.pendingSignature.delete(id);
+        }
+        for (const id of [...progressRound.baseline.keys()]) {
+          if (!progressRound.panelIds.has(id)) progressRound.baseline.delete(id);
+        }
+      }
+      const finished = progressRound.completed.size >= progressRound.panelIds.size;
+      if (finished && validIds.some((id) => progressStatuses.get(id)?.status !== 'complete')) {
+        progressRound = null;
+      }
+    }
+  }
+
+  if (progressRound) {
+    const total = progressRound.panelIds.size;
+    const done = progressRound.completed.size;
+    const generating = Array.from(progressRound.panelIds)
+      .filter((id) => progressStatuses.get(id)?.status === 'generating').length;
+    const percent = total ? Math.round((done / total) * 100) : 0;
+    updateProgressDisplay(
+      percent,
+      `AI 回答完成进度：${done}/${total} 个已完成${generating > 0 ? `，${generating} 个正在生成` : ''}`,
+      percent < 100
+    );
+    return;
+  }
+
+  const total = currentIds.length;
+  const done = currentIds.filter((id) => progressStatuses.get(id)?.status === 'complete').length;
+  const generating = currentIds.filter((id) => progressStatuses.get(id)?.status === 'generating').length;
+  const percent = total ? Math.round((done / total) * 100) : 0;
+  if (generating > 0) {
+    updateProgressDisplay(
+      percent,
+      `AI 回答完成进度：${done}/${total} 个已完成，${generating} 个正在生成`,
+      percent < 100
+    );
+    return;
+  }
+  updateProgressDisplay(0, 'AI 回答完成进度：等待发送', false, true);
+}
+
+function updateProgressRoundFromResponse(panelId, status, signature, now) {
+  if (!progressRound || !progressRound.panelIds.has(panelId)) return;
+  if (status === 'generating') {
+    progressRound.observedGenerating.add(panelId);
+    progressRound.completed.delete(panelId);
+    progressRound.pendingSignature.delete(panelId);
+    return;
+  }
+  if (status !== 'complete') {
+    progressRound.completed.delete(panelId);
+    progressRound.pendingSignature.delete(panelId);
+    return;
+  }
+  const baseline = progressRound.baseline.get(panelId);
+  const elapsed = now - progressRound.startedAt;
+  const eligible = progressRound.observedGenerating.has(panelId)
+    || (baseline == null
+      ? elapsed >= PROGRESS_FALLBACK_CONFIRM_MS
+      : Boolean(signature) && signature !== baseline);
+  if (!eligible) {
+    progressRound.pendingSignature.delete(panelId);
+    return;
+  }
+  const previous = progressRound.pendingSignature.get(panelId);
+  if (previous !== undefined && previous === signature) {
+    progressRound.completed.add(panelId);
+  } else {
+    if (progressRound.completed.has(panelId) && previous !== undefined) {
+      progressRound.completed.delete(panelId);
+    }
+    progressRound.pendingSignature.set(panelId, signature);
+  }
+}
+
+function scheduleNextProgressPoll(delay) {
+  clearTimeout(progressPollTimer);
+  const active = progressRound && progressRound.completed.size < progressRound.panelIds.size;
+  const interval = delay != null ? delay : (active ? PROGRESS_POLL_ACTIVE_MS : PROGRESS_POLL_IDLE_MS);
+  progressPollTimer = setTimeout(() => {
+    progressPollTimer = null;
+    pollCompletionProgress();
+  }, interval);
+}
+
+async function pollCompletionProgress() {
+  if (progressPollRunning) return;
+  progressPollRunning = true;
+  const cycle = ++progressCycle;
+  try {
+    const panels = getProgressPanels();
+    if (!panels.length) {
+      progressStatuses = new Map();
+      progressRound = null;
+      recalculateCompletionProgress();
+      return;
+    }
+    const startedAt = Date.now();
+    const responses = await Promise.all(panels.map((panel, index) =>
+      requestPanelConversation(
+        panel,
+        -1,
+        `progress-${cycle}-${index}-${startedAt}-${Math.random().toString(36).slice(2, 8)}`,
+        { timeoutMs: PROGRESS_REQUEST_TIMEOUT_MS, statusOnly: true }
+      )
+    ));
+    const nextStatuses = new Map();
+    const now = Date.now();
+    responses.forEach((response, index) => {
+      const panel = panels[index];
+      const payload = response && response.payload;
+      let status = payload && typeof payload.status === 'string' ? payload.status : 'error';
+      if (!['generating', 'complete', 'empty', 'error'].includes(status)) status = 'error';
+      const signature = payload && typeof payload.signature === 'string' ? payload.signature : '';
+      nextStatuses.set(panel.panelId, { status, signature, updatedAt: now });
+      updateProgressRoundFromResponse(panel.panelId, status, signature, now);
+    });
+    progressStatuses = nextStatuses;
+    recalculateCompletionProgress();
+  } catch (error) {
+    console.warn('[Conversation Export] Progress monitor failed:', error);
+  } finally {
+    progressPollRunning = false;
+    scheduleNextProgressPoll();
+  }
+}
+
+export function notifyCompletionRoundStarted(panelIds) {
+  const ids = Array.from(new Set((panelIds || []).map((id) => String(id)).filter(Boolean)));
+  if (!ids.length) return;
+  const baseline = new Map();
+  for (const id of ids) {
+    const previous = progressStatuses.get(id);
+    baseline.set(id, previous && previous.signature ? previous.signature : null);
+  }
+  progressRound = {
+    panelIds: new Set(ids),
+    baseline,
+    completed: new Set(),
+    observedGenerating: new Set(),
+    pendingSignature: new Map(),
+    startedAt: Date.now(),
+  };
+  updateProgressDisplay(0, `AI 回答完成进度：0/${ids.length} 个已完成`, true);
+  scheduleNextProgressPoll(50);
+}
+
+export function restrictCompletionRound(panelIds) {
+  if (!progressRound) return;
+  const keep = new Set((panelIds || []).map((id) => String(id)));
+  progressRound.panelIds = new Set(Array.from(progressRound.panelIds).filter((id) => keep.has(id)));
+  if (!progressRound.panelIds.size) {
+    progressRound = null;
+    recalculateCompletionProgress();
+    return;
+  }
+  for (const id of [...progressRound.completed]) {
+    if (!progressRound.panelIds.has(id)) progressRound.completed.delete(id);
+  }
+  for (const id of [...progressRound.observedGenerating]) {
+    if (!progressRound.panelIds.has(id)) progressRound.observedGenerating.delete(id);
+  }
+  for (const id of [...progressRound.pendingSignature.keys()]) {
+    if (!progressRound.panelIds.has(id)) progressRound.pendingSignature.delete(id);
+  }
+  for (const id of [...progressRound.baseline.keys()]) {
+    if (!progressRound.panelIds.has(id)) progressRound.baseline.delete(id);
+  }
+  recalculateCompletionProgress();
+}
+
 export function setupConversationExport(options) {
   deps = options || {};
   if (initialized) return;
   initialized = true;
   buttonEl = document.getElementById('export-all-btn');
   buttonEl?.addEventListener('click', exportAllConversations);
+  progressEl = document.getElementById('completion-progress');
   window.addEventListener('message', handleCollectionMessage);
+  updateProgressDisplay(0, 'AI 回答完成进度：0%', false, true);
+  scheduleNextProgressPoll(350);
 }

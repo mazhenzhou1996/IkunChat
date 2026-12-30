@@ -4035,13 +4035,36 @@
     return false;
   }
 
+  function buildCustomSummarySignature(turns) {
+    if (!Array.isArray(turns) || !turns.length) return '';
+    let lastAssistant = '';
+    for (let index = turns.length - 1; index >= 0; index -= 1) {
+      if (turns[index] && turns[index].role === 'assistant') {
+        lastAssistant = String(turns[index].text || '');
+        break;
+      }
+    }
+    if (!lastAssistant) return '';
+    let hash = 2166136261;
+    for (let index = 0; index < lastAssistant.length; index += 1) {
+      hash ^= lastAssistant.charCodeAt(index);
+      hash = Math.imul(hash, 16777619);
+    }
+    return `${turns.length}:${lastAssistant.length}:${(hash >>> 0).toString(36)}`;
+  }
+
   function handleSummaryCollect(data, providerId) {
+    const statusOnly = Boolean(data.statusOnly);
     let turns = [];
     let status = 'empty';
     let error = '';
+    let signature = '';
     try {
-      turns = collectCustomSummaryTurns();
       const generating = isCustomSummaryGenerating();
+      if (!statusOnly || !generating) {
+        turns = collectCustomSummaryTurns();
+      }
+      if (!generating) signature = buildCustomSummarySignature(turns);
       status = generating ? 'generating' : turns.some((turn) => turn.role === 'assistant') ? 'complete' : 'empty';
     } catch (collectError) {
       console.warn('[Summary] Could not read custom provider conversation:', collectError);
@@ -4054,8 +4077,10 @@
       requestId: data.requestId,
       providerId: providerId || data.providerId || '',
       status,
+      statusOnly,
+      signature,
       isGenerating: status === 'generating',
-      turns,
+      turns: statusOnly ? [] : turns,
       url: window.location.href,
       title: document.title,
       error,

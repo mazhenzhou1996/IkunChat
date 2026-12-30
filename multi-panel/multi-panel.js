@@ -75,7 +75,11 @@ import {
   isProviderCurrentUrl
 } from '../modules/provider-open-url.js';
 import { ensureProviderCatalogMigrated, getSetting, saveSetting } from '../modules/settings.js';
-import { setupConversationExport } from '../modules/conversation-export.js';
+import {
+  setupConversationExport,
+  notifyCompletionRoundStarted,
+  restrictCompletionRound
+} from '../modules/conversation-export.js';
 import {
   LAYOUT_PANEL_COUNTS,
   getAutoAdjustedLayout,
@@ -731,6 +735,7 @@ async function init() {
   setupRatingPrompt();
   setupConversationExport({
     getPanels: () => panels,
+    getActivePanels: () => getActivePanels(panels),
     getProviderName: (providerId) => getProviderById(providerId)?.name || providerId,
     showToast
   });
@@ -4104,6 +4109,9 @@ export async function broadcastMessage(text, autoSubmit = true) {
       textRetryState = null;
       targetPanels = activePanels;
     }
+    if (shouldAutoSubmit && !hasAttachments && targetPanels.length > 0) {
+      notifyCompletionRoundStarted(targetPanels.map(panel => panel.id));
+    }
     const preSkippedPanels = hasAttachments
       ? targetPanels.filter(panel => !supportsImageUpload(panel.providerId))
       : [];
@@ -4374,6 +4382,14 @@ export async function broadcastMessage(text, autoSubmit = true) {
     const totalCount = targetPanels.length;
     const failed = totalCount - totalSuccessful;
     const failedResults = normalizedResults.filter(result => !result?.ok);
+
+    if (shouldAutoSubmit && !hasAttachments) {
+      restrictCompletionRound(
+        totalSuccessful > 0
+          ? normalizedResults.filter(result => result?.ok && result.panelId).map(result => result.panelId)
+          : []
+      );
+    }
 
     // Update status
     if (failed === 0) {
@@ -5708,6 +5724,8 @@ async function triggerSendButtons({ targetPanels = null, fromPendingSubmit = fal
   const unifiedInputAtStart = document.getElementById('unified-input');
   const inputValueAtStart = unifiedInputAtStart ? unifiedInputAtStart.value : '';
 
+  notifyCompletionRoundStarted(effectivePanels.map(panel => panel.id));
+
   try {
     sendBtn.disabled = true;
     fillBtn.disabled = true;
@@ -5755,6 +5773,11 @@ async function triggerSendButtons({ targetPanels = null, fromPendingSubmit = fal
     for (const panelId of summary.succeededPanelIds) {
       readyToSubmitPanelIds.delete(panelId);
       submittedPanelIds.add(panelId);
+    }
+    if (summary.successfulCount > 0) {
+      restrictCompletionRound(Array.from(summary.succeededPanelIds));
+    } else {
+      restrictCompletionRound([]);
     }
 
     // Count at most once per pending-submit fill cycle (never on empty-input triggers).

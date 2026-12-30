@@ -27,8 +27,9 @@ const DEFAULT_CUSTOM_CAPABILITIES = Object.freeze({
 const frozenDescriptors = new WeakSet();
 
 function createOptionalContentScriptSpec(matchPattern, enterBehaviorScript) {
+  const matches = Array.isArray(matchPattern) ? matchPattern : [matchPattern];
   return Object.freeze({
-    matches: Object.freeze([matchPattern]),
+    matches: Object.freeze([...matches]),
     js: Object.freeze([
       'content-scripts/button-finder-utils.js',
       'content-scripts/enter-behavior-utils.js',
@@ -36,6 +37,45 @@ function createOptionalContentScriptSpec(matchPattern, enterBehaviorScript) {
       'content-scripts/text-injection-all-providers.js',
       'content-scripts/focus-toggle.js'
     ])
+  });
+}
+
+function createOptionalProviderDescriptor({
+  id,
+  name,
+  url,
+  topLevelUrl,
+  hosts,
+  icon,
+  iconDark = icon,
+  frameRuleId,
+  frameRuleUrlFilter,
+  enterBehaviorScript = 'content-scripts/enter-behavior-generic.js',
+  capabilities = DEFAULT_BUILTIN_CAPABILITIES
+}) {
+  const allowedHosts = [...hosts];
+  return freezeDescriptor({
+    id,
+    name,
+    url,
+    topLevelUrl: topLevelUrl || url,
+    icon,
+    iconDark,
+    enabled: true,
+    access: 'optional',
+    frameOrigins: allowedHosts.map((host) => `https://${host}`),
+    allowedHosts,
+    permissionOrigins: allowedHosts.map((host) => `https://${host}/*`),
+    contentScript: createOptionalContentScriptSpec(
+      allowedHosts.map((host) => `https://${host}/*`),
+      enterBehaviorScript
+    ),
+    frameRule: {
+      id: frameRuleId,
+      urlFilter: frameRuleUrlFilter || `https://${allowedHosts[0]}/*`
+    },
+    tempChat: null,
+    capabilities
   });
 }
 
@@ -895,6 +935,12 @@ export function createProviderRegistry(descriptors) {
   });
 }
 
+const GENERIC_OPTIONAL_CAPABILITIES = Object.freeze({
+  imageUpload: false,
+  inPageNewChat: true,
+  snapshotStitch: true
+});
+
 export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
   freezeDescriptor({
     id: 'chatgpt',
@@ -1159,7 +1205,216 @@ export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
     },
     tempChat: null,
     capabilities: DEFAULT_BUILTIN_CAPABILITIES
-  })
+  }),
+  ...[
+    {
+      id: 'aistudio',
+      name: 'AI Studio',
+      url: 'https://aistudio.google.com/prompts/new_chat',
+      hosts: ['aistudio.google.com'],
+      icon: '/icons/providers/ai-studio.png',
+      frameRuleId: 1010,
+      capabilities: DEFAULT_BUILTIN_CAPABILITIES
+    },
+    {
+      id: 'claude',
+      name: 'Claude',
+      url: 'https://claude.ai/new',
+      hosts: ['claude.ai', 'www.claude.ai'],
+      icon: '/icons/providers/claude.png',
+      frameRuleId: 1011,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'copilot',
+      name: 'Copilot',
+      url: 'https://copilot.com/chat',
+      hosts: ['copilot.com', 'www.copilot.com'],
+      icon: '/icons/providers/copilot.png',
+      frameRuleId: 1012,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'dola',
+      name: 'Dola',
+      url: 'https://www.dola.com/',
+      hosts: ['www.dola.com', 'dola.com'],
+      icon: '/icons/providers/dola.png',
+      frameRuleId: 1013,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'felo',
+      name: 'Felo',
+      url: 'https://felo.ai/search',
+      hosts: ['felo.ai', 'www.felo.ai'],
+      icon: '/icons/providers/felo.svg',
+      frameRuleId: 1014,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'genspark',
+      name: 'Genspark',
+      url: 'https://www.genspark.ai/',
+      hosts: ['www.genspark.ai', 'genspark.ai'],
+      icon: '/icons/providers/genspark.png',
+      frameRuleId: 1015,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'kimi-ai',
+      name: 'Kimi.ai',
+      url: 'https://www.kimi.ai/',
+      hosts: ['www.kimi.ai', 'kimi.ai'],
+      icon: '/icons/providers/kimi-ai.png',
+      frameRuleId: 1016,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'liner',
+      name: 'Liner',
+      url: 'https://app.liner.com/',
+      hosts: ['app.liner.com'],
+      icon: '/icons/providers/liner.png',
+      frameRuleId: 1017,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'manus',
+      name: 'Manus',
+      url: 'https://manus.im/app',
+      hosts: ['manus.im', 'www.manus.im'],
+      icon: '/icons/providers/manus.svg',
+      frameRuleId: 1018,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'meta-ai',
+      name: 'Meta AI',
+      url: 'https://www.meta.ai/',
+      hosts: ['www.meta.ai', 'meta.ai'],
+      icon: '/icons/providers/meta-ai.svg',
+      frameRuleId: 1019,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'minimax-agent',
+      name: 'MiniMax Agent',
+      url: 'https://agent.minimax.io/',
+      hosts: ['agent.minimax.io'],
+      icon: '/icons/providers/minimax-agent.png',
+      frameRuleId: 1020,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'mistral',
+      name: 'Mistral',
+      url: 'https://chat.mistral.ai/',
+      hosts: ['chat.mistral.ai'],
+      icon: '/icons/providers/mistral.png',
+      frameRuleId: 1021,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'qwen-global',
+      name: 'Qwen.ai',
+      url: 'https://chat.qwen.ai/',
+      hosts: ['chat.qwen.ai'],
+      icon: '/icons/providers/qwen.png',
+      frameRuleId: 1022,
+      capabilities: DEFAULT_BUILTIN_CAPABILITIES
+    },
+    {
+      id: 'zai-global',
+      name: 'Z.ai',
+      url: 'https://chat.z.ai/',
+      hosts: ['chat.z.ai'],
+      icon: '/icons/providers/zai.svg',
+      frameRuleId: 1023,
+      capabilities: DEFAULT_BUILTIN_CAPABILITIES
+    },
+    {
+      id: 'lingguang',
+      name: '灵光',
+      url: 'https://www.lingguang.com/chat',
+      hosts: ['www.lingguang.com', 'lingguang.com'],
+      icon: '/icons/providers/lingguang.png',
+      frameRuleId: 1024,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'longcat',
+      name: 'LongCat',
+      url: 'https://longcat.chat/',
+      hosts: ['longcat.chat', 'www.longcat.chat'],
+      icon: '/icons/providers/longcat.png',
+      frameRuleId: 1025,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'metaso',
+      name: '秘塔AI搜索',
+      url: 'https://metaso.cn/',
+      hosts: ['metaso.cn', 'www.metaso.cn'],
+      icon: '/icons/providers/metaso.png',
+      frameRuleId: 1026,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'mimo',
+      name: 'MiMo',
+      url: 'https://mimo.mi.com/studio/',
+      hosts: ['mimo.mi.com'],
+      icon: '/icons/providers/mimo.png',
+      frameRuleId: 1027,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'minimax-ai',
+      name: 'MiniMax AI',
+      url: 'https://agent.minimax.cn/',
+      hosts: ['agent.minimax.cn'],
+      icon: '/icons/providers/minimax-ai.png',
+      frameRuleId: 1028,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'nami-search',
+      name: '纳米AI搜索',
+      url: 'https://bot.n.cn/',
+      hosts: ['bot.n.cn', 'www.n.cn', 'n.cn'],
+      icon: '/icons/providers/nami-search.png',
+      frameRuleId: 1029,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'stepfun',
+      name: '阶跃AI',
+      url: 'https://chat.stepfun.com/chats/new',
+      hosts: ['chat.stepfun.com'],
+      icon: '/icons/providers/stepfun.png',
+      frameRuleId: 1030,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'zai-cn',
+      name: 'Z.ai (CN)',
+      url: 'https://zchat.z.ai/',
+      hosts: ['zchat.z.ai'],
+      icon: '/icons/providers/zai.svg',
+      frameRuleId: 1031,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'zhihu-zhida',
+      name: '知乎直答',
+      url: 'https://zhida.zhihu.com/',
+      hosts: ['zhida.zhihu.com'],
+      icon: '/icons/providers/zhihu-zhida.png',
+      frameRuleId: 1032,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    }
+  ].map(createOptionalProviderDescriptor)
 ]);
 
 const builtinRegistry = createProviderRegistry(BUILTIN_PROVIDER_DESCRIPTORS);

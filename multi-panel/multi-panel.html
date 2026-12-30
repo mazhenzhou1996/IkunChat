@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>IkunChat - AI Comparison</title>
-  <link rel="stylesheet" href="multi-panel.css?v=20261230-10">
+  <link rel="stylesheet" href="multi-panel.css?v=20261230-13">
 
   <!-- Material Symbols font, bundled so icons never depend on Google Fonts -->
   <link rel="stylesheet" href="../libs/material-symbols/material-symbols-outlined.css">
@@ -31,6 +31,7 @@
     <header id="toolbar">
       <div class="toolbar-left">
         <span class="app-title">IkunChat</span>
+        <span id="completion-progress" class="completion-progress" role="status" aria-live="polite" title="AI 回答完成进度">0% 已完成</span>
       </div>
 
       <div class="toolbar-center">
@@ -383,6 +384,6 @@
 
     </div>
 
-  <script type="module" src="multi-panel.js?v=20261230-10"></script>
+  <script type="module" src="multi-panel.js?v=20261230-12"></script>
 </body>
 </html>

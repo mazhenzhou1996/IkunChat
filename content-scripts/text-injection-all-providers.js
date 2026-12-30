@@ -151,6 +151,97 @@
   // Constructed sheet with SNAPSHOT_STYLE_RULES, adopted while a snapshot runs.
   let snapshotStyleSheet = null;
 
+  // Newly enabled optional providers use shared composer fallbacks unless a
+  // provider has dedicated selectors below.
+  const GENERIC_OPTIONAL_PROVIDER_HOSTS = Object.freeze({
+    'aistudio.google.com': 'aistudio',
+    'claude.ai': 'claude',
+    'www.claude.ai': 'claude',
+    'copilot.com': 'copilot',
+    'www.copilot.com': 'copilot',
+    'www.dola.com': 'dola',
+    'dola.com': 'dola',
+    'felo.ai': 'felo',
+    'www.felo.ai': 'felo',
+    'www.genspark.ai': 'genspark',
+    'genspark.ai': 'genspark',
+    'www.kimi.ai': 'kimi-ai',
+    'kimi.ai': 'kimi-ai',
+    'app.liner.com': 'liner',
+    'manus.im': 'manus',
+    'www.manus.im': 'manus',
+    'www.meta.ai': 'meta-ai',
+    'meta.ai': 'meta-ai',
+    'agent.minimax.io': 'minimax-agent',
+    'chat.mistral.ai': 'mistral',
+    'chat.qwen.ai': 'qwen-global',
+    'chat.z.ai': 'zai-global',
+    'www.lingguang.com': 'lingguang',
+    'lingguang.com': 'lingguang',
+    'longcat.chat': 'longcat',
+    'www.longcat.chat': 'longcat',
+    'metaso.cn': 'metaso',
+    'www.metaso.cn': 'metaso',
+    'mimo.mi.com': 'mimo',
+    'agent.minimax.cn': 'minimax-ai',
+    'bot.n.cn': 'nami-search',
+    'www.n.cn': 'nami-search',
+    'n.cn': 'nami-search',
+    'chat.stepfun.com': 'stepfun',
+    'zchat.z.ai': 'zai-cn',
+    'zhida.zhihu.com': 'zhihu-zhida'
+  });
+  const GENERIC_OPTIONAL_PROVIDER_IDS = new Set(Object.values(GENERIC_OPTIONAL_PROVIDER_HOSTS));
+  const GENERIC_OPTIONAL_HOME_URLS = Object.freeze({
+    aistudio: 'https://aistudio.google.com/prompts/new_chat',
+    claude: 'https://claude.ai/new',
+    copilot: 'https://copilot.com/chat',
+    dola: 'https://www.dola.com/',
+    felo: 'https://felo.ai/search',
+    genspark: 'https://www.genspark.ai/',
+    'kimi-ai': 'https://www.kimi.ai/',
+    liner: 'https://app.liner.com/',
+    manus: 'https://manus.im/app',
+    'meta-ai': 'https://www.meta.ai/',
+    'minimax-agent': 'https://agent.minimax.io/',
+    mistral: 'https://chat.mistral.ai/',
+    'qwen-global': 'https://chat.qwen.ai/',
+    'zai-global': 'https://chat.z.ai/',
+    lingguang: 'https://www.lingguang.com/chat',
+    longcat: 'https://longcat.chat/',
+    metaso: 'https://metaso.cn/',
+    mimo: 'https://mimo.mi.com/studio/',
+    'minimax-ai': 'https://agent.minimax.cn/',
+    'nami-search': 'https://bot.n.cn/',
+    stepfun: 'https://chat.stepfun.com/chats/new',
+    'zai-cn': 'https://zchat.z.ai/',
+    'zhihu-zhida': 'https://zhida.zhihu.com/'
+  });
+  const GENERIC_OPTIONAL_INPUT_SELECTORS = [
+    'div.ProseMirror[contenteditable="true"]',
+    'div[contenteditable="true"].ProseMirror',
+    'div[contenteditable="true"][role="textbox"]',
+    'div[contenteditable="true"][data-lexical-editor="true"]',
+    '.ql-editor[contenteditable="true"]',
+    'textarea[placeholder*="Message" i]',
+    'textarea[placeholder*="Ask" i]',
+    'textarea[placeholder*="输入"]',
+    'textarea[placeholder*="提问"]',
+    'textarea[placeholder*="发送"]',
+    'textarea:not([name="user query"])',
+    'div[contenteditable="true"]:not([aria-hidden="true"])',
+    '[contenteditable="true"][role="textbox"]'
+  ];
+  const GENERIC_OPTIONAL_SEND_SELECTORS = [
+    'button[data-testid*="send" i]',
+    'button[aria-label*="Send" i]',
+    'button[aria-label*="发送"]',
+    'button[aria-label*="提交"]',
+    'button[type="submit"]',
+    'button[class*="send" i]:not([disabled])',
+    '[role="button"][class*="send" i]:not([aria-disabled="true"])'
+  ];
+
   // Provider-specific selectors. ChatGPT's composer lookup lives in
   // chatgpt-composer.js, shared with the other ChatGPT content scripts.
   const PROVIDER_SELECTORS = {
@@ -636,6 +727,10 @@
     const hostname = window.location.hostname;
     const pathname = window.location.pathname;
     const search = window.location.search;
+    const mappedOptionalProvider = GENERIC_OPTIONAL_PROVIDER_HOSTS[hostname.toLowerCase()];
+    if (mappedOptionalProvider) {
+      return mappedOptionalProvider;
+    }
 
     if (hostname.includes('chatgpt.com') || hostname.includes('openai.com')) {
       return 'chatgpt';
@@ -2013,11 +2108,37 @@
     return composer;
   }
 
+  function findGenericOptionalChatInput() {
+    const candidates = document.querySelectorAll(
+      'textarea, input[type="text"], input:not([type]), ' +
+      '[contenteditable="true"], [contenteditable=""], [role="textbox"]'
+    );
+    const seen = new Set();
+    let best = null;
+    let bestBottom = -Infinity;
+    for (const element of candidates) {
+      if (!element || seen.has(element)) continue;
+      seen.add(element);
+      if (!isVisibleElement(element) || !isElementEnabled(element)) continue;
+      if (element.disabled || element.readOnly) continue;
+      if (element.closest('aside, nav, [role="navigation"], [aria-hidden="true"]')) continue;
+      const rect = element.getBoundingClientRect();
+      if (rect.width < 60 || rect.height < 16) continue;
+      const bottom = rect.bottom + (rect.width > 240 ? 40 : 0);
+      if (bottom > bestBottom) {
+        bestBottom = bottom;
+        best = element;
+      }
+    }
+    return best;
+  }
+
   function getProviderInputSelectors(provider) {
     if (provider === 'chatgpt') {
       return getChatgptComposer()?.EDITOR_SELECTORS || null;
     }
-    return PROVIDER_SELECTORS[provider] || null;
+    return PROVIDER_SELECTORS[provider] ||
+      (GENERIC_OPTIONAL_PROVIDER_IDS.has(provider) ? GENERIC_OPTIONAL_INPUT_SELECTORS : null);
   }
 
   function* findProviderInputs(provider) {
@@ -2027,6 +2148,12 @@
     }
     for (const selector of PROVIDER_SELECTORS[provider] || []) {
       yield findTextInputElement(selector);
+    }
+    if (GENERIC_OPTIONAL_PROVIDER_IDS.has(provider)) {
+      for (const selector of GENERIC_OPTIONAL_INPUT_SELECTORS) {
+        yield findTextInputElement(selector);
+      }
+      yield findGenericOptionalChatInput();
     }
   }
 
@@ -2100,7 +2227,8 @@
       }
     }
 
-    const selectors = SEND_BUTTON_SELECTORS[provider];
+    const selectors = SEND_BUTTON_SELECTORS[provider] ||
+      (GENERIC_OPTIONAL_PROVIDER_IDS.has(provider) ? GENERIC_OPTIONAL_SEND_SELECTORS : null);
     if (!selectors) {
       console.warn('[Text Injection] No send button selectors for provider:', provider);
       return false;
@@ -2251,27 +2379,25 @@
       provider === 'qwen-global' ||
       provider === 'chatglm' ||
       provider === 'zai-global' ||
-      provider === 'perplexity'
+      provider === 'perplexity' ||
+      GENERIC_OPTIONAL_PROVIDER_IDS.has(provider)
     ) {
       console.log('[Text Injection] Provider send button not found, trying Enter key on input:', provider);
       try {
-        const inputSelectors = PROVIDER_SELECTORS[provider];
-        for (const selector of inputSelectors) {
-          const input = document.querySelector(selector);
-          if (input) {
-            console.log('[Text Injection] Triggering Enter key on provider input:', provider);
-            // Focus first
-            safeFocusElement(input);
-            // Trigger multiple events for better compatibility
-            const events = [
-              new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }),
-              new KeyboardEvent('keypress', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }),
-              new KeyboardEvent('keyup', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true })
-            ];
+        const input = findProviderInput(provider);
+        if (input) {
+          console.log('[Text Injection] Triggering Enter key on provider input:', provider);
+          // Focus first
+          safeFocusElement(input);
+          // Trigger multiple events for better compatibility
+          const events = [
+            new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }),
+            new KeyboardEvent('keypress', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }),
+            new KeyboardEvent('keyup', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true })
+          ];
 
-            events.forEach(event => input.dispatchEvent(event));
-            return true;
-          }
+          events.forEach(event => input.dispatchEvent(event));
+          return true;
         }
       } catch (error) {
         console.warn('[Text Injection] Error in provider Enter key fallback:', provider, error);
@@ -3137,6 +3263,74 @@
     scheduleChatgptSentDraftReloadClear();
   }
 
+  function findXiaohongshuNewChatButton() {
+    const labels = ['新对话', '新建对话', '新建会话', '开启新对话', '开始新对话'];
+    const candidateGroups = [
+      document.querySelectorAll('button, a, [role="button"]'),
+      document.querySelectorAll('[tabindex]')
+    ];
+    for (const candidates of candidateGroups) {
+      let partialMatch = null;
+      for (const elem of candidates) {
+        if (!isVisibleElement(elem) || !isElementEnabled(elem)) continue;
+        const values = [
+          elem.textContent || '',
+          elem.getAttribute('aria-label') || '',
+          elem.getAttribute('title') || ''
+        ].map(value => value.replace(/\s+/g, ' ').trim()).filter(Boolean);
+        if (values.some(value => labels.includes(value))) return elem;
+        if (!partialMatch && values.some(value =>
+          value.length <= 14 && labels.some(label => value.includes(label))
+        )) {
+          partialMatch = elem;
+        }
+      }
+      if (partialMatch) return partialMatch;
+    }
+    return null;
+  }
+
+  function clickXiaohongshuNewChat() {
+    const button = findXiaohongshuNewChatButton();
+    if (button) {
+      console.log('[Text Injection] Clicking Xiaohongshu new chat button');
+      button.click();
+      return true;
+    }
+
+    // 小红书窄面板可能会折叠侧边栏，先展开再点“新对话”。
+    const expandButton = Array.from(document.querySelectorAll('button, [role="button"]')).find((elem) => {
+      if (!isVisibleElement(elem) || !isElementEnabled(elem)) return false;
+      const label = `${elem.getAttribute('aria-label') || ''} ${elem.getAttribute('title') || ''} ${elem.textContent || ''}`;
+      return /展开侧边栏|展开侧栏|open.*sidebar/i.test(label);
+    });
+    if (expandButton) {
+      expandButton.click();
+      setTimeout(() => {
+        const expandedButton = findXiaohongshuNewChatButton();
+        if (expandedButton) {
+          expandedButton.click();
+        } else {
+          window.location.href = NEW_CHAT_URLS.xiaohongshu;
+        }
+      }, 350);
+      return true;
+    }
+
+    const directLink = Array.from(document.querySelectorAll('a[href*="/ai_chat"]')).find((elem) => {
+      if (!isVisibleElement(elem)) return false;
+      const href = elem.getAttribute('href') || '';
+      return !href.includes('conversationId=');
+    });
+    if (directLink) {
+      directLink.click();
+      return true;
+    }
+
+    window.location.href = NEW_CHAT_URLS.xiaohongshu;
+    return true;
+  }
+
   // Find and click new chat button
   function clickNewChatButton(provider, providerMode = null, options = {}) {
     // Special handling for Google
@@ -3151,15 +3345,22 @@
       return handleAiStudioNewChat(options);
     }
 
+    if (provider === 'xiaohongshu') {
+      return handleXiaohongshuNewChat();
+    }
+
     const selectors = NEW_CHAT_BUTTON_SELECTORS[provider];
-    if (!selectors) {
+    const supportsGenericOptional = GENERIC_OPTIONAL_PROVIDER_IDS.has(provider);
+    if (!selectors && !supportsGenericOptional) {
       console.warn('[Text Injection] No new chat button selectors for provider:', provider);
       return false;
     }
 
     // Try to find and click button
-    const button = findDeepFirstVisibleElement(selectors, isSameOriginNewChatCandidate) ||
-      findFirstVisibleElement(selectors, isSameOriginNewChatCandidate);
+    const button = selectors && (
+      findDeepFirstVisibleElement(selectors, isSameOriginNewChatCandidate) ||
+      findFirstVisibleElement(selectors, isSameOriginNewChatCandidate)
+    );
     if (button) {
       console.log('[Text Injection] Clicking new chat button via visible selector match');
       button.click();
@@ -3186,11 +3387,13 @@
           text.includes('新建会话') ||
           text.includes('新建对话') ||
           text.includes('开启新对话') ||
+          text.includes('新对话') ||
           ariaLabel.includes('new chat') ||
           ariaLabel.includes('new conversation') ||
           ariaLabel.includes('start new') ||
           ariaLabel.includes('新建会话') ||
           ariaLabel.includes('新建对话') ||
+          ariaLabel.includes('新对话') ||
           (href === '/' && elem.closest('nav, aside'))) {
           console.log('[Text Injection] Found new chat button by text search');
           elem.click();
@@ -3202,7 +3405,7 @@
     }
 
     // Ultimate fallback: navigate to new chat URL
-    const fallbackUrl = NEW_CHAT_URLS[provider];
+    const fallbackUrl = NEW_CHAT_URLS[provider] || GENERIC_OPTIONAL_HOME_URLS[provider];
     if (fallbackUrl) {
       const geminiAccountPrefix = provider === 'gemini' ? getCurrentGoogleAccountPrefix() : '';
       const resolvedFallbackUrl = (provider === 'chatgpt' && options?.temporaryChat === true)
@@ -8239,15 +8442,38 @@
     return false;
   }
 
+  function buildSummaryTurnsSignature(turns) {
+    if (!Array.isArray(turns) || !turns.length) return '';
+    let lastAssistant = '';
+    for (let index = turns.length - 1; index >= 0; index -= 1) {
+      if (turns[index] && turns[index].role === 'assistant') {
+        lastAssistant = String(turns[index].text || '');
+        break;
+      }
+    }
+    if (!lastAssistant) return '';
+    let hash = 2166136261;
+    for (let index = 0; index < lastAssistant.length; index += 1) {
+      hash ^= lastAssistant.charCodeAt(index);
+      hash = Math.imul(hash, 16777619);
+    }
+    return `${turns.length}:${lastAssistant.length}:${(hash >>> 0).toString(36)}`;
+  }
+
   function handleSummaryCollect(data) {
     if (!data || data.context !== 'multi-panel' || !data.requestId || window.parent === window) return;
+    const statusOnly = Boolean(data.statusOnly);
     let turns = [];
     let error = '';
     let status = 'empty';
+    let signature = '';
     try {
-      turns = collectSummaryTurns();
       const generating = isSummaryProviderGenerating();
+      if (!statusOnly || !generating) {
+        turns = collectSummaryTurns();
+      }
       const hasAnswer = turns.some((turn) => turn.role === 'assistant');
+      if (!generating) signature = buildSummaryTurnsSignature(turns);
       status = generating ? 'generating' : hasAnswer ? 'complete' : 'empty';
     } catch (collectError) {
       console.warn('[Summary] Could not read the conversation:', collectError);
@@ -8261,8 +8487,10 @@
         requestId: data.requestId,
         providerId: data.providerId || detectProvider() || '',
         status,
+        statusOnly,
+        signature,
         isGenerating: status === 'generating',
-        turns,
+        turns: statusOnly ? [] : turns,
         url: window.location.href,
         title: document.title,
         error

@@ -3,7 +3,7 @@
 **一个窗口，同时问多个 AI · 并排对比回答**  
 Windows 桌面版 + Chrome / Edge 浏览器扩展
 
-IkunChat 把 ChatGPT、Gemini、Grok、DeepSeek、Kimi、Google（AI 模式）、豆包、千问、智谱、元宝、小红书、Perplexity、Muse 等 AI 放在同一个窗口里，一次提问即可并排查看所有回答。
+IkunChat 把 ChatGPT、Gemini、Grok、DeepSeek、Kimi、豆包、千问、智谱、元宝、小红书、Perplexity、Claude、秘塔AI搜索等 AI 放在同一个窗口里，一次提问即可并排查看所有回答。
 
 ## 页面展示
 
@@ -13,9 +13,9 @@ IkunChat 把 ChatGPT、Gemini、Grok、DeepSeek、Kimi、Google（AI 模式）�
 
 | 版本 | 安装包 | 说明 |
 | --- | --- | --- |
-| Windows 桌面版 | [IkunChat-2.4.4-win32-x64.zip](https://github.com/mazhenzhou1996/IkunChat/releases/download/v2.4.4-ikunchat/IkunChat-2.4.4-win32-x64.zip) | 免安装，解压后运行 `IkunChat.exe` |
-| Chrome 扩展 | [IkunChat-2.4.4-chrome-extension.zip](https://github.com/mazhenzhou1996/IkunChat/releases/download/v2.4.4-ikunchat/IkunChat-2.4.4-chrome-extension.zip) | 解压后在 `chrome://extensions/` 加载已解压的扩展程序 |
-| 源码 | [IkunChat-2.4.4-source.zip](https://github.com/mazhenzhou1996/IkunChat/releases/download/v2.4.4-ikunchat/IkunChat-2.4.4-source.zip) | 桌面版与扩展源码 |
+| Windows 桌面版 | [IkunChat-2.4.5-win32-x64.zip](https://github.com/mazhenzhou1996/IkunChat/releases/download/v2.4.5-ikunchat/IkunChat-2.4.5-win32-x64.zip) | 免安装，解压后运行 `IkunChat.exe` |
+| Chrome 扩展 | [IkunChat-2.4.5-chrome-extension.zip](https://github.com/mazhenzhou1996/IkunChat/releases/download/v2.4.5-ikunchat/IkunChat-2.4.5-chrome-extension.zip) | 解压后在 `chrome://extensions/` 加载已解压的扩展程序 |
+| 源码 | [IkunChat-2.4.5-source.zip](https://github.com/mazhenzhou1996/IkunChat/releases/download/v2.4.5-ikunchat/IkunChat-2.4.5-source.zip) | 桌面版与扩展源码 |
 
 全部版本见 [Releases](https://github.com/mazhenzhou1996/IkunChat/releases)。
 
@@ -23,12 +23,12 @@ IkunChat 把 ChatGPT、Gemini、Grok、DeepSeek、Kimi、Google（AI 模式）�
 
 ### Windows 桌面版
 
-1. 下载并解压 `IkunChat-2.4.4-win32-x64.zip`。
+1. 下载并解压 `IkunChat-2.4.5-win32-x64.zip`。
 2. 双击 `IkunChat.exe` 运行，数据保存在 `%APPDATA%\IkunChat`。
 
 ### Chrome / Edge 扩展
 
-1. 下载并解压 `IkunChat-2.4.4-chrome-extension.zip`（解压后根目录包含 `manifest.json`）。
+1. 下载并解压 `IkunChat-2.4.5-chrome-extension.zip`（解压后根目录包含 `manifest.json`）。
 2. 打开 `chrome://extensions/`（Edge 为 `edge://extensions/`），开启「开发者模式」。
 3. 点击「加载已解压的扩展程序」，选择解压目录。
 4. 按 `Ctrl + Shift + E`（macOS 为 `Command + Shift + E`）打开 IkunChat。
@@ -36,10 +36,12 @@ IkunChat 把 ChatGPT、Gemini、Grok、DeepSeek、Kimi、Google（AI 模式）�
 ## 功能
 
 - **桌面版 + 浏览器扩展** — 桌面版基于 Electron，独立窗口运行，无需打开浏览器。
-- **13 个内置 AI 提供商** — ChatGPT · Gemini · Grok · DeepSeek · Kimi · Google（AI 模式） · 豆包 · 千问 · 智谱 · 元宝 · 小红书 · Perplexity · Muse。
-- **官方图标与中文界面** — Gemini、Google 使用官方图标；界面按钮、提示与弹窗均已汉化。
-- **灵活布局与标签栏** — 支持 1×20 布局、百分比面板宽度、两行标签栏和可拖动标签。
+- **36 个内置 AI 提供商** — 保留 ChatGPT、Gemini、Grok、DeepSeek、Kimi、Google（AI 模式）、豆包、千问、智谱、元宝、小红书、Perplexity、Muse 等平台，并新增 AI Studio、Claude、Copilot、Dola、Felo、Genspark、Kimi.ai、Liner、Manus、Meta AI、MiniMax Agent、Mistral、Qwen.ai、Z.ai、灵光、LongCat、秘塔AI搜索、MiMo、MiniMax AI、纳米AI搜索、阶跃AI、Z.ai (CN)、知乎直答；百度文心未加入。
+- **回答进度显示** — 顶部 IkunChat 标题后实时显示 `0% 待定` / `X% 进行中` / `100% 已完成`，空闲紫色、进行中黄色、完成绿色。
+- **ChatGPT 导出修复** — 适配新版 ChatGPT 页面结构，一键导出可正确读取 ChatGPT 回答。
+- **小红书新建会话修复** — 点击新建回答后，小红书面板同步开启新对话。
 - **一键导出全部对话** — 点击顶部下载图标，将当前所有已打开 AI 面板的对话汇总导出为 Markdown 文件。
+- **灵活布局与标签栏** — 支持 1×20 布局、百分比面板宽度、两行标签栏和可拖动标签。
 - **简化设置页** — 保留外观、多面板对比、AI 提供商；默认布局下方新增每个 AI 面板的宽度滑块与重置按钮。
 - **隐私优先** — 无后端服务器、无统计埋点，数据仅保存在本机。
 - **自定义 AI 与 OpenAI 兼容 API** — 支持添加自定义 AI 网站，以及 Ollama、LM Studio、OpenRouter、DeepSeek API 等兼容接口。

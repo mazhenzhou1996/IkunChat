@@ -1043,6 +1043,7 @@ export function initApiPanel({ rootWindow = window, rootDocument = document } = 
       return;
     }
     if (data.context === 'multi-panel' && data.type === 'IKUNCHAT_SUMMARY_COLLECT' && data.requestId) {
+      const statusOnly = Boolean(data.statusOnly);
       const generating = Boolean(activeRequestId) || turns.some((turn) => turn.streaming);
       const collectedTurns = turns
         .map((turn) => ({
@@ -1051,14 +1052,34 @@ export function initApiPanel({ rootWindow = window, rootDocument = document } = 
         }))
         .filter((turn) => turn.text);
       const hasAnswer = collectedTurns.some((turn) => turn.role === 'assistant');
+      let signature = '';
+      if (!generating) {
+        let lastAssistant = '';
+        for (let index = collectedTurns.length - 1; index >= 0; index -= 1) {
+          if (collectedTurns[index].role === 'assistant') {
+            lastAssistant = collectedTurns[index].text;
+            break;
+          }
+        }
+        if (lastAssistant) {
+          let hash = 2166136261;
+          for (let index = 0; index < lastAssistant.length; index += 1) {
+            hash ^= lastAssistant.charCodeAt(index);
+            hash = Math.imul(hash, 16777619);
+          }
+          signature = `${collectedTurns.length}:${lastAssistant.length}:${(hash >>> 0).toString(36)}`;
+        }
+      }
       rootWindow.parent.postMessage({
         type: 'IKUNCHAT_SUMMARY_RESULT',
         context: 'multi-panel',
         requestId: data.requestId,
         providerId: providerId || data.providerId || '',
         status: generating ? 'generating' : hasAnswer ? 'complete' : 'empty',
+        statusOnly,
+        signature,
         isGenerating: generating,
-        turns: collectedTurns,
+        turns: statusOnly ? [] : collectedTurns,
         url: rootWindow.location.href,
         title: rootDocument.title,
         error: ''
