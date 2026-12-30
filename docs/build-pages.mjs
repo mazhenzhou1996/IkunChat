@@ -199,7 +199,7 @@ ${alternates}
   <link rel="stylesheet" href="site/landing.css">
   <link rel="stylesheet" href="site/custom.css">
   <link rel="preload" href="site/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="site/assets/promo-${promo}-poster.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="site/assets/promo-${promo}-poster.webp?v=20261230" as="image" type="image/webp" fetchpriority="high">
   <script defer src="site/landing.js"></script>
   <script type="application/ld+json">
 ${jsonForScript(appLd)}
@@ -252,9 +252,9 @@ ${options}
         <figure class="lp-figure lp-stage">
           <div class="lp-stage__frame">
             <div class="lp-stage__bezel">
-              <img src="site/assets/promo-${promo}-poster.webp" width="1600" height="900" fetchpriority="high" decoding="async" alt="${escAttr(t.heroAlt)}">
-              <video hidden muted loop playsinline preload="none" poster="site/assets/promo-${promo}-poster.webp" width="1600" height="900" aria-label="${escAttr(t.heroAlt)}">
-                <source data-src="site/assets/promo-${promo}.mp4" type="video/mp4">
+              <img src="site/assets/promo-${promo}-poster.webp?v=20261230" width="1600" height="900" fetchpriority="high" decoding="async" alt="${escAttr(t.heroAlt)}">
+              <video hidden muted loop playsinline preload="none" poster="site/assets/promo-${promo}-poster.webp?v=20261230" width="1600" height="900" aria-label="${escAttr(t.heroAlt)}">
+                <source data-src="site/assets/promo-${promo}.mp4?v=20261230" type="video/mp4">
               </video>
             </div>
           </div>
