@@ -1,4 +1,4 @@
-/* Panelize landing: progressive enhancement only. The page is complete without this file. */
+/* IkunChat landing: progressive enhancement only. The page is complete without this file. */
 (() => {
   'use strict';
   const root = document.documentElement;

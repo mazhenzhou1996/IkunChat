@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 // Build the static multilingual GitHub Pages landing pages.
 // Layout follows the Panelize showcase design (panelize.dev) while every piece of
-// copy, screenshot, provider list and link is replaced with Panelize Enhanced content.
+// copy, screenshot, provider list and link is replaced with IkunChat content.
 // Usage: node docs/build-pages.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const BASE = 'https://mazhenzhou1996.github.io/Panelize/';
-const REPO = 'https://github.com/mazhenzhou1996/Panelize';
+const BASE = 'https://silencesilme69.github.io/IkunChat/';
+const REPO = 'https://github.com/silencesilme69/IkunChat';
 
 export const LANGS = [
   { code: 'zh-CN', file: 'index.html', label: '简体中文' },
@@ -145,10 +145,10 @@ function render(lang) {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: t.appName,
-    alternateName: ['Panelize Enhanced', 'Panelize 增强版', 'Panelize Enhanced fork'],
+    alternateName: ['IkunChat'],
     applicationCategory: 'BrowserApplication',
     operatingSystem: 'Chrome, Microsoft Edge, Chromium',
-    softwareVersion: '2.4.x Enhanced',
+    softwareVersion: '2.4.5',
     inLanguage: LANGS.map((l) => l.code),
     description: stripHtml(t.plainDescription),
     featureList: feats.map((f) => stripHtml(f.title)),
@@ -183,7 +183,7 @@ function render(lang) {
   <link rel="canonical" href="${url}">
 ${alternates}
   <link rel="alternate" hreflang="x-default" href="${BASE}en.html">
-  <link rel="icon" href="site/assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="site/assets/ikunchat-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="site/assets/apple-touch-icon.png">
   <meta name="theme-color" content="#f6f4f0">
   <meta name="color-scheme" content="light">
@@ -211,7 +211,7 @@ ${jsonForScript(faqLd)}
 <body class="lp">
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="${lang.file}"><img src="site/assets/icon.svg" alt="" width="30" height="30">${t.brandHtml}</a>
+      <a class="brand" href="${lang.file}"><img src="site/assets/ikunchat-icon.png" alt="IkunChat" width="30" height="30">${t.brandHtml}</a>
       <nav class="nav" aria-label="${escAttr(t.navLabel || 'Navigation')}">
         <a class="hide-sm" href="#providers">${lp.ecosystem}</a>
         <a class="hide-sm" href="#features">${t.navFeatures}</a>
@@ -233,7 +233,7 @@ ${options}
       <div class="lp-hero__grid">
         <div class="lp-hero__head">
           <a class="lp-pill" href="#features">
-            <span class="lp-pill__tag">Enhanced</span>
+            <span class="lp-pill__tag">IkunChat</span>
             <span class="lp-pill__text">${t.pill}</span>
             ${ARROW}
           </a>
@@ -448,7 +448,7 @@ ${faqs}
     <div class="wrap">
       <div class="lp-footer__top">
         <div class="lp-footer__brand">
-          <a class="brand" href="${lang.file}"><img src="site/assets/icon.svg" alt="" width="30" height="30">${t.brandHtml}</a>
+          <a class="brand" href="${lang.file}"><img src="site/assets/ikunchat-icon.png" alt="IkunChat" width="30" height="30">${t.brandHtml}</a>
           <p>${lp.footerTagline}</p>
           <p>${t.footer}</p>
         </div>

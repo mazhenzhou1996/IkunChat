@@ -31,4 +31,4 @@ Allow: /
 User-agent: meta-externalagent
 Allow: /
 
-Sitemap: https://mazhenzhou1996.github.io/Panelize/sitemap.xml
+Sitemap: https://silencesilme69.github.io/IkunChat/sitemap.xml

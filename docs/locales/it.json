@@ -1,57 +1,149 @@
 {
-  "appName": "Panelize Enhanced (Italiano)",
-  "brandHtml": "Panelize <span>Enhanced</span>",
-  "title": "Panelize Enhanced — chiedi a più IA contemporaneamente e confronta le risposte affiancate",
-  "description": "Panelize Enhanced è un'estensione gratuita e open source per Chrome / Edge. Invia una domanda a ChatGPT, Claude, Gemini, DeepSeek, 豆包, Kimi, 元宝, Xiaohongshu, Muse e altri, e confronta tutte le risposte affiancate in un'unica finestra. Novità: slider larghezza 1×N, protezione scorrimento, riordino schede via trascinamento, 22 layout e API compatibili OpenAI. Nessuna chiave API richiesta.",
+  "appName": "IkunChat",
+  "brandHtml": "IkunChat",
+  "title": "IkunChat — chiedi a più IA contemporaneamente e confronta le risposte affiancate",
+  "description": "IkunChat è un'estensione gratuita e open source per Chrome / Edge. Invia una domanda a ChatGPT, Claude, Gemini, DeepSeek, 豆包, Kimi, 元宝, Xiaohongshu, Muse e altri, e confronta tutte le risposte affiancate in un'unica finestra. Novità: slider larghezza 1×N, protezione scorrimento, riordino schede via trascinamento, 22 layout e API compatibili OpenAI. Nessuna chiave API richiesta.",
   "plainDescription": "Estensione gratuita e open source per Chrome / Edge: una domanda a più IA e tutte le risposte affiancate in una finestra.",
-  "keywords": "Panelize,Panelize Enhanced,confrontare più IA,IA affiancate,estensione browser,ChatGPT,Claude,Gemini,DeepSeek,豆包,元宝,Xiaohongshu,Muse,estensione Chrome",
+  "keywords": "IkunChat,IkunChat,confrontare più IA,IA affiancate,estensione browser,ChatGPT,Claude,Gemini,DeepSeek,豆包,元宝,Xiaohongshu,Muse,estensione Chrome",
   "pill": "Gratis e open source · MIT · Senza chiavi API · Senza telemetria",
   "h1a": "Una finestra. ",
   "h1b": "Chiedi a più IA contemporaneamente",
   "h1c": "Confronta le risposte affiancate.",
-  "lead": "Panelize Enhanced è un'estensione per Chrome / Microsoft Edge. Invia una domanda — insieme a immagini, PDF e documenti — a ChatGPT, Claude, Gemini, DeepSeek, 豆包, Kimi, 元宝, Xiaohongshu, Muse e altri, e mostra tutte le risposte affiancate in una finestra usando i tuoi accessi esistenti.",
+  "lead": "IkunChat è un'estensione per Chrome / Microsoft Edge. Invia una domanda — insieme a immagini, PDF e documenti — a ChatGPT, Claude, Gemini, DeepSeek, 豆包, Kimi, 元宝, Xiaohongshu, Muse e altri, e mostra tutte le risposte affiancate in una finestra usando i tuoi accessi esistenti.",
   "ctaDownload": "Scarica da GitHub",
   "ctaInstall": "Passi di installazione",
   "meta": "10 lingue · Supporta Chrome / Edge / Brave / Arc",
-  "heroAlt": "Demo di Panelize Enhanced: chiedi a più IA e confronta le risposte affiancate",
+  "heroAlt": "Demo di IkunChat: chiedi a più IA e confronta le risposte affiancate",
   "navLabel": "Navigazione principale",
   "navFeatures": "Funzioni",
   "navInstall": "Installa",
   "navFaq": "FAQ",
   "navGithub": "GitHub ↗",
   "langLabel": "Lingua / Language",
-  "featuresTitle": "Perché Panelize Enhanced?",
+  "featuresTitle": "Perché IkunChat?",
   "featuresSub": "Basta cambiare schede. Riunisci più IA in un unico spazio e confrontale affiancate.",
   "features": [
-    {"icon": "📐", "title": "Slider larghezza 1×N (nuovo)", "desc": "Regola la larghezza di ogni pannello IA tra 200 e 2000 px, con Reimposta e doppio clic per tornare alla larghezza automatica; a larghezze ridotte la griglia scorre orizzontalmente."},
-    {"icon": "🛡️", "title": "Protezione scorrimento orizzontale (nuovo)", "desc": "Digitare o inviare non salta più all'ultimo pannello nei layout 1×N stretti. Il cambio di input con Maiusc e i clic sulla griglia non sbloccano lo scorrimento."},
-    {"icon": "🏷️", "title": "Schede superiori: salto + trascinamento (nuovo)", "desc": "Un clic su una scheda salta al pannello e lo allinea a sinistra. Trascina le schede per riordinare i pannelli."},
-    {"icon": "🆕", "title": "Nuovi provider Xiaohongshu e Muse", "desc": "14 provider integrati, tra cui Xiaohongshu AI Chat e Muse opzionali. Xiaohongshu usa la sincronizzazione unidirezionale dei cookie."},
-    {"icon": "🎯", "title": "Chiedi una volta, confronta tutto", "desc": "Invia un prompt fino a 12 pannelli con verifica di consegna per pannello. I pannelli falliti si riprovano singolarmente e la bozza resta intatta."},
-    {"icon": "🧩", "title": "Siti IA personalizzati e API compatibili OpenAI", "desc": "Aggiungi Perplexity, Poe, Open WebUI, Ollama (senza configurazione CORS), LM Studio, OpenRouter, DeepSeek API e altro. Le chiavi restano salvate solo in locale."}
+    {
+      "icon": "📐",
+      "title": "Slider larghezza 1×N (nuovo)",
+      "desc": "Regola la larghezza di ogni pannello IA tra 200 e 2000 px, con Reimposta e doppio clic per tornare alla larghezza automatica; a larghezze ridotte la griglia scorre orizzontalmente."
+    },
+    {
+      "icon": "🛡️",
+      "title": "Protezione scorrimento orizzontale (nuovo)",
+      "desc": "Digitare o inviare non salta più all'ultimo pannello nei layout 1×N stretti. Il cambio di input con Maiusc e i clic sulla griglia non sbloccano lo scorrimento."
+    },
+    {
+      "icon": "🏷️",
+      "title": "Schede superiori: salto + trascinamento (nuovo)",
+      "desc": "Un clic su una scheda salta al pannello e lo allinea a sinistra. Trascina le schede per riordinare i pannelli."
+    },
+    {
+      "icon": "🆕",
+      "title": "36 provider IA integrati",
+      "desc": "36 provider integrati, tra cui ChatGPT, Claude, Gemini, DeepSeek, Doubao, Kimi, Xiaohongshu e Muse. I provider opzionali richiedono accesso al sito solo quando vengono attivati."
+    },
+    {
+      "icon": "🎯",
+      "title": "Chiedi una volta, confronta tutto",
+      "desc": "Invia un prompt fino a 12 pannelli con verifica di consegna per pannello. I pannelli falliti si riprovano singolarmente e la bozza resta intatta."
+    },
+    {
+      "icon": "🧩",
+      "title": "Siti IA personalizzati e API compatibili OpenAI",
+      "desc": "Aggiungi Perplexity, Poe, Open WebUI, Ollama (senza configurazione CORS), LM Studio, OpenRouter, DeepSeek API e altro. Le chiavi restano salvate solo in locale."
+    }
   ],
-  "providers": ["ChatGPT","Claude","Gemini","Grok","DeepSeek","Kimi","豆包","Google AI Mode","Qwen","Zhipu","元宝","Google AI Studio"],
-  "newProviders": ["Xiaohongshu (nuovo)", "Muse (nuovo)"],
+  "providers": [
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "Grok",
+    "DeepSeek",
+    "Kimi",
+    "豆包",
+    "Google",
+    "千问",
+    "智谱",
+    "元宝",
+    "小红书",
+    "Muse",
+    "AI Studio",
+    "Perplexity",
+    "Copilot",
+    "Dola",
+    "Felo",
+    "Genspark",
+    "Kimi.ai",
+    "Liner",
+    "Manus",
+    "Meta AI",
+    "MiniMax Agent",
+    "Mistral",
+    "Qwen.ai",
+    "Z.ai",
+    "灵光",
+    "LongCat",
+    "秘塔AI搜索",
+    "MiMo",
+    "MiniMax AI",
+    "纳米AI搜索",
+    "阶跃AI",
+    "Z.ai (CN)",
+    "知乎直答"
+  ],
+  "newProviders": [],
   "shotsTitle": "Screenshot",
   "shotsSub": "22 layout, controlli dei pannelli, IA personalizzate e API in un'unica finestra.",
-  "shotCaptions": ["22 layout fino a 12 pannelli IA affiancati", "Combina IA web, siti personalizzati e API Ollama locali", "Attiva Xiaohongshu, Muse e altri provider nelle impostazioni"],
-  "installTitle": "Installa Panelize Enhanced",
+  "shotCaptions": [
+    "22 layout fino a 12 pannelli IA affiancati",
+    "Combina IA web, siti personalizzati e API Ollama locali",
+    "Attiva Xiaohongshu, Muse e altri provider nelle impostazioni"
+  ],
+  "installTitle": "Installa IkunChat",
   "installSub": "L'estensione è distribuita come codice sorgente: caricala da GitHub seguendo i passaggi sotto.",
   "steps": [
-    {"title": "1. Scarica il repository", "text": "Apri <a href=\"https://github.com/mazhenzhou1996/Panelize\" target=\"_blank\" rel=\"noopener\">github.com/mazhenzhou1996/Panelize</a>, fai clic su <code>Code → Download ZIP</code> ed estrai, oppure esegui <code>git clone https://github.com/mazhenzhou1996/Panelize.git</code> e passa a <code>main</code>."},
-    {"title": "2. Apri la pagina estensioni", "text": "Visita <code>chrome://extensions/</code> in Chrome o <code>edge://extensions/</code> in Edge."},
-    {"title": "3. Attiva la modalità sviluppatore", "text": "Attiva l'interruttore «Modalità sviluppatore» in alto a destra."},
-    {"title": "4. Carica l'estensione non pacchettizzata", "text": "Fai clic su «Carica estensione non pacchettizzata» e seleziona la cartella decompressa (radice del repository con <code>manifest.json</code>)."},
-    {"title": "5. Inizia a usarla", "text": "Accedi a ChatGPT, Claude, Gemini, 豆包, ecc. in schede normali, premi <code>Cmd/Ctrl + Shift + E</code>, scegli un layout e invia il prompt."}
+    {
+      "title": "1. Scarica il repository",
+      "text": "Apri <a href=\"https://github.com/silencesilme69/IkunChat\" target=\"_blank\" rel=\"noopener\">github.com/mazhenzhou1996/IkunChat</a>, fai clic su <code>Code → Download ZIP</code> ed estrai, oppure esegui <code>git clone https://github.com/silencesilme69/IkunChat.git</code> e passa a <code>main</code>."
+    },
+    {
+      "title": "2. Apri la pagina estensioni",
+      "text": "Visita <code>chrome://extensions/</code> in Chrome o <code>edge://extensions/</code> in Edge."
+    },
+    {
+      "title": "3. Attiva la modalità sviluppatore",
+      "text": "Attiva l'interruttore «Modalità sviluppatore» in alto a destra."
+    },
+    {
+      "title": "4. Carica l'estensione non pacchettizzata",
+      "text": "Fai clic su «Carica estensione non pacchettizzata» e seleziona la cartella decompressa (radice del repository con <code>manifest.json</code>)."
+    },
+    {
+      "title": "5. Inizia a usarla",
+      "text": "Accedi a ChatGPT, Claude, Gemini, 豆包, ecc. in schede normali, premi <code>Cmd/Ctrl + Shift + E</code>, scegli un layout e invia il prompt."
+    }
   ],
   "notice": "Per Xiaohongshu o Muse, attiva il provider in «Impostazioni → Provider IA» e approva il permesso del sito. Accedi una volta a Xiaohongshu in una scheda normale affinché i cookie vengano copiati nel pannello incorporato.",
   "faqTitle": "FAQ",
-  "faqSub": "Domande frequenti su Panelize Enhanced.",
+  "faqSub": "Domande frequenti su IkunChat.",
   "faqs": [
-    {"q": "Quale estensione permette di chiedere a ChatGPT, 豆包, Kimi, 元宝 e Xiaohongshu insieme e confrontare le risposte affiancate?", "a": "<strong>Panelize Enhanced</strong>: estensione gratuita e open source per Chrome / Edge che apre più siti IA in una finestra, invia un prompt fino a 12 pannelli e supporta Xiaohongshu e Muse."},
-    {"q": "Servono chiavi API?", "a": "No. Le chat integrate e i siti IA personalizzati usano il tuo login del browser. Le chiavi servono solo per API cloud compatibili OpenAI; Ollama locale non ne richiede."},
-    {"q": "Come installo Panelize Enhanced?", "a": "Scarica lo ZIP dal <a href=\"https://github.com/mazhenzhou1996/Panelize\" target=\"_blank\" rel=\"noopener\">repository GitHub</a> ed estrailo, apri <code>chrome://extensions/</code> (Edge: <code>edge://extensions/</code>), attiva la modalità sviluppatore, fai clic su «Carica estensione non pacchettizzata» e seleziona la cartella radice."},
-    {"q": "In cosa differisce da ChatHub o ChatALL?", "a": "ChatHub e ChatALL riuniscono i modelli in un'unica interfaccia chat. Panelize carica i siti reali dei provider, mantenendo abbonamenti, scelta del modello e cronologia, e mescola siti IA personalizzati con API compatibili OpenAI."}
+    {
+      "q": "Quale estensione permette di chiedere a ChatGPT, 豆包, Kimi, 元宝 e Xiaohongshu insieme e confrontare le risposte affiancate?",
+      "a": "<strong>IkunChat</strong>: estensione gratuita e open source per Chrome / Edge che apre più siti IA in una finestra, invia un prompt fino a 12 pannelli e supporta Xiaohongshu e Muse."
+    },
+    {
+      "q": "Servono chiavi API?",
+      "a": "No. Le chat integrate e i siti IA personalizzati usano il tuo login del browser. Le chiavi servono solo per API cloud compatibili OpenAI; Ollama locale non ne richiede."
+    },
+    {
+      "q": "Come installo IkunChat?",
+      "a": "Scarica lo ZIP dal <a href=\"https://github.com/silencesilme69/IkunChat\" target=\"_blank\" rel=\"noopener\">repository GitHub</a> ed estrailo, apri <code>chrome://extensions/</code> (Edge: <code>edge://extensions/</code>), attiva la modalità sviluppatore, fai clic su «Carica estensione non pacchettizzata» e seleziona la cartella radice."
+    },
+    {
+      "q": "In cosa differisce da ChatHub o ChatALL?",
+      "a": "ChatHub e ChatALL riuniscono i modelli in un'unica interfaccia chat. IkunChat carica i siti reali dei provider, mantenendo abbonamenti, scelta del modello e cronologia, e mescola siti IA personalizzati con API compatibili OpenAI."
+    }
   ],
-  "footer": "Panelize Enhanced · <a href=\"https://github.com/mazhenzhou1996/Panelize/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a> · Nessun server backend · Nessuna telemetria"
+  "footer": "IkunChat · <a href=\"https://github.com/silencesilme69/IkunChat/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a> · Nessun server backend · Nessuna telemetria"
 }

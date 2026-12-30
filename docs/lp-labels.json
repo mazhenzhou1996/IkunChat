@@ -1,7 +1,7 @@
 {
   "zh-CN": {
     "ecosystem": "生态",
-    "providersTitle": "14 个内置 AI 提供商（含小红书与 Muse）",
+    "providersTitle": "36 个内置 AI 提供商（含小红书与 Muse）",
     "newBadge": "新增",
     "previewEyebrow": "界面",
     "faqEyebrow": "问答",
@@ -55,7 +55,7 @@
   },
   "en": {
     "ecosystem": "Ecosystem",
-    "providersTitle": "14 built-in AI providers — including Xiaohongshu & Muse",
+    "providersTitle": "36 built-in AI providers — including Xiaohongshu & Muse",
     "newBadge": "New",
     "previewEyebrow": "Preview",
     "faqEyebrow": "Questions",
@@ -109,7 +109,7 @@
   },
   "zh-TW": {
     "ecosystem": "生態",
-    "providersTitle": "14 個內建 AI 提供商（含小紅書與 Muse）",
+    "providersTitle": "36 個內建 AI 提供商（含小紅書與 Muse）",
     "newBadge": "新增",
     "previewEyebrow": "介面",
     "faqEyebrow": "問答",
@@ -165,7 +165,7 @@
       },
       {
         "title": "隱私優先，本機儲存",
-        "desc": "沒有 Panelize 後端伺服器、沒有統計埋點、沒有遙測；API Key 僅存於本機 IndexedDB，Cookie 僅在本機用於保持登入，不會上傳。"
+        "desc": "沒有 IkunChat 後端伺服器、沒有統計埋點、沒有遙測；API Key 僅存於本機 IndexedDB，Cookie 僅在本機用於保持登入，不會上傳。"
       }
     ],
     "videoPlay": "播放示範影片",
@@ -173,7 +173,7 @@
   },
   "ja": {
     "ecosystem": "エコシステム",
-    "providersTitle": "14 個の内蔵 AI プロバイダー（小紅書・Muse を含む）",
+    "providersTitle": "36 個の内蔵 AI プロバイダー（小紅書・Muse を含む）",
     "newBadge": "新規",
     "previewEyebrow": "プレビュー",
     "faqEyebrow": "質問",
@@ -229,7 +229,7 @@
       },
       {
         "title": "プライバシー優先・ローカル保存",
-        "desc": "Panelize のバックエンドサーバー、統計、テレメトリは一切なし。API キーは端末の IndexedDB にのみ保存され、Cookie はログイン維持のため端末内でのみ使用されます。"
+        "desc": "IkunChat のバックエンドサーバー、統計、テレメトリは一切なし。API キーは端末の IndexedDB にのみ保存され、Cookie はログイン維持のため端末内でのみ使用されます。"
       }
     ],
     "videoPlay": "デモ動画を再生",
@@ -237,7 +237,7 @@
   },
   "ko": {
     "ecosystem": "생태계",
-    "providersTitle": "14개 내장 AI 제공자(샤오홍슈·Muse 포함)",
+    "providersTitle": "36개 내장 AI 제공자(샤오홍슈·Muse 포함)",
     "newBadge": "신규",
     "previewEyebrow": "미리보기",
     "faqEyebrow": "질문",
@@ -293,7 +293,7 @@
       },
       {
         "title": "개인정보 우선, 로컬 저장",
-        "desc": "Panelize 백엔드 서버, 통계, 텔레메트리가 없습니다. API 키는 기기의 IndexedDB에만 저장되고 쿠키는 로그인 유지를 위해 로컬에서만 사용됩니다."
+        "desc": "IkunChat 백엔드 서버, 통계, 텔레메트리가 없습니다. API 키는 기기의 IndexedDB에만 저장되고 쿠키는 로그인 유지를 위해 로컬에서만 사용됩니다."
       }
     ],
     "videoPlay": "데모 영상 재생",
@@ -301,7 +301,7 @@
   },
   "ru": {
     "ecosystem": "Экосистема",
-    "providersTitle": "14 встроенных AI-сервисов (включая Xiaohongshu и Muse)",
+    "providersTitle": "36 встроенных AI-сервисов (включая Xiaohongshu и Muse)",
     "newBadge": "Новое",
     "previewEyebrow": "Превью",
     "faqEyebrow": "Вопросы",
@@ -357,7 +357,7 @@
       },
       {
         "title": "Приватность прежде всего, локальное хранение",
-        "desc": "Нет серверов Panelize, статистики и телеметрии. API-ключи хранятся только в локальном IndexedDB, а cookie используются лишь локально для поддержания входа."
+        "desc": "Нет серверов IkunChat, статистики и телеметрии. API-ключи хранятся только в локальном IndexedDB, а cookie используются лишь локально для поддержания входа."
       }
     ],
     "videoPlay": "Воспроизвести демо",
@@ -365,7 +365,7 @@
   },
   "de": {
     "ecosystem": "Ökosystem",
-    "providersTitle": "14 integrierte KI-Anbieter – inkl. Xiaohongshu & Muse",
+    "providersTitle": "36 integrierte KI-Anbieter – inkl. Xiaohongshu & Muse",
     "newBadge": "Neu",
     "previewEyebrow": "Vorschau",
     "faqEyebrow": "Fragen",
@@ -421,7 +421,7 @@
       },
       {
         "title": "Datenschutz zuerst, lokale Speicherung",
-        "desc": "Kein Panelize-Backend, keine Statistik, keine Telemetrie. API-Schlüssel liegen nur im lokalen IndexedDB, Cookies werden nur lokal zur Anmeldung genutzt."
+        "desc": "Kein IkunChat-Backend, keine Statistik, keine Telemetrie. API-Schlüssel liegen nur im lokalen IndexedDB, Cookies werden nur lokal zur Anmeldung genutzt."
       }
     ],
     "videoPlay": "Demo-Video abspielen",
@@ -429,7 +429,7 @@
   },
   "es": {
     "ecosystem": "Ecosistema",
-    "providersTitle": "14 proveedores de IA integrados (incl. Xiaohongshu y Muse)",
+    "providersTitle": "36 proveedores de IA integrados (incl. Xiaohongshu y Muse)",
     "newBadge": "Nuevo",
     "previewEyebrow": "Vista previa",
     "faqEyebrow": "Preguntas",
@@ -485,7 +485,7 @@
       },
       {
         "title": "Privacidad primero, almacenamiento local",
-        "desc": "Sin servidor backend de Panelize, sin estadísticas ni telemetría. Las claves API solo se guardan en IndexedDB local y las cookies solo se usan localmente para mantener la sesión."
+        "desc": "Sin servidor backend de IkunChat, sin estadísticas ni telemetría. Las claves API solo se guardan en IndexedDB local y las cookies solo se usan localmente para mantener la sesión."
       }
     ],
     "videoPlay": "Reproducir vídeo demo",
@@ -493,7 +493,7 @@
   },
   "fr": {
     "ecosystem": "Écosystème",
-    "providersTitle": "14 fournisseurs d'IA intégrés (dont Xiaohongshu et Muse)",
+    "providersTitle": "36 fournisseurs d'IA intégrés (dont Xiaohongshu et Muse)",
     "newBadge": "Nouveau",
     "previewEyebrow": "Aperçu",
     "faqEyebrow": "Questions",
@@ -549,7 +549,7 @@
       },
       {
         "title": "Confidentialité d'abord, stockage local",
-        "desc": "Aucun serveur Panelize, aucune statistique, aucune télémétrie. Les clés API restent dans IndexedDB local et les cookies ne servent qu'en local pour maintenir la connexion."
+        "desc": "Aucun serveur IkunChat, aucune statistique, aucune télémétrie. Les clés API restent dans IndexedDB local et les cookies ne servent qu'en local pour maintenir la connexion."
       }
     ],
     "videoPlay": "Lire la démo vidéo",
@@ -557,7 +557,7 @@
   },
   "it": {
     "ecosystem": "Ecosistema",
-    "providersTitle": "14 provider IA integrati (inclusi Xiaohongshu e Muse)",
+    "providersTitle": "36 provider IA integrati (inclusi Xiaohongshu e Muse)",
     "newBadge": "Nuovo",
     "previewEyebrow": "Anteprima",
     "faqEyebrow": "Domande",
@@ -613,7 +613,7 @@
       },
       {
         "title": "Privacy prima di tutto, archiviazione locale",
-        "desc": "Nessun server Panelize, nessuna statistica, nessuna telemetria. Le chiavi API restano solo nell'IndexedDB locale e i cookie sono usati solo in locale per mantenere l'accesso."
+        "desc": "Nessun server IkunChat, nessuna statistica, nessuna telemetria. Le chiavi API restano solo nell'IndexedDB locale e i cookie sono usati solo in locale per mantenere l'accesso."
       }
     ],
     "videoPlay": "Riproduci video demo",
