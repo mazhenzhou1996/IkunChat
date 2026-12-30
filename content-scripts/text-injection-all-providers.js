@@ -8099,7 +8099,86 @@
     return entries;
   }
 
+  function collectChatGptSummaryTurns() {
+    const turns = [];
+    const pushTurn = (role, text) => {
+      const normalized = String(text || '')
+        .replace(/\u200b/g, '')
+        .replace(/\u00a0/g, ' ')
+        .replace(/[ \t]+\n/g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim()
+        .slice(0, 100000);
+      if (!normalized || turns.length >= 2000) return;
+      const previous = turns[turns.length - 1];
+      if (previous && previous.role === role && previous.text === normalized) return;
+      turns.push({ role, text: normalized });
+    };
+
+    const getChatGptMessageText = (container, role) => {
+      if (!container) return '';
+      if (role === 'user') {
+        const bubble = container.querySelector('[data-user-message-bubble="true"]');
+        if (bubble) {
+          const bubbleText = summaryText(bubble);
+          if (bubbleText) return bubbleText;
+        }
+      } else {
+        const roleLabel = container.querySelector('[data-conversation-role="assistant"]');
+        if (roleLabel) {
+          if (roleLabel.nextElementSibling) {
+            const siblingText = summaryText(roleLabel.nextElementSibling);
+            if (siblingText) return siblingText;
+          }
+          const parentClone = roleLabel.parentElement?.cloneNode(true);
+          if (parentClone) {
+            parentClone.querySelectorAll('[data-conversation-role], .sr-only, [aria-hidden="true"], button, [role="button"], nav, footer, form, script, style, noscript, svg, canvas').forEach((node) => node.remove());
+            const parentText = summaryText(parentClone);
+            if (parentText) return parentText;
+          }
+        }
+      }
+      const clone = container.cloneNode(true);
+      clone.querySelectorAll('[data-conversation-role], h4.sr-only, .sr-only, [aria-hidden="true"], button, [role="button"], nav, aside, footer, form, script, style, noscript, svg, canvas, textarea, input, select').forEach((node) => node.remove());
+      return summaryText(clone);
+    };
+
+    // Current ChatGPT DOM (2026): every rendered message has data-transcript-key
+    // and a visually-hidden heading carrying data-conversation-role. The old
+    // data-message-author-role attributes are no longer present, so the generic
+    // role/answer collector only found the user's messages.
+    const transcriptNodes = Array.from(document.querySelectorAll('[data-transcript-key]'));
+    for (const node of transcriptNodes) {
+      if (!isSummaryElementVisible(node) || isSummaryElementExcluded(node)) continue;
+      const key = node.getAttribute('data-transcript-key') || '';
+      const turnResponse = node.getAttribute('data-turn-response') || '';
+      const hasAssistant = turnResponse === 'answer'
+        || /assistant|answer/i.test(key)
+        || Boolean(node.querySelector('[data-conversation-role="assistant"]'));
+      const hasUser = /^user-message-/i.test(key)
+        || Boolean(node.querySelector('[data-conversation-role="user"]'));
+      let role = '';
+      if (hasAssistant && !hasUser) role = 'assistant';
+      else if (hasUser && !hasAssistant) role = 'user';
+      if (!role) continue;
+      pushTurn(role, getChatGptMessageText(node, role));
+    }
+    if (turns.length) return turns;
+
+    // Older ChatGPT DOM fallback.
+    for (const node of document.querySelectorAll('[data-message-author-role="user"], [data-message-author-role="assistant"]')) {
+      if (!isSummaryElementVisible(node) || isSummaryElementExcluded(node)) continue;
+      const role = node.getAttribute('data-message-author-role') === 'user' ? 'user' : 'assistant';
+      pushTurn(role, getChatGptMessageText(node, role));
+    }
+    return turns;
+  }
+
   function collectSummaryTurns() {
+    if (detectProvider() === 'chatgpt') {
+      const chatgptTurns = collectChatGptSummaryTurns();
+      if (chatgptTurns.length) return chatgptTurns;
+    }
     const roleEntries = collectSummaryRoleNodes();
     // If both a wrapper and its child carry an explicit role, keep the outer one.
     const explicitEntries = roleEntries.filter((entry) => !roleEntries.some((other) =>
