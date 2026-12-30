@@ -9,9 +9,9 @@ IkunChat 把 ChatGPT、Gemini、Grok、DeepSeek、Kimi、Google（AI 模式）�
 
 | 版本 | 安装包 | 说明 |
 | --- | --- | --- |
-| Windows 桌面版 | [IkunChat-2.4.3-win32-x64.zip](https://github.com/mazhenzhou1996/IkunChat/releases/download/v2.4.3-ikunchat/IkunChat-2.4.3-win32-x64.zip) | 免安装，解压后运行 `IkunChat.exe` |
-| Chrome 扩展 | [IkunChat-2.4.3-chrome-extension.zip](https://github.com/mazhenzhou1996/IkunChat/releases/download/v2.4.3-ikunchat/IkunChat-2.4.3-chrome-extension.zip) | 解压后在 `chrome://extensions/` 加载已解压的扩展程序 |
-| 源码 | [IkunChat-2.4.3-source.zip](https://github.com/mazhenzhou1996/IkunChat/releases/download/v2.4.3-ikunchat/IkunChat-2.4.3-source.zip) | 桌面版与扩展源码 |
+| Windows 桌面版 | [IkunChat-2.4.4-win32-x64.zip](https://github.com/mazhenzhou1996/IkunChat/releases/download/v2.4.4-ikunchat/IkunChat-2.4.4-win32-x64.zip) | 免安装，解压后运行 `IkunChat.exe` |
+| Chrome 扩展 | [IkunChat-2.4.4-chrome-extension.zip](https://github.com/mazhenzhou1996/IkunChat/releases/download/v2.4.4-ikunchat/IkunChat-2.4.4-chrome-extension.zip) | 解压后在 `chrome://extensions/` 加载已解压的扩展程序 |
+| 源码 | [IkunChat-2.4.4-source.zip](https://github.com/mazhenzhou1996/IkunChat/releases/download/v2.4.4-ikunchat/IkunChat-2.4.4-source.zip) | 桌面版与扩展源码 |
 
 全部版本见 [Releases](https://github.com/mazhenzhou1996/IkunChat/releases)。
 
@@ -19,12 +19,12 @@ IkunChat 把 ChatGPT、Gemini、Grok、DeepSeek、Kimi、Google（AI 模式）�
 
 ### Windows 桌面版
 
-1. 下载并解压 `IkunChat-2.4.3-win32-x64.zip`。
+1. 下载并解压 `IkunChat-2.4.4-win32-x64.zip`。
 2. 双击 `IkunChat.exe` 运行，数据保存在 `%APPDATA%\IkunChat`。
 
 ### Chrome / Edge 扩展
 
-1. 下载并解压 `IkunChat-2.4.3-chrome-extension.zip`（解压后根目录包含 `manifest.json`）。
+1. 下载并解压 `IkunChat-2.4.4-chrome-extension.zip`（解压后根目录包含 `manifest.json`）。
 2. 打开 `chrome://extensions/`（Edge 为 `edge://extensions/`），开启「开发者模式」。
 3. 点击「加载已解压的扩展程序」，选择解压目录。
 4. 按 `Ctrl + Shift + E`（macOS 为 `Command + Shift + E`）打开 IkunChat。

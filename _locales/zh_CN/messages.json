@@ -45,7 +45,7 @@
     "message": "选择您喜欢的界面语言"
   },
   "langEnglish": {
-    "message": "English （英语）"
+    "message": "英语"
   },
   "langSimplifiedChinese": {
     "message": "简体中文"
@@ -54,25 +54,25 @@
     "message": "繁體中文"
   },
   "langKorean": {
-    "message": "한국어 (Korean)"
+    "message": "韩语"
   },
   "langJapanese": {
-    "message": "日本語 (Japanese)"
+    "message": "日语"
   },
   "langSpanish": {
-    "message": "Español (Spanish)"
+    "message": "西班牙语"
   },
   "langFrench": {
-    "message": "Français (French)"
+    "message": "法语"
   },
   "langGerman": {
-    "message": "Deutsch (German)"
+    "message": "德语"
   },
   "langItalian": {
-    "message": "Italiano (Italian)"
+    "message": "意大利语"
   },
   "langRussian": {
-    "message": "Русский (Russian)"
+    "message": "俄语"
   },
   "msgLanguageUpdated": {
     "message": "语言更新成功"

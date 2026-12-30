@@ -192,6 +192,7 @@ export async function setupPanelResize({ grid, getLayout, storage, label }) {
 
   const layer = document.createElement('div');
   layer.className = 'panel-resize-handles';
+  layer.hidden = true;
   grid.prepend(layer);
   let drag = null;
 

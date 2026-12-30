@@ -1,3 +1,5 @@
+import { installZhLocalization } from '../modules/zh-localization.js';
+installZhLocalization();
 // T050-T064: Settings Page Implementation
 import { listProviders, getProviderIcon } from '../modules/providers.js';
 import {

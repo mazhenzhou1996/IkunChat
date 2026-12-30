@@ -1,3 +1,5 @@
+import { installZhLocalization } from '../modules/zh-localization.js';
+installZhLocalization();
 /**
  * Multi-Panel AI Comparison - Main JavaScript
  *
@@ -43,6 +45,11 @@ import {
   requiresEmbeddedFrameCookieSync
 } from '../modules/embedded-frame-cookies.js';
 import { OPTIONAL_PROVIDER_ACCESS_SYNC_ACTION } from '../modules/optional-provider-access.js';
+import {
+  PERPLEXITY_PROVIDER_ID,
+  createPerplexityEmbedRecovery,
+  requestPerplexityBypassSync
+} from '../modules/perplexity-sw-bypass.js';
 import {
   DEFAULT_GEMINI_ACCOUNT_INDEX,
   GEMINI_ACCOUNT_OPTIONS,
@@ -239,6 +246,7 @@ let tempChatButtonRestoreTimerId = null;
 let isTemporaryChatModeEnabled = false;
 let customApiHostBridge = null;
 let customSwRecoveryController = null;
+let perplexityEmbedRecovery = null;
 let mutedPanelIds = new Set();
 let maximizedPanelId = null;
 let preMaximizeScrollLeft = 0;
@@ -313,6 +321,54 @@ function snapPanelGridScrollToNearestPanel() {
   }
 }
 
+function normalizePanelGridWheelDelta(delta, deltaMode = 0) {
+  const numeric = Number(delta) || 0;
+  if (!numeric) return 0;
+  if (deltaMode === 1) return numeric * 40;
+  if (deltaMode === 2) {
+    return numeric * (document.getElementById('panel-grid')?.clientWidth || 800);
+  }
+  return numeric;
+}
+
+// Wheel over the bottom horizontal scrollbar (and Shift/horizontal wheel
+// gestures inside panels) drives the 1xN horizontal pager one whole panel at a
+// time, so a single wheel notch can never settle half-way through an AI panel.
+function scrollPanelGridByWheel(delta, deltaMode = 0) {
+  if (maximizedPanelId || !isRowLayoutWidthAdjustable()) return false;
+  const grid = document.getElementById('panel-grid');
+  if (!grid) return false;
+  const max = Math.max(0, grid.scrollWidth - grid.clientWidth);
+  if (max <= 1) return false;
+  const amount = normalizePanelGridWheelDelta(delta, deltaMode);
+  if (!amount) return false;
+  const panelEls = getPanelElementList();
+  if (panelEls.length < 2) return false;
+  const panelWidth = panelEls[0].getBoundingClientRect().width;
+  if (!(panelWidth > 0)) return false;
+  const style = getComputedStyle(grid);
+  const gap = parseFloat(style.columnGap) || 0;
+  const paddingLeft = parseFloat(style.paddingLeft) || 0;
+  const paddingRight = parseFloat(style.paddingRight) || 0;
+  const stride = panelWidth + gap;
+  if (!(stride > 0)) return false;
+  const perPage = Math.max(
+    1,
+    Math.round((grid.clientWidth - paddingLeft - paddingRight + gap) / stride)
+  );
+  const maxStart = Math.max(0, panelEls.length - perPage);
+  const currentIndex = Math.min(maxStart, Math.max(0, Math.round((grid.scrollLeft || 0) / stride)));
+  const steps = Math.max(1, Math.round(Math.abs(amount) / stride));
+  const nextIndex = Math.min(maxStart, Math.max(0, currentIndex + Math.sign(amount) * steps));
+  if (nextIndex === currentIndex) return false;
+  const target = Math.min(max, Math.max(0, panelEls[nextIndex].offsetLeft - paddingLeft));
+  if (Math.abs(target - (grid.scrollLeft || 0)) < 0.75) return false;
+  markPanelGridUserScrollIntent(700);
+  panelGridTrustedScrollLeft = target;
+  grid.scrollLeft = target;
+  return true;
+}
+
 function setupPanelGridScrollGuard() {
   if (panelGridScrollGuardInstalled) return;
   const grid = document.getElementById('panel-grid');
@@ -343,6 +399,19 @@ function setupPanelGridScrollGuard() {
   window.addEventListener('wheel', (event) => {
     if (isInsideGrid(event.target)) markPanelGridUserScrollIntent(450);
   }, { capture: true, passive: true });
+
+  // Plain wheel over the grid surface / bottom scrollbar scrolls the row
+  // layout left and right instead of doing nothing. Vertical scrolling inside
+  // an AI panel is handled by that panel's own iframe and is left untouched.
+  grid.addEventListener('wheel', (event) => {
+    if (event.ctrlKey || event.shiftKey || event.defaultPrevented) return;
+    const absX = Math.abs(event.deltaX);
+    const absY = Math.abs(event.deltaY);
+    const delta = absX > absY ? event.deltaX : event.deltaY;
+    if (scrollPanelGridByWheel(delta, event.deltaMode)) {
+      event.preventDefault();
+    }
+  }, { passive: false });
 
   const markTouch = (event) => {
     if (isInsideGrid(event.target)) markPanelGridUserScrollIntent(450);
@@ -619,6 +688,13 @@ async function init() {
     syncAccess: requestOptionalProviderAccessSync,
     reloadPanel: (panel, targetUrl, options) => reloadPanelIframe(panel, targetUrl, options)
   });
+  perplexityEmbedRecovery?.dispose();
+  perplexityEmbedRecovery = createPerplexityEmbedRecovery({
+    isPanelStillValid: (panelId) => panels.some((p) => p.id === panelId),
+    reloadPanel: (panel, targetUrl, options) => reloadPanelIframe(panel, targetUrl, options),
+    prepareBypass: (opts) => requestPerplexityBypassSync(opts),
+    prepareTimeoutMs: 4000
+  });
   await initializeLanguage();
   translatePage();
   registerRuntimeMessageListener();
@@ -653,7 +729,6 @@ async function init() {
   // Setup event listeners
   setupEventListeners();
   setupRatingPrompt();
-  setupShareSnapshot();
   setupConversationExport({
     getPanels: () => panels,
     getProviderName: (providerId) => getProviderById(providerId)?.name || providerId,
@@ -1532,8 +1607,6 @@ function populatePanelHeaderRight(
   const children = [];
   if (isGoogleProvider(providerId)) {
     children.push(createGoogleModeSelectElement());
-  } else if (isGeminiProvider(providerId)) {
-    children.push(createGeminiAccountSelectElement(geminiAccountIndex));
   }
 
   const muted = panelId ? isPanelMuted(panelId) : false;
@@ -1696,7 +1769,7 @@ function clearPanelPendingCleanupBlocked(panel) {
   }
 }
 
-function reloadPanelIframe(panel, overrideUrl = null, { isRecoveryReload = false } = {}) {
+async function reloadPanelIframe(panel, overrideUrl = null, { isRecoveryReload = false, _perplexityReady = false } = {}) {
   customApiHostBridge?.abortPanelStream(panel.id);
   const panelEl = document.getElementById(panel.id);
   const provider = getProviderById(panel.providerId);
@@ -1724,6 +1797,15 @@ function reloadPanelIframe(panel, overrideUrl = null, { isRecoveryReload = false
   panel.lastReportedAllowedUrl = null;
   panel.iframe = iframe;
   customSwRecoveryController?.notifyNavigationStart(panel, nextUrl, { isRecoveryReload });
+
+  if (panel.providerId === PERPLEXITY_PROVIDER_ID && perplexityEmbedRecovery && !_perplexityReady) {
+    const token = perplexityEmbedRecovery.notifyNavigationStart(panel, nextUrl);
+    await perplexityEmbedRecovery.prepareForNavigation(token, true);
+    if (!perplexityEmbedRecovery.isNavTokenCurrent(token)) return;
+    await reloadPanelIframe(panel, nextUrl, { isRecoveryReload, _perplexityReady: true });
+    return;
+  }
+
   iframe.src = nextUrl;
 }
 
@@ -2629,11 +2711,6 @@ function registerRuntimeMessageListener() {
       return;
     }
 
-    if (message.action === SHARE_SNAPSHOT_ACTION) {
-      handleShareSnapshotRequest(message.payload || {});
-      return;
-    }
-
     handleMultiPanelAction(message.action, message.payload || {}).then((handled) => {
       if (handled) {
         clearPendingMultiPanelAction();
@@ -3336,6 +3413,37 @@ async function addPanel(providerId, { saveConfig = true, geminiAccountIndex } = 
       void customSwRecoveryController.handleFrameLoad(currentPanel, { onSettled: finishLoad });
       return;
     }
+    if (currentPanel && currentPanel.providerId === PERPLEXITY_PROVIDER_ID && perplexityEmbedRecovery) {
+      // Perplexity may land on a chrome-error frame (e.g. cached refusal) that
+      // still fires `load`. Confirm a real document loaded by waiting for the
+      // provider content script's location message; on timeout, do at most
+      // ONE forced recovery reload per panel URL.
+      const loadStartedAt = Date.now();
+      const expectedPanelId = currentPanel.id;
+      const checkLoaded = () => {
+        const livePanel = panels.find(p => p.id === expectedPanelId);
+        if (!livePanel || livePanel.providerId !== PERPLEXITY_PROVIDER_ID) {
+          return;
+        }
+        if (livePanel.lastReportedAllowedUrl) {
+          finishLoad();
+          return;
+        }
+        if (Date.now() - loadStartedAt > 6000) {
+          if (perplexityEmbedRecovery.recoverOnce) {
+            void perplexityEmbedRecovery.recoverOnce(livePanel, initialFrameUrl).then((didReload) => {
+              if (!didReload) finishLoad();
+            });
+          } else {
+            finishLoad();
+          }
+          return;
+        }
+        setTimeout(checkLoaded, 400);
+      };
+      setTimeout(checkLoaded, 1200);
+      return;
+    }
     finishLoad();
   });
 
@@ -3355,10 +3463,18 @@ async function addPanel(providerId, { saveConfig = true, geminiAccountIndex } = 
     setPanelPendingCleanupBlocked(panel, panelEl);
   } else {
     customSwRecoveryController?.notifyNavigationStart(panel, initialFrameUrl);
-    loadingPanelIds.add(panelId);
-    iframe.setAttribute('src', initialFrameUrl);
     iframeContainerEl.append(loadingEl, iframe);
     panelEl.append(headerEl, iframeContainerEl);
+    if (providerId === PERPLEXITY_PROVIDER_ID && perplexityEmbedRecovery) {
+      perplexityEmbedRecovery.prepareForNavigation().then(() => {
+        if (panels.includes(panel) && panel.providerId === PERPLEXITY_PROVIDER_ID) {
+          iframe.setAttribute('src', initialFrameUrl);
+        }
+      });
+    } else {
+      iframe.setAttribute('src', initialFrameUrl);
+    }
+    loadingPanelIds.add(panelId);
   }
 
   panelGrid.appendChild(panelEl);
@@ -3499,6 +3615,7 @@ async function switchPanelProvider(panelId, newProviderId) {
 
   // Update panel data
   panel.providerId = newProviderId;
+  if (perplexityEmbedRecovery) perplexityEmbedRecovery.resetPanel(panelId);
   panel.geminiAccountIndex = nextGeminiAccountIndex;
   panel.iframe = iframe;
   panel.currentUrl = null;
@@ -4324,11 +4441,23 @@ export async function broadcastMessage(text, autoSubmit = true) {
         }
       }
     } else if (failed > 0 && payloadUnchanged) {
-      textRetryState = {
-        text,
-        panelKey: activePanelKey,
-        failedPanelIds: new Set(failedResults.map(result => result.panelId).filter(Boolean))
-      };
+      // A real Send All still clears the text composer even when one panel
+      // failed, as long as at least one panel received the message. Keeping the
+      // old text in the box made successful sends look like they did nothing.
+      const shouldClearSentText = shouldAutoSubmit && totalSuccessful > 0 && Boolean(inputValueAtStart.trim());
+      if (shouldClearSentText) {
+        textRetryState = null;
+        if (unifiedInput) {
+          unifiedInput.value = '';
+          resizeTextarea();
+        }
+      } else {
+        textRetryState = {
+          text,
+          panelKey: activePanelKey,
+          failedPanelIds: new Set(failedResults.map(result => result.panelId).filter(Boolean))
+        };
+      }
     } else {
       textRetryState = null;
     }
@@ -5576,6 +5705,8 @@ async function triggerSendButtons({ targetPanels = null, fromPendingSubmit = fal
     panel.iframe.contentWindow
   ));
   const sendFocusRequestId = restoreUnifiedInputFocusAfterSend(trackedPanels);
+  const unifiedInputAtStart = document.getElementById('unified-input');
+  const inputValueAtStart = unifiedInputAtStart ? unifiedInputAtStart.value : '';
 
   try {
     sendBtn.disabled = true;
@@ -5640,6 +5771,16 @@ async function triggerSendButtons({ targetPanels = null, fromPendingSubmit = fal
       submittedPanelIds = new Set();
       fillOutcomeState = null;
       pendingSubmitCycleRatingRecorded = false;
+    }
+    // The pending-submit path has no text payload to clear afterwards, so
+    // clear the unified composer here when at least one panel actually sent.
+    if (
+      summary.successfulCount > 0 &&
+      unifiedInputAtStart &&
+      unifiedInputAtStart.value === inputValueAtStart
+    ) {
+      unifiedInputAtStart.value = '';
+      resizeTextarea();
     }
     updateActionButtons();
 
@@ -5965,12 +6106,14 @@ function setupEventListeners() {
 
   // Temporary Chat button
   const temporaryChatBtn = document.getElementById('temporary-chat-btn');
-  const preserveTemporaryChatButtonFocus = (event) => {
-    event.preventDefault();
-  };
-  temporaryChatBtn.addEventListener('pointerdown', preserveTemporaryChatButtonFocus);
-  temporaryChatBtn.addEventListener('mousedown', preserveTemporaryChatButtonFocus);
-  temporaryChatBtn.addEventListener('click', temporaryChatAllProviders);
+  if (temporaryChatBtn) {
+    const preserveTemporaryChatButtonFocus = (event) => {
+      event.preventDefault();
+    };
+    temporaryChatBtn.addEventListener('pointerdown', preserveTemporaryChatButtonFocus);
+    temporaryChatBtn.addEventListener('mousedown', preserveTemporaryChatButtonFocus);
+    temporaryChatBtn.addEventListener('click', temporaryChatAllProviders);
+  }
 
   // Settings button
   document.getElementById('settings-btn').addEventListener('click', () => {

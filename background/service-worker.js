@@ -5,7 +5,6 @@ import {
   loadCustomProviders
 } from '../modules/custom-providers.js';
 import { migrateEnabledProvidersOnUpdate } from '../modules/provider-defaults.js';
-import { SHARE_SNAPSHOT_ACTION, isMultiPanelTab } from '../modules/share-trigger.js';
 import { ensureProviderCatalogMigrated } from '../modules/settings.js';
 import {
   OPTIONAL_PROVIDER_ACCESS_SYNC_ACTION,
@@ -28,6 +27,13 @@ import {
   isMultiPanelTopFrameSender,
   reconcileGrokWebSocketCookies
 } from '../modules/grok-websocket-cookies.js';
+import {
+  PERPLEXITY_SW_SYNC_ACTION,
+  isMultiPanelSender,
+  isPerplexityCookieChange,
+  isPerplexityRelevantTabUrl,
+  reconcilePerplexityServiceWorkerBypass
+} from '../modules/perplexity-sw-bypass.js';
 
 // Install event - setup context menus
 const DEFAULT_SHORTCUT_SETTING = { keyboardShortcutEnabled: true };
@@ -164,12 +170,26 @@ const scheduleEmbeddedFrameCookieReconcile = createEmbeddedFrameCookieReconcileS
   }
 );
 
+let perplexityReconcileTimer = null;
+function schedulePerplexityBypassReconcile(delayMs = 150) {
+  if (perplexityReconcileTimer !== null) {
+    clearTimeout(perplexityReconcileTimer);
+  }
+  perplexityReconcileTimer = setTimeout(() => {
+    perplexityReconcileTimer = null;
+    reconcilePerplexityServiceWorkerBypass().catch((error) => {
+      console.error('[Background] Perplexity bypass reconcile failed:', error);
+    });
+  }, delayMs);
+}
+
 chrome.runtime.onInstalled.addListener(async (details) => {
   await migrateProviderSettingsForUpdate(details);
   await ensureProviderCatalogMigrated();
   await scheduleOptionalProviderReconcile();
   await scheduleEmbeddedFrameCookieReconcile();
   await scheduleGrokWebSocketCookieReconcile();
+  schedulePerplexityBypassReconcile(0);
   await createContextMenus();
   await loadShortcutSetting();
   await loadOpenModeSetting();
@@ -180,6 +200,7 @@ chrome.runtime.onStartup.addListener(async () => {
   await scheduleOptionalProviderReconcile();
   await scheduleEmbeddedFrameCookieReconcile();
   await scheduleGrokWebSocketCookieReconcile();
+  schedulePerplexityBypassReconcile(0);
   await loadShortcutSetting();
   await loadOpenModeSetting();
 });
@@ -233,12 +254,18 @@ if (chrome.cookies?.onChanged) {
     if (isEmbeddedFrameTopLevelCookieChange(changeInfo)) {
       scheduleEmbeddedFrameCookieReconcile();
     }
+    if (isPerplexityCookieChange(changeInfo)) {
+      schedulePerplexityBypassReconcile(250);
+    }
   });
 }
 
 if (chrome.tabs?.onUpdated) {
-  chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
+  chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
     if (changeInfo?.status === 'loading') {
+      if (isPerplexityRelevantTabUrl(changeInfo.url || tab?.url || '')) {
+        schedulePerplexityBypassReconcile(200);
+      }
       handleGrokTabNavigationStart(tabId).catch((error) => {
         console.error('[Background] Failed to drop navigating tab from Grok cookie rule:', error);
         scheduleGrokWebSocketCookieReconcile();
@@ -344,32 +371,10 @@ function dispatchToMultiPanel(action, payload) {
   }, 500);
 }
 
-/**
- * On the Multi-Panel page itself, invoking the extension shares a snapshot
- * of it: this gesture is what grants activeTab for a silent capture.
- * @returns {Promise<boolean>} Whether the page was asked to share.
- */
-async function requestShareSnapshotOnMultiPanel(tab) {
-  if (!(await isMultiPanelTab(tab))) {
-    return false;
-  }
-  notifyMessage({
-    action: SHARE_SNAPSHOT_ACTION,
-    payload: { tabId: tab.id }
-  }).catch(() => {
-    // The page may still be loading; the user can invoke it again
-  });
-  return true;
-}
-
 // Context menu click handler - opens Multi-Panel and sends message
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   try {
     if (!tab) {
-      return;
-    }
-
-    if (await requestShareSnapshotOnMultiPanel(tab)) {
       return;
     }
 
@@ -388,10 +393,6 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
 // Handle action clicks (toolbar button) - opens Multi-Panel
 chrome.action.onClicked.addListener(async (tab) => {
   if (!keyboardShortcutEnabled) {
-    return;
-  }
-
-  if (await requestShareSnapshotOnMultiPanel(tab)) {
     return;
   }
 
@@ -453,6 +454,34 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
     handleMultiPanelSyncRequest(sender.tab.id);
     scheduleGrokWebSocketCookieReconcile({ upgradeConsentCookies: true }).then(sendResponse);
+    return true;
+  }
+
+  if (message.action === PERPLEXITY_SW_SYNC_ACTION) {
+    if (!isMultiPanelSender(sender)) {
+      sendResponse({ success: false, error: 'Only available to Multi-Panel top frame' });
+      return false;
+    }
+    if (perplexityReconcileTimer !== null) {
+      clearTimeout(perplexityReconcileTimer);
+      perplexityReconcileTimer = null;
+    }
+    const panelTabId = sender.tab.id;
+    const runReconcile = () => reconcilePerplexityServiceWorkerBypass({
+      forceCleanup: message.forceCleanup === true,
+      extraTabIds: [panelTabId]
+    });
+    runReconcile().then(async (result) => {
+      // If an earlier startup reconcile was already in flight, it may have
+      // missed this panel tab before tabIds were captured; run once more so
+      // the session rules are guaranteed to include the requesting tab.
+      if (!Array.isArray(result?.tabIds) || !result.tabIds.includes(panelTabId)) {
+        result = await runReconcile();
+      }
+      sendResponse(result);
+    }).catch((error) => {
+      sendResponse({ success: false, error: error?.message || String(error) });
+    });
     return true;
   }
 

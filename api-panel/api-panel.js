@@ -1,3 +1,5 @@
+import { installZhLocalization } from '../modules/zh-localization.js';
+installZhLocalization();
 import { API_PANEL_CONTEXT, API_PANEL_MESSAGES } from '../modules/custom-api-bridge.js';
 import {
   MAX_API_INLINE_TEXT_SIZE,

@@ -9598,8 +9598,6 @@
         // Ignore cross-origin failures.
       }
     };
-    // Only horizontal wheel gestures scroll the panel grid; ordinary vertical
-    // reading inside a panel must not unlock the horizontal scroll guard.
     window.addEventListener('wheel', (event) => {
       if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) notify();
     }, { passive: true, capture: true });

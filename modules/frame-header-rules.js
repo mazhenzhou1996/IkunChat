@@ -133,8 +133,12 @@ async function installScopedFrameRules(
   if (!allInstalled) {
     throw new Error('Scoped frame header rules are not installed');
   }
-  if (await isStaticFrameRulesetEnabled()) {
-    await chrome.declarativeNetRequest.updateEnabledRulesets({ disableRulesetIds: [STATIC_FRAME_RULESET_ID] });
+  // Keep the unscoped manifest ruleset enabled as well. Some Chromium builds
+  // report RuleConditionKeys.topDomains but do not match extension-page top
+  // domains at request time, which made Perplexity/Gemini frames fall back to
+  // Chrome's "refused to connect" error page.
+  if (!await isStaticFrameRulesetEnabled()) {
+    await chrome.declarativeNetRequest.updateEnabledRulesets({ enableRulesetIds: [STATIC_FRAME_RULESET_ID] });
   }
 }
 
