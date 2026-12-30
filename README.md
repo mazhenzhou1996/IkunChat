@@ -5,6 +5,10 @@ Windows 桌面版 + Chrome / Edge 浏览器扩展
 
 IkunChat 把 ChatGPT、Gemini、Grok、DeepSeek、Kimi、豆包、千问、智谱、元宝、小红书、Perplexity、Claude、秘塔AI搜索等 AI 放在同一个窗口里，一次提问即可并排查看所有回答。
 
+## 在线体验
+
+[https://silencesilme69.github.io/IkunChat/](https://silencesilme69.github.io/IkunChat/)
+
 ## 页面展示
 
 ![IkunChat 多 AI 并排对比界面](screenshots/preview.png)
