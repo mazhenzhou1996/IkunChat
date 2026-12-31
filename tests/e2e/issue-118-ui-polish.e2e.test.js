@@ -241,7 +241,7 @@ test.describe('Issue #118 UI Polish & Standalone postMessage Fix E2E', () => {
     }
   });
 
-  test('Settings dropdowns, theme switching, and Prompt Library section work seamlessly in Light and Dark themes', async () => {
+  test('Settings dropdowns and Prompt Library section work seamlessly in Light and Dark themes', async () => {
     const extension = await launchExtension({ viewport: { width: 1280, height: 900 } });
     const consoleErrors = [];
     const pageErrors = [];
@@ -267,16 +267,17 @@ test.describe('Issue #118 UI Polish & Standalone postMessage Fix E2E', () => {
       page.on('pageerror', (err) => pageErrors.push(err.message));
 
       await page.goto(extension.extensionUrl('options/options.html'));
-      await page.waitForSelector('#theme-select');
+      await page.waitForSelector('#language-select');
+      await expect(page.locator('#theme-select')).toHaveCount(0);
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
       // Verify customizable base-select is active in Chromium
       const selectInfo = await page.evaluate(() => {
-        const themeSelect = document.getElementById('theme-select');
-        const style = getComputedStyle(themeSelect);
+        const languageSelect = document.getElementById('language-select');
+        const style = getComputedStyle(languageSelect);
         return {
           appearance: style.appearance,
-          width: themeSelect.getBoundingClientRect().width,
+          width: languageSelect.getBoundingClientRect().width,
           colorScheme: getComputedStyle(document.documentElement).colorScheme,
         };
       });
@@ -284,18 +285,20 @@ test.describe('Issue #118 UI Polish & Standalone postMessage Fix E2E', () => {
       expect(selectInfo.width).toBeGreaterThanOrEqual(104);
       expect(selectInfo.colorScheme).toContain('light');
 
-      // Open dropdown with click and verify :open state, then switch theme to dark
-      await page.locator('#theme-select').click();
+      // Open dropdown with click and verify :open state
+      await page.locator('#language-select').click();
       await expect.poll(() =>
-        page.evaluate(() => document.getElementById('theme-select').matches(':open'))
+        page.evaluate(() => document.getElementById('language-select').matches(':open'))
       ).toBe(true);
       await page.keyboard.press('Escape');
 
-      // Poll the selection: options.js may still be wiring its change listener after first paint
-      await expect(async () => {
-        await page.locator('#theme-select').selectOption('dark');
-        await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark', { timeout: 500 });
-      }).toPass();
+      // Verify stored dark theme still applies without the removed theme selector
+      await extension.serviceWorker.evaluate(async () => {
+        await chrome.storage.sync.set({ theme: 'dark' });
+      });
+      await page.reload();
+      await page.waitForSelector('#language-select');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
       const darkScheme = await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
       expect(darkScheme).toContain('dark');
 

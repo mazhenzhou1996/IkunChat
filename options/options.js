@@ -3049,9 +3049,6 @@ async function init() {
 async function loadSettings() {
   const settings = await getSettings();
 
-  // Theme
-  document.getElementById('theme-select').value = settings.theme || 'auto';
-
   // Language
   const currentLanguage = settings.language || getCurrentBrowserLanguage();
   document.getElementById('language-select').value = currentLanguage;
@@ -3770,14 +3767,6 @@ function setupEventListeners() {
     });
   };
   document.addEventListener('ikunchat:themechange', boundThemeChangeListener);
-
-  // Theme change
-  document.getElementById('theme-select').addEventListener('change', async (e) => {
-    await saveSetting('theme', e.target.value);
-    await applyTheme();  // Re-apply theme immediately
-    await renderProviderList();
-    showStatus('success', t('msgThemeUpdated'));
-  });
 
   // Language change
   document.getElementById('language-select').addEventListener('change', async (e) => {
