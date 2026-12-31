@@ -11,6 +11,7 @@
   const IKUNCHAT_ACTION_RESULT = 'IKUNCHAT_ACTION_RESULT';
   const IKUNCHAT_PROVIDER_BUSY = 'IKUNCHAT_PROVIDER_BUSY';
   const IKUNCHAT_PROVIDER_IDLE = 'IKUNCHAT_PROVIDER_IDLE';
+  const IKUNCHAT_PROVIDER_RESPONSE_COMPLETE = 'IKUNCHAT_PROVIDER_RESPONSE_COMPLETE';
   const IKUNCHAT_PROVIDER_USER_INTERACTION = 'IKUNCHAT_PROVIDER_USER_INTERACTION';
   const IKUNCHAT_TEMP_CHAT_ENABLED = 'IKUNCHAT_TEMP_CHAT_ENABLED';
   const IKUNCHAT_PROVIDER_LOCATION = 'IKUNCHAT_PROVIDER_LOCATION';
@@ -21,6 +22,12 @@
   const IKUNCHAT_SNAPSHOT_STATE = 'IKUNCHAT_SNAPSHOT_STATE';
   const MULTI_PANEL_SNAPSHOT_CONTEXT = 'multi-panel-snapshot';
   const IKUNCHAT_PAGE_WIDTH = 'IKUNCHAT_PAGE_WIDTH';
+  const IKUNCHAT_PROVIDER_VERIFICATION = 'IKUNCHAT_PROVIDER_VERIFICATION';
+  const QWEN_VERIFICATION_TEXT_MARKERS = Object.freeze([
+    '请拖动下方滑块完成验证',
+    '通过验证以确保正常访问'
+  ]);
+  const QWEN_VERIFICATION_REPORT_THROTTLE_MS = 800;
   const IKUNCHAT_SUMMARY_COLLECT = 'IKUNCHAT_SUMMARY_COLLECT';
   const IKUNCHAT_SUMMARY_RESULT = 'IKUNCHAT_SUMMARY_RESULT';
   // Origin of this extension's own pages, e.g. chrome-extension://<id>. Only
@@ -320,6 +327,8 @@
       'textarea[maxlength="8192"]'
     ],
     xiaohongshu: [
+      'textarea[name="aiSearchTextarea"]:not([aria-hidden="true"]):not([tabindex="-1"])',
+      'textarea:not([aria-hidden="true"]):not([tabindex="-1"])',
       'div[contenteditable="true"][role="textbox"]',
       'div[contenteditable="true"]',
       '.ProseMirror[contenteditable="true"]',
@@ -628,6 +637,10 @@
       '.sidebar a[href="/"]'
     ],
     doubao: [
+      // Current Doubao wraps the clickable nav item in a testid div; clicking
+      // the wrapper does nothing, so target the inner role="button" first.
+      '#flow_chat_sidebar [data-testid="create_conversation_button"] [role="button"]',
+      '#flow_chat_sidebar [data-testid="create_conversation_button"] > div[role="button"]',
       '#flow_chat_sidebar [data-testid="create_conversation_button"]',
       '#flow_chat_sidebar > div.cursor-pointer',
       '#flow_chat_sidebar > div[class*="cursor-pointer"]',
@@ -670,6 +683,10 @@
       'button[aria-label="New search"]',
       'a[aria-label="Google"]',
       'a[href^="/search"][href*="udm="]'
+    ],
+    lingguang: [
+      '.newChat-dmZToz2f:not([class*="disableNewChat"])',
+      '[class*="newChat-"]:not([class*="disableNewChat"])'
     ]
   };
 
@@ -691,6 +708,7 @@
     aistudio: 'https://aistudio.google.com/prompts/new_chat?temporary=false',
     google: 'https://www.google.com/search?udm=50',
     xiaohongshu: 'https://www.xiaohongshu.com/ai_chat',
+    lingguang: 'https://www.lingguang.com/chat',
     muse: 'https://muse.ai/'
   };
 
@@ -886,7 +904,7 @@
   }
 
   function postMultiPanelProviderStatus(type, requestId, phase, provider = detectProvider()) {
-    if (!requestId || window.parent === window) {
+    if (!requestId || !isPanelHostedByMultiPanel()) {
       return;
     }
 
@@ -900,7 +918,7 @@
   }
 
   function postMultiPanelActionResult(requestId, provider, result, action = 'fill') {
-    if (!requestId || !provider || window.parent === window) {
+    if (!requestId || !provider || !isPanelHostedByMultiPanel()) {
       return;
     }
 
@@ -945,7 +963,7 @@
   }
 
   function postTemporaryChatEnabled(provider = detectProvider()) {
-    if (!provider || window.parent === window) {
+    if (!provider || !isPanelHostedByMultiPanel()) {
       return;
     }
 
@@ -957,7 +975,7 @@
   }
 
   function postProviderLocation(provider = detectProvider()) {
-    if (!provider || window.parent === window) {
+    if (!provider || !isPanelHostedByMultiPanel()) {
       return;
     }
 
@@ -1107,6 +1125,24 @@
   }
 
   /**
+   * True when this page runs as a top-level document inside the desktop app's
+   * native WebContentsView panel container (e.g. Qwen CN) instead of an iframe.
+   * The preload marks the window with a non-enumerable __ikunNativePanel object
+   * and provides the host bridge.
+   */
+  function isNativePanelHosted() {
+    try {
+      return Boolean(globalThis.__ikunNativePanel && globalThis.__ikunNativePanel.nativePanel === true);
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function isPanelHostedByMultiPanel() {
+    return window.parent !== window || isNativePanelHosted();
+  }
+
+  /**
    * Panel messages type and send prompts in the user's session, so they are
    * accepted only from the extension page that embeds this frame. Any page
    * holding a reference to this window can post, and it controls the data.
@@ -1123,7 +1159,13 @@
    * third-party/same-origin web frame.
    */
   function canPostToMultiPanelHost() {
-    if (EXTENSION_ORIGIN === null || !window.parent || window.parent === window) {
+    if (EXTENSION_ORIGIN === null) {
+      return false;
+    }
+    if (isNativePanelHosted()) {
+      return true;
+    }
+    if (!window.parent || window.parent === window) {
       return false;
     }
     // Nested sub-frames (e.g. a provider's own child iframe inside Multi-Panel)
@@ -1163,10 +1205,17 @@
     if (!canPostToMultiPanelHost()) {
       return;
     }
+    if (isNativePanelHosted() && typeof window.__ikunNativePostToHost === 'function') {
+      window.__ikunNativePostToHost(message);
+      return;
+    }
     window.parent.postMessage(message, EXTENSION_ORIGIN);
   }
 
   function isMultiPanelFrame() {
+    if (isNativePanelHosted()) {
+      return true;
+    }
     if (window.parent === window || window.parent !== window.top) {
       return false;
     }
@@ -1244,6 +1293,33 @@
   }
 
   /**
+   * LongCat ships a desktop-only 1200px min-width app shell. In a narrow
+   * multi-panel frame that makes the host shrink the whole page (down to ~59%),
+   * which leaves text tiny. Relax the shell min-widths so LongCat's own
+   * responsive layout can render at native 1:1 scale instead.
+   */
+  function applyLongCatResponsiveLayout() {
+    if (detectProvider() !== 'longcat') {
+      return;
+    }
+    if (document.getElementById('ikunchat-longcat-responsive-style')) {
+      return;
+    }
+    const target = document.head || document.documentElement;
+    if (!target) {
+      return;
+    }
+    const style = document.createElement('style');
+    style.id = 'ikunchat-longcat-responsive-style';
+    style.textContent = `
+      html, body { max-width: 100% !important; overflow-x: hidden !important; }
+      .v-app-container { min-width: 0 !important; max-width: 100vw !important; }
+      .app-page-content { min-width: 0 !important; max-width: 100% !important; }
+    `;
+    target.appendChild(style);
+  }
+
+  /**
    * Tells the multi-panel host how wide this page needs to be, so a panel
    * narrower than that can scale the page down to fit instead of cutting it.
    */
@@ -1262,10 +1338,16 @@
         return;
       }
       const provider = detectProvider();
+      if (provider === 'longcat') {
+        applyLongCatResponsiveLayout();
+      }
       // Google search / AI Mode layout has fixed min-width wrappers that make
       // fit-to-width shrink the entire page, leaving text far smaller than a
-      // normal browser tab. Report 0 so the panel keeps native text size.
-      const neededWidth = provider === 'google' ? 0 : measurePageNeededWidth();
+      // normal browser tab. LongCat has the same issue (1200px app shell), so
+      // both report 0 and keep native text size.
+      const neededWidth = (provider === 'google' || provider === 'longcat')
+        ? 0
+        : measurePageNeededWidth();
       if (!provider || neededWidth === lastReported) {
         return;
       }
@@ -1292,6 +1374,128 @@
       attributeFilter: ['class', 'style']
     });
     schedule();
+  }
+
+  function isQwenVerificationChallengeShowing() {
+    const root = document.body || document.documentElement;
+    if (!root) {
+      return false;
+    }
+    const text = typeof root.innerText === 'string'
+      ? root.innerText
+      : (root.textContent || '');
+    return QWEN_VERIFICATION_TEXT_MARKERS.some((marker) => text.includes(marker));
+  }
+
+  /**
+   * Dismiss Qwen's risk-control slider popup when it shows up unexpectedly in
+   * the embedded panel. We intentionally do not automate the slider itself;
+   * closing the dialog and reloading a clean new-chat URL avoids the flow.
+   */
+  function dismissQwenVerificationChallenge() {
+    if (!isQwenVerificationChallengeShowing()) {
+      return false;
+    }
+    const markers = Array.from(document.querySelectorAll('div, span, p')).filter((el) => {
+      return isVisibleElement(el) &&
+        /请拖动下方滑块完成验证|通过验证以确保正常访问/.test(el.textContent || '');
+    });
+    const marker = markers[0];
+    if (!marker) {
+      return false;
+    }
+    let modal = marker;
+    while (modal && modal !== document.body) {
+      const style = getComputedStyle(modal);
+      const cls = String(modal.className || '').toLowerCase();
+      if (
+        style.position === 'fixed' ||
+        modal.getAttribute('role') === 'dialog' ||
+        modal.tagName === 'DIALOG' ||
+        /modal|dialog|captcha|verify|alert/.test(cls)
+      ) {
+        break;
+      }
+      modal = modal.parentElement;
+    }
+    const scope = modal && modal !== document.body ? modal : document;
+    const closeCandidates = Array.from(scope.querySelectorAll(
+      'button, [role="button"], [aria-label], [title], [class*="close" i], [class*="closeBtn" i]'
+    )).filter(isVisibleElement);
+    const close = closeCandidates.find((el) => {
+      const label = (
+        (el.getAttribute('aria-label') || '') + ' ' +
+        (el.getAttribute('title') || '') + ' ' +
+        String(el.className || '')
+      ).toLowerCase();
+      return /关闭|close/.test(label);
+    });
+    if (close) {
+      close.click();
+      return true;
+    }
+    if (modal && modal !== document.body) {
+      modal.style.setProperty('display', 'none', 'important');
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * Qwen China's own risk-control slider is rendered inside the provider page.
+   * Report it to the host so the panel can offer a one-click top-level tab to
+   * complete the challenge, instead of silently looking ready for input.
+   */
+  function setupQwenVerificationReporting() {
+    if (!isMultiPanelFrame() || detectProvider() !== 'qwen-cn') {
+      return;
+    }
+    const root = document.documentElement;
+    if (!root) {
+      return;
+    }
+    let lastReported = null;
+    let timer = null;
+
+    const report = () => {
+      timer = null;
+      const active = isQwenVerificationChallengeShowing();
+      if (active === lastReported) {
+        return;
+      }
+      lastReported = active;
+      postToMultiPanelHost({
+        type: IKUNCHAT_PROVIDER_VERIFICATION,
+        provider: 'qwen-cn',
+        active,
+        context: MULTI_PANEL_PROVIDER_STATUS_CONTEXT
+      });
+    };
+
+    const schedule = () => {
+      if (isQwenVerificationChallengeShowing()) {
+        dismissQwenVerificationChallenge();
+      }
+      if (timer === null) {
+        timer = setTimeout(report, QWEN_VERIFICATION_REPORT_THROTTLE_MS);
+      }
+    };
+
+    new MutationObserver(schedule).observe(root, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ['class', 'style', 'hidden', 'aria-hidden']
+    });
+    document.addEventListener('visibilitychange', schedule);
+    window.addEventListener('load', schedule, { once: true });
+    setTimeout(schedule, 1000);
+    setInterval(() => {
+      if (isQwenVerificationChallengeShowing()) {
+        dismissQwenVerificationChallenge();
+      }
+    }, 1800);
   }
 
   function rememberUserFocus() {
@@ -1612,6 +1816,147 @@
 
     chatgptSendTracking = tracking;
     evaluateChatgptSendTrackingState();
+  }
+
+  // ===== Generic response completion tracking (all providers) =====
+  // Used by the host to clear its "reply still running" warning. Detects
+  // streaming through visible stop controls plus conversation text changes,
+  // then reports completion once the page stays quiet after a reply.
+  let providerResponseTracking = null;
+
+  function stopProviderResponseTracking({ reportComplete = false } = {}) {
+    const tracking = providerResponseTracking;
+    if (!tracking) {
+      return;
+    }
+    if (tracking.pollTimerId) {
+      clearInterval(tracking.pollTimerId);
+    }
+    if (tracking.completeTimerId) {
+      clearTimeout(tracking.completeTimerId);
+    }
+    if (tracking.noActivityTimerId) {
+      clearTimeout(tracking.noActivityTimerId);
+    }
+    providerResponseTracking = null;
+    if (reportComplete) {
+      postMultiPanelProviderStatus(
+        IKUNCHAT_PROVIDER_RESPONSE_COMPLETE,
+        tracking.requestId,
+        'complete',
+        tracking.provider
+      );
+    }
+  }
+
+  function startProviderResponseTracking(requestId, provider = detectProvider()) {
+    if (!requestId || !isPanelHostedByMultiPanel()) {
+      return;
+    }
+    stopProviderResponseTracking();
+    const readPageSignature = () => {
+      try {
+        const text = document.body ? (document.body.innerText || '') : '';
+        return `${text.length}:${text.slice(-160)}`;
+      } catch (error) {
+        return '';
+      }
+    };
+    const tracking = {
+      requestId,
+      provider,
+      startedAt: Date.now(),
+      lastActivityAt: Date.now(),
+      sawActivity: false,
+      busy: false,
+      lastSignature: readPageSignature(),
+      pollTimerId: null,
+      completeTimerId: null,
+      noActivityTimerId: null
+    };
+    providerResponseTracking = tracking;
+
+    const isGenerating = () => {
+      try {
+        return isSummaryProviderGenerating();
+      } catch (error) {
+        return false;
+      }
+    };
+
+    const complete = () => {
+      if (providerResponseTracking !== tracking) {
+        return;
+      }
+      stopProviderResponseTracking({ reportComplete: true });
+    };
+
+    const scheduleComplete = (delay) => {
+      if (tracking.completeTimerId) {
+        clearTimeout(tracking.completeTimerId);
+      }
+      tracking.completeTimerId = setTimeout(() => {
+        if (providerResponseTracking !== tracking) {
+          return;
+        }
+        tracking.completeTimerId = null;
+        if (isGenerating()) {
+          tracking.busy = true;
+          tracking.lastActivityAt = Date.now();
+          return;
+        }
+        const quietNeeded = (tracking.busy || tracking.sawActivity) ? 6000 : 15000;
+        const elapsed = Date.now() - tracking.lastActivityAt;
+        if (elapsed < quietNeeded) {
+          scheduleComplete(quietNeeded - elapsed);
+          return;
+        }
+        complete();
+      }, Math.max(200, delay));
+    };
+
+    const evaluate = () => {
+      if (providerResponseTracking !== tracking) {
+        return;
+      }
+      const generating = isGenerating();
+      const signature = readPageSignature();
+      if (signature && signature !== tracking.lastSignature) {
+        tracking.lastSignature = signature;
+        tracking.sawActivity = true;
+        tracking.lastActivityAt = Date.now();
+      }
+      if (generating) {
+        tracking.busy = true;
+        tracking.lastActivityAt = Date.now();
+        if (tracking.completeTimerId) {
+          clearTimeout(tracking.completeTimerId);
+          tracking.completeTimerId = null;
+        }
+        return;
+      }
+      if (tracking.sawActivity || tracking.busy) {
+        const quietNeeded = 6000;
+        const elapsed = Date.now() - tracking.lastActivityAt;
+        if (elapsed >= quietNeeded) {
+          complete();
+        } else if (!tracking.completeTimerId) {
+          scheduleComplete(quietNeeded - elapsed);
+        }
+      }
+    };
+
+    tracking.pollTimerId = setInterval(evaluate, 1200);
+    tracking.noActivityTimerId = setTimeout(() => {
+      if (providerResponseTracking !== tracking) {
+        return;
+      }
+      evaluate();
+      if (providerResponseTracking === tracking && !tracking.sawActivity && !tracking.busy) {
+        complete();
+      }
+    }, 15000);
+    setTimeout(evaluate, 1000);
   }
 
   function findGoogleInput(mode) {
@@ -2570,9 +2915,9 @@
     const normalizedMode = normalizeGoogleProviderMode(mode);
     console.log('[Text Injection] Handling Google new search for mode:', normalizedMode);
     resetGoogleSearchFillSession();
-    window.location.href = normalizedMode === GOOGLE_PROVIDER_MODE_SEARCH
+    navigateForNewChat(normalizedMode === GOOGLE_PROVIDER_MODE_SEARCH
       ? 'https://www.google.com/'
-      : 'https://www.google.com/search?udm=50';
+      : 'https://www.google.com/search?udm=50');
     return true;
   }
 
@@ -3314,7 +3659,7 @@
         if (expandedButton) {
           expandedButton.click();
         } else {
-          window.location.href = NEW_CHAT_URLS.xiaohongshu;
+          navigateForNewChat(NEW_CHAT_URLS.xiaohongshu);
         }
       }, 350);
       return true;
@@ -3330,15 +3675,41 @@
       return true;
     }
 
-    window.location.href = NEW_CHAT_URLS.xiaohongshu;
+    navigateForNewChat(NEW_CHAT_URLS.xiaohongshu);
     return true;
   }
 
   // Find and click new chat button
+  function navigateForNewChat(url) {
+    const target = url.startsWith('http') ? url : window.location.origin + url;
+    const normalize = (value) => {
+      try {
+        const parsed = new URL(value, window.location.href);
+        return (parsed.origin + parsed.pathname + parsed.search).replace(/\/+$/, '');
+      } catch {
+        return String(value).replace(/\/+$/, '');
+      }
+    };
+    if (normalize(target) === normalize(window.location.href)) {
+      // SPA providers often keep the same URL for an existing conversation.
+      // Assigning the identical URL is a no-op, so reload to return to a clean chat.
+      window.location.reload();
+    } else {
+      window.location.href = target;
+    }
+  }
+
   function clickNewChatButton(provider, providerMode = null, options = {}) {
     // Special handling for Google
     if (provider === 'google') {
       return handleGoogleNewSearch(providerMode);
+    }
+
+    // Qwen's in-page "新对话" button can trigger a slider verification dialog.
+    // Reloading/navigating to the clean new-chat URL avoids that risk-control flow.
+    if (provider === 'qwen-cn' || provider === 'qwen-global') {
+      navigateForNewChat(NEW_CHAT_URLS[provider]);
+      return true;
     }
 
     // Special handling for AI Studio: navigate directly to /prompts/new_chat(?temporary=true)
@@ -3349,7 +3720,7 @@
     }
 
     if (provider === 'xiaohongshu') {
-      return handleXiaohongshuNewChat();
+      return clickXiaohongshuNewChat();
     }
 
     const selectors = NEW_CHAT_BUTTON_SELECTORS[provider];
@@ -3419,11 +3790,7 @@
         markPendingChatgptNewChatComposerClear();
       }
       console.log('[Text Injection] Using fallback URL for new chat:', resolvedFallbackUrl);
-      if (resolvedFallbackUrl.startsWith('http')) {
-        window.location.href = resolvedFallbackUrl;
-      } else {
-        window.location.href = window.location.origin + resolvedFallbackUrl;
-      }
+      navigateForNewChat(resolvedFallbackUrl);
       return true;
     }
 
@@ -3780,14 +4147,21 @@
     text,
     autoSubmit,
     providerMode = null,
-    { skipIfAlreadyPresent = false } = {}
+    { skipIfAlreadyPresent = false, requestId = null } = {}
   ) {
+    const startTrackingAfterSubmit = requestId
+      ? (submitted) => {
+        if (submitted) {
+          startProviderResponseTracking(requestId, provider);
+        }
+      }
+      : null;
     if (provider === 'google') {
       const input = findGoogleInput(providerMode);
       if (skipIfAlreadyPresent && inputEndsWithText(input, text)) {
         return true;
       }
-      return handleGoogleTextInjection(text, autoSubmit, providerMode);
+      return handleGoogleTextInjection(text, autoSubmit, providerMode, startTrackingAfterSubmit);
     }
 
     if (!getProviderInputSelectors(provider)) {
@@ -3804,7 +4178,7 @@
       if (success) {
         console.log('[Text Injection] Text injected via injectText helper for', provider);
         if (autoSubmit) {
-          scheduleAutoSubmit(provider, providerMode);
+          scheduleAutoSubmit(provider, providerMode, startTrackingAfterSubmit);
         }
         return true;
       }
@@ -4046,7 +4420,7 @@
           text,
           autoSubmit,
           providerMode,
-          { skipIfAlreadyPresent: Boolean(retry) }
+          { skipIfAlreadyPresent: Boolean(retry), requestId }
         );
         if (!textInjected) {
           return createImageInjectionFailure(IMAGE_INJECTION_REASONS.CONTROL_NOT_FOUND, [], undefined, {
@@ -4067,7 +4441,7 @@
       console.warn('[Image Injection] Provider does not support attachments:', provider);
       const hasText = Boolean(text && text.trim());
       if (hasText) {
-        injectText(provider, text, autoSubmit, providerMode);
+        injectText(provider, text, autoSubmit, providerMode, { requestId });
       }
       const skippedAttachments = toSkippedList(incomingAttachments, IMAGE_INJECTION_REASONS.UNSUPPORTED);
       return hasText
@@ -4113,7 +4487,7 @@
           text,
           autoSubmit,
           providerMode,
-          { skipIfAlreadyPresent: true }
+          { skipIfAlreadyPresent: true, requestId }
         );
         return textInjected
           ? createImageInjectionSuccess(fallbackSucceededIds, {
@@ -4210,7 +4584,7 @@
           text,
           autoSubmit && allNonSkippedInjected,
           providerMode,
-          { skipIfAlreadyPresent: effectiveRetry }
+          { skipIfAlreadyPresent: effectiveRetry, requestId }
         );
       } else if (autoSubmit) {
         if (!allNonSkippedInjected) {
@@ -4224,7 +4598,9 @@
         }
         if (!allAttachmentsSkipped) {
           await sleep(300);
-          clickSendButton(provider, providerMode);
+          if (clickSendButton(provider, providerMode) && requestId) {
+            startProviderResponseTracking(requestId, provider);
+          }
         }
       }
 
@@ -8380,10 +8756,88 @@
     return turns;
   }
 
+  function collectQwenSummaryTurns() {
+    const turns = [];
+    let totalChars = 0;
+    const pushTurn = (role, text) => {
+      const normalized = String(text || '')
+        .replace(/\u200b/g, '')
+        .replace(/\u00a0/g, ' ')
+        .replace(/[ \t]+\n/g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim()
+        .slice(0, 100000);
+      if (!normalized) return;
+      const previous = turns[turns.length - 1];
+      if (previous && previous.role === role && previous.text === normalized) return;
+      if (turns.length >= 2000 || totalChars >= 3000000) return;
+      turns.push({ role, text: normalized });
+      totalChars += normalized.length;
+    };
+
+    const getAnswerText = (scope) => {
+      if (!scope) return '';
+      const allMd = Array.from(scope.querySelectorAll('.qk-markdown'));
+      const mdNodes = allMd.length
+        ? allMd.filter((node) => !allMd.some((other) => other !== node && other.contains(node)))
+        : Array.from(scope.querySelectorAll('[class*="markdown-pc-special-class"], .markdown-body, .markdown'));
+      const parts = [];
+      for (const md of mdNodes.slice(0, 50)) {
+        if (md.closest('[hidden], script, style')) continue;
+        const clone = md.cloneNode(true);
+        clone.querySelectorAll('button, [role="button"], script, style, svg, canvas, form, nav, .sr-only, [aria-hidden="true"]').forEach((node) => node.remove());
+        // Remove trailing action-divider rules and empty suggestion shells left by removed buttons.
+        clone.querySelectorAll('hr.qk-md-hr').forEach((hr) => {
+          const after = Array.from(hr.parentElement ? hr.parentElement.children : []).slice(Array.from(hr.parentElement.children).indexOf(hr));
+          if (after.every((el) => el === hr || !summaryText(el))) hr.remove();
+        });
+        const txt = summaryText(clone);
+        if (txt) parts.push(txt);
+      }
+      if (parts.length) return parts.join('\n\n');
+      const fallbackWrap = scope.matches?.('[class*="message-select-wrapper-answer"]')
+        ? scope
+        : scope.querySelector('[class*="message-select-wrapper-answer"]');
+      if (fallbackWrap) {
+        const clone = fallbackWrap.cloneNode(true);
+        clone.querySelectorAll('button, [role="button"], script, style, svg, canvas, [class*="share-selection"], .qs-bottom, [class*="message-action"], footer').forEach((node) => node.remove());
+        return summaryText(clone);
+      }
+      return '';
+    };
+
+    const rounds = Array.from(document.querySelectorAll('.chat-round'));
+    if (rounds.length) {
+      for (const round of rounds.slice(0, 2000)) {
+        const qNode = round.querySelector('.question-text-card, .chat-question-wrap')
+          || round.querySelector('[class*="message-select-wrapper-question"]');
+        pushTurn('user', summaryText(qNode));
+        const aScope = round.querySelector('[class*="message-select-wrapper-answer"]') || round;
+        pushTurn('assistant', getAnswerText(aScope));
+      }
+      return turns;
+    }
+
+    // Fallback when round wrappers are absent: pair question wrappers and answer wrappers in DOM order.
+    const blocks = Array.from(document.querySelectorAll('[class*="message-select-wrapper-question"], [class*="message-select-wrapper-answer"], .message-card-wrap.question'));
+    for (const block of blocks.slice(0, 4000)) {
+      const isQuestion = block.matches('[class*="message-select-wrapper-question"], .message-card-wrap.question');
+      if (isQuestion) {
+        pushTurn('user', summaryText(block.querySelector('.question-text-card') || block));
+      } else if (!block.parentElement?.closest('[class*="message-select-wrapper-answer"]')) {
+        pushTurn('assistant', getAnswerText(block));
+      }
+    }
+    return turns;
+  }
+
   function collectSummaryTurns() {
     if (detectProvider() === 'chatgpt') {
       const chatgptTurns = collectChatGptSummaryTurns();
       if (chatgptTurns.length) return chatgptTurns;
+    }
+    if (detectProvider() === 'qwen-cn') {
+      return collectQwenSummaryTurns();
     }
     const roleEntries = collectSummaryRoleNodes();
     // If both a wrapper and its child carry an explicit role, keep the outer one.
@@ -8491,7 +8945,7 @@
   }
 
   function handleSummaryCollect(data) {
-    if (!data || data.context !== 'multi-panel' || !data.requestId || window.parent === window) return;
+    if (!data || data.context !== 'multi-panel' || !data.requestId || !isPanelHostedByMultiPanel()) return;
     const statusOnly = Boolean(data.statusOnly);
     let turns = [];
     let error = '';
@@ -8511,20 +8965,37 @@
       status = 'error';
     }
     try {
-      window.parent.postMessage({
-        type: IKUNCHAT_SUMMARY_RESULT,
-        context: 'multi-panel',
-        requestId: data.requestId,
-        providerId: data.providerId || detectProvider() || '',
-        status,
-        statusOnly,
-        signature,
-        isGenerating: status === 'generating',
-        turns: statusOnly ? [] : turns,
-        url: window.location.href,
-        title: document.title,
-        error
-      }, '*');
+      if (isNativePanelHosted() && typeof window.__ikunNativePostToHost === 'function') {
+        window.__ikunNativePostToHost({
+          type: IKUNCHAT_SUMMARY_RESULT,
+          context: 'multi-panel',
+          requestId: data.requestId,
+          providerId: data.providerId || detectProvider() || '',
+          status,
+          statusOnly,
+          signature,
+          isGenerating: status === 'generating',
+          turns: statusOnly ? [] : turns,
+          url: window.location.href,
+          title: document.title,
+          error
+        });
+      } else {
+        window.parent.postMessage({
+          type: IKUNCHAT_SUMMARY_RESULT,
+          context: 'multi-panel',
+          requestId: data.requestId,
+          providerId: data.providerId || detectProvider() || '',
+          status,
+          statusOnly,
+          signature,
+          isGenerating: status === 'generating',
+          turns: statusOnly ? [] : turns,
+          url: window.location.href,
+          title: document.title,
+          error
+        }, '*');
+      }
     } catch (postError) {
       // Ignore a frame that was detached while the summary ran.
     }
@@ -8610,6 +9081,9 @@
         const submitted = clickSendButton(provider, providerMode, {
           allowEnterFallback: !hasDisabledSlowSendControl(provider)
         });
+        if (submitted) {
+          startProviderResponseTracking(event.data.requestId, provider);
+        }
         if (submitted && geminiBaseline) {
           waitForGeminiSubmitLanding(geminiBaseline, (landed) => {
             postMultiPanelActionResult(
@@ -8762,6 +9236,9 @@
     }
 
     const handleSubmitCompletion = (submitted) => {
+      if (submitted) {
+        startProviderResponseTracking(requestId, provider);
+      }
       reportTextActionResult(
         submitted
           ? { ok: true }
@@ -9920,17 +10397,25 @@
   // scroll guard allows real manual scrolling while still blocking
   // focus()/scrollIntoView() jumps.
   function setupPanelScrollIntentForwarding() {
-    if (window.parent === window) return;
+    if (!isPanelHostedByMultiPanel()) return;
     const notify = () => {
       try {
-        window.parent.postMessage({ type: 'IKUNCHAT_PANEL_SCROLL_INTENT' }, '*');
+        if (isNativePanelHosted() && typeof window.__ikunNativePostToHost === 'function') {
+          window.__ikunNativePostToHost({ type: 'IKUNCHAT_PANEL_SCROLL_INTENT' });
+        } else {
+          window.parent.postMessage({ type: 'IKUNCHAT_PANEL_SCROLL_INTENT' }, '*');
+        }
       } catch {
         // Ignore cross-origin failures.
       }
     };
     const notifyPointerUp = () => {
       try {
-        window.parent.postMessage({ type: 'IKUNCHAT_PANEL_SCROLL_POINTER_UP' }, '*');
+        if (isNativePanelHosted() && typeof window.__ikunNativePostToHost === 'function') {
+          window.__ikunNativePostToHost({ type: 'IKUNCHAT_PANEL_SCROLL_POINTER_UP' });
+        } else {
+          window.parent.postMessage({ type: 'IKUNCHAT_PANEL_SCROLL_POINTER_UP' }, '*');
+        }
       } catch {
         // Ignore cross-origin failures.
       }
@@ -9951,7 +10436,9 @@
   setupProviderLocationReporting();
   setupDeepSeekInstantResize();
   setupPanelScrollIntentForwarding();
+  applyLongCatResponsiveLayout();
   setupPageWidthReporting();
+  setupQwenVerificationReporting();
   setupChatgptSentDraftTracking();
   resumePendingChatgptNewChatComposerClear();
   window.addEventListener('message', handleTextInjection);

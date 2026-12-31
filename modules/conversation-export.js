@@ -7,6 +7,18 @@
  * and no modal page are involved.
  */
 
+import { t } from './i18n.js';
+
+function lt(key, fallback, substitutions = null) {
+  const message = t(key, substitutions);
+  const values = substitutions === null ? [] : (Array.isArray(substitutions) ? substitutions : [substitutions]);
+  const resolvedFallback = values.reduce(
+    (text, value, index) => text.replaceAll(`${index + 1}`, String(value)),
+    fallback
+  );
+  return message && message !== key ? message : resolvedFallback;
+}
+
 const COLLECT_REQUEST_TYPE = 'IKUNCHAT_SUMMARY_COLLECT';
 const COLLECT_RESULT_TYPE = 'IKUNCHAT_SUMMARY_RESULT';
 const COLLECT_TIMEOUT_MS = 8000;
@@ -29,6 +41,7 @@ let progressPollRunning = false;
 let progressCycle = 0;
 let progressStatuses = new Map();
 let progressRound = null;
+let lastProgressState = { percent: 0, active: false, standby: true };
 
 function pad2(value) {
   return String(value).padStart(2, '0');
@@ -59,6 +72,7 @@ function collectPanelInfos(sourcePanels) {
         providerId,
         name: seen > 0 ? `${baseName} ${seen + 1}` : baseName,
         iframe: panel.iframe,
+        nativeView: panel.nativeView === true,
       };
     })
     .filter(Boolean);
@@ -176,7 +190,9 @@ function handleCollectionMessage(event) {
   if (!data || data.type !== COLLECT_RESULT_TYPE || data.context !== 'multi-panel' || !data.requestId) return;
   const pending = pendingRequests.get(data.requestId);
   if (!pending) return;
-  if (!pending.iframe || pending.iframe.contentWindow !== event.source) return;
+  const matchesNative = Boolean(pending.nativePanelId) && event.__ikunNativePanelId === pending.nativePanelId;
+  const matchesIframe = Boolean(pending.iframe) && pending.iframe.contentWindow === event.source;
+  if (!matchesNative && !matchesIframe) return;
   pendingRequests.delete(data.requestId);
   clearTimeout(pending.timerId);
   pending.resolve({ payload: data, timedOut: false, failed: '' });
@@ -184,7 +200,13 @@ function handleCollectionMessage(event) {
 
 function requestPanelConversation(panelInfo, token, requestId, options = {}) {
   return new Promise((resolve) => {
-    if (!panelInfo.iframe || !panelInfo.iframe.contentWindow) {
+    const isNative = panelInfo.nativeView === true;
+    if (isNative) {
+      if (typeof deps?.postToPanel !== 'function') {
+        resolve({ payload: null, timedOut: false, failed: 'no-frame' });
+        return;
+      }
+    } else if (!panelInfo.iframe || !panelInfo.iframe.contentWindow) {
       resolve({ payload: null, timedOut: false, failed: 'no-frame' });
       return;
     }
@@ -196,7 +218,8 @@ function requestPanelConversation(panelInfo, token, requestId, options = {}) {
       }
     }, timeoutMs);
     pendingRequests.set(requestId, {
-      iframe: panelInfo.iframe,
+      iframe: isNative ? null : panelInfo.iframe,
+      nativePanelId: isNative ? panelInfo.panelId : null,
       token,
       timerId,
       resolve: (value) => resolve({ ...value, token }),
@@ -209,7 +232,8 @@ function requestPanelConversation(panelInfo, token, requestId, options = {}) {
         providerId: panelInfo.providerId,
       };
       if (options.statusOnly) request.statusOnly = true;
-      panelInfo.iframe.contentWindow.postMessage(request, '*');
+      if (isNative) deps.postToPanel(panelInfo, request);
+      else panelInfo.iframe.contentWindow.postMessage(request, '*');
     } catch (error) {
       clearTimeout(timerId);
       pendingRequests.delete(requestId);
@@ -230,11 +254,11 @@ async function exportAllConversations() {
   try {
     const panels = collectPanelInfos();
     if (!panels.length) {
-      deps?.showToast?.('当前没有可导出的 AI 面板');
+      deps?.showToast?.(lt('toastNoPanelsToExport', 'No AI panels to export'));
       return;
     }
 
-    deps?.showToast?.('正在读取所有 AI 的对话…');
+    deps?.showToast?.(lt('toastReadingConversations', 'Reading conversations from all AIs…'));
     const startedAt = Date.now();
     const responses = await Promise.all(panels.map((panel, index) =>
       requestPanelConversation(panel, token, `export-${token}-${index}-${startedAt}-${Math.random().toString(36).slice(2, 8)}`)
@@ -265,10 +289,10 @@ async function exportAllConversations() {
     const markdown = buildMarkdown(results, exportedAt);
     const fileName = `IkunChat-全部AI对话-${formatFileTimestamp(exportedAt)}.md`;
     triggerDownload(markdown, fileName);
-    deps?.showToast?.(`已导出 ${results.length} 个 AI 的对话`);
+    deps?.showToast?.(lt('toastExportedConversations', 'Exported conversations from $1 AIs', [String(results.length)]));
   } catch (error) {
     console.error('[Conversation Export] Failed to export all conversations:', error);
-    deps?.showToast?.('导出对话失败，请重试');
+    deps?.showToast?.(lt('toastExportFailed', 'Failed to export conversations. Please try again.'));
   } finally {
     if (token === runToken) {
       busy = false;
@@ -291,12 +315,18 @@ function updateProgressDisplay(percent, detail, active = false, standby = false)
   const isComplete = value >= 100;
   const isActive = active && !isComplete;
   const isStandby = standby && !isComplete && !isActive;
-  progressEl.textContent = `${value}% ${isActive ? '进行中' : isStandby ? '待定' : '已完成'}`;
+  const statusText = isActive
+    ? lt('completionProgressWorking', 'Working')
+    : isStandby
+      ? lt('completionProgressPending', 'Pending')
+      : lt('completionProgressDone', 'Done');
+  progressEl.textContent = `${value}% ${statusText}`;
+  lastProgressState = { percent: value, active: isActive, standby: isStandby };
   progressEl.dataset.progress = String(value);
   progressEl.classList.toggle('is-complete', isComplete);
   progressEl.classList.toggle('is-active', isActive);
   progressEl.classList.toggle('is-standby', isStandby);
-  const label = detail || `AI 回答完成进度：${value}%`;
+  const label = detail || lt('completionProgressLabel', 'AI answer completion progress: $1%', [String(value)]);
   progressEl.title = label;
   progressEl.setAttribute('aria-label', label);
 }
@@ -305,7 +335,7 @@ function recalculateCompletionProgress() {
   const currentIds = Array.from(progressStatuses.keys());
   if (!currentIds.length) {
     progressRound = null;
-    updateProgressDisplay(0, 'AI 回答完成进度：当前没有可监控的面板', false, true);
+    updateProgressDisplay(0, lt('completionProgressNoPanels', 'AI answer completion progress: no panels to monitor'), false, true);
     return;
   }
 
@@ -340,7 +370,9 @@ function recalculateCompletionProgress() {
     const percent = total ? Math.round((done / total) * 100) : 0;
     updateProgressDisplay(
       percent,
-      `AI 回答完成进度：${done}/${total} 个已完成${generating > 0 ? `，${generating} 个正在生成` : ''}`,
+      generating > 0
+        ? lt('completionProgressCountGenerating', 'AI answer completion progress: $1/$2 done, $3 generating', [String(done), String(total), String(generating)])
+        : lt('completionProgressCount', 'AI answer completion progress: $1/$2 done', [String(done), String(total)]),
       percent < 100
     );
     return;
@@ -353,12 +385,12 @@ function recalculateCompletionProgress() {
   if (generating > 0) {
     updateProgressDisplay(
       percent,
-      `AI 回答完成进度：${done}/${total} 个已完成，${generating} 个正在生成`,
+      lt('completionProgressCountGenerating', 'AI answer completion progress: $1/$2 done, $3 generating', [String(done), String(total), String(generating)]),
       percent < 100
     );
     return;
   }
-  updateProgressDisplay(0, 'AI 回答完成进度：等待发送', false, true);
+  updateProgressDisplay(0, lt('completionProgressWaiting', 'AI answer completion progress: waiting to send'), false, true);
 }
 
 function updateProgressRoundFromResponse(panelId, status, signature, now) {
@@ -484,7 +516,7 @@ export function notifyCompletionRoundStarted(panelIds) {
     pendingSignature: new Map(),
     startedAt: Date.now(),
   };
-  updateProgressDisplay(0, `AI 回答完成进度：0/${ids.length} 个已完成`, true);
+  updateProgressDisplay(0, lt('completionProgressStart', 'AI answer completion progress: 0/$1 done', [String(ids.length)]), true);
   scheduleNextProgressPoll(50);
 }
 
@@ -512,6 +544,14 @@ export function restrictCompletionRound(panelIds) {
   recalculateCompletionProgress();
 }
 
+export function refreshConversationExportLanguage() {
+  if (progressRound || progressStatuses.size > 0) {
+    recalculateCompletionProgress();
+  } else {
+    updateProgressDisplay(lastProgressState.percent, null, lastProgressState.active, lastProgressState.standby);
+  }
+}
+
 export function setupConversationExport(options) {
   deps = options || {};
   if (initialized) return;
@@ -520,6 +560,6 @@ export function setupConversationExport(options) {
   buttonEl?.addEventListener('click', exportAllConversations);
   progressEl = document.getElementById('completion-progress');
   window.addEventListener('message', handleCollectionMessage);
-  updateProgressDisplay(0, 'AI 回答完成进度：0%', false, true);
+  updateProgressDisplay(0, lt('completionProgressZero', 'AI answer completion progress: 0%'), false, true);
   scheduleNextProgressPoll(350);
 }

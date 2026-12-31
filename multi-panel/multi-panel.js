@@ -78,7 +78,8 @@ import { ensureProviderCatalogMigrated, getSetting, saveSetting } from '../modul
 import {
   setupConversationExport,
   notifyCompletionRoundStarted,
-  restrictCompletionRound
+  restrictCompletionRound,
+  refreshConversationExportLanguage
 } from '../modules/conversation-export.js';
 import {
   LAYOUT_PANEL_COUNTS,
@@ -240,6 +241,7 @@ let sendFocusActivePanelIds = new Set();
 let sendFocusFillingPanelIds = new Set(); // Panels still running the fill that started the restore
 let sendFocusBusyDetectionTimeoutIds = new Map();
 let sendFocusHardTimeoutIds = new Map();
+let pendingResponseTimers = new Map();
 let tempChatRetryTimerIds = new Map();
 let tempChatCleanupTimerId = null;
 let tempChatPendingPanelIds = new Set();
@@ -468,7 +470,9 @@ function setupPanelGridScrollGuard() {
   // Wheel/touch gestures that start inside a panel iframe do not bubble to
   // this document, so the content script forwards an intent message.
   window.addEventListener('message', (event) => {
-    if (!Array.isArray(panels) || !panels.some((panel) => panel?.iframe?.contentWindow === event.source)) return;
+    const fromNativePanel = Boolean(event?.__ikunNativePanelId) && Array.isArray(panels) &&
+      panels.some((panel) => panel?.nativeView === true && panel?.id === event.__ikunNativePanelId);
+    if (!fromNativePanel && (!Array.isArray(panels) || !panels.some((panel) => panel?.iframe?.contentWindow === event.source))) return;
     if (event?.data?.type === IKUNCHAT_PANEL_SCROLL_POINTER_UP_MESSAGE_TYPE) {
       endPointer();
       return;
@@ -652,11 +656,14 @@ const SEND_FOCUS_HARD_TIMEOUT_MS = 90000;
 const MULTI_PANEL_PROVIDER_STATUS_CONTEXT = 'multi-panel-provider-status';
 const IKUNCHAT_PROVIDER_BUSY = 'IKUNCHAT_PROVIDER_BUSY';
 const IKUNCHAT_PROVIDER_IDLE = 'IKUNCHAT_PROVIDER_IDLE';
+const IKUNCHAT_PROVIDER_RESPONSE_COMPLETE = 'IKUNCHAT_PROVIDER_RESPONSE_COMPLETE';
+const RESPONSE_TIMEOUT_WARNING_MS = 4 * 60 * 1000;
 const IKUNCHAT_PROVIDER_USER_INTERACTION = 'IKUNCHAT_PROVIDER_USER_INTERACTION';
 const IKUNCHAT_TEMP_CHAT_ENABLED = 'IKUNCHAT_TEMP_CHAT_ENABLED';
 const IKUNCHAT_TEMP_CHAT_DISABLED = 'IKUNCHAT_TEMP_CHAT_DISABLED';
 const IKUNCHAT_PROVIDER_LOCATION = 'IKUNCHAT_PROVIDER_LOCATION';
 const IKUNCHAT_PAGE_WIDTH = 'IKUNCHAT_PAGE_WIDTH';
+const IKUNCHAT_PROVIDER_VERIFICATION = 'IKUNCHAT_PROVIDER_VERIFICATION';
 const TEMP_CHAT_RETRY_DELAYS = [1200, 2500, 4000];
 const CUSTOM_TEMP_CHAT_RETRY_DELAYS = [150, 800, 2000];
 const TEMP_CHAT_OPERATION_TIMEOUT_MS = 5000;
@@ -676,6 +683,7 @@ function handleHostThemeChanged() {
 
 // ===== Initialization =====
 async function init() {
+  setupNativePanelBridge();
   document.addEventListener('ikunchat:themechange', handleHostThemeChanged);
   await loadCustomProviders();
   await applyTheme();
@@ -701,6 +709,7 @@ async function init() {
   });
   await initializeLanguage();
   translatePage();
+  applyLayoutOptionTitles();
   registerRuntimeMessageListener();
   registerStorageChangeListener();
   registerTabAttachmentListener();
@@ -728,6 +737,8 @@ async function init() {
 
   // Initialize panels
   await initializePanels();
+  refreshPanelHeaderLocalizedTexts();
+  updateActionButtons();
   updatePanelGridScrollTail();
 
   // Setup event listeners
@@ -737,6 +748,11 @@ async function init() {
     getPanels: () => panels,
     getActivePanels: () => getActivePanels(panels),
     getProviderName: (providerId) => getProviderById(providerId)?.name || providerId,
+    postToPanel: (panelInfo, message) => {
+      const targetPanel = panels.find((candidate) => candidate.id === panelInfo?.panelId);
+      if (!targetPanel) throw new Error('panel-not-found');
+      postToPanelFrame(targetPanel, message);
+    },
     showToast
   });
   updateTemporaryChatButtonState();
@@ -793,6 +809,20 @@ function focusUnifiedInput({ force = false } = {}) {
     }
   });
 }
+
+// Main process calls this from before-input-event so Alt+Q also works while
+// keyboard focus is inside a cross-origin provider iframe.
+window.__ikunFocusUnifiedInput = () => focusUnifiedInput({ force: true });
+
+document.addEventListener('keydown', (event) => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+    return;
+  }
+  if (event.code === 'KeyQ' || String(event.key || '').toLowerCase() === 'q') {
+    event.preventDefault();
+    focusUnifiedInput({ force: true });
+  }
+}, true);
 
 function isFocusInOpenModal() {
   const modal = document.activeElement?.closest?.('.modal');
@@ -913,18 +943,358 @@ function getPanelProviderMode(panel) {
   return isGoogleProvider(panel.providerId) ? currentGoogleProviderMode : null;
 }
 
+// ---------------------------------------------------------------------------
+// Native WebContentsView panels (Qwen CN)
+// Qwen runs as a top-level document in a WebContentsView owned by the main
+// process instead of an iframe. The panel keeps a hidden placeholder iframe
+// (so legacy code touching panel.iframe / contentWindow keeps working) and
+// forwards messages / bounds through window.__ikunNativePanelBridge.
+// ---------------------------------------------------------------------------
+const NATIVE_PANEL_PROVIDER_ID = 'qwen-cn';
+const NATIVE_PANEL_OCCLUDING_MODAL_IDS = [
+  'layout-modal',
+  'prompt-modal',
+  'prompt-editor-modal',
+  'variable-modal',
+  'share-modal'
+];
+const nativePanelBoundsState = new Map();
+let nativePanelBoundsTimerId = null;
+let nativePanelBoundsRafId = null;
+let nativePanelGlobalListenersBound = false;
+let nativePanelBridgeWired = false;
+
+function getNativePanelBridge() {
+  try {
+    return typeof window !== 'undefined' && window.__ikunNativePanelBridge
+      ? window.__ikunNativePanelBridge
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function isNativePanelProvider(providerId) {
+  return providerId === NATIVE_PANEL_PROVIDER_ID && Boolean(getNativePanelBridge());
+}
+
+function isNativePanel(panel) {
+  return Boolean(
+    panel &&
+    panel.nativeView === true &&
+    panel.providerId === NATIVE_PANEL_PROVIDER_ID &&
+    getNativePanelBridge()
+  );
+}
+
+function isNativePanelOccluded() {
+  if (isCapturingSnapshot) {
+    return true;
+  }
+  if (document.hidden) {
+    return true;
+  }
+  for (const modalId of NATIVE_PANEL_OCCLUDING_MODAL_IDS) {
+    const modal = document.getElementById(modalId);
+    if (modal && modal.style.display && modal.style.display !== 'none') {
+      return true;
+    }
+  }
+  try {
+    const modals = document.querySelectorAll('.modal');
+    for (const modal of modals) {
+      if (!modal.style || !modal.style.display || modal.style.display === 'none') {
+        continue;
+      }
+      const computed = window.getComputedStyle(modal);
+      if (computed.display !== 'none' && computed.visibility !== 'hidden' && computed.opacity !== '0') {
+        return true;
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return false;
+}
+
+function computeNativePanelBounds(panel) {
+  const panelEl = document.getElementById(panel.id);
+  const container = panel.iframe?.parentElement;
+  if (!panelEl || !container) {
+    return { visible: false };
+  }
+  const panelStyle = window.getComputedStyle(panelEl);
+  if (panelStyle.display === 'none' || panelStyle.visibility === 'hidden') {
+    return { visible: false };
+  }
+  const rect = container.getBoundingClientRect();
+  const fallbackSize = {
+    width: Math.round(rect.width) >= 4 ? Math.round(rect.width) : 800,
+    height: Math.round(rect.height) >= 4 ? Math.round(rect.height) : 600
+  };
+  if (!(rect.width >= 4) || !(rect.height >= 4)) {
+    return { visible: false, width: fallbackSize.width, height: fallbackSize.height };
+  }
+  const grid = document.getElementById('panel-grid');
+  const gridRect = grid ? grid.getBoundingClientRect() : null;
+  const clipLeft = Math.max(0, gridRect ? gridRect.left : 0);
+  const clipTop = Math.max(0, gridRect ? gridRect.top : 0);
+  const clipRight = Math.min(window.innerWidth, gridRect ? gridRect.right : window.innerWidth);
+  const clipBottom = Math.min(window.innerHeight, gridRect ? gridRect.bottom : window.innerHeight);
+  const left = Math.max(rect.left, clipLeft);
+  const top = Math.max(rect.top, clipTop);
+  const right = Math.min(rect.right, clipRight);
+  const bottom = Math.min(rect.bottom, clipBottom);
+  const width = Math.round(right - left);
+  const height = Math.round(bottom - top);
+  if (width < 4 || height < 4) {
+    return { visible: false, width: fallbackSize.width, height: fallbackSize.height };
+  }
+  if (isNativePanelOccluded()) {
+    return { visible: false, width: fallbackSize.width, height: fallbackSize.height };
+  }
+  return {
+    x: Math.round(left),
+    y: Math.round(top),
+    width,
+    height,
+    visible: true
+  };
+}
+
+function syncNativePanelBounds(panel, force = false) {
+  if (!isNativePanel(panel) || !panel.nativeAttached) {
+    return;
+  }
+  const bridge = getNativePanelBridge();
+  if (!bridge) {
+    return;
+  }
+  const bounds = computeNativePanelBounds(panel);
+  const key = bounds.visible
+    ? `1:${bounds.x},${bounds.y},${bounds.width},${bounds.height}`
+    : '0';
+  if (!force && nativePanelBoundsState.get(panel.id) === key) {
+    return;
+  }
+  nativePanelBoundsState.set(panel.id, key);
+  try {
+    bridge.setBounds(panel.id, bounds).catch(() => {});
+  } catch {
+    // ignore
+  }
+}
+
+function stopNativePanelBoundsLoop() {
+  if (nativePanelBoundsTimerId !== null) {
+    clearInterval(nativePanelBoundsTimerId);
+    nativePanelBoundsTimerId = null;
+  }
+  if (nativePanelBoundsRafId !== null) {
+    if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(nativePanelBoundsRafId);
+    else clearTimeout(nativePanelBoundsRafId);
+    nativePanelBoundsRafId = null;
+  }
+}
+
+function syncAllNativePanelBounds(force = false) {
+  const nativePanels = panels.filter((panel) => isNativePanel(panel));
+  if (!nativePanels.length) {
+    stopNativePanelBoundsLoop();
+    return;
+  }
+  nativePanels.forEach((panel) => syncNativePanelBounds(panel, force));
+}
+
+function scheduleNativePanelBoundsSync() {
+  if (nativePanelBoundsRafId !== null) {
+    return;
+  }
+  const schedule = typeof requestAnimationFrame === 'function'
+    ? requestAnimationFrame
+    : (cb) => setTimeout(cb, 16);
+  nativePanelBoundsRafId = schedule(() => {
+    nativePanelBoundsRafId = null;
+    syncAllNativePanelBounds();
+  });
+}
+
+function ensureNativePanelBoundsLoop() {
+  bindNativePanelGlobalEvents();
+  if (nativePanelBoundsTimerId === null) {
+    nativePanelBoundsTimerId = setInterval(() => syncAllNativePanelBounds(), 120);
+  }
+  scheduleNativePanelBoundsSync();
+}
+
+function bindNativePanelGlobalEvents() {
+  if (nativePanelGlobalListenersBound) {
+    return;
+  }
+  nativePanelGlobalListenersBound = true;
+  window.addEventListener('resize', scheduleNativePanelBoundsSync);
+  document.addEventListener('scroll', scheduleNativePanelBoundsSync, true);
+  document.addEventListener('visibilitychange', () => {
+    syncAllNativePanelBounds(true);
+  });
+  window.addEventListener('focus', scheduleNativePanelBoundsSync);
+  window.addEventListener('blur', scheduleNativePanelBoundsSync);
+}
+
+async function attachNativePanelView(panel, url) {
+  const bridge = getNativePanelBridge();
+  if (!bridge || !isNativePanel(panel)) {
+    return;
+  }
+  bindNativePanelGlobalEvents();
+  const token = (panel.nativeAttachToken || 0) + 1;
+  panel.nativeAttachToken = token;
+  try {
+    const result = await bridge.attach(panel.id, url || getProviderFrameUrl(panel.providerId, panel));
+    if (!panels.includes(panel) || panel.nativeAttachToken !== token || !isNativePanel(panel)) {
+      return;
+    }
+    if (result && result.ok) {
+      panel.nativeAttached = true;
+      panel.nativeViewId = result.viewId || null;
+      panel.nativeLoaded = false;
+      nativePanelBoundsState.delete(panel.id);
+      ensureNativePanelBoundsLoop();
+      syncNativePanelBounds(panel, true);
+    } else {
+      console.warn('[Multi-Panel] Native view attach failed:', result);
+    }
+  } catch (error) {
+    console.warn('[Multi-Panel] Native view attach error:', error);
+  }
+}
+
+function destroyNativePanelView(panel) {
+  if (!panel) {
+    return;
+  }
+  const bridge = getNativePanelBridge();
+  panel.nativeAttachToken = (panel.nativeAttachToken || 0) + 1;
+  nativePanelBoundsState.delete(panel.id);
+  if (panel.nativeAttached && bridge) {
+    try {
+      bridge.destroy(panel.id).catch(() => {});
+    } catch {
+      // ignore
+    }
+  }
+  panel.nativeAttached = false;
+  panel.nativeLoaded = false;
+  panel.nativeViewId = null;
+}
+
+function handleNativeViewEvent(payload) {
+  if (!payload || typeof payload !== 'object') {
+    return;
+  }
+  const panel = panels.find((candidate) => candidate.id === payload.panelId);
+  if (!panel || !isNativePanel(panel)) {
+    return;
+  }
+  const panelEl = document.getElementById(panel.id);
+  const loadingEl = panelEl?.querySelector('.panel-loading');
+  const provider = getProviderById(panel.providerId);
+  if (payload.type === 'did-finish-load') {
+    clearPanelResponsePending(panel.id);
+    if (loadingEl) {
+      delete loadingEl.dataset.blockedReason;
+      loadingEl.classList.add('hidden');
+    }
+    panel.nativeLoaded = true;
+    panel.state = 'ready';
+    setTimeout(() => {
+      loadingPanelIds.delete(panel.id);
+    }, 3000);
+    ensureNativePanelBoundsLoop();
+    syncNativePanelBounds(panel, true);
+  } else if (payload.type === 'did-fail-load' || payload.type === 'render-process-gone') {
+    if (loadingEl && provider) {
+      renderPanelLoadingContent(
+        loadingEl,
+        provider,
+        getLocalizedText('panelLoadFailed', 'Failed to load $1', [provider.name])
+      );
+      loadingEl.classList.remove('hidden');
+    }
+    panel.nativeLoaded = false;
+    loadingPanelIds.delete(panel.id);
+  } else if (payload.type === 'did-navigate') {
+    syncNativePanelBounds(panel, true);
+  }
+}
+
+function setupNativePanelBridge() {
+  const bridge = getNativePanelBridge();
+  if (!bridge || nativePanelBridgeWired) {
+    return;
+  }
+  nativePanelBridgeWired = true;
+  try {
+    bridge.onViewMessage((payload) => {
+      if (!payload || typeof payload.panelId !== 'string') {
+        return;
+      }
+      const panel = panels.find((candidate) => candidate.id === payload.panelId && isNativePanel(candidate));
+      if (!panel) {
+        return;
+      }
+      const data = payload.data;
+      if (!data || typeof data !== 'object') {
+        return;
+      }
+      const origin = getProviderFrameOrigins(panel.providerId)[0] || 'https://www.qianwen.com';
+      let event;
+      try {
+        event = new MessageEvent('message', { data, origin, source: null });
+      } catch (error) {
+        return;
+      }
+      try {
+        Object.defineProperty(event, '__ikunNativePanelId', {
+          value: panel.id,
+          enumerable: false,
+          configurable: true
+        });
+      } catch {
+        return;
+      }
+      window.dispatchEvent(event);
+    });
+    bridge.onViewEvent(handleNativeViewEvent);
+  } catch (error) {
+    console.warn('[Multi-Panel] Failed to wire native panel bridge:', error);
+  }
+  bindNativePanelGlobalEvents();
+}
+
 /**
  * Posts a message to a panel's provider page on each origin it may be on,
  * never to '*': a frame that navigated elsewhere receives nothing.
  */
 function postToPanelFrame(panel, message) {
+  const payload = getProviderDescriptor(panel.providerId)?.access === 'custom'
+    ? { ...message, providerId: panel.providerId }
+    : message;
+  if (isNativePanel(panel)) {
+    const bridge = getNativePanelBridge();
+    if (bridge) {
+      try {
+        bridge.send(panel.id, payload).catch(() => {});
+      } catch {
+        // ignore
+      }
+    }
+    return;
+  }
   const target = panel?.iframe?.contentWindow;
   if (!target) {
     return;
   }
-  const payload = getProviderDescriptor(panel.providerId)?.access === 'custom'
-    ? { ...message, providerId: panel.providerId }
-    : message;
   // Post to every configured origin: a cached reported URL can outlive a
   // redirect (e.g. chatgpt.com <-> chat.openai.com), and the browser drops
   // copies whose target origin does not match the frame's current origin.
@@ -947,6 +1317,7 @@ function postNewChatToPanel(panel, { reloadUrl = null } = {}) {
   }
 
   customApiHostBridge?.abortPanelStream(panel.id);
+  clearPanelResponsePending(panel.id);
 
   if (!supportsInPageNewChat(panel.providerId)) {
     reloadPanelIframe(panel, reloadUrl || getProviderFrameUrl(panel.providerId, panel));
@@ -1017,18 +1388,18 @@ function createGoogleModeSelectElement(mode = currentGoogleProviderMode) {
   const normalizedMode = normalizeGoogleProviderMode(mode);
   const select = document.createElement('select');
   select.className = 'panel-google-mode-select';
-  select.title = 'Google mode';
+  select.title = getLocalizedText('googleModeTitle', 'Google mode');
 
   const aiOption = document.createElement('option');
   aiOption.value = GOOGLE_PROVIDER_MODE_AI;
-  aiOption.textContent = 'AI Mode';
+  aiOption.textContent = getLocalizedText('googleModeAi', 'AI Mode');
   if (normalizedMode === GOOGLE_PROVIDER_MODE_AI) {
     aiOption.selected = true;
   }
 
   const searchOption = document.createElement('option');
   searchOption.value = GOOGLE_PROVIDER_MODE_SEARCH;
-  searchOption.textContent = 'Search';
+  searchOption.textContent = getLocalizedText('googleModeSearch', 'Search');
   if (normalizedMode === GOOGLE_PROVIDER_MODE_SEARCH) {
     searchOption.selected = true;
   }
@@ -1078,7 +1449,7 @@ function createGeminiAccountSelectElement(accountIndex = currentGeminiAccountInd
   const selectedValue = toGeminiAccountSelectValue(normalizedAccount);
   const select = document.createElement('select');
   select.className = 'panel-gemini-account-select';
-  select.title = 'Google account (/u/0, /u/1, …)';
+  select.title = getLocalizedText('googleAccountTitle', 'Google account (/u/0, /u/1, …)');
 
   const optionIndices = GEMINI_ACCOUNT_OPTIONS.includes(normalizedAccount)
     ? GEMINI_ACCOUNT_OPTIONS
@@ -1347,6 +1718,8 @@ function reorderPanelByIndex(fromIndex, toIndex, { restoreFocusHandle = false } 
 }
 
 let panelSelectorDragEndedAt = 0;
+const PANEL_SELECTOR_VISIBLE_LIMIT = 10;
+let panelSelectorsExpanded = false;
 
 function removePanelSelectorGhosts() {
   document.querySelectorAll('.panel-selector-drag-ghost').forEach((el) => el.remove());
@@ -1655,12 +2028,12 @@ function populatePanelHeaderRight(
   children.push(
     createIconButtonWithMarkup(
       'refresh-panel-btn',
-      'Refresh',
+      getLocalizedText('btnRefreshPanelTitle', 'Refresh'),
       '<span class="material-symbols-outlined">refresh</span>'
     ),
     createIconButtonWithMarkup(
       'switch-provider-btn',
-      'Switch Provider',
+      getLocalizedText('btnSwitchProviderTitle', 'Switch Provider'),
       '<span class="material-symbols-outlined">swap_horiz</span>'
     )
   );
@@ -1719,7 +2092,7 @@ function showPanelLoadingState(panelEl, provider) {
 
   delete loadingEl.dataset.blockedReason;
   loadingEl.classList.remove('hidden');
-  renderPanelLoadingContent(loadingEl, provider, `Loading ${provider.name}...`);
+  renderPanelLoadingContent(loadingEl, provider, getLocalizedText('panelLoadingProvider', 'Loading $1...', [provider.name]));
 }
 
 function showPanelPendingCleanupBlockedState(panelEl, provider) {
@@ -1793,6 +2166,10 @@ async function reloadPanelIframe(panel, overrideUrl = null, { isRecoveryReload =
   }
 
   clearPanelPendingSubmitState(panel.id);
+  clearPanelResponsePending(panel.id);
+
+  panel.verificationRequired = false;
+  syncPanelVerificationIndicator(panel, false);
 
   const nextUrl = overrideUrl || getProviderFrameUrl(panel.providerId, panel);
   showPanelLoadingState(panelEl, provider);
@@ -1802,6 +2179,23 @@ async function reloadPanelIframe(panel, overrideUrl = null, { isRecoveryReload =
   panel.lastReportedAllowedUrl = null;
   panel.iframe = iframe;
   customSwRecoveryController?.notifyNavigationStart(panel, nextUrl, { isRecoveryReload });
+
+  if (isNativePanel(panel)) {
+    const bridge = getNativePanelBridge();
+    if (bridge) {
+      panel.nativeLoaded = false;
+      if (!panel.nativeAttached) {
+        await attachNativePanelView(panel, nextUrl);
+      } else {
+        try {
+          bridge.reload(panel.id, nextUrl).catch(() => {});
+        } catch {
+          // ignore
+        }
+      }
+    }
+    return;
+  }
 
   if (panel.providerId === PERPLEXITY_PROVIDER_ID && perplexityEmbedRecovery && !_perplexityReady) {
     const token = perplexityEmbedRecovery.notifyNavigationStart(panel, nextUrl);
@@ -2090,6 +2484,9 @@ function registerStorageChangeListener() {
     }
 
     if (areaName === 'sync') {
+      if ('language' in changes) {
+        applyLanguageChangeFromStorage(changes.language ? changes.language.newValue : null);
+      }
       if ('multiPanelSlots' in changes) {
         const nextRawSlots = changes.multiPanelSlots?.newValue;
         if (Array.isArray(nextRawSlots)) {
@@ -2358,6 +2755,7 @@ function startFreshChatForPanel(panel, options = {}) {
   if (!panel || isPanelPendingCleanupBlocked(panel)) {
     return;
   }
+  clearPanelResponsePending(panel.id);
 
   if (!supportsInPageNewChat(panel.providerId)) {
     reloadPanelIframe(panel, getProviderFrameUrl(panel.providerId, panel));
@@ -2552,8 +2950,11 @@ function handleProviderStatusMessage(event) {
     data.type === IKUNCHAT_TEMP_CHAT_ENABLED || data.type === IKUNCHAT_TEMP_CHAT_DISABLED;
   const isLocationMessage = data.type === IKUNCHAT_PROVIDER_LOCATION;
   const isPageWidthMessage = data.type === IKUNCHAT_PAGE_WIDTH;
+  const isVerificationMessage = data.type === IKUNCHAT_PROVIDER_VERIFICATION;
+  const isResponseCompleteMessage = data.type === IKUNCHAT_PROVIDER_RESPONSE_COMPLETE;
   if (data.context !== MULTI_PANEL_PROVIDER_STATUS_CONTEXT
-    || (!data.requestId && !isTempChatMessage && !isLocationMessage && !isPageWidthMessage)) {
+    || (!data.requestId && !isTempChatMessage && !isLocationMessage && !isPageWidthMessage
+      && !isVerificationMessage && !isResponseCompleteMessage)) {
     return;
   }
 
@@ -2583,12 +2984,28 @@ function handleProviderStatusMessage(event) {
       }
       break;
     case IKUNCHAT_PAGE_WIDTH:
+      if (isNativePanel(panel)) {
+        break;
+      }
       if (!Number.isFinite(data.neededWidth) || data.neededWidth < 0) {
         return;
       }
       panel.pageNeededWidth = data.neededWidth;
       updatePanelFit(panel);
       break;
+    case IKUNCHAT_PROVIDER_VERIFICATION: {
+      const required = data.active === true;
+      const wasRequired = panel.verificationRequired === true;
+      panel.verificationRequired = required;
+      syncPanelVerificationIndicator(panel, required);
+      if (required && !wasRequired) {
+        showToast(getLocalizedText(
+          'qwenVerificationRequired',
+          'Qwen requires slider verification. Complete it in the panel, or click "Verify" in the panel header to finish it in a new tab, then refresh the panel.'
+        ));
+      }
+      break;
+    }
     case IKUNCHAT_PROVIDER_BUSY:
       if (!isSendFocusTrackedProvider(panel.providerId)) {
         return;
@@ -2601,6 +3018,19 @@ function handleProviderStatusMessage(event) {
       }
       handleSendFocusProviderIdle(panel, data.requestId);
       break;
+    case IKUNCHAT_PROVIDER_RESPONSE_COMPLETE:
+      if (!panel.responsePendingStartedAt) {
+        break;
+      }
+      if (
+        panel.responsePendingRequestId &&
+        data.requestId &&
+        panel.responsePendingRequestId !== data.requestId
+      ) {
+        break;
+      }
+      clearPanelResponsePending(panel.id);
+      break;
     case IKUNCHAT_PROVIDER_USER_INTERACTION:
       if (data.requestId === activeSendFocusRequestId) {
         cancelUnifiedInputFocusRestoreAfterSend();
@@ -2608,7 +3038,15 @@ function handleProviderStatusMessage(event) {
         // input, and the restore pulled focus back before this message
         // arrived. Return focus to the panel the user actually chose.
         if (document.activeElement === document.getElementById('unified-input')) {
-          panel.iframe.focus({ preventScroll: true });
+          if (isNativePanel(panel)) {
+            try {
+              getNativePanelBridge()?.focus(panel.id);
+            } catch {
+              // ignore
+            }
+          } else {
+            panel.iframe.focus({ preventScroll: true });
+          }
           postToPanelFrame(panel, {
             type: 'IKUNCHAT_RESTORE_USER_FOCUS',
             context: 'multi-panel'
@@ -2786,6 +3224,103 @@ async function detectWindowType() {
   } catch (error) {
     console.error('Error detecting window type:', error);
   }
+}
+
+let languageChangeChain = Promise.resolve();
+
+function applyLanguageChangeFromStorage(newLanguage) {
+  languageChangeChain = languageChangeChain
+    .catch(() => {})
+    .then(async () => {
+      await initializeLanguage(newLanguage || null);
+      translatePage();
+      updateToggleButton();
+      for (const panel of panels) {
+        const provider = getProviderById(panel.providerId);
+        const panelEl = document.getElementById(panel.id);
+        const headerName = panelEl?.querySelector('.panel-provider-name');
+        if (provider && headerName) headerName.textContent = provider.name;
+      }
+      applyLayoutOptionTitles();
+      refreshPanelHeaderLocalizedTexts();
+      syncLayoutWidthControl();
+      updateActionButtons();
+      refreshConversationExportLanguage();
+    })
+    .catch((error) => {
+      console.error('Error applying language change:', error);
+    });
+  return languageChangeChain;
+}
+
+function applyLayoutOptionTitles() {
+  document.querySelectorAll('.layout-option[data-layout]').forEach((btn) => {
+    const layout = btn.dataset.layout || '';
+    let label;
+    if (layout === '1x1') {
+      label = getLocalizedText('layoutOptionSinglePanel', 'Single Panel');
+    } else if (/^1x\d+$/.test(layout)) {
+      label = getLocalizedText('layoutOptionRowTitle', '$1 Row', [layout]);
+    } else if (/^\d+x1$/.test(layout)) {
+      label = getLocalizedText('layoutOptionColumnTitle', '$1 Column', [layout]);
+    } else {
+      label = getLocalizedText('layoutOptionGridTitle', '$1 Grid', [layout]);
+    }
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
+  });
+}
+
+function refreshPanelHeaderLocalizedTexts() {
+  document.querySelectorAll('.panel-google-mode-select').forEach((select) => {
+    select.title = getLocalizedText('googleModeTitle', 'Google mode');
+    if (select.options[0]) select.options[0].textContent = getLocalizedText('googleModeAi', 'AI Mode');
+    if (select.options[1]) select.options[1].textContent = getLocalizedText('googleModeSearch', 'Search');
+    fitPanelSelectWidth(select);
+  });
+  document.querySelectorAll('.panel-gemini-account-select').forEach((select) => {
+    select.title = getLocalizedText('googleAccountTitle', 'Google account (/u/0, /u/1, …)');
+  });
+  document.querySelectorAll('#panel-grid .panel').forEach((panelEl) => {
+    const panelId = panelEl.id;
+    const refreshBtn = panelEl.querySelector('.refresh-panel-btn');
+    if (refreshBtn) {
+      const label = getLocalizedText('btnRefreshPanelTitle', 'Refresh');
+      refreshBtn.title = label;
+      refreshBtn.setAttribute('aria-label', label);
+    }
+    const switchBtn = panelEl.querySelector('.switch-provider-btn');
+    if (switchBtn) {
+      const label = getLocalizedText('btnSwitchProviderTitle', 'Switch Provider');
+      switchBtn.title = label;
+      switchBtn.setAttribute('aria-label', label);
+    }
+    const openBtn = panelEl.querySelector('.open-provider-top-level-btn');
+    if (openBtn) {
+      const label = getLocalizedText('openProviderTopLevelTitle', 'Open in new tab');
+      openBtn.title = label;
+      openBtn.setAttribute('aria-label', label);
+    }
+    const dragHandle = panelEl.querySelector('.panel-drag-handle');
+    if (dragHandle) {
+      const label = getLocalizedText('panelDragHandleTitle', 'Drag to reorder panel');
+      dragHandle.title = label;
+      dragHandle.setAttribute('aria-label', label);
+    }
+    syncPanelMutedVisual(panelEl, panelId);
+    syncPanelMaximizeButton(panelEl, maximizedPanelId === panelId);
+    const badge = panelEl.querySelector('.panel-verification-badge');
+    if (badge) {
+      badge.textContent = getLocalizedText('panelVerificationBadge', 'Verify');
+      const label = getLocalizedText(
+        'panelVerificationTitle',
+        'Verification required. Click to complete it in a new tab, then refresh this panel.'
+      );
+      badge.title = label;
+      badge.setAttribute('aria-label', label);
+    }
+  });
+  updatePanelSelectors();
 }
 
 function updateToggleButton() {
@@ -3280,7 +3815,7 @@ async function addPanel(providerId, { saveConfig = true, geminiAccountIndex } = 
   }
 
   if (panels.length >= MAX_PANELS) {
-    showToast(`Maximum number of panels reached (${MAX_PANELS})`);
+    showToast(getLocalizedText('msgMaxPanelsReached', 'Maximum number of panels reached ($1)', [String(MAX_PANELS)]));
     return;
   }
 
@@ -3347,11 +3882,29 @@ async function addPanel(providerId, { saveConfig = true, geminiAccountIndex } = 
   const headerNameEl = document.createElement('span');
   headerNameEl.className = 'panel-provider-name';
   headerNameEl.textContent = provider.name;
+  const verificationBadgeEl = document.createElement('button');
+  verificationBadgeEl.type = 'button';
+  verificationBadgeEl.className = 'panel-verification-badge';
+  verificationBadgeEl.hidden = true;
+  verificationBadgeEl.textContent = getLocalizedText('panelVerificationBadge', 'Verify');
+  const verificationBadgeLabel = getLocalizedText(
+    'panelVerificationTitle',
+    'Verification required. Click to complete it in a new tab, then refresh this panel.'
+  );
+  verificationBadgeEl.title = verificationBadgeLabel;
+  verificationBadgeEl.setAttribute('aria-label', verificationBadgeLabel);
+  verificationBadgeEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const currentPanel = panels.find((candidate) => candidate.id === panelId);
+    if (currentPanel) {
+      openProviderTopLevel(currentPanel);
+    }
+  });
   const mutedBadgeEl = document.createElement('span');
   mutedBadgeEl.className = 'panel-muted-badge';
   mutedBadgeEl.hidden = true;
   mutedBadgeEl.textContent = getLocalizedText('panelMutedBadge', 'Muted');
-  headerLeftEl.append(dragHandleBtn, headerIconEl, headerNameEl, mutedBadgeEl);
+  headerLeftEl.append(dragHandleBtn, headerIconEl, headerNameEl, verificationBadgeEl, mutedBadgeEl);
   syncPanelCustomOriginBadge(panelEl, headerLeftEl, headerNameEl, providerId);
 
   const headerRightEl = document.createElement('div');
@@ -3365,15 +3918,22 @@ async function addPanel(providerId, { saveConfig = true, geminiAccountIndex } = 
 
   const loadingEl = document.createElement('div');
   loadingEl.className = 'panel-loading';
-  renderPanelLoadingContent(loadingEl, provider, `Loading ${provider.name}...`);
+  renderPanelLoadingContent(loadingEl, provider, getLocalizedText('panelLoadingProvider', 'Loading $1...', [provider.name]));
 
   const iframe = document.createElement('iframe');
   const initialFrameUrl = getProviderFrameUrl(providerId, resolvedGeminiAccountIndex);
+  const useNativePanel = isNativePanelProvider(providerId) && !cookieSyncBlocked;
   iframe.setAttribute(
     'sandbox',
     'allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox'
   );
   iframe.setAttribute('allow', 'clipboard-read; clipboard-write');
+  if (useNativePanel) {
+    // Qwen runs in a native top-level WebContentsView; the iframe stays as an
+    // invisible placeholder so legacy panel.iframe / contentWindow checks work.
+    iframe.style.display = 'none';
+    iframe.setAttribute('aria-hidden', 'true');
+  }
 
   // Add to panels array before setting src / mounting so load handlers always see panel state
   const panel = {
@@ -3385,6 +3945,12 @@ async function addPanel(providerId, { saveConfig = true, geminiAccountIndex } = 
     state: cookieSyncBlocked ? 'blocked' : 'loading',
     pendingCookieCleanupBlocked: cookieSyncBlocked,
     pageNeededWidth: 0,
+    verificationRequired: false,
+    nativeView: useNativePanel,
+    nativeAttached: false,
+    nativeLoaded: false,
+    nativeViewId: null,
+    nativeAttachToken: 0,
     fit: createPanelFitState()
   };
   panels.push(panel);
@@ -3393,8 +3959,14 @@ async function addPanel(providerId, { saveConfig = true, geminiAccountIndex } = 
   // Grace period after load to catch AI pages that auto-focus after JS init
   const LOAD_GRACE_PERIOD = 3000;
   iframe.addEventListener('load', () => {
+    clearPanelResponsePending(panelId);
     const currentPanel = panels.find(p => p.id === panelId);
     if (isPanelPendingCleanupBlocked(currentPanel)) {
+      return;
+    }
+    if (currentPanel && isNativePanel(currentPanel)) {
+      // Placeholder iframe (about:blank); the native WebContentsView reports
+      // its own load lifecycle via ikun-native-view-event.
       return;
     }
     const finishLoad = () => {
@@ -3458,7 +4030,7 @@ async function addPanel(providerId, { saveConfig = true, geminiAccountIndex } = 
       return;
     }
     const currentProvider = (currentPanel && getProviderById(currentPanel.providerId)) || provider;
-    renderPanelLoadingContent(loadingEl, currentProvider, `Failed to load ${currentProvider.name}`);
+    renderPanelLoadingContent(loadingEl, currentProvider, getLocalizedText('panelLoadFailed', 'Failed to load $1', [currentProvider.name]));
     loadingPanelIds.delete(panelId);
   });
 
@@ -3470,7 +4042,10 @@ async function addPanel(providerId, { saveConfig = true, geminiAccountIndex } = 
     customSwRecoveryController?.notifyNavigationStart(panel, initialFrameUrl);
     iframeContainerEl.append(loadingEl, iframe);
     panelEl.append(headerEl, iframeContainerEl);
-    if (providerId === PERPLEXITY_PROVIDER_ID && perplexityEmbedRecovery) {
+    if (isNativePanel(panel)) {
+      // The native WebContentsView is attached after the panel DOM is mounted
+      // so its initial bounds can be measured from the placeholder container.
+    } else if (providerId === PERPLEXITY_PROVIDER_ID && perplexityEmbedRecovery) {
       perplexityEmbedRecovery.prepareForNavigation().then(() => {
         if (panels.includes(panel) && panel.providerId === PERPLEXITY_PROVIDER_ID) {
           iframe.setAttribute('src', initialFrameUrl);
@@ -3483,6 +4058,9 @@ async function addPanel(providerId, { saveConfig = true, geminiAccountIndex } = 
   }
 
   panelGrid.appendChild(panelEl);
+  if (isNativePanel(panel)) {
+    attachNativePanelView(panel, initialFrameUrl);
+  }
   panelFitObserver?.observe(iframe.parentElement);
   resetFillRetryState();
 
@@ -3503,6 +4081,11 @@ function removePanel(panelId, { saveConfig = true } = {}) {
   const panelIndex = panels.findIndex(p => p.id === panelId);
   if (panelIndex === -1) return;
 
+  const removedPanel = panels[panelIndex];
+  if (removedPanel && (removedPanel.nativeView || removedPanel.nativeAttached)) {
+    destroyNativePanelView(removedPanel);
+  }
+
   if (maximizedPanelId === panelId) {
     restoreMaximizedPanel();
   }
@@ -3511,6 +4094,7 @@ function removePanel(panelId, { saveConfig = true } = {}) {
   customApiHostBridge?.abortPanelStream(panelId);
   customSwRecoveryController?.notifyPanelRemoved(panelId);
   clearTemporaryChatRetriesForPanel(panelId);
+  clearPanelResponsePending(panelId);
 
   const fitContainer = panels[panelIndex].iframe?.parentElement;
   if (fitContainer) {
@@ -3614,6 +4198,9 @@ async function switchPanelProvider(panelId, newProviderId) {
   }
   populatePanelHeaderRight(headerRight, newProviderId, nextGeminiAccountIndex, panelId);
   syncPanelMutedVisual(panelEl, panelId);
+  panel.verificationRequired = false;
+  syncPanelVerificationIndicator(panel, false);
+  clearPanelResponsePending(panelId);
 
   // Update iframe
   const iframe = panelEl.querySelector('iframe');
@@ -3626,6 +4213,26 @@ async function switchPanelProvider(panelId, newProviderId) {
   panel.currentUrl = null;
   panel.lastReportedAllowedUrl = null;
   panel.pageNeededWidth = 0;
+  const nextIsNative = isNativePanelProvider(newProviderId) && !cookieSyncBlocked;
+  if (panel.nativeView && !nextIsNative) {
+    destroyNativePanelView(panel);
+    panel.nativeView = false;
+    if (iframe) {
+      iframe.style.display = '';
+      iframe.removeAttribute('aria-hidden');
+    }
+  } else if (!panel.nativeView && nextIsNative) {
+    panel.nativeView = true;
+    panel.nativeAttached = false;
+    panel.nativeLoaded = false;
+    if (iframe) {
+      iframe.style.display = 'none';
+      iframe.setAttribute('aria-hidden', 'true');
+      if (iframe.getAttribute('src') && iframe.getAttribute('src') !== 'about:blank') {
+        iframe.setAttribute('src', 'about:blank');
+      }
+    }
+  }
   updatePanelFit(panel);
   bindPanelHeaderActions(panelId);
   if (cookieSyncBlocked) {
@@ -3643,17 +4250,110 @@ async function switchPanelProvider(panelId, newProviderId) {
   await saveProviderConfiguration();
 }
 
+function syncPanelVerificationIndicator(panel, required = panel?.verificationRequired === true) {
+  if (!panel) {
+    return;
+  }
+  const panelEl = document.getElementById(panel.id);
+  const badge = panelEl?.querySelector('.panel-verification-badge');
+  if (badge) {
+    badge.hidden = !required;
+  }
+  const selector = Array.from(document.querySelectorAll('.panel-selector'))
+    .find((el) => el.dataset.panelId === panel.id);
+  if (selector) {
+    selector.classList.toggle('is-verification-required', Boolean(required));
+  }
+}
+
+function isCustomApiProvider(providerId) {
+  const descriptor = getProviderDescriptor(providerId);
+  return descriptor?.access === 'custom' && descriptor?.customKind === 'api';
+}
+
+function syncPanelResponseIndicator(panel, slow = panel?.responseSlow === true) {
+  if (!panel) {
+    return;
+  }
+  const selector = Array.from(document.querySelectorAll('.panel-selector'))
+    .find((el) => el.dataset.panelId === panel.id);
+  if (selector) {
+    selector.classList.toggle('is-response-timeout', Boolean(slow));
+  }
+}
+
+function clearPanelResponsePending(panelOrId) {
+  const panelId = typeof panelOrId === 'string' ? panelOrId : panelOrId?.id;
+  if (!panelId) {
+    return;
+  }
+  const timerId = pendingResponseTimers.get(panelId);
+  if (timerId) {
+    clearTimeout(timerId);
+    pendingResponseTimers.delete(panelId);
+  }
+  const panel = panels.find(candidate => candidate.id === panelId);
+  if (!panel) {
+    return;
+  }
+  panel.responsePendingStartedAt = 0;
+  panel.responsePendingRequestId = null;
+  panel.responseSlow = false;
+  syncPanelResponseIndicator(panel, false);
+}
+
+function markPanelResponsePending(panelOrId, requestId = null) {
+  const panel = typeof panelOrId === 'string'
+    ? panels.find(candidate => candidate.id === panelOrId)
+    : panelOrId;
+  if (!panel) {
+    return;
+  }
+  clearPanelResponsePending(panel.id);
+  if (isCustomApiProvider(panel.providerId)) {
+    return;
+  }
+  panel.responsePendingStartedAt = Date.now();
+  panel.responsePendingRequestId = requestId || null;
+  panel.responseSlow = false;
+  const timerId = setTimeout(() => {
+    if (pendingResponseTimers.get(panel.id) !== timerId) {
+      return;
+    }
+    const livePanel = panels.find(candidate => candidate.id === panel.id);
+    if (!livePanel || !livePanel.responsePendingStartedAt) {
+      return;
+    }
+    livePanel.responseSlow = true;
+    syncPanelResponseIndicator(livePanel, true);
+  }, RESPONSE_TIMEOUT_WARNING_MS);
+  pendingResponseTimers.set(panel.id, timerId);
+  syncPanelResponseIndicator(panel, false);
+}
+
 function updatePanelSelectors() {
   const selectorsContainer = document.getElementById('panel-selectors');
   selectorsContainer.replaceChildren();
 
-  panels.forEach(panel => {
+  const providerPanels = panels.filter(panel => getProviderById(panel.providerId));
+  const hasOverflow = providerPanels.length > PANEL_SELECTOR_VISIBLE_LIMIT;
+  if (!hasOverflow) {
+    panelSelectorsExpanded = false;
+  }
+
+  const appendSelector = (panel, row) => {
     const provider = getProviderById(panel.providerId);
     if (!provider) return;
 
     const muted = isPanelMuted(panel.id);
     const selector = document.createElement('div');
     selector.className = muted ? 'panel-selector is-muted' : 'panel-selector';
+    if (panel.verificationRequired) {
+      selector.classList.add('is-verification-required');
+    }
+    if (panel.responseSlow) {
+      selector.classList.add('is-response-timeout');
+    }
     selector.dataset.panelId = panel.id;
     selector.dataset.muted = muted ? 'true' : 'false';
 
@@ -3684,7 +4384,7 @@ function updatePanelSelectors() {
 
     const removeBtn = createIconButtonWithMarkup(
       'remove-panel',
-      'Remove panel',
+      getLocalizedText('btnRemovePanelTitle', 'Remove panel'),
       '<span class="material-symbols-outlined">close</span>'
     );
     removeBtn.type = 'button';
@@ -3699,12 +4399,53 @@ function updatePanelSelectors() {
       if (panels.length > 1) {
         removePanel(panel.id);
       } else {
-        showToast('At least one panel is required');
+        showToast(getLocalizedText('msgAtLeastOnePanelRequired', 'At least one panel is required'));
       }
     });
 
-    selectorsContainer.appendChild(selector);
-  });
+    row.appendChild(selector);
+  };
+
+  const createRow = () => {
+    const row = document.createElement('div');
+    row.className = 'panel-selector-row';
+    return row;
+  };
+
+  const firstRow = createRow();
+  providerPanels.slice(0, PANEL_SELECTOR_VISIBLE_LIMIT).forEach(panel => appendSelector(panel, firstRow));
+
+  if (hasOverflow) {
+    const overflowToggle = document.createElement('button');
+    overflowToggle.type = 'button';
+    overflowToggle.className = 'panel-selector-overflow-toggle';
+    overflowToggle.setAttribute('aria-expanded', String(panelSelectorsExpanded));
+    const overflowLabel = panelSelectorsExpanded
+      ? getLocalizedText('panelSelectorsShowLess', 'Collapse panels')
+      : getLocalizedText('panelSelectorsShowMore', 'Show remaining panels');
+    overflowToggle.title = overflowLabel;
+    overflowToggle.setAttribute('aria-label', overflowLabel);
+    overflowToggle.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">expand_more</span>';
+    overflowToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      panelSelectorsExpanded = !panelSelectorsExpanded;
+      updatePanelSelectors();
+    });
+    firstRow.appendChild(overflowToggle);
+  }
+  selectorsContainer.appendChild(firstRow);
+
+  if (hasOverflow && panelSelectorsExpanded) {
+    const remainingPanels = providerPanels.slice(PANEL_SELECTOR_VISIBLE_LIMIT);
+    for (let index = 0; index < remainingPanels.length; index += PANEL_SELECTOR_VISIBLE_LIMIT) {
+      const extraRow = createRow();
+      extraRow.classList.add('panel-selector-row-secondary');
+      remainingPanels
+        .slice(index, index + PANEL_SELECTOR_VISIBLE_LIMIT)
+        .forEach(panel => appendSelector(panel, extraRow));
+      selectorsContainer.appendChild(extraRow);
+    }
+  }
 
   updatePanelGridScrollTail();
 }
@@ -3851,10 +4592,16 @@ function updateActionButtons() {
 
   if (fillBtn) {
     const text = fillBtn.querySelector('.btn-text');
+    const fillLabel = hasFailures
+      ? getLocalizedText('btnRetryFailed', 'Retry Failed')
+      : getLocalizedText('btnFill', 'Fill');
     if (text) {
-      text.textContent = hasFailures ? 'Retry Failed' : 'Fill';
+      text.textContent = fillLabel;
     }
-    fillBtn.title = hasFailures ? 'Retry Failed Panels' : 'Fill Input Boxes';
+    fillBtn.title = hasFailures
+      ? getLocalizedText('btnRetryFailedPanels', 'Retry Failed Panels')
+      : getLocalizedText('btnFillInputBoxes', 'Fill Input Boxes');
+    fillBtn.setAttribute('aria-label', fillBtn.title);
     fillBtn.dataset.retryFailed = hasFailures ? 'true' : 'false';
   }
 
@@ -3871,13 +4618,15 @@ function updateActionButtons() {
         text.textContent = label;
       }
       sendBtn.title = title;
+      sendBtn.setAttribute('aria-label', title);
       sendBtn.dataset.pendingSubmit = 'true';
       sendBtn.dataset.readyCount = String(readyCount);
     } else {
       if (text) {
-        text.textContent = 'Send All';
+        text.textContent = getLocalizedText('btnSendAllShort', 'Send All');
       }
-      sendBtn.title = 'Send to All';
+      sendBtn.title = getLocalizedText('btnSendAll', 'Send to All');
+      sendBtn.setAttribute('aria-label', sendBtn.title);
       sendBtn.dataset.pendingSubmit = 'false';
       sendBtn.dataset.readyCount = '0';
     }
@@ -3887,7 +4636,8 @@ function updateActionButtons() {
     const isPartialClear = hasFailures && hasPendingSubmit;
     clearBtn.title = isPartialClear
       ? getLocalizedText('btnClearFailedAndDraftTitle', 'Clear draft & failed panels (keeps filled panels)')
-      : 'Clear All Inputs';
+      : getLocalizedText('btnClearAllTitle', 'Clear All Inputs');
+    clearBtn.setAttribute('aria-label', clearBtn.title);
   }
 
   if (hintEl) {
@@ -4389,6 +5139,9 @@ export async function broadcastMessage(text, autoSubmit = true) {
           ? normalizedResults.filter(result => result?.ok && result.panelId).map(result => result.panelId)
           : []
       );
+      normalizedResults
+        .filter(result => result?.ok && result.panelId)
+        .forEach(result => markPanelResponsePending(result.panelId, requestId));
     }
 
     // Update status
@@ -4867,7 +5620,12 @@ function getSnapshotPanels() {
     iframe: panel.iframe,
     targetOrigins: getProviderFrameOrigins(panel.providerId),
     element: document.getElementById(panel.id),
-    snapshotStitch: getProviderDescriptor(panel.providerId)?.capabilities?.snapshotStitch !== false
+    // Native WebContentsView panels (Qwen CN) have no iframe content script
+    // channel for snapshot prepare/scroll; skip them instead of waiting for
+    // timeouts on every stitch screen.
+    snapshotStitch: isNativePanel(panel)
+      ? false
+      : getProviderDescriptor(panel.providerId)?.capabilities?.snapshotStitch !== false
   })).filter(panel => panel.element && panel.iframe);
 }
 
@@ -5188,7 +5946,7 @@ async function captureSnapshot(mode, { refresh = false } = {}) {
       : null;
 
     const theme = getSnapshotTheme();
-    const showWatermark = (await getSetting('shareWatermarkEnabled')) !== false;
+    const showWatermark = false;
     const options = {
       source,
       grid,
@@ -5368,7 +6126,7 @@ function showAttachmentValidationError(file, validationResult) {
   const fileName = file?.name || 'file';
   switch (validationResult?.errorCode) {
     case 'image-too-large':
-      showToast('Image size must be less than 20MB');
+      showToast(getLocalizedText('msgImageTooLarge', 'Image size must be less than 20MB'));
       break;
     case 'document-too-large':
       showToast(getLocalizedText('msgDocumentTooLarge', 'Document size must be less than 10MB'));
@@ -5458,7 +6216,7 @@ async function addAttachment(file) {
     return true;
   } catch (error) {
     console.error('Error adding attachment:', error);
-    showToast('Failed to add attachment');
+    showToast(getLocalizedText('msgAttachmentAddFailed', 'Failed to add attachment'));
     return false;
   }
 }
@@ -5592,7 +6350,7 @@ async function newChatAllProviders() {
   });
 
   restoreUnifiedInputFocusAfterNewChat();
-  showToast('New chat created for all AIs');
+  showToast(getLocalizedText('msgNewChatAllCreated', 'New chat created for all AIs'));
 
   // Re-enable button
   setTimeout(() => {
@@ -5674,7 +6432,7 @@ async function temporaryChatAllProviders() {
     });
 
     restoreUnifiedInputFocusAfterNewChat();
-    showToast('Temporary chat disabled');
+    showToast(getLocalizedText('msgTempChatDisabled', 'Temporary chat disabled'));
 
     scheduleTemporaryChatButtonRestore();
     return;
@@ -5690,7 +6448,7 @@ async function temporaryChatAllProviders() {
 
   restoreUnifiedInputFocusAfterNewChat();
 
-  showToast('Temporary chat enabled where supported');
+  showToast(getLocalizedText('msgTempChatEnabled', 'Temporary chat enabled where supported'));
 }
 
 // Trigger send buttons only (no text injection) - used after Fill or pending attachment Submit
@@ -5779,6 +6537,9 @@ async function triggerSendButtons({ targetPanels = null, fromPendingSubmit = fal
     } else {
       restrictCompletionRound([]);
     }
+    summary.succeededPanelIds.forEach(panelId => {
+      markPanelResponsePending(panelId, sendFocusRequestId);
+    });
 
     // Count at most once per pending-submit fill cycle (never on empty-input triggers).
     const shouldCountForRating =
@@ -5937,7 +6698,7 @@ async function loadCategoryFilter() {
     const prompts = await getAllPrompts();
     const categories = [...new Set(prompts.map(p => p.category).filter(Boolean))];
 
-    categorySelect.innerHTML = '<option value="">All Categories</option>' +
+    categorySelect.innerHTML = `<option value="">${escapeHtml(getLocalizedText('labelAllCategories', 'All Categories'))}</option>` +
       categories.map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('');
   } catch (error) {
     console.error('Error loading categories:', error);
@@ -5973,7 +6734,7 @@ async function renderPromptList(searchQuery = '') {
       promptList.innerHTML = `
         <div class="prompt-empty">
           <span class="material-symbols-outlined">auto_awesome</span>
-          <p>${searchQuery ? 'No matching prompts' : 'No prompts available'}</p>
+          <p>${escapeHtml(searchQuery ? getLocalizedText('promptNoMatch', 'No matching prompts') : getLocalizedText('promptNoAvailable', 'No prompts available'))}</p>
         </div>
       `;
       return;
@@ -6014,7 +6775,7 @@ async function renderPromptList(searchQuery = '') {
     });
   } catch (error) {
     console.error('Error loading prompts:', error);
-    promptList.innerHTML = '<div class="prompt-empty">Failed to load prompts</div>';
+    promptList.innerHTML = `<div class="prompt-empty">${escapeHtml(getLocalizedText('promptLoadFailed', 'Failed to load prompts'))}</div>`;
   }
 }
 
@@ -6043,7 +6804,7 @@ function showVariableModal(prompt) {
   inputsContainer.innerHTML = prompt.variables.map(variable => `
     <div class="variable-input-group">
       <label for="var-${escapeHtml(variable)}">${escapeHtml(variable)}</label>
-      <input type="text" id="var-${escapeHtml(variable)}" data-variable="${escapeHtml(variable)}" placeholder="Enter value for ${escapeHtml(variable)}">
+      <input type="text" id="var-${escapeHtml(variable)}" data-variable="${escapeHtml(variable)}" placeholder="${escapeHtml(getLocalizedText('placeholderVariableValue', 'Enter value for $1', [variable]))}">
     </div>
   `).join('');
 
@@ -6429,7 +7190,7 @@ function setupEventListeners() {
 function resizeTextarea() {
   const textarea = document.getElementById('unified-input');
   textarea.style.height = 'auto';
-  textarea.style.height = Math.min(textarea.scrollHeight, 150) + 'px';
+  textarea.style.height = Math.min(textarea.scrollHeight, 202) + 'px';
 }
 
 // ===== Modal Functions =====
@@ -6445,7 +7206,7 @@ function getRowLayoutColumns(layout = currentLayout) {
 function formatRowColumnSliderValue(count, rowColumns) {
   const pct = getRowColumnWidthForPanelCount(count, rowColumns);
   const displayPct = formatRowColumnWidthPercent(pct);
-  return `${displayPct}（${count} 个）`;
+  return getLocalizedText('layoutWidthValue', '$1 ($2 panels)', [displayPct, String(count)]);
 }
 
 // Points the layout-modal slider at the current whole-panel count and
@@ -6471,7 +7232,7 @@ function syncLayoutWidthControl() {
   if (!adjustable) {
     slider.value = '1';
     if (valueEl) valueEl.textContent = '—';
-    control.title = '仅 1×N（N>1）布局支持调整每页显示的 AI 数量';
+    control.title = getLocalizedText('descPanelWidth', 'Choose how many whole AI panels to show per page, from 1 to all (no half panels)');
     return;
   }
 
@@ -6481,7 +7242,10 @@ function syncLayoutWidthControl() {
     || getRowColumnPanelCountForWidth(width, rowColumns);
   slider.value = String(count);
   if (valueEl) valueEl.textContent = formatRowColumnSliderValue(count, rowColumns);
-  control.title = `每页显示的 AI 数量：1 个（100%）到 ${rowColumns} 个（${formatRowColumnWidthPercent(getRowColumnWidthForPanelCount(rowColumns, rowColumns))}），按整数吸附，窗口缩放时比例不变；双击恢复每页 2 个（50%）`;
+  control.title = getLocalizedText(
+    'descPanelWidth',
+    'Choose how many whole AI panels to show per page, from 1 to all (no half panels)'
+  );
 }
 
 function getPanelElementList() {
@@ -7003,7 +7767,7 @@ async function showProviderSwitcher(panelId) {
 
 async function showAddPanelMenu() {
   if (panels.length >= MAX_PANELS) {
-    showToast(`Maximum number of panels reached (${MAX_PANELS})`);
+    showToast(getLocalizedText('msgMaxPanelsReached', 'Maximum number of panels reached ($1)', [String(MAX_PANELS)]));
     return;
   }
 
@@ -7176,13 +7940,13 @@ function openPromptEditor(promptId = null) {
 
   if (promptId) {
     // 编辑模式
-    title.textContent = 'Edit Prompt';
+    title.textContent = getLocalizedText('promptEditorEditTitle', 'Edit Prompt');
     deleteBtn.style.display = 'block';
     // 加载现有提示词数据
     loadPromptForEditing(promptId);
   } else {
     // 新增模式
-    title.textContent = 'New Prompt';
+    title.textContent = getLocalizedText('btnNewPromptTitle', 'New Prompt');
     deleteBtn.style.display = 'none';
     clearPromptEditor();
   }
@@ -7202,7 +7966,7 @@ async function loadPromptForEditing(promptId) {
     }
   } catch (error) {
     console.error('Error loading prompt for editing:', error);
-    showToast('Failed to load prompt');
+    showToast(getLocalizedText('msgPromptLoadFailed', 'Failed to load prompt'));
   }
 }
 
@@ -7228,7 +7992,7 @@ async function savePromptFromEditor() {
   const tagsStr = document.getElementById('prompt-tags-input').value.trim();
 
   if (!title || !content) {
-    alert('Title and content are required');
+    alert(getLocalizedText('msgPromptRequired', 'Title and content are required'));
     return;
   }
 
@@ -7239,17 +8003,17 @@ async function savePromptFromEditor() {
   try {
     if (currentEditingPromptId) {
       await updatePrompt(currentEditingPromptId, promptData);
-      showToast('Prompt updated successfully');
+      showToast(getLocalizedText('msgPromptUpdated', 'Prompt updated successfully'));
     } else {
       await savePrompt(promptData);
-      showToast('Prompt saved successfully');
+      showToast(getLocalizedText('msgPromptSaved', 'Prompt saved successfully'));
     }
 
     closePromptEditor();
     await renderPromptList();
   } catch (error) {
     console.error('Error saving prompt:', error);
-    showToast('Failed to save prompt');
+    showToast(getLocalizedText('msgPromptSaveFailed', 'Failed to save prompt'));
   }
 }
 
@@ -7257,15 +8021,15 @@ async function savePromptFromEditor() {
 async function deletePromptFromEditor() {
   if (!currentEditingPromptId) return;
 
-  if (confirm('Are you sure you want to delete this prompt?')) {
+  if (confirm(getLocalizedText('confirmDeletePrompt', 'Are you sure you want to delete this prompt?'))) {
     try {
       await deletePrompt(currentEditingPromptId);
-      showToast('Prompt deleted');
+      showToast(getLocalizedText('msgPromptDeleted', 'Prompt deleted'));
       closePromptEditor();
       await renderPromptList();
     } catch (error) {
       console.error('Error deleting prompt:', error);
-      showToast('Failed to delete prompt');
+      showToast(getLocalizedText('msgPromptDeleteFailed', 'Failed to delete prompt'));
     }
   }
 }
