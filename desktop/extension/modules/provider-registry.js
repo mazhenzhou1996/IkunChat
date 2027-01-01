@@ -1350,6 +1350,15 @@ export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
       icon: '/icons/providers/stepfun.png',
       frameRuleId: 1036,
       capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'sakana',
+      name: 'Sakana Chat',
+      url: 'https://chat.sakana.ai/',
+      hosts: ['chat.sakana.ai'],
+      icon: '/icons/providers/sakana.png',
+      frameRuleId: 1037,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
     }
   ].map(createOptionalProviderDescriptor)
 ]);

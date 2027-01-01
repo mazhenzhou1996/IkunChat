@@ -1241,6 +1241,10 @@ function handleNativeViewEvent(payload) {
     }
     panel.nativeLoaded = true;
     panel.state = 'ready';
+    if (panel.sendError) {
+      panel.sendError = null;
+      updatePanelErrorButton();
+    }
     setTimeout(() => {
       loadingPanelIds.delete(panel.id);
     }, 3000);
@@ -2378,7 +2382,9 @@ async function reloadPanelIframe(panel, overrideUrl = null, { isRecoveryReload =
   panel.authLoginRedirect = false;
   panel.loginRequired = false;
   panel.pageErrorActive = false;
+  panel.sendError = null;
   syncPanelVerificationIndicator(panel, false);
+  updatePanelErrorButton();
 
   const nextUrl = overrideUrl || getProviderFrameUrl(panel.providerId, panel);
   clearPanelLoginBannerTimers(panel);
@@ -4256,6 +4262,10 @@ async function addPanel(providerId, { saveConfig = true, geminiAccountIndex } = 
       delete loadingEl.dataset.blockedReason;
       loadingEl.classList.add('hidden');
       const livePanel = panels.find(p => p.id === panelId);
+      if (livePanel && livePanel.sendError) {
+        livePanel.sendError = null;
+        updatePanelErrorButton();
+      }
       if (isTemporaryChatModeEnabled && livePanel && requiresTemporaryChatActivationRetry(livePanel.providerId)) {
         startTemporaryChatActivationForPanel(livePanel);
       } else if (
@@ -4605,6 +4615,10 @@ function closePanelErrorMenu() {
 
 function focusPanelFromPanelIssue(panel) {
   if (!panel) return;
+  if (panel.sendError) {
+    panel.sendError = null;
+    updatePanelErrorButton();
+  }
   const panelEl = document.getElementById(panel.id);
   if (!panelEl) return;
 

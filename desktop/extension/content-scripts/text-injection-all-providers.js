@@ -187,7 +187,8 @@
     'xiaohuanxiong.com': 'xiaohuanxiong',
     'www.xiaohuanxiong.com': 'xiaohuanxiong',
     'xinghuo.xfyun.cn': 'xinghuo',
-    'studio.stepfun.com': 'stepfun-studio'
+    'studio.stepfun.com': 'stepfun-studio',
+    'chat.sakana.ai': 'sakana'
   });
   const GENERIC_OPTIONAL_PROVIDER_IDS = new Set(Object.values(GENERIC_OPTIONAL_PROVIDER_HOSTS));
   const GENERIC_OPTIONAL_HOME_URLS = Object.freeze({
@@ -207,7 +208,8 @@
     'duck-ai': 'https://duck.ai/',
     xiaohuanxiong: 'https://xiaohuanxiong.com/work',
     xinghuo: 'https://xinghuo.xfyun.cn/desk',
-    'stepfun-studio': 'https://studio.stepfun.com/'
+    'stepfun-studio': 'https://studio.stepfun.com/',
+    sakana: 'https://chat.sakana.ai/'
   });
   const GENERIC_OPTIONAL_INPUT_SELECTORS = [
     'div.ProseMirror[contenteditable="true"]',
@@ -351,6 +353,12 @@
       'textarea[placeholder*="描述"]',
       'textarea',
       'div[contenteditable="true"][role="textbox"]'
+    ],
+    sakana: [
+      'textarea[data-slot="textarea"]',
+      'form[aria-label="File dropzone"] textarea',
+      'form[aria-label="File dropzone"] [contenteditable="true"]',
+      'textarea'
     ]
   };
 
@@ -636,6 +644,12 @@
       'button[aria-label="发送"]',
       'button[aria-label*="发送"]',
       'button[type="submit"]'
+    ],
+    sakana: [
+      'button[type="submit"][aria-label="Send message"]',
+      'form[aria-label="File dropzone"] button[type="submit"]',
+      'button[aria-label="Send message"]',
+      'button[type="submit"]'
     ]
   };
 
@@ -728,6 +742,10 @@
     lingguang: [
       '.newChat-dmZToz2f:not([class*="disableNewChat"])',
       '[class*="newChat-"]:not([class*="disableNewChat"])'
+    ],
+    sakana: [
+      'button[aria-label="New Chat"]',
+      'button[aria-label="New chat"]'
     ]
   };
 
@@ -753,7 +771,8 @@
     muse: 'https://muse.ai/',
     xiaohuanxiong: 'https://xiaohuanxiong.com/work',
     xinghuo: 'https://xinghuo.xfyun.cn/desk',
-    'stepfun-studio': 'https://studio.stepfun.com/'
+    'stepfun-studio': 'https://studio.stepfun.com/',
+    sakana: 'https://chat.sakana.ai/'
   };
 
   const TEMP_CHAT_BUTTON_SELECTORS = {
