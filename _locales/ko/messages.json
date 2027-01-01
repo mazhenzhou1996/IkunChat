@@ -1287,5 +1287,320 @@
   },
   "msgAllPanelsMutedShare": {
     "message": "모든 패널이 제외되었습니다. 스냅샷을 공유하려면 최소 한 개의 패널을 활성화하세요."
+  },
+  "sectionDesktop": {
+    "message": "Desktop"
+  },
+  "labelMinimizeToTray": {
+    "message": "Minimize to system tray"
+  },
+  "descMinimizeToTray": {
+    "message": "When enabled, closing the window hides IkunChat in the system tray. Click the tray icon to show it again."
+  },
+  "msgMinimizeToTrayEnabled": {
+    "message": "Enabled: closing the window will minimize to the system tray"
+  },
+  "msgMinimizeToTrayDisabled": {
+    "message": "Disabled: closing the window will exit IkunChat"
+  },
+  "sectionMultiPanel": {
+    "message": "멀티 패널 비교"
+  },
+  "descMultiPanel": {
+    "message": "한 창에서 여러 AI 챗봇의 답변을 나란히 비교합니다"
+  },
+  "labelOpenMultiPanel": {
+    "message": "멀티 패널 보기 열기"
+  },
+  "descOpenMultiPanel": {
+    "message": "새 탭에서 멀티 패널 비교 화면 열기 (Cmd/Ctrl+Shift+M)"
+  },
+  "btnOpenMultiPanel": {
+    "message": "멀티 패널 열기"
+  },
+  "labelDefaultLayout": {
+    "message": "기본 레이아웃"
+  },
+  "descDefaultLayout": {
+    "message": "기본 패널 배치 방식을 선택하세요"
+  },
+  "panelVerificationBadge": {
+    "message": "인증 필요"
+  },
+  "panelVerificationTitle": {
+    "message": "Qwen에서 슬라이더 인증이 필요합니다. 클릭하여 새 탭에서 인증을 완료한 뒤 이 패널을 새로고침하세요."
+  },
+  "qwenVerificationRequired": {
+    "message": "Qwen에서 슬라이더 인증이 필요합니다. 패널 안에서 완료하거나 패널 헤더의 \"인증 필요\"를 클릭해 새 탭에서 완료한 뒤 패널을 새로고침하세요."
+  },
+  "labelPanelWidth": {
+    "message": "페이지당 패널 수"
+  },
+  "descPanelWidth": {
+    "message": "페이지당 표시할 AI 패널 수를 선택하세요. 1개 = 100%, 2개 = 50%, 최대 전체 표시; 정수 단위로 맞춰지며 두 번 클릭하면 페이지당 2개로 복원됩니다"
+  },
+  "btnPanelWidthReset": {
+    "message": "초기화"
+  },
+  "valuePanelWidthAuto": {
+    "message": "자동"
+  },
+  "msgPanelWidthUpdated": {
+    "message": "패널 너비가 업데이트되었습니다"
+  },
+  "msgPanelWidthReset": {
+    "message": "패널 너비가 자동으로 초기화되었습니다"
+  },
+  "btnAddPanelTitle": {
+    "message": "패널 추가"
+  },
+  "btnExportAllTitle": {
+    "message": "모든 대화 내보내기"
+  },
+  "btnRefreshLoginTitle": {
+    "message": "로그인 상태 새로고침 및 로그인 정보 동기화"
+  },
+  "msgRefreshLoginNoPlugin": {
+    "message": "Chrome 로그인 동기화 확장 프로그램을 찾을 수 없습니다. 로그인 상태 인식을 새로고침했습니다. Chrome에서 \"IkunChat 로그인 동기화\" 확장 프로그램을 활성화한 후 다시 동기화하세요."
+  },
+  "btnNewChatAllTitle": {
+    "message": "모든 AI 새 대화"
+  },
+  "btnLayoutTitle": {
+    "message": "레이아웃 변경"
+  },
+  "btnSettingsTitle": {
+    "message": "설정"
+  },
+  "btnPromptLibraryTitle": {
+    "message": "프롬프트 라이브러리"
+  },
+  "placeholderUnifiedInput": {
+    "message": "모든 AI 제공자에게 보낼 질문을 입력하세요..."
+  },
+  "btnClearAllTitle": {
+    "message": "모든 입력 지우기"
+  },
+  "btnFillInputBoxes": {
+    "message": "입력란 채우기"
+  },
+  "btnFill": {
+    "message": "채우기"
+  },
+  "btnSendAll": {
+    "message": "모두에게 전송"
+  },
+  "btnSendAllShort": {
+    "message": "모두 전송"
+  },
+  "btnRetryFailedPanels": {
+    "message": "실패한 패널 재시도"
+  },
+  "btnRetryFailed": {
+    "message": "실패 재시도"
+  },
+  "layoutModalTitle": {
+    "message": "레이아웃 선택"
+  },
+  "layoutOptionSinglePanel": {
+    "message": "단일 패널"
+  },
+  "layoutOptionRowTitle": {
+    "message": "$1 행"
+  },
+  "layoutOptionColumnTitle": {
+    "message": "$1 열"
+  },
+  "layoutOptionGridTitle": {
+    "message": "$1 그리드"
+  },
+  "layoutWidthValue": {
+    "message": "$1 ($2개 패널)"
+  },
+  "btnNewPromptTitle": {
+    "message": "새 프롬프트"
+  },
+  "promptEditorEditTitle": {
+    "message": "프롬프트 편집"
+  },
+  "labelPromptTitle": {
+    "message": "제목"
+  },
+  "placeholderPromptTitle": {
+    "message": "프롬프트 제목을 입력하세요..."
+  },
+  "labelPromptContent": {
+    "message": "내용"
+  },
+  "placeholderPromptContent": {
+    "message": "프롬프트 내용을 입력하세요... 변수는 {variable} 사용"
+  },
+  "labelPromptCategory": {
+    "message": "카테고리"
+  },
+  "placeholderPromptCategory": {
+    "message": "예: 글쓰기, 코딩, 리서치"
+  },
+  "labelPromptTags": {
+    "message": "태그 (쉼표로 구분)"
+  },
+  "placeholderPromptTags": {
+    "message": "예: writing, creative, blog"
+  },
+  "variableModalTitle": {
+    "message": "변수 입력"
+  },
+  "variableInstruction": {
+    "message": "이 프롬프트에는 변수가 있습니다. 값을 입력하세요:"
+  },
+  "btnApply": {
+    "message": "적용"
+  },
+  "placeholderVariableValue": {
+    "message": "$1 값 입력"
+  },
+  "promptNoMatch": {
+    "message": "일치하는 프롬프트가 없습니다"
+  },
+  "promptNoAvailable": {
+    "message": "사용 가능한 프롬프트가 없습니다"
+  },
+  "promptLoadFailed": {
+    "message": "프롬프트를 불러오지 못했습니다"
+  },
+  "msgPromptRequired": {
+    "message": "제목과 내용을 입력하세요"
+  },
+  "msgPromptUpdated": {
+    "message": "프롬프트가 업데이트되었습니다"
+  },
+  "msgPromptSaved": {
+    "message": "프롬프트가 저장되었습니다"
+  },
+  "msgPromptSaveFailed": {
+    "message": "프롬프트 저장 실패"
+  },
+  "confirmDeletePrompt": {
+    "message": "이 프롬프트를 삭제하시겠습니까?"
+  },
+  "msgPromptDeleted": {
+    "message": "프롬프트가 삭제되었습니다"
+  },
+  "msgPromptDeleteFailed": {
+    "message": "프롬프트 삭제 실패"
+  },
+  "msgPromptLoadFailed": {
+    "message": "프롬프트를 불러오지 못했습니다"
+  },
+  "googleModeTitle": {
+    "message": "Google 모드"
+  },
+  "googleModeAi": {
+    "message": "AI 모드"
+  },
+  "googleModeSearch": {
+    "message": "검색"
+  },
+  "googleAccountTitle": {
+    "message": "Google 계정 (/u/0, /u/1, …)"
+  },
+  "btnSyncLoginPanelTitle": {
+    "message": "로그인 정보 동기화"
+  },
+  "btnRefreshPanelTitle": {
+    "message": "새로고침"
+  },
+  "btnSwitchProviderTitle": {
+    "message": "제공자 전환"
+  },
+  "btnRemovePanelTitle": {
+    "message": "패널 제거"
+  },
+  "msgMaxPanelsReached": {
+    "message": "패널 최대 수에 도달했습니다 ($1)"
+  },
+  "msgAtLeastOnePanelRequired": {
+    "message": "최소 한 개의 패널이 필요합니다"
+  },
+  "msgImageTooLarge": {
+    "message": "이미지 크기는 20MB 미만이어야 합니다"
+  },
+  "msgAttachmentAddFailed": {
+    "message": "첨부 파일을 추가하지 못했습니다"
+  },
+  "msgNewChatAllCreated": {
+    "message": "모든 AI에 새 대화가 생성되었습니다"
+  },
+  "msgTempChatDisabled": {
+    "message": "임시 채팅이 비활성화되었습니다"
+  },
+  "msgTempChatEnabled": {
+    "message": "지원되는 AI에서 임시 채팅이 활성화되었습니다"
+  },
+  "panelLoadingProvider": {
+    "message": "$1 불러오는 중..."
+  },
+  "panelLoadFailed": {
+    "message": "$1을(를) 불러오지 못했습니다"
+  },
+  "completionProgressTitle": {
+    "message": "AI 답변 완료 진행률"
+  },
+  "completionProgressWorking": {
+    "message": "생성 중"
+  },
+  "completionProgressPending": {
+    "message": "대기 중"
+  },
+  "completionProgressDone": {
+    "message": "완료"
+  },
+  "completionProgressLabel": {
+    "message": "AI 답변 완료 진행률: $1%"
+  },
+  "completionProgressNoPanels": {
+    "message": "AI 답변 완료 진행률: 모니터링할 패널 없음"
+  },
+  "completionProgressCount": {
+    "message": "AI 답변 완료 진행률: $1/$2 완료"
+  },
+  "completionProgressCountGenerating": {
+    "message": "AI 답변 완료 진행률: $1/$2 완료, $3개 생성 중"
+  },
+  "completionProgressWaiting": {
+    "message": "AI 답변 완료 진행률: 전송 대기 중"
+  },
+  "completionProgressStart": {
+    "message": "AI 답변 완료 진행률: 0/$1 완료"
+  },
+  "completionProgressZero": {
+    "message": "AI 답변 완료 진행률: 0%"
+  },
+  "toastNoPanelsToExport": {
+    "message": "내보낼 AI 패널이 없습니다"
+  },
+  "toastReadingConversations": {
+    "message": "모든 AI의 대화를 읽는 중…"
+  },
+  "toastExportedConversations": {
+    "message": "$1개 AI의 대화를 내보냈습니다"
+  },
+  "toastExportFailed": {
+    "message": "대화 내보내기 실패. 다시 시도하세요."
+  },
+  "msgOpenModeSwitchFailed": {
+    "message": "지금은 창 모드를 전환할 수 없습니다. 다시 시도하세요."
+  },
+  "panelSelectorsShowMore": {
+    "message": "나머지 패널 펼치기"
+  },
+  "panelSelectorsShowLess": {
+    "message": "패널 접기"
+  },
+  "labelFocusInputShortcut": {
+    "message": "입력창으로 빠르게 이동"
+  },
+  "descFocusInputShortcut": {
+    "message": "Alt + Q를 눌러 하단 입력창으로 이동해 바로 입력하세요"
   }
 }

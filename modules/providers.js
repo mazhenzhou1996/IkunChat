@@ -1,4 +1,5 @@
 import { DEFAULT_PROVIDER_IDS } from './provider-defaults.js';
+import { getLocalizedProviderName } from './i18n.js';
 import { filterProvidersWithGrantedAccess } from './optional-provider-access.js';
 import {
   BUILTIN_PROVIDER_DESCRIPTORS,
@@ -29,7 +30,9 @@ function toProviderObject(descriptor) {
 
   const provider = {
     id: descriptor.id,
-    name: descriptor.name,
+    get name() {
+      return getLocalizedProviderName(descriptor.name);
+    },
     url: descriptor.url,
     topLevelUrl: descriptor.topLevelUrl,
     icon: descriptor.icon,

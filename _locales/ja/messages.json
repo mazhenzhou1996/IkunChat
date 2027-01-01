@@ -1287,5 +1287,320 @@
   },
   "msgAllPanelsMutedShare": {
     "message": "すべてのパネルがミュート中です。スナップショットを共有するには1つ以上のミュートを解除してください。"
+  },
+  "sectionDesktop": {
+    "message": "Desktop"
+  },
+  "labelMinimizeToTray": {
+    "message": "Minimize to system tray"
+  },
+  "descMinimizeToTray": {
+    "message": "When enabled, closing the window hides IkunChat in the system tray. Click the tray icon to show it again."
+  },
+  "msgMinimizeToTrayEnabled": {
+    "message": "Enabled: closing the window will minimize to the system tray"
+  },
+  "msgMinimizeToTrayDisabled": {
+    "message": "Disabled: closing the window will exit IkunChat"
+  },
+  "sectionMultiPanel": {
+    "message": "マルチパネル比較"
+  },
+  "descMultiPanel": {
+    "message": "1つのウィンドウで複数のAIチャットボットの回答を並べて比較"
+  },
+  "labelOpenMultiPanel": {
+    "message": "マルチパネルビューを開く"
+  },
+  "descOpenMultiPanel": {
+    "message": "新しいタブでマルチパネル比較画面を開く（Cmd/Ctrl+Shift+M）"
+  },
+  "btnOpenMultiPanel": {
+    "message": "マルチパネルを開く"
+  },
+  "labelDefaultLayout": {
+    "message": "デフォルトレイアウト"
+  },
+  "descDefaultLayout": {
+    "message": "デフォルトのパネル配置を選択"
+  },
+  "panelVerificationBadge": {
+    "message": "認証が必要"
+  },
+  "panelVerificationTitle": {
+    "message": "Qwenのスライダー認証が必要です。クリックして新しいタブで認証を完了し、このパネルを更新してください。"
+  },
+  "qwenVerificationRequired": {
+    "message": "Qwenのスライダー認証が必要です。パネル内で完了するか、パネルヘッダーの「認証が必要」をクリックして新しいタブで完了し、パネルを更新してください。"
+  },
+  "labelPanelWidth": {
+    "message": "1ページあたりのパネル数"
+  },
+  "descPanelWidth": {
+    "message": "1ページに表示するAIパネル数を選択します。1件＝100%、2件＝50%、最大ですべて表示。整数単位でスナップし、ダブルクリックで1ページ2件に戻ります"
+  },
+  "btnPanelWidthReset": {
+    "message": "リセット"
+  },
+  "valuePanelWidthAuto": {
+    "message": "自動"
+  },
+  "msgPanelWidthUpdated": {
+    "message": "パネル幅を更新しました"
+  },
+  "msgPanelWidthReset": {
+    "message": "パネル幅を自動に戻しました"
+  },
+  "btnAddPanelTitle": {
+    "message": "パネルを追加"
+  },
+  "btnExportAllTitle": {
+    "message": "すべての会話をエクスポート"
+  },
+  "btnRefreshLoginTitle": {
+    "message": "ログイン状態を更新してログイン情報を同期"
+  },
+  "msgRefreshLoginNoPlugin": {
+    "message": "Chrome のログイン同期拡張機能が見つかりません。ログイン状態の認識を更新しました。Chrome で「IkunChat ログイン同期」拡張機能を有効にしてから同期してください。"
+  },
+  "btnNewChatAllTitle": {
+    "message": "すべてのAIで新しいチャット"
+  },
+  "btnLayoutTitle": {
+    "message": "レイアウト変更"
+  },
+  "btnSettingsTitle": {
+    "message": "設定"
+  },
+  "btnPromptLibraryTitle": {
+    "message": "プロンプトライブラリ"
+  },
+  "placeholderUnifiedInput": {
+    "message": "すべてのAIプロバイダーに送る質問を入力..."
+  },
+  "btnClearAllTitle": {
+    "message": "すべての入力をクリア"
+  },
+  "btnFillInputBoxes": {
+    "message": "入力欄に反映"
+  },
+  "btnFill": {
+    "message": "入力"
+  },
+  "btnSendAll": {
+    "message": "すべてに送信"
+  },
+  "btnSendAllShort": {
+    "message": "すべて送信"
+  },
+  "btnRetryFailedPanels": {
+    "message": "失敗したパネルを再試行"
+  },
+  "btnRetryFailed": {
+    "message": "失敗を再試行"
+  },
+  "layoutModalTitle": {
+    "message": "レイアウトを選択"
+  },
+  "layoutOptionSinglePanel": {
+    "message": "単一パネル"
+  },
+  "layoutOptionRowTitle": {
+    "message": "$1 行"
+  },
+  "layoutOptionColumnTitle": {
+    "message": "$1 列"
+  },
+  "layoutOptionGridTitle": {
+    "message": "$1 グリッド"
+  },
+  "layoutWidthValue": {
+    "message": "$1（$2 パネル）"
+  },
+  "btnNewPromptTitle": {
+    "message": "新しいプロンプト"
+  },
+  "promptEditorEditTitle": {
+    "message": "プロンプトを編集"
+  },
+  "labelPromptTitle": {
+    "message": "タイトル"
+  },
+  "placeholderPromptTitle": {
+    "message": "プロンプトのタイトルを入力..."
+  },
+  "labelPromptContent": {
+    "message": "内容"
+  },
+  "placeholderPromptContent": {
+    "message": "プロンプトの内容を入力... 変数は {variable} を使用"
+  },
+  "labelPromptCategory": {
+    "message": "カテゴリ"
+  },
+  "placeholderPromptCategory": {
+    "message": "例：執筆、コーディング、リサーチ"
+  },
+  "labelPromptTags": {
+    "message": "タグ（カンマ区切り）"
+  },
+  "placeholderPromptTags": {
+    "message": "例：writing, creative, blog"
+  },
+  "variableModalTitle": {
+    "message": "変数を入力"
+  },
+  "variableInstruction": {
+    "message": "このプロンプトには変数が含まれています。値を入力してください："
+  },
+  "btnApply": {
+    "message": "適用"
+  },
+  "placeholderVariableValue": {
+    "message": "$1 の値を入力"
+  },
+  "promptNoMatch": {
+    "message": "一致するプロンプトがありません"
+  },
+  "promptNoAvailable": {
+    "message": "利用可能なプロンプトがありません"
+  },
+  "promptLoadFailed": {
+    "message": "プロンプトの読み込みに失敗しました"
+  },
+  "msgPromptRequired": {
+    "message": "タイトルと内容は必須です"
+  },
+  "msgPromptUpdated": {
+    "message": "プロンプトを更新しました"
+  },
+  "msgPromptSaved": {
+    "message": "プロンプトを保存しました"
+  },
+  "msgPromptSaveFailed": {
+    "message": "プロンプトの保存に失敗しました"
+  },
+  "confirmDeletePrompt": {
+    "message": "このプロンプトを削除してもよろしいですか？"
+  },
+  "msgPromptDeleted": {
+    "message": "プロンプトを削除しました"
+  },
+  "msgPromptDeleteFailed": {
+    "message": "プロンプトの削除に失敗しました"
+  },
+  "msgPromptLoadFailed": {
+    "message": "プロンプトの読み込みに失敗しました"
+  },
+  "googleModeTitle": {
+    "message": "Google モード"
+  },
+  "googleModeAi": {
+    "message": "AI モード"
+  },
+  "googleModeSearch": {
+    "message": "検索"
+  },
+  "googleAccountTitle": {
+    "message": "Google アカウント（/u/0、/u/1、…）"
+  },
+  "btnSyncLoginPanelTitle": {
+    "message": "ログイン情報を同期"
+  },
+  "btnRefreshPanelTitle": {
+    "message": "更新"
+  },
+  "btnSwitchProviderTitle": {
+    "message": "プロバイダーを切替"
+  },
+  "btnRemovePanelTitle": {
+    "message": "パネルを削除"
+  },
+  "msgMaxPanelsReached": {
+    "message": "パネルの最大数に達しました（$1）"
+  },
+  "msgAtLeastOnePanelRequired": {
+    "message": "少なくとも1つのパネルが必要です"
+  },
+  "msgImageTooLarge": {
+    "message": "画像サイズは20MB未満にしてください"
+  },
+  "msgAttachmentAddFailed": {
+    "message": "添付ファイルの追加に失敗しました"
+  },
+  "msgNewChatAllCreated": {
+    "message": "すべてのAIで新しいチャットを作成しました"
+  },
+  "msgTempChatDisabled": {
+    "message": "一時チャットを無効にしました"
+  },
+  "msgTempChatEnabled": {
+    "message": "対応するAIで一時チャットを有効にしました"
+  },
+  "panelLoadingProvider": {
+    "message": "$1 を読み込み中..."
+  },
+  "panelLoadFailed": {
+    "message": "$1 の読み込みに失敗しました"
+  },
+  "completionProgressTitle": {
+    "message": "AI回答の完了進捗"
+  },
+  "completionProgressWorking": {
+    "message": "生成中"
+  },
+  "completionProgressPending": {
+    "message": "待機中"
+  },
+  "completionProgressDone": {
+    "message": "完了"
+  },
+  "completionProgressLabel": {
+    "message": "AI回答の完了進捗：$1%"
+  },
+  "completionProgressNoPanels": {
+    "message": "AI回答の完了進捗：監視できるパネルがありません"
+  },
+  "completionProgressCount": {
+    "message": "AI回答の完了進捗：$1/$2 完了"
+  },
+  "completionProgressCountGenerating": {
+    "message": "AI回答の完了進捗：$1/$2 完了、$3 生成中"
+  },
+  "completionProgressWaiting": {
+    "message": "AI回答の完了進捗：送信待ち"
+  },
+  "completionProgressStart": {
+    "message": "AI回答の完了進捗：0/$1 完了"
+  },
+  "completionProgressZero": {
+    "message": "AI回答の完了進捗：0%"
+  },
+  "toastNoPanelsToExport": {
+    "message": "エクスポートできるAIパネルがありません"
+  },
+  "toastReadingConversations": {
+    "message": "すべてのAIの会話を読み込み中…"
+  },
+  "toastExportedConversations": {
+    "message": "$1 件のAIの会話をエクスポートしました"
+  },
+  "toastExportFailed": {
+    "message": "会話のエクスポートに失敗しました。もう一度お試しください。"
+  },
+  "msgOpenModeSwitchFailed": {
+    "message": "現在ウィンドウモードを切り替えられません。もう一度お試しください。"
+  },
+  "panelSelectorsShowMore": {
+    "message": "残りのパネルを表示"
+  },
+  "panelSelectorsShowLess": {
+    "message": "パネルを折りたたむ"
+  },
+  "labelFocusInputShortcut": {
+    "message": "入力欄へすぐ戻る"
+  },
+  "descFocusInputShortcut": {
+    "message": "Alt + Q を押すと下部の入力欄にフォーカスしてそのまま入力できます"
   }
 }

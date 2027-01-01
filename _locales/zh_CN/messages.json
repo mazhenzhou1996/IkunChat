@@ -1264,6 +1264,15 @@
   "panelMutedBadge": {
     "message": "已屏蔽"
   },
+  "panelVerificationBadge": {
+    "message": "需验证"
+  },
+  "panelVerificationTitle": {
+    "message": "千问要求滑块验证，点击在新标签页完成验证，然后刷新面板"
+  },
+  "qwenVerificationRequired": {
+    "message": "千问触发了滑块验证：请在面板内拖动滑块，或点标题“需验证”在新标签页完成验证后刷新面板"
+  },
   "panelMaximizeTitle": {
     "message": "最大化面板"
   },
@@ -1320,5 +1329,272 @@
   },
   "msgPanelWidthReset": {
     "message": "面板宽度已恢复自适应"
+  },
+  "sectionDesktop": {
+    "message": "桌面端"
+  },
+  "labelMinimizeToTray": {
+    "message": "退回到系统托盘"
+  },
+  "descMinimizeToTray": {
+    "message": "开启后，关闭窗口时会隐藏到系统托盘，点击托盘图标可重新打开。"
+  },
+  "msgMinimizeToTrayEnabled": {
+    "message": "已开启：关闭窗口时将退回到系统托盘"
+  },
+  "msgMinimizeToTrayDisabled": {
+    "message": "已关闭：关闭窗口时将退出 IkunChat"
+  },
+  "btnAddPanelTitle": {
+    "message": "添加面板"
+  },
+  "btnExportAllTitle": {
+    "message": "导出全部对话"
+  },
+  "btnRefreshLoginTitle": {
+    "message": "刷新登录状态并同步登录信息"
+  },
+  "msgRefreshLoginNoPlugin": {
+    "message": "未检测到 Chrome 登录同步插件，已刷新登录状态识别；请先在 Chrome 中启用“IkunChat 登录同步”插件后再同步。"
+  },
+  "btnNewChatAllTitle": {
+    "message": "全部新建对话"
+  },
+  "btnLayoutTitle": {
+    "message": "切换布局"
+  },
+  "btnSettingsTitle": {
+    "message": "设置"
+  },
+  "btnPromptLibraryTitle": {
+    "message": "提示词库"
+  },
+  "placeholderUnifiedInput": {
+    "message": "输入要发送给所有 AI 的问题..."
+  },
+  "btnClearAllTitle": {
+    "message": "清空全部输入"
+  },
+  "btnFillInputBoxes": {
+    "message": "填充输入框"
+  },
+  "btnFill": {
+    "message": "填充"
+  },
+  "btnSendAll": {
+    "message": "发送给全部"
+  },
+  "btnSendAllShort": {
+    "message": "全部发送"
+  },
+  "btnRetryFailedPanels": {
+    "message": "重试失败的面板"
+  },
+  "btnRetryFailed": {
+    "message": "重试失败项"
+  },
+  "layoutModalTitle": {
+    "message": "选择布局"
+  },
+  "layoutOptionSinglePanel": {
+    "message": "单面板"
+  },
+  "layoutOptionRowTitle": {
+    "message": "$1 行"
+  },
+  "layoutOptionColumnTitle": {
+    "message": "$1 列"
+  },
+  "layoutOptionGridTitle": {
+    "message": "$1 网格"
+  },
+  "layoutWidthValue": {
+    "message": "$1（$2 个）"
+  },
+  "btnNewPromptTitle": {
+    "message": "新建提示词"
+  },
+  "promptEditorEditTitle": {
+    "message": "编辑提示词"
+  },
+  "labelPromptTitle": {
+    "message": "标题"
+  },
+  "placeholderPromptTitle": {
+    "message": "输入提示词标题..."
+  },
+  "labelPromptContent": {
+    "message": "内容"
+  },
+  "placeholderPromptContent": {
+    "message": "输入提示词内容... 使用 {variable} 表示变量"
+  },
+  "labelPromptCategory": {
+    "message": "分类"
+  },
+  "placeholderPromptCategory": {
+    "message": "例如：写作、编程、研究"
+  },
+  "labelPromptTags": {
+    "message": "标签（用逗号分隔）"
+  },
+  "placeholderPromptTags": {
+    "message": "例如：writing, creative, blog"
+  },
+  "variableModalTitle": {
+    "message": "填写变量"
+  },
+  "variableInstruction": {
+    "message": "这个提示词包含变量，请填写对应的值："
+  },
+  "btnApply": {
+    "message": "应用"
+  },
+  "placeholderVariableValue": {
+    "message": "输入 $1 的值"
+  },
+  "promptNoMatch": {
+    "message": "没有匹配的提示词"
+  },
+  "promptNoAvailable": {
+    "message": "暂无可用的提示词"
+  },
+  "promptLoadFailed": {
+    "message": "加载提示词失败"
+  },
+  "msgPromptRequired": {
+    "message": "标题和内容为必填项"
+  },
+  "msgPromptUpdated": {
+    "message": "提示词更新成功"
+  },
+  "msgPromptSaved": {
+    "message": "提示词保存成功"
+  },
+  "msgPromptSaveFailed": {
+    "message": "保存提示词失败"
+  },
+  "confirmDeletePrompt": {
+    "message": "确定要删除这个提示词吗？"
+  },
+  "msgPromptDeleted": {
+    "message": "提示词已删除"
+  },
+  "msgPromptDeleteFailed": {
+    "message": "删除提示词失败"
+  },
+  "msgPromptLoadFailed": {
+    "message": "加载提示词失败"
+  },
+  "googleModeTitle": {
+    "message": "Google 模式"
+  },
+  "googleModeAi": {
+    "message": "AI 模式"
+  },
+  "googleModeSearch": {
+    "message": "搜索"
+  },
+  "googleAccountTitle": {
+    "message": "Google 账号（/u/0、/u/1、…）"
+  },
+  "btnSyncLoginPanelTitle": {
+    "message": "同步登录信息"
+  },
+  "btnRefreshPanelTitle": {
+    "message": "刷新"
+  },
+  "btnSwitchProviderTitle": {
+    "message": "切换 AI"
+  },
+  "btnRemovePanelTitle": {
+    "message": "移除面板"
+  },
+  "msgMaxPanelsReached": {
+    "message": "已达到面板数量上限（$1）"
+  },
+  "msgAtLeastOnePanelRequired": {
+    "message": "至少需要一个面板"
+  },
+  "msgImageTooLarge": {
+    "message": "图片大小必须小于 20MB"
+  },
+  "msgAttachmentAddFailed": {
+    "message": "添加附件失败"
+  },
+  "msgNewChatAllCreated": {
+    "message": "已为全部 AI 新建对话"
+  },
+  "msgTempChatDisabled": {
+    "message": "已关闭临时对话"
+  },
+  "msgTempChatEnabled": {
+    "message": "已在支持的 AI 中开启临时对话"
+  },
+  "panelLoadingProvider": {
+    "message": "正在加载 $1..."
+  },
+  "panelLoadFailed": {
+    "message": "加载 $1 失败"
+  },
+  "completionProgressTitle": {
+    "message": "AI 回答完成进度"
+  },
+  "completionProgressWorking": {
+    "message": "进行中"
+  },
+  "completionProgressPending": {
+    "message": "待定"
+  },
+  "completionProgressDone": {
+    "message": "已完成"
+  },
+  "completionProgressLabel": {
+    "message": "AI 回答完成进度：$1%"
+  },
+  "completionProgressNoPanels": {
+    "message": "AI 回答完成进度：当前没有可监控的面板"
+  },
+  "completionProgressCount": {
+    "message": "AI 回答完成进度：$1/$2 个已完成"
+  },
+  "completionProgressCountGenerating": {
+    "message": "AI 回答完成进度：$1/$2 个已完成，$3 个正在生成"
+  },
+  "completionProgressWaiting": {
+    "message": "AI 回答完成进度：等待发送"
+  },
+  "completionProgressStart": {
+    "message": "AI 回答完成进度：0/$1 个已完成"
+  },
+  "completionProgressZero": {
+    "message": "AI 回答完成进度：0%"
+  },
+  "toastNoPanelsToExport": {
+    "message": "当前没有可导出的 AI 面板"
+  },
+  "toastReadingConversations": {
+    "message": "正在读取所有 AI 的对话…"
+  },
+  "toastExportedConversations": {
+    "message": "已导出 $1 个 AI 的对话"
+  },
+  "toastExportFailed": {
+    "message": "导出对话失败，请重试"
+  },
+  "msgOpenModeSwitchFailed": {
+    "message": "暂时无法切换窗口模式，请重试。"
+  },
+  "panelSelectorsShowMore": {
+    "message": "展开其余标签"
+  },
+  "panelSelectorsShowLess": {
+    "message": "收起其余标签"
+  },
+  "labelFocusInputShortcut": {
+    "message": "快捷回到输入框"
+  },
+  "descFocusInputShortcut": {
+    "message": "按 Alt + Q 快速聚焦底部输入框并直接输入"
   }
 }

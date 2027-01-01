@@ -1287,5 +1287,320 @@
   },
   "msgAllPanelsMutedShare": {
     "message": "Все панели исключены. Включите хотя бы одну панель, чтобы поделиться снимком."
+  },
+  "sectionDesktop": {
+    "message": "Desktop"
+  },
+  "labelMinimizeToTray": {
+    "message": "Minimize to system tray"
+  },
+  "descMinimizeToTray": {
+    "message": "When enabled, closing the window hides IkunChat in the system tray. Click the tray icon to show it again."
+  },
+  "msgMinimizeToTrayEnabled": {
+    "message": "Enabled: closing the window will minimize to the system tray"
+  },
+  "msgMinimizeToTrayDisabled": {
+    "message": "Disabled: closing the window will exit IkunChat"
+  },
+  "sectionMultiPanel": {
+    "message": "Сравнение в нескольких панелях"
+  },
+  "descMultiPanel": {
+    "message": "Сравнивайте ответы нескольких ИИ-чатботов бок о бок в одном окне"
+  },
+  "labelOpenMultiPanel": {
+    "message": "Открыть многопанельный вид"
+  },
+  "descOpenMultiPanel": {
+    "message": "Открыть многопанельное сравнение в новой вкладке (Cmd/Ctrl+Shift+M)"
+  },
+  "btnOpenMultiPanel": {
+    "message": "Открыть мультипанель"
+  },
+  "labelDefaultLayout": {
+    "message": "Макет по умолчанию"
+  },
+  "descDefaultLayout": {
+    "message": "Выберите расположение панелей по умолчанию"
+  },
+  "panelVerificationBadge": {
+    "message": "Подтвердить"
+  },
+  "panelVerificationTitle": {
+    "message": "Qwen требует проверки ползунком. Нажмите, чтобы пройти её в новой вкладке, затем обновите панель."
+  },
+  "qwenVerificationRequired": {
+    "message": "Qwen требует проверки ползунком. Пройдите её в панели или нажмите «Подтвердить» в заголовке, чтобы завершить в новой вкладке, затем обновите панель."
+  },
+  "labelPanelWidth": {
+    "message": "Панелей на странице"
+  },
+  "descPanelWidth": {
+    "message": "Выберите, сколько панелей ИИ показывать на странице: 1 = 100 %, 2 = 50 %, до всех; привязка к целым панелям; двойной клик возвращает 2 на страницу"
+  },
+  "btnPanelWidthReset": {
+    "message": "Сбросить"
+  },
+  "valuePanelWidthAuto": {
+    "message": "Авто"
+  },
+  "msgPanelWidthUpdated": {
+    "message": "Ширина панели обновлена"
+  },
+  "msgPanelWidthReset": {
+    "message": "Ширина панели сброшена на авто"
+  },
+  "btnAddPanelTitle": {
+    "message": "Добавить панель"
+  },
+  "btnExportAllTitle": {
+    "message": "Экспортировать все диалоги"
+  },
+  "btnRefreshLoginTitle": {
+    "message": "Обновить статус входа и синхронизировать"
+  },
+  "msgRefreshLoginNoPlugin": {
+    "message": "Расширение синхронизации входа Chrome не обнаружено. Статус входа обновлён; включите расширение «IkunChat Login Sync» в Chrome и повторите синхронизацию."
+  },
+  "btnNewChatAllTitle": {
+    "message": "Новый чат для всех"
+  },
+  "btnLayoutTitle": {
+    "message": "Изменить макет"
+  },
+  "btnSettingsTitle": {
+    "message": "Настройки"
+  },
+  "btnPromptLibraryTitle": {
+    "message": "Библиотека промптов"
+  },
+  "placeholderUnifiedInput": {
+    "message": "Введите вопрос для отправки всем AI-провайдерам..."
+  },
+  "btnClearAllTitle": {
+    "message": "Очистить все поля ввода"
+  },
+  "btnFillInputBoxes": {
+    "message": "Заполнить поля ввода"
+  },
+  "btnFill": {
+    "message": "Заполнить"
+  },
+  "btnSendAll": {
+    "message": "Отправить всем"
+  },
+  "btnSendAllShort": {
+    "message": "Отправить всем"
+  },
+  "btnRetryFailedPanels": {
+    "message": "Повторить неудавшиеся панели"
+  },
+  "btnRetryFailed": {
+    "message": "Повторить неудачные"
+  },
+  "layoutModalTitle": {
+    "message": "Выберите макет"
+  },
+  "layoutOptionSinglePanel": {
+    "message": "Одна панель"
+  },
+  "layoutOptionRowTitle": {
+    "message": "Строка $1"
+  },
+  "layoutOptionColumnTitle": {
+    "message": "Столбец $1"
+  },
+  "layoutOptionGridTitle": {
+    "message": "Сетка $1"
+  },
+  "layoutWidthValue": {
+    "message": "$1 ($2 панелей)"
+  },
+  "btnNewPromptTitle": {
+    "message": "Новый промпт"
+  },
+  "promptEditorEditTitle": {
+    "message": "Редактировать промпт"
+  },
+  "labelPromptTitle": {
+    "message": "Название"
+  },
+  "placeholderPromptTitle": {
+    "message": "Введите название промпта..."
+  },
+  "labelPromptContent": {
+    "message": "Содержимое"
+  },
+  "placeholderPromptContent": {
+    "message": "Введите содержимое промпта... Используйте {variable} для переменных"
+  },
+  "labelPromptCategory": {
+    "message": "Категория"
+  },
+  "placeholderPromptCategory": {
+    "message": "например: Тексты, Программирование, Исследования"
+  },
+  "labelPromptTags": {
+    "message": "Теги (через запятую)"
+  },
+  "placeholderPromptTags": {
+    "message": "например: writing, creative, blog"
+  },
+  "variableModalTitle": {
+    "message": "Заполните переменные"
+  },
+  "variableInstruction": {
+    "message": "Этот промпт содержит переменные. Заполните значения:"
+  },
+  "btnApply": {
+    "message": "Применить"
+  },
+  "placeholderVariableValue": {
+    "message": "Введите значение для $1"
+  },
+  "promptNoMatch": {
+    "message": "Подходящих промптов нет"
+  },
+  "promptNoAvailable": {
+    "message": "Промпты недоступны"
+  },
+  "promptLoadFailed": {
+    "message": "Не удалось загрузить промпты"
+  },
+  "msgPromptRequired": {
+    "message": "Введите название и содержимое"
+  },
+  "msgPromptUpdated": {
+    "message": "Промпт обновлён"
+  },
+  "msgPromptSaved": {
+    "message": "Промпт сохранён"
+  },
+  "msgPromptSaveFailed": {
+    "message": "Не удалось сохранить промпт"
+  },
+  "confirmDeletePrompt": {
+    "message": "Удалить этот промпт?"
+  },
+  "msgPromptDeleted": {
+    "message": "Промпт удалён"
+  },
+  "msgPromptDeleteFailed": {
+    "message": "Не удалось удалить промпт"
+  },
+  "msgPromptLoadFailed": {
+    "message": "Не удалось загрузить промпт"
+  },
+  "googleModeTitle": {
+    "message": "Режим Google"
+  },
+  "googleModeAi": {
+    "message": "Режим ИИ"
+  },
+  "googleModeSearch": {
+    "message": "Поиск"
+  },
+  "googleAccountTitle": {
+    "message": "Аккаунт Google (/u/0, /u/1, …)"
+  },
+  "btnSyncLoginPanelTitle": {
+    "message": "Синхронизировать вход"
+  },
+  "btnRefreshPanelTitle": {
+    "message": "Обновить"
+  },
+  "btnSwitchProviderTitle": {
+    "message": "Сменить провайдера"
+  },
+  "btnRemovePanelTitle": {
+    "message": "Удалить панель"
+  },
+  "msgMaxPanelsReached": {
+    "message": "Достигнут лимит панелей ($1)"
+  },
+  "msgAtLeastOnePanelRequired": {
+    "message": "Требуется хотя бы одна панель"
+  },
+  "msgImageTooLarge": {
+    "message": "Размер изображения должен быть меньше 20 МБ"
+  },
+  "msgAttachmentAddFailed": {
+    "message": "Не удалось добавить вложение"
+  },
+  "msgNewChatAllCreated": {
+    "message": "Новый чат создан для всех ИИ"
+  },
+  "msgTempChatDisabled": {
+    "message": "Временный чат отключён"
+  },
+  "msgTempChatEnabled": {
+    "message": "Временный чат включён там, где поддерживается"
+  },
+  "panelLoadingProvider": {
+    "message": "Загрузка $1..."
+  },
+  "panelLoadFailed": {
+    "message": "Не удалось загрузить $1"
+  },
+  "completionProgressTitle": {
+    "message": "Прогресс завершения ответов ИИ"
+  },
+  "completionProgressWorking": {
+    "message": "Выполняется"
+  },
+  "completionProgressPending": {
+    "message": "Ожидание"
+  },
+  "completionProgressDone": {
+    "message": "Готово"
+  },
+  "completionProgressLabel": {
+    "message": "Прогресс завершения ответов ИИ: $1%"
+  },
+  "completionProgressNoPanels": {
+    "message": "Прогресс завершения ответов ИИ: нет панелей для отслеживания"
+  },
+  "completionProgressCount": {
+    "message": "Прогресс завершения ответов ИИ: $1/$2 готово"
+  },
+  "completionProgressCountGenerating": {
+    "message": "Прогресс завершения ответов ИИ: $1/$2 готово, $3 генерируется"
+  },
+  "completionProgressWaiting": {
+    "message": "Прогресс завершения ответов ИИ: ожидание отправки"
+  },
+  "completionProgressStart": {
+    "message": "Прогресс завершения ответов ИИ: 0/$1 готово"
+  },
+  "completionProgressZero": {
+    "message": "Прогресс завершения ответов ИИ: 0%"
+  },
+  "toastNoPanelsToExport": {
+    "message": "Нет панелей ИИ для экспорта"
+  },
+  "toastReadingConversations": {
+    "message": "Чтение диалогов всех ИИ…"
+  },
+  "toastExportedConversations": {
+    "message": "Экспортированы диалоги $1 ИИ"
+  },
+  "toastExportFailed": {
+    "message": "Не удалось экспортировать диалоги. Попробуйте снова."
+  },
+  "msgOpenModeSwitchFailed": {
+    "message": "Сейчас не удалось переключить режим окна. Попробуйте ещё раз."
+  },
+  "panelSelectorsShowMore": {
+    "message": "Показать остальные панели"
+  },
+  "panelSelectorsShowLess": {
+    "message": "Свернуть панели"
+  },
+  "labelFocusInputShortcut": {
+    "message": "Вернуться к полю ввода"
+  },
+  "descFocusInputShortcut": {
+    "message": "Нажмите Alt + Q, чтобы перейти к полю ввода и сразу печатать"
   }
 }

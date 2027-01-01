@@ -1285,6 +1285,15 @@
   "panelMutedBadge": {
     "message": "Muted"
   },
+  "panelVerificationBadge": {
+    "message": "Verify"
+  },
+  "panelVerificationTitle": {
+    "message": "Qwen requires slider verification. Click to complete it in a new tab, then refresh this panel."
+  },
+  "qwenVerificationRequired": {
+    "message": "Qwen requires slider verification. Complete it in the panel, or click Verify in the panel header to finish it in a new tab, then refresh the panel."
+  },
   "panelMaximizeTitle": {
     "message": "Maximize panel"
   },
@@ -1320,5 +1329,272 @@
   },
   "msgPanelWidthReset": {
     "message": "Panel width reset to auto"
+  },
+  "sectionDesktop": {
+    "message": "Desktop"
+  },
+  "labelMinimizeToTray": {
+    "message": "Minimize to system tray"
+  },
+  "descMinimizeToTray": {
+    "message": "When enabled, closing the window hides IkunChat in the system tray. Click the tray icon to show it again."
+  },
+  "msgMinimizeToTrayEnabled": {
+    "message": "Enabled: closing the window will minimize to the system tray"
+  },
+  "msgMinimizeToTrayDisabled": {
+    "message": "Disabled: closing the window will exit IkunChat"
+  },
+  "btnAddPanelTitle": {
+    "message": "Add Panel"
+  },
+  "btnExportAllTitle": {
+    "message": "Export all conversations"
+  },
+  "btnRefreshLoginTitle": {
+    "message": "Refresh login status and sync"
+  },
+  "msgRefreshLoginNoPlugin": {
+    "message": "Chrome login sync extension not detected. Login status was refreshed; enable the \"IkunChat Login Sync\" extension in Chrome and try syncing again."
+  },
+  "btnNewChatAllTitle": {
+    "message": "New Chat for All"
+  },
+  "btnLayoutTitle": {
+    "message": "Change Layout"
+  },
+  "btnSettingsTitle": {
+    "message": "Settings"
+  },
+  "btnPromptLibraryTitle": {
+    "message": "Prompt Library"
+  },
+  "placeholderUnifiedInput": {
+    "message": "Enter your question to send to all AI providers..."
+  },
+  "btnClearAllTitle": {
+    "message": "Clear All Inputs"
+  },
+  "btnFillInputBoxes": {
+    "message": "Fill Input Boxes"
+  },
+  "btnFill": {
+    "message": "Fill"
+  },
+  "btnSendAll": {
+    "message": "Send to All"
+  },
+  "btnSendAllShort": {
+    "message": "Send All"
+  },
+  "btnRetryFailedPanels": {
+    "message": "Retry Failed Panels"
+  },
+  "btnRetryFailed": {
+    "message": "Retry Failed"
+  },
+  "layoutModalTitle": {
+    "message": "Select Layout"
+  },
+  "layoutOptionSinglePanel": {
+    "message": "Single Panel"
+  },
+  "layoutOptionRowTitle": {
+    "message": "$1 Row"
+  },
+  "layoutOptionColumnTitle": {
+    "message": "$1 Column"
+  },
+  "layoutOptionGridTitle": {
+    "message": "$1 Grid"
+  },
+  "layoutWidthValue": {
+    "message": "$1 ($2 panels)"
+  },
+  "btnNewPromptTitle": {
+    "message": "New Prompt"
+  },
+  "promptEditorEditTitle": {
+    "message": "Edit Prompt"
+  },
+  "labelPromptTitle": {
+    "message": "Title"
+  },
+  "placeholderPromptTitle": {
+    "message": "Enter prompt title..."
+  },
+  "labelPromptContent": {
+    "message": "Content"
+  },
+  "placeholderPromptContent": {
+    "message": "Enter prompt content... Use {variable} for variables"
+  },
+  "labelPromptCategory": {
+    "message": "Category"
+  },
+  "placeholderPromptCategory": {
+    "message": "e.g., Writing, Coding, Research"
+  },
+  "labelPromptTags": {
+    "message": "Tags (comma separated)"
+  },
+  "placeholderPromptTags": {
+    "message": "e.g., writing, creative, blog"
+  },
+  "variableModalTitle": {
+    "message": "Fill in Variables"
+  },
+  "variableInstruction": {
+    "message": "This prompt contains variables. Please fill in the values:"
+  },
+  "btnApply": {
+    "message": "Apply"
+  },
+  "placeholderVariableValue": {
+    "message": "Enter value for $1"
+  },
+  "promptNoMatch": {
+    "message": "No matching prompts"
+  },
+  "promptNoAvailable": {
+    "message": "No prompts available"
+  },
+  "promptLoadFailed": {
+    "message": "Failed to load prompts"
+  },
+  "msgPromptRequired": {
+    "message": "Title and content are required"
+  },
+  "msgPromptUpdated": {
+    "message": "Prompt updated successfully"
+  },
+  "msgPromptSaved": {
+    "message": "Prompt saved successfully"
+  },
+  "msgPromptSaveFailed": {
+    "message": "Failed to save prompt"
+  },
+  "confirmDeletePrompt": {
+    "message": "Are you sure you want to delete this prompt?"
+  },
+  "msgPromptDeleted": {
+    "message": "Prompt deleted"
+  },
+  "msgPromptDeleteFailed": {
+    "message": "Failed to delete prompt"
+  },
+  "msgPromptLoadFailed": {
+    "message": "Failed to load prompt"
+  },
+  "googleModeTitle": {
+    "message": "Google mode"
+  },
+  "googleModeAi": {
+    "message": "AI Mode"
+  },
+  "googleModeSearch": {
+    "message": "Search"
+  },
+  "googleAccountTitle": {
+    "message": "Google account (/u/0, /u/1, …)"
+  },
+  "btnSyncLoginPanelTitle": {
+    "message": "Sync login info"
+  },
+  "btnRefreshPanelTitle": {
+    "message": "Refresh"
+  },
+  "btnSwitchProviderTitle": {
+    "message": "Switch Provider"
+  },
+  "btnRemovePanelTitle": {
+    "message": "Remove panel"
+  },
+  "msgMaxPanelsReached": {
+    "message": "Maximum number of panels reached ($1)"
+  },
+  "msgAtLeastOnePanelRequired": {
+    "message": "At least one panel is required"
+  },
+  "msgImageTooLarge": {
+    "message": "Image size must be less than 20MB"
+  },
+  "msgAttachmentAddFailed": {
+    "message": "Failed to add attachment"
+  },
+  "msgNewChatAllCreated": {
+    "message": "New chat created for all AIs"
+  },
+  "msgTempChatDisabled": {
+    "message": "Temporary chat disabled"
+  },
+  "msgTempChatEnabled": {
+    "message": "Temporary chat enabled where supported"
+  },
+  "panelLoadingProvider": {
+    "message": "Loading $1..."
+  },
+  "panelLoadFailed": {
+    "message": "Failed to load $1"
+  },
+  "completionProgressTitle": {
+    "message": "AI answer completion progress"
+  },
+  "completionProgressWorking": {
+    "message": "Working"
+  },
+  "completionProgressPending": {
+    "message": "Pending"
+  },
+  "completionProgressDone": {
+    "message": "Done"
+  },
+  "completionProgressLabel": {
+    "message": "AI answer completion progress: $1%"
+  },
+  "completionProgressNoPanels": {
+    "message": "AI answer completion progress: no panels to monitor"
+  },
+  "completionProgressCount": {
+    "message": "AI answer completion progress: $1/$2 done"
+  },
+  "completionProgressCountGenerating": {
+    "message": "AI answer completion progress: $1/$2 done, $3 generating"
+  },
+  "completionProgressWaiting": {
+    "message": "AI answer completion progress: waiting to send"
+  },
+  "completionProgressStart": {
+    "message": "AI answer completion progress: 0/$1 done"
+  },
+  "completionProgressZero": {
+    "message": "AI answer completion progress: 0%"
+  },
+  "toastNoPanelsToExport": {
+    "message": "No AI panels to export"
+  },
+  "toastReadingConversations": {
+    "message": "Reading conversations from all AIs…"
+  },
+  "toastExportedConversations": {
+    "message": "Exported conversations from $1 AIs"
+  },
+  "toastExportFailed": {
+    "message": "Failed to export conversations. Please try again."
+  },
+  "msgOpenModeSwitchFailed": {
+    "message": "Unable to switch window mode right now. Please try again."
+  },
+  "panelSelectorsShowMore": {
+    "message": "Show remaining panels"
+  },
+  "panelSelectorsShowLess": {
+    "message": "Collapse panels"
+  },
+  "labelFocusInputShortcut": {
+    "message": "Focus Input Box"
+  },
+  "descFocusInputShortcut": {
+    "message": "Press Alt + Q to jump back to the input box and start typing"
   }
 }

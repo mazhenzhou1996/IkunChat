@@ -6,7 +6,10 @@
   'use strict';
 
   const SHIM_GUARD_KEY = Symbol.for('ikunchat.geminiIframeIdleShimInstalled');
-  const DEFAULT_IDLE_TIMEOUT_MS = 250;
+  // 250ms was too coarse: Gemini's send/stream pipeline chains idle callbacks,
+  // so under heavy sibling panels each stage waited the full timeout and made
+  // replies feel much slower than Gemini in a normal browser tab.
+  const DEFAULT_IDLE_TIMEOUT_MS = 32;
 
   let isTopFrame = false;
   try {

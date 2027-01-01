@@ -1287,5 +1287,320 @@
   },
   "msgAllPanelsMutedShare": {
     "message": "Tous les panneaux sont en sourdine. Réactivez au moins un panneau pour partager une capture."
+  },
+  "sectionDesktop": {
+    "message": "Desktop"
+  },
+  "labelMinimizeToTray": {
+    "message": "Minimize to system tray"
+  },
+  "descMinimizeToTray": {
+    "message": "When enabled, closing the window hides IkunChat in the system tray. Click the tray icon to show it again."
+  },
+  "msgMinimizeToTrayEnabled": {
+    "message": "Enabled: closing the window will minimize to the system tray"
+  },
+  "msgMinimizeToTrayDisabled": {
+    "message": "Disabled: closing the window will exit IkunChat"
+  },
+  "sectionMultiPanel": {
+    "message": "Comparaison multi-panneaux"
+  },
+  "descMultiPanel": {
+    "message": "Comparez les réponses de plusieurs chatbots IA côte à côte dans une fenêtre"
+  },
+  "labelOpenMultiPanel": {
+    "message": "Ouvrir la vue multi-panneaux"
+  },
+  "descOpenMultiPanel": {
+    "message": "Ouvrir l'interface de comparaison multi-panneaux dans un nouvel onglet (Cmd/Ctrl+Shift+M)"
+  },
+  "btnOpenMultiPanel": {
+    "message": "Ouvrir multi-panneaux"
+  },
+  "labelDefaultLayout": {
+    "message": "Disposition par défaut"
+  },
+  "descDefaultLayout": {
+    "message": "Choisissez la disposition par défaut des panneaux"
+  },
+  "panelVerificationBadge": {
+    "message": "Vérifier"
+  },
+  "panelVerificationTitle": {
+    "message": "Qwen demande une vérification par curseur. Cliquez pour la terminer dans un nouvel onglet, puis actualisez ce panneau."
+  },
+  "qwenVerificationRequired": {
+    "message": "Qwen demande une vérification par curseur. Terminez-la dans le panneau ou cliquez sur Vérifier dans l'en-tête pour la terminer dans un nouvel onglet, puis actualisez le panneau."
+  },
+  "labelPanelWidth": {
+    "message": "Panneaux par page"
+  },
+  "descPanelWidth": {
+    "message": "Choisissez le nombre de panneaux IA affichés par page : 1 = 100 %, 2 = 50 %, jusqu'à tous ; alignement sur des panneaux entiers ; double-clic pour revenir à 2 par page"
+  },
+  "btnPanelWidthReset": {
+    "message": "Réinitialiser"
+  },
+  "valuePanelWidthAuto": {
+    "message": "Auto"
+  },
+  "msgPanelWidthUpdated": {
+    "message": "Largeur du panneau mise à jour"
+  },
+  "msgPanelWidthReset": {
+    "message": "Largeur du panneau réinitialisée sur Auto"
+  },
+  "btnAddPanelTitle": {
+    "message": "Ajouter un panneau"
+  },
+  "btnExportAllTitle": {
+    "message": "Exporter toutes les conversations"
+  },
+  "btnRefreshLoginTitle": {
+    "message": "Actualiser l'état de connexion et synchroniser"
+  },
+  "msgRefreshLoginNoPlugin": {
+    "message": "Extension de synchronisation de connexion Chrome introuvable. L'état de connexion a été actualisé ; activez l'extension « IkunChat Login Sync » dans Chrome puis relancez la synchronisation."
+  },
+  "btnNewChatAllTitle": {
+    "message": "Nouvelle discussion pour tous"
+  },
+  "btnLayoutTitle": {
+    "message": "Changer la disposition"
+  },
+  "btnSettingsTitle": {
+    "message": "Paramètres"
+  },
+  "btnPromptLibraryTitle": {
+    "message": "Bibliothèque de prompts"
+  },
+  "placeholderUnifiedInput": {
+    "message": "Saisissez votre question à envoyer à tous les fournisseurs d'IA..."
+  },
+  "btnClearAllTitle": {
+    "message": "Effacer toutes les saisies"
+  },
+  "btnFillInputBoxes": {
+    "message": "Remplir les champs de saisie"
+  },
+  "btnFill": {
+    "message": "Remplir"
+  },
+  "btnSendAll": {
+    "message": "Envoyer à tous"
+  },
+  "btnSendAllShort": {
+    "message": "Tout envoyer"
+  },
+  "btnRetryFailedPanels": {
+    "message": "Réessayer les panneaux échoués"
+  },
+  "btnRetryFailed": {
+    "message": "Réessayer les échecs"
+  },
+  "layoutModalTitle": {
+    "message": "Choisir la disposition"
+  },
+  "layoutOptionSinglePanel": {
+    "message": "Panneau unique"
+  },
+  "layoutOptionRowTitle": {
+    "message": "Ligne $1"
+  },
+  "layoutOptionColumnTitle": {
+    "message": "Colonne $1"
+  },
+  "layoutOptionGridTitle": {
+    "message": "Grille $1"
+  },
+  "layoutWidthValue": {
+    "message": "$1 ($2 panneaux)"
+  },
+  "btnNewPromptTitle": {
+    "message": "Nouveau prompt"
+  },
+  "promptEditorEditTitle": {
+    "message": "Modifier le prompt"
+  },
+  "labelPromptTitle": {
+    "message": "Titre"
+  },
+  "placeholderPromptTitle": {
+    "message": "Saisissez le titre du prompt..."
+  },
+  "labelPromptContent": {
+    "message": "Contenu"
+  },
+  "placeholderPromptContent": {
+    "message": "Saisissez le contenu du prompt... Utilisez {variable} pour les variables"
+  },
+  "labelPromptCategory": {
+    "message": "Catégorie"
+  },
+  "placeholderPromptCategory": {
+    "message": "ex. : Rédaction, Codage, Recherche"
+  },
+  "labelPromptTags": {
+    "message": "Étiquettes (séparées par des virgules)"
+  },
+  "placeholderPromptTags": {
+    "message": "ex. : écriture, créatif, blog"
+  },
+  "variableModalTitle": {
+    "message": "Renseigner les variables"
+  },
+  "variableInstruction": {
+    "message": "Ce prompt contient des variables. Veuillez renseigner les valeurs :"
+  },
+  "btnApply": {
+    "message": "Appliquer"
+  },
+  "placeholderVariableValue": {
+    "message": "Saisissez la valeur pour $1"
+  },
+  "promptNoMatch": {
+    "message": "Aucun prompt correspondant"
+  },
+  "promptNoAvailable": {
+    "message": "Aucun prompt disponible"
+  },
+  "promptLoadFailed": {
+    "message": "Échec du chargement des prompts"
+  },
+  "msgPromptRequired": {
+    "message": "Le titre et le contenu sont obligatoires"
+  },
+  "msgPromptUpdated": {
+    "message": "Prompt mis à jour avec succès"
+  },
+  "msgPromptSaved": {
+    "message": "Prompt enregistré avec succès"
+  },
+  "msgPromptSaveFailed": {
+    "message": "Échec de l'enregistrement du prompt"
+  },
+  "confirmDeletePrompt": {
+    "message": "Voulez-vous vraiment supprimer ce prompt ?"
+  },
+  "msgPromptDeleted": {
+    "message": "Prompt supprimé"
+  },
+  "msgPromptDeleteFailed": {
+    "message": "Échec de la suppression du prompt"
+  },
+  "msgPromptLoadFailed": {
+    "message": "Échec du chargement du prompt"
+  },
+  "googleModeTitle": {
+    "message": "Mode Google"
+  },
+  "googleModeAi": {
+    "message": "Mode IA"
+  },
+  "googleModeSearch": {
+    "message": "Recherche"
+  },
+  "googleAccountTitle": {
+    "message": "Compte Google (/u/0, /u/1, …)"
+  },
+  "btnSyncLoginPanelTitle": {
+    "message": "Synchroniser la connexion"
+  },
+  "btnRefreshPanelTitle": {
+    "message": "Actualiser"
+  },
+  "btnSwitchProviderTitle": {
+    "message": "Changer de fournisseur"
+  },
+  "btnRemovePanelTitle": {
+    "message": "Supprimer le panneau"
+  },
+  "msgMaxPanelsReached": {
+    "message": "Nombre maximal de panneaux atteint ($1)"
+  },
+  "msgAtLeastOnePanelRequired": {
+    "message": "Au moins un panneau est requis"
+  },
+  "msgImageTooLarge": {
+    "message": "La taille de l'image doit être inférieure à 20 Mo"
+  },
+  "msgAttachmentAddFailed": {
+    "message": "Échec de l'ajout de la pièce jointe"
+  },
+  "msgNewChatAllCreated": {
+    "message": "Nouvelle discussion créée pour toutes les IA"
+  },
+  "msgTempChatDisabled": {
+    "message": "Discussion temporaire désactivée"
+  },
+  "msgTempChatEnabled": {
+    "message": "Discussion temporaire activée là où c'est pris en charge"
+  },
+  "panelLoadingProvider": {
+    "message": "Chargement de $1..."
+  },
+  "panelLoadFailed": {
+    "message": "Échec du chargement de $1"
+  },
+  "completionProgressTitle": {
+    "message": "Progression de fin des réponses IA"
+  },
+  "completionProgressWorking": {
+    "message": "En cours"
+  },
+  "completionProgressPending": {
+    "message": "En attente"
+  },
+  "completionProgressDone": {
+    "message": "Terminé"
+  },
+  "completionProgressLabel": {
+    "message": "Progression de fin des réponses IA : $1 %"
+  },
+  "completionProgressNoPanels": {
+    "message": "Progression de fin des réponses IA : aucun panneau à surveiller"
+  },
+  "completionProgressCount": {
+    "message": "Progression de fin des réponses IA : $1/$2 terminées"
+  },
+  "completionProgressCountGenerating": {
+    "message": "Progression de fin des réponses IA : $1/$2 terminées, $3 en cours"
+  },
+  "completionProgressWaiting": {
+    "message": "Progression de fin des réponses IA : en attente d'envoi"
+  },
+  "completionProgressStart": {
+    "message": "Progression de fin des réponses IA : 0/$1 terminées"
+  },
+  "completionProgressZero": {
+    "message": "Progression de fin des réponses IA : 0 %"
+  },
+  "toastNoPanelsToExport": {
+    "message": "Aucun panneau IA à exporter"
+  },
+  "toastReadingConversations": {
+    "message": "Lecture des conversations de toutes les IA…"
+  },
+  "toastExportedConversations": {
+    "message": "Conversations de $1 IA exportées"
+  },
+  "toastExportFailed": {
+    "message": "Échec de l'exportation des conversations. Veuillez réessayer."
+  },
+  "msgOpenModeSwitchFailed": {
+    "message": "Impossible de changer de mode de fenêtre pour le moment. Veuillez réessayer."
+  },
+  "panelSelectorsShowMore": {
+    "message": "Afficher les autres panneaux"
+  },
+  "panelSelectorsShowLess": {
+    "message": "Réduire les panneaux"
+  },
+  "labelFocusInputShortcut": {
+    "message": "Revenir au champ de saisie"
+  },
+  "descFocusInputShortcut": {
+    "message": "Appuyez sur Alt + Q pour revenir au champ de saisie et saisir directement"
   }
 }

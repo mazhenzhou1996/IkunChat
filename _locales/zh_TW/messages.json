@@ -1281,5 +1281,320 @@
   },
   "msgAllPanelsMutedShare": {
     "message": "所有面板均已停用，請至少恢復一個面板後再分享快照。"
+  },
+  "sectionDesktop": {
+    "message": "桌面端"
+  },
+  "labelMinimizeToTray": {
+    "message": "退回系統匣"
+  },
+  "descMinimizeToTray": {
+    "message": "開啟後，關閉視窗時會隱藏到系統匣，點擊系統匣圖示可重新開啟。"
+  },
+  "msgMinimizeToTrayEnabled": {
+    "message": "已開啟：關閉視窗時將退回系統匣"
+  },
+  "msgMinimizeToTrayDisabled": {
+    "message": "已關閉：關閉視窗時將退出 IkunChat"
+  },
+  "sectionMultiPanel": {
+    "message": "多面板對比"
+  },
+  "descMultiPanel": {
+    "message": "在同一個視窗裡並排比較多個 AI 的回答"
+  },
+  "labelOpenMultiPanel": {
+    "message": "開啟多面板檢視"
+  },
+  "descOpenMultiPanel": {
+    "message": "在新分頁中開啟多面板比較介面（Cmd/Ctrl+Shift+M）"
+  },
+  "btnOpenMultiPanel": {
+    "message": "開啟多面板"
+  },
+  "labelDefaultLayout": {
+    "message": "預設版面"
+  },
+  "descDefaultLayout": {
+    "message": "選擇預設的面板排列方式"
+  },
+  "panelVerificationBadge": {
+    "message": "需驗證"
+  },
+  "panelVerificationTitle": {
+    "message": "千問要求滑塊驗證，點擊在新分頁完成驗證，然後重新整理面板"
+  },
+  "qwenVerificationRequired": {
+    "message": "千問觸發了滑塊驗證：請在面板內拖動滑塊，或點標題「需驗證」在新分頁完成驗證後重新整理面板"
+  },
+  "labelPanelWidth": {
+    "message": "每頁顯示"
+  },
+  "descPanelWidth": {
+    "message": "按固定比例調整每頁顯示的 AI 數量，從 1 個到全部（不出現半個面板）；雙擊恢復每頁 2 個"
+  },
+  "btnPanelWidthReset": {
+    "message": "重設"
+  },
+  "valuePanelWidthAuto": {
+    "message": "自動調整"
+  },
+  "msgPanelWidthUpdated": {
+    "message": "面板寬度已更新"
+  },
+  "msgPanelWidthReset": {
+    "message": "面板寬度已恢復自動調整"
+  },
+  "btnAddPanelTitle": {
+    "message": "新增面板"
+  },
+  "btnExportAllTitle": {
+    "message": "匯出全部對話"
+  },
+  "btnRefreshLoginTitle": {
+    "message": "重新整理登入狀態並同步登入資訊"
+  },
+  "msgRefreshLoginNoPlugin": {
+    "message": "未偵測到 Chrome 登入同步擴充功能，已重新整理登入狀態辨識；請先在 Chrome 中啟用「IkunChat 登入同步」擴充功能後再同步。"
+  },
+  "btnNewChatAllTitle": {
+    "message": "全部新增對話"
+  },
+  "btnLayoutTitle": {
+    "message": "切換版面"
+  },
+  "btnSettingsTitle": {
+    "message": "設定"
+  },
+  "btnPromptLibraryTitle": {
+    "message": "提示詞庫"
+  },
+  "placeholderUnifiedInput": {
+    "message": "輸入要傳送給所有 AI 的問題..."
+  },
+  "btnClearAllTitle": {
+    "message": "清除全部輸入"
+  },
+  "btnFillInputBoxes": {
+    "message": "填入輸入框"
+  },
+  "btnFill": {
+    "message": "填入"
+  },
+  "btnSendAll": {
+    "message": "傳送給全部"
+  },
+  "btnSendAllShort": {
+    "message": "全部傳送"
+  },
+  "btnRetryFailedPanels": {
+    "message": "重試失敗的面板"
+  },
+  "btnRetryFailed": {
+    "message": "重試失敗項"
+  },
+  "layoutModalTitle": {
+    "message": "選擇版面"
+  },
+  "layoutOptionSinglePanel": {
+    "message": "單一面板"
+  },
+  "layoutOptionRowTitle": {
+    "message": "$1 列"
+  },
+  "layoutOptionColumnTitle": {
+    "message": "$1 欄"
+  },
+  "layoutOptionGridTitle": {
+    "message": "$1 網格"
+  },
+  "layoutWidthValue": {
+    "message": "$1（$2 個）"
+  },
+  "btnNewPromptTitle": {
+    "message": "新增提示詞"
+  },
+  "promptEditorEditTitle": {
+    "message": "編輯提示詞"
+  },
+  "labelPromptTitle": {
+    "message": "標題"
+  },
+  "placeholderPromptTitle": {
+    "message": "輸入提示詞標題..."
+  },
+  "labelPromptContent": {
+    "message": "內容"
+  },
+  "placeholderPromptContent": {
+    "message": "輸入提示詞內容... 使用 {variable} 表示變數"
+  },
+  "labelPromptCategory": {
+    "message": "分類"
+  },
+  "placeholderPromptCategory": {
+    "message": "例如：寫作、程式設計、研究"
+  },
+  "labelPromptTags": {
+    "message": "標籤（以逗號分隔）"
+  },
+  "placeholderPromptTags": {
+    "message": "例如：writing, creative, blog"
+  },
+  "variableModalTitle": {
+    "message": "填寫變數"
+  },
+  "variableInstruction": {
+    "message": "這個提示詞包含變數，請填寫對應的值："
+  },
+  "btnApply": {
+    "message": "套用"
+  },
+  "placeholderVariableValue": {
+    "message": "輸入 $1 的值"
+  },
+  "promptNoMatch": {
+    "message": "沒有符合的提示詞"
+  },
+  "promptNoAvailable": {
+    "message": "沒有可用的提示詞"
+  },
+  "promptLoadFailed": {
+    "message": "載入提示詞失敗"
+  },
+  "msgPromptRequired": {
+    "message": "標題與內容為必填欄位"
+  },
+  "msgPromptUpdated": {
+    "message": "提示詞更新成功"
+  },
+  "msgPromptSaved": {
+    "message": "提示詞儲存成功"
+  },
+  "msgPromptSaveFailed": {
+    "message": "儲存提示詞失敗"
+  },
+  "confirmDeletePrompt": {
+    "message": "確定要刪除這個提示詞嗎？"
+  },
+  "msgPromptDeleted": {
+    "message": "提示詞已刪除"
+  },
+  "msgPromptDeleteFailed": {
+    "message": "刪除提示詞失敗"
+  },
+  "msgPromptLoadFailed": {
+    "message": "載入提示詞失敗"
+  },
+  "googleModeTitle": {
+    "message": "Google 模式"
+  },
+  "googleModeAi": {
+    "message": "AI 模式"
+  },
+  "googleModeSearch": {
+    "message": "搜尋"
+  },
+  "googleAccountTitle": {
+    "message": "Google 帳號（/u/0、/u/1、…）"
+  },
+  "btnSyncLoginPanelTitle": {
+    "message": "同步登入資訊"
+  },
+  "btnRefreshPanelTitle": {
+    "message": "重新整理"
+  },
+  "btnSwitchProviderTitle": {
+    "message": "切換 AI"
+  },
+  "btnRemovePanelTitle": {
+    "message": "移除面板"
+  },
+  "msgMaxPanelsReached": {
+    "message": "已達到面板數量上限（$1）"
+  },
+  "msgAtLeastOnePanelRequired": {
+    "message": "至少需要一個面板"
+  },
+  "msgImageTooLarge": {
+    "message": "圖片大小必須小於 20MB"
+  },
+  "msgAttachmentAddFailed": {
+    "message": "新增附件失敗"
+  },
+  "msgNewChatAllCreated": {
+    "message": "已為全部 AI 新增對話"
+  },
+  "msgTempChatDisabled": {
+    "message": "已關閉臨時對話"
+  },
+  "msgTempChatEnabled": {
+    "message": "已在支援的 AI 中開啟臨時對話"
+  },
+  "panelLoadingProvider": {
+    "message": "正在載入 $1..."
+  },
+  "panelLoadFailed": {
+    "message": "載入 $1 失敗"
+  },
+  "completionProgressTitle": {
+    "message": "AI 回答完成進度"
+  },
+  "completionProgressWorking": {
+    "message": "進行中"
+  },
+  "completionProgressPending": {
+    "message": "待定"
+  },
+  "completionProgressDone": {
+    "message": "已完成"
+  },
+  "completionProgressLabel": {
+    "message": "AI 回答完成進度：$1%"
+  },
+  "completionProgressNoPanels": {
+    "message": "AI 回答完成進度：目前沒有可監控的面板"
+  },
+  "completionProgressCount": {
+    "message": "AI 回答完成進度：$1/$2 個已完成"
+  },
+  "completionProgressCountGenerating": {
+    "message": "AI 回答完成進度：$1/$2 個已完成，$3 個正在生成"
+  },
+  "completionProgressWaiting": {
+    "message": "AI 回答完成進度：等待傳送"
+  },
+  "completionProgressStart": {
+    "message": "AI 回答完成進度：0/$1 個已完成"
+  },
+  "completionProgressZero": {
+    "message": "AI 回答完成進度：0%"
+  },
+  "toastNoPanelsToExport": {
+    "message": "目前沒有可匯出的 AI 面板"
+  },
+  "toastReadingConversations": {
+    "message": "正在讀取所有 AI 的對話…"
+  },
+  "toastExportedConversations": {
+    "message": "已匯出 $1 個 AI 的對話"
+  },
+  "toastExportFailed": {
+    "message": "匯出對話失敗，請重試"
+  },
+  "msgOpenModeSwitchFailed": {
+    "message": "暫時無法切換視窗模式，請重試。"
+  },
+  "panelSelectorsShowMore": {
+    "message": "展開其餘標籤"
+  },
+  "panelSelectorsShowLess": {
+    "message": "收起其餘標籤"
+  },
+  "labelFocusInputShortcut": {
+    "message": "快速回到輸入框"
+  },
+  "descFocusInputShortcut": {
+    "message": "按 Alt + Q 快速聚焦底部輸入框並直接輸入"
   }
 }

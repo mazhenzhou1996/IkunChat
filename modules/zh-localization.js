@@ -183,7 +183,7 @@ export const ZH_PLACEHOLDERS = {
 };
 
 const TITLE_DICT = {
-  'IkunChat - AI Comparison': 'IkunChat - AI 对比',
+  'IkunChat - AI Comparison': 'IkunChat',
   'IkunChat - Settings': 'IkunChat - 设置',
   'IkunChat API Panel': 'IkunChat API 面板'
 };
@@ -235,6 +235,10 @@ export function installZhLocalization() {
   if (typeof document === 'undefined') return;
   let enabled = String(navigator.language || '').toLowerCase().startsWith('zh');
   let started = false;
+  const trackedTextNodes = new Map();
+  const trackedAttrElements = new Map();
+  let titleOriginal = document.title || '';
+  let titleTranslated = null;
 
   const translateAttr = (value) => {
     if (!enabled || typeof value !== 'string') return null;
@@ -249,26 +253,45 @@ export function installZhLocalization() {
   };
 
   const processAttrElement = (el) => {
-    if (!el || el.nodeType !== 1) return;
+    if (!el || el.nodeType !== 1 || !enabled) return;
     for (const name of ATTRS) {
       if (!el.hasAttribute(name)) continue;
       const current = el.getAttribute(name);
       const next = translateAttr(current);
-      if (next !== null && next !== current) el.setAttribute(name, next);
+      if (next === null || next === current) continue;
+      let attrMap = trackedAttrElements.get(el);
+      if (!attrMap) {
+        attrMap = new Map();
+        trackedAttrElements.set(el, attrMap);
+      }
+      const existing = attrMap.get(name);
+      if (existing && current === existing.translated) {
+        existing.translated = next;
+      } else {
+        attrMap.set(name, { original: current, translated: next });
+      }
+      el.setAttribute(name, next);
     }
   };
 
   const processTextNode = (node) => {
-    if (!node || node.nodeType !== 3) return;
+    if (!node || node.nodeType !== 3 || !enabled) return;
     const parent = node.parentElement;
     if (parent && SKIP_TAGS.has(parent.tagName)) return;
     const raw = node.nodeValue || '';
     const next = translateText(raw);
-    if (next !== null && next !== raw) node.nodeValue = next;
+    if (next === null || next === raw) return;
+    const existing = trackedTextNodes.get(node);
+    if (existing && raw === existing.translated) {
+      existing.translated = next;
+    } else {
+      trackedTextNodes.set(node, { original: raw, translated: next });
+    }
+    node.nodeValue = next;
   };
 
   const processNode = (node) => {
-    if (!node) return;
+    if (!node || !enabled) return;
     if (node.nodeType === 3) {
       processTextNode(node);
       return;
@@ -286,9 +309,29 @@ export function installZhLocalization() {
   const translateTitle = () => {
     if (!enabled) return;
     const current = document.title;
+    if (titleTranslated !== null && current === titleTranslated) return;
     if (Object.prototype.hasOwnProperty.call(TITLE_DICT, current)) {
-      document.title = TITLE_DICT[current];
+      titleOriginal = current;
+      titleTranslated = TITLE_DICT[current];
+      document.title = titleTranslated;
     }
+  };
+
+  const restoreAll = () => {
+    for (const [node, record] of trackedTextNodes) {
+      if (node.nodeValue === record.translated) node.nodeValue = record.original;
+    }
+    trackedTextNodes.clear();
+    for (const [el, attrMap] of trackedAttrElements) {
+      for (const [name, record] of attrMap) {
+        if (el.getAttribute(name) === record.translated) el.setAttribute(name, record.original);
+      }
+    }
+    trackedAttrElements.clear();
+    if (titleTranslated !== null && document.title === titleTranslated) {
+      document.title = titleOriginal;
+    }
+    titleTranslated = null;
   };
 
   const scan = () => {
@@ -356,22 +399,25 @@ export function installZhLocalization() {
     // ignore
   }
 
-  // 读取并监听界面语言设置：切到中文时启用翻译，切到其他语言时停用
+  const applyLanguageState = (nowEnabled) => {
+    if (nowEnabled === enabled) {
+      if (enabled) scan();
+      return;
+    }
+    enabled = nowEnabled;
+    if (enabled) scan();
+    else restoreAll();
+  };
+
+  // 读取并监听界面语言设置：切到中文时启用翻译，切到其他语言时恢复英文原文
   try {
     if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.sync) {
       chrome.storage.sync.get({ language: null }).then((res) => {
-        const nowEnabled = isZhLocale(res ? res.language : null);
-        if (nowEnabled !== enabled) {
-          enabled = nowEnabled;
-          if (enabled) scan();
-        }
+        applyLanguageState(isZhLocale(res ? res.language : null));
       }).catch(() => {});
       chrome.storage.onChanged.addListener((changes, area) => {
         if (area !== 'sync' || !changes.language) return;
-        const nowEnabled = isZhLocale(changes.language.newValue);
-        if (nowEnabled === enabled) return;
-        enabled = nowEnabled;
-        if (enabled) scan();
+        applyLanguageState(isZhLocale(changes.language.newValue));
       });
     }
   } catch {

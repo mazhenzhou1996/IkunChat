@@ -18,7 +18,7 @@ IkunChat 把 ChatGPT、Gemini、Grok、DeepSeek、Kimi、豆包、千问、智�
 | 版本 | 安装包 | 说明 |
 | --- | --- | --- |
 | Windows 桌面版 | [IkunChat-2.4.8-win32-x64.zip](https://github.com/silencesilme69/IkunChat/releases/download/v2.4.8-ikunchat/IkunChat-2.4.8-win32-x64.zip) | 免安装，解压后运行 `IkunChat.exe` |
-| Chrome 扩展 | [IkunChat-2.4.5-chrome-extension.zip](https://github.com/silencesilme69/IkunChat/releases/download/v2.4.5-ikunchat/IkunChat-2.4.5-chrome-extension.zip) | 解压后在 `chrome://extensions/` 加载已解压的扩展程序 |
+| Chrome 扩展 | [IkunChat-2.4.9-chrome-extension.zip](https://github.com/silencesilme69/IkunChat/releases/download/v2.4.9-ikunchat/IkunChat-2.4.9-chrome-extension.zip) | 解压后在 `chrome://extensions/` 加载已解压的扩展程序 |
 | 桌面版源码 | [IkunChat-2.4.8-desktop-source.zip](https://github.com/silencesilme69/IkunChat/releases/download/v2.4.8-ikunchat/IkunChat-2.4.8-desktop-source.zip) | 桌面版源码（位于仓库 `desktop/` 目录） |
 
 全部版本见 [Releases](https://github.com/silencesilme69/IkunChat/releases)。
@@ -32,7 +32,7 @@ IkunChat 把 ChatGPT、Gemini、Grok、DeepSeek、Kimi、豆包、千问、智�
 
 ### Chrome / Edge 扩展
 
-1. 下载并解压 `IkunChat-2.4.5-chrome-extension.zip`（解压后根目录包含 `manifest.json`）。
+1. 下载并解压 `IkunChat-2.4.9-chrome-extension.zip`（解压后根目录包含 `manifest.json`）。
 2. 打开 `chrome://extensions/`（Edge 为 `edge://extensions/`），开启「开发者模式」。
 3. 点击「加载已解压的扩展程序」，选择解压目录。
 4. 按 `Ctrl + Shift + E`（macOS 为 `Command + Shift + E`）打开 IkunChat。

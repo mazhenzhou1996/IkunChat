@@ -540,7 +540,7 @@ function updatePanelGridScrollTail() {
 
 // Clicking a top provider tab jumps to that panel window and aligns its left
 // edge with the left edge of the panel grid.
-function scrollPanelToLeftEdge(panelId) {
+function scrollPanelToLeftEdge(panelId, { smooth = true } = {}) {
   const grid = document.getElementById('panel-grid');
   if (!grid) return;
 
@@ -564,8 +564,11 @@ function scrollPanelToLeftEdge(panelId) {
   markPanelGridUserScrollIntent(1800);
   panelGridTrustedScrollLeft = clampedTarget;
   if (typeof grid.scrollTo === 'function') {
-    grid.scrollTo({ left: clampedTarget, behavior: 'smooth' });
+    grid.scrollTo({ left: clampedTarget, behavior: smooth ? 'smooth' : 'instant' });
   } else {
+    grid.scrollLeft = clampedTarget;
+  }
+  if (!smooth) {
     grid.scrollLeft = clampedTarget;
   }
 }
@@ -576,6 +579,9 @@ const MUTE_ACTIVE_ICON_SVG = '<svg class="panel-icon-svg" viewBox="0 0 24 24" ar
 const MUTE_MUTED_ICON_SVG = '<svg class="panel-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>';
 const MAXIMIZE_ICON_SVG = '<svg class="panel-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6h-2V7.41l-4.29 4.3-1.42-1.42L16.59 6H14V4zM4 14h2v2.59l4.29-4.3 1.42 1.42L7.41 18H10v2H4v-6z"/></svg>';
 const RESTORE_ICON_SVG = '<svg class="panel-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 5.41L15.41 10H18v2h-6V6h2v2.59L18.59 4 20 5.41zM4 18.59L8.59 14H6v-2h6v6h-2v-2.59L5.41 20 4 18.59z"/></svg>';
+// Paired up/down arrows: the up arrow keeps only its left head wing,
+// the down arrow keeps only its right head wing.
+const SYNC_LOGIN_ICON_SVG = '<svg class="panel-icon-svg sync-login-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 2.5L2 9.5L6.5 8.6V21H8.5V2.5Z"/><path d="M16.5 21.5L22 14.5L17.5 15.4V3H15.5V21.5Z"/></svg>';
 const CHIP_MUTED_ICON_SVG = '<svg class="panel-selector-mute-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>';
 
 function getResolvedHostTheme() {
@@ -664,6 +670,7 @@ const IKUNCHAT_TEMP_CHAT_DISABLED = 'IKUNCHAT_TEMP_CHAT_DISABLED';
 const IKUNCHAT_PROVIDER_LOCATION = 'IKUNCHAT_PROVIDER_LOCATION';
 const IKUNCHAT_PAGE_WIDTH = 'IKUNCHAT_PAGE_WIDTH';
 const IKUNCHAT_PROVIDER_VERIFICATION = 'IKUNCHAT_PROVIDER_VERIFICATION';
+const IKUNCHAT_PROVIDER_ALERT_STATE = 'IKUNCHAT_PROVIDER_ALERT_STATE';
 const TEMP_CHAT_RETRY_DELAYS = [1200, 2500, 4000];
 const CUSTOM_TEMP_CHAT_RETRY_DELAYS = [150, 800, 2000];
 const TEMP_CHAT_OPERATION_TIMEOUT_MS = 5000;
@@ -950,7 +957,7 @@ function getPanelProviderMode(panel) {
 // (so legacy code touching panel.iframe / contentWindow keeps working) and
 // forwards messages / bounds through window.__ikunNativePanelBridge.
 // ---------------------------------------------------------------------------
-const NATIVE_PANEL_PROVIDER_ID = 'qwen-cn';
+const NATIVE_PANEL_PROVIDER_IDS = new Set(['qwen-cn', 'duck-ai', 'xiaohuanxiong', 'xinghuo', 'stepfun-studio']);
 const NATIVE_PANEL_OCCLUDING_MODAL_IDS = [
   'layout-modal',
   'prompt-modal',
@@ -974,15 +981,32 @@ function getNativePanelBridge() {
   }
 }
 
+// Resolve allowedHosts / frameOrigins from the full provider descriptor.
+// getProviderById() intentionally returns a slim UI object without host rules,
+// so using it here yields an empty host list and breaks sync reload matching.
+function getProviderMatchHosts(providerId) {
+  const provider = getProviderDescriptor(providerId);
+  if (!provider) return [];
+  return Array.from(new Set([
+    ...(provider.allowedHosts || []).map((h) => String(h).toLowerCase()),
+    ...(provider.frameOrigins || []).map((u) => {
+      try {
+        const parsed = new URL(u);
+        return /^https?:$/i.test(parsed.protocol) ? parsed.hostname.toLowerCase() : '';
+      } catch { return ''; }
+    })
+  ].filter(Boolean)));
+}
+
 function isNativePanelProvider(providerId) {
-  return providerId === NATIVE_PANEL_PROVIDER_ID && Boolean(getNativePanelBridge());
+  return NATIVE_PANEL_PROVIDER_IDS.has(providerId) && Boolean(getNativePanelBridge());
 }
 
 function isNativePanel(panel) {
   return Boolean(
     panel &&
     panel.nativeView === true &&
-    panel.providerId === NATIVE_PANEL_PROVIDER_ID &&
+    NATIVE_PANEL_PROVIDER_IDS.has(panel.providerId) &&
     getNativePanelBridge()
   );
 }
@@ -1150,7 +1174,11 @@ async function attachNativePanelView(panel, url) {
   const token = (panel.nativeAttachToken || 0) + 1;
   panel.nativeAttachToken = token;
   try {
-    const result = await bridge.attach(panel.id, url || getProviderFrameUrl(panel.providerId, panel));
+    const result = await bridge.attach(
+      panel.id,
+      url || getProviderFrameUrl(panel.providerId, panel),
+      panel.providerId
+    );
     if (!panels.includes(panel) || panel.nativeAttachToken !== token || !isNativePanel(panel)) {
       return;
     }
@@ -1222,7 +1250,9 @@ function handleNativeViewEvent(payload) {
       loadingEl.classList.remove('hidden');
     }
     panel.nativeLoaded = false;
+    panel.pageErrorActive = true;
     loadingPanelIds.delete(panel.id);
+    syncPanelVerificationIndicator(panel);
   } else if (payload.type === 'did-navigate') {
     syncNativePanelBounds(panel, true);
   }
@@ -1266,6 +1296,169 @@ function setupNativePanelBridge() {
       window.dispatchEvent(event);
     });
     bridge.onViewEvent(handleNativeViewEvent);
+    if (typeof bridge.onLoginWindowClosed === 'function') {
+      bridge.onLoginWindowClosed((payload) => {
+        const providerId = payload?.providerId;
+        if (!providerId) return;
+        panels.filter((p) => p.providerId === providerId).forEach((p) => {
+          reloadPanelIframe(p);
+        });
+      });
+    }
+    try {
+      window.__ikunGetSyncLoginStatus = () => {
+        const map = new Map();
+        for (const p of panels) {
+          if (!p || !p.providerId || map.has(p.providerId)) continue;
+          if (['google', 'google-search', 'google-ai-mode'].includes(p.providerId)) continue;
+          const provider = getProviderById(p.providerId);
+          if (!provider) continue;
+          let liveUrl = '';
+          try { liveUrl = p.iframe && p.iframe.contentWindow ? p.iframe.contentWindow.location.href : ''; } catch (_) {}
+          const iframeSrc = p.iframe?.src || '';
+          const effectiveUrl = liveUrl || p.lastReportedAllowedUrl || p.currentUrl || iframeSrc || '';
+          let loginRequired = Boolean(p.loginRequired);
+          if (p.frameErrorUrl) loginRequired = true;
+          if (p.authLoginRedirect) loginRequired = true;
+          if (/accounts\.google\.com\/.*(ServiceLogin|signin)|chrome-error:\/\//i.test(effectiveUrl)) {
+            loginRequired = true;
+          }
+          let loginUrl = '';
+          try {
+            loginUrl = getProviderOpenUrl(provider, null, getPanelProviderMode(p), {
+              geminiAccountIndex: getPanelGeminiAccountIndex(p)
+            }) || provider.url || iframeSrc;
+          } catch (_) {
+            loginUrl = provider.url || iframeSrc;
+          }
+          if (p.providerId === 'gemini') loginUrl = 'https://gemini.google.com/';
+          map.set(p.providerId, {
+            providerId: p.providerId,
+            label: provider.name || p.providerId,
+            loginRequired,
+            url: loginUrl
+          });
+        }
+        return Array.from(map.values());
+      };
+      window.__ikunApplySyncLoginBanners = (providerIds) => {
+        applySyncLoginBanners(providerIds);
+      };
+    } catch (_) {}
+
+    if (typeof bridge.onGeminiFrameRecover === 'function') {
+      let lastGeminiRecoverAt = 0;
+      bridge.onGeminiFrameRecover(() => {
+        const now = Date.now();
+        if (now - lastGeminiRecoverAt < 20000) return;
+        lastGeminiRecoverAt = now;
+        setTimeout(() => {
+          for (const p of panels) {
+            if (!p || p.providerId !== 'gemini' || p.nativeView || !p.iframe) continue;
+            try {
+              p.frameErrorUrl = null;
+              p.authLoginRedirect = false;
+              p.iframe.src = 'https://gemini.google.com/';
+              p.loginRequired = false;
+              removePanelForceLoginOverlay(p);
+              syncPanelVerificationIndicator(p);
+            } catch (_) {}
+          }
+        }, 1200);
+      });
+    }
+
+    if (typeof bridge.onPanelFrameFailed === 'function') {
+      bridge.onPanelFrameFailed((payload) => {
+        const failedUrl = payload && typeof payload.url === 'string' ? payload.url : '';
+        if (!failedUrl) return;
+        const targetPanelId = payload && payload.panelId ? String(payload.panelId) : '';
+        let failedHost = '';
+        try { failedHost = new URL(failedUrl).hostname.toLowerCase(); } catch (_) { return; }
+        for (const p of panels) {
+          if (!p || p.nativeView || !p.iframe) continue;
+          if (targetPanelId && p.id !== targetPanelId) continue;
+          const hosts = getProviderMatchHosts(p.providerId);
+          const matched = hosts.some((h) => failedHost === h || failedHost.endsWith('.' + h));
+          if (!matched) continue;
+          p.frameErrorUrl = failedUrl;
+          syncPanelVerificationIndicator(p);
+          refreshPanelErrorOverlay(p);
+        }
+      });
+    }
+
+    if (typeof bridge.onPanelFrameNavigated === 'function') {
+      bridge.onPanelFrameNavigated((payload) => {
+        const navUrl = payload && typeof payload.url === 'string' ? payload.url : '';
+        if (!/^https?:/i.test(navUrl)) return;
+        const targetPanelId = payload && payload.panelId ? String(payload.panelId) : '';
+        let navHost = '';
+        try { navHost = new URL(navUrl).hostname.toLowerCase(); } catch (_) { return; }
+        for (const p of panels) {
+          if (!p || p.nativeView || !p.iframe) continue;
+          if (targetPanelId && p.id !== targetPanelId) continue;
+          const hosts = getProviderMatchHosts(p.providerId);
+          const matched = hosts.some((h) => navHost === h || navHost.endsWith('.' + h));
+          if (!matched) continue;
+          let changed = false;
+          if (p.frameErrorUrl) { p.frameErrorUrl = null; changed = true; }
+          if (p.authLoginRedirect) { p.authLoginRedirect = false; changed = true; }
+          if (!changed) continue;
+          syncPanelVerificationIndicator(p);
+          refreshPanelErrorOverlay(p);
+          if (p.syncLoginForced) {
+            sendPanelForceLoginBanner(p, true);
+          }
+        }
+      });
+    }
+
+    if (typeof bridge.onChromeLoginSynced === 'function') {
+      let chromeSyncReloadTimer = null;
+      const pendingChromeSyncDomains = new Set();
+      bridge.onChromeLoginSynced((payload) => {
+        const domains = Array.isArray(payload?.domains) ? payload.domains.filter(Boolean).map((d) => String(d).toLowerCase()) : [];
+        const activeSingleSync = pendingSinglePanelLoginSync;
+        if (activeSingleSync) {
+          const targetPanel = panels.find((p) => p && p.id === activeSingleSync.panelId);
+          const targetDomains = activeSingleSync.hosts || [];
+          const matchesSingle = !domains.length || !targetDomains.length || domains.some((d) => targetDomains.some((h) => h === d || h.endsWith('.' + d) || d.endsWith('.' + h)));
+          if (targetPanel && matchesSingle) {
+            if (activeSingleSync.timer) clearTimeout(activeSingleSync.timer);
+            pendingSinglePanelLoginSync = null;
+            clearSinglePanelSyncBusy(activeSingleSync.button);
+            setPanelForceLoginBanner(targetPanel, false);
+            reloadPanelIframe(targetPanel);
+          }
+        }
+        for (const d of domains) pendingChromeSyncDomains.add(d);
+        if (chromeSyncReloadTimer) clearTimeout(chromeSyncReloadTimer);
+        chromeSyncReloadTimer = setTimeout(() => {
+          chromeSyncReloadTimer = null;
+          const batchDomains = Array.from(pendingChromeSyncDomains);
+          pendingChromeSyncDomains.clear();
+          if (!batchDomains.length) return;
+          const hostMatches = (host, d) => host === d || host.endsWith('.' + d) || d.endsWith('.' + host);
+          for (const p of panels) {
+            if (!p) continue;
+            const needsLoginRefresh = Boolean(
+              p.loginRequired || p.frameErrorUrl || p.authLoginRedirect ||
+              p.syncLoginForced || p.pageErrorActive || p.verificationRequired
+            );
+            if (!needsLoginRefresh) continue;
+            // Never interrupt an answer that is currently streaming.
+            if (p.responsePendingStartedAt) continue;
+            const hosts = getProviderMatchHosts(p.providerId);
+            if (!hosts.length) continue;
+            const matched = batchDomains.some((d) => hosts.some((h) => hostMatches(h, d)));
+            if (!matched) continue;
+            setPanelForceLoginBanner(p, false);
+            reloadPanelIframe(p);
+          }
+        }, 600);
+      });
+    }
   } catch (error) {
     console.warn('[Multi-Panel] Failed to wire native panel bridge:', error);
   }
@@ -2025,6 +2218,15 @@ function populatePanelHeaderRight(
       )
     );
   }
+  if (getNativePanelBridge()) {
+    children.push(
+      createIconButtonWithMarkup(
+        'sync-login-panel-btn',
+        getLocalizedText('btnSyncLoginPanelTitle', '同步登录信息'),
+        SYNC_LOGIN_ICON_SVG
+      )
+    );
+  }
   children.push(
     createIconButtonWithMarkup(
       'refresh-panel-btn',
@@ -2169,9 +2371,31 @@ async function reloadPanelIframe(panel, overrideUrl = null, { isRecoveryReload =
   clearPanelResponsePending(panel.id);
 
   panel.verificationRequired = false;
+  panel.captchaRequired = false;
+  panel.frameErrorUrl = null;
+  panel.authLoginRedirect = false;
+  panel.loginRequired = false;
+  panel.pageErrorActive = false;
   syncPanelVerificationIndicator(panel, false);
 
   const nextUrl = overrideUrl || getProviderFrameUrl(panel.providerId, panel);
+  clearPanelLoginBannerTimers(panel);
+  const bannerToken = nextPanelLoginBannerToken(panel);
+  removePanelForceLoginOverlay(panel);
+  if (panel.syncLoginForced) {
+    panel._loginBannerTimers = [];
+    [1800, 4200].forEach((delay) => {
+      const timer = setTimeout(() => {
+        if (panel._loginBannerToken !== bannerToken || !panel.syncLoginForced || panels.indexOf(panel) === -1) return;
+        if (!isNativePanel(panel) && isPanelOnErrorFrame(panel)) {
+          ensurePanelForceLoginOverlay(panel);
+          return;
+        }
+        sendPanelForceLoginBanner(panel, true);
+      }, delay);
+      panel._loginBannerTimers.push(timer);
+    });
+  }
   showPanelLoadingState(panelEl, provider);
   loadingPanelIds.add(panel.id);
   panel.state = 'loading';
@@ -2224,6 +2448,10 @@ async function openProviderTopLevel(panel) {
   );
 
   try {
+    if (window.__ikunNativePanelBridge?.openInChrome) {
+      await window.__ikunNativePanelBridge.openInChrome(url);
+      return;
+    }
     if (typeof chrome !== 'undefined' && chrome.tabs?.create) {
       await chrome.tabs.create({ url });
       return;
@@ -2260,6 +2488,13 @@ function bindPanelHeaderActions(panelId) {
   if (openTopLevelBtn) {
     openTopLevelBtn.addEventListener('click', () => {
       openProviderTopLevel(panel);
+    });
+  }
+
+  const syncLoginBtn = panelEl.querySelector('.sync-login-panel-btn');
+  if (syncLoginBtn) {
+    syncLoginBtn.addEventListener('click', () => {
+      syncSinglePanelLoginInfo(panelId, syncLoginBtn);
     });
   }
 
@@ -2945,6 +3180,23 @@ function handleProviderStatusMessage(event) {
   if (!data || typeof data !== 'object') {
     return;
   }
+  if (data.type === 'IKUNCHAT_OPEN_CHROME_SYNC_SETTINGS') {
+    try { window.__ikunNativePanelBridge?.openChromeSyncSettings?.(); } catch (_) {}
+    return;
+  }
+  if (data.type === 'IKUNCHAT_SYNC_PROVIDER_LOGIN') {
+    const sourcePanel = findMessageSourcePanel(panels, event);
+    if (sourcePanel) {
+      const headerSyncBtn = document.getElementById(sourcePanel.id)?.querySelector('.sync-login-panel-btn') || null;
+      syncSinglePanelLoginInfo(sourcePanel.id, headerSyncBtn);
+    }
+    return;
+  }
+  if (data.type === 'IKUNCHAT_OPEN_PROVIDER_LOGIN_IN_CHROME') {
+    const sourcePanel = findMessageSourcePanel(panels, event);
+    if (sourcePanel) openPanelLoginInChrome(sourcePanel);
+    return;
+  }
 
   const isTempChatMessage =
     data.type === IKUNCHAT_TEMP_CHAT_ENABLED || data.type === IKUNCHAT_TEMP_CHAT_DISABLED;
@@ -2952,18 +3204,40 @@ function handleProviderStatusMessage(event) {
   const isPageWidthMessage = data.type === IKUNCHAT_PAGE_WIDTH;
   const isVerificationMessage = data.type === IKUNCHAT_PROVIDER_VERIFICATION;
   const isResponseCompleteMessage = data.type === IKUNCHAT_PROVIDER_RESPONSE_COMPLETE;
+  const isAlertStateMessage = data.type === IKUNCHAT_PROVIDER_ALERT_STATE;
   if (data.context !== MULTI_PANEL_PROVIDER_STATUS_CONTEXT
     || (!data.requestId && !isTempChatMessage && !isLocationMessage && !isPageWidthMessage
-      && !isVerificationMessage && !isResponseCompleteMessage)) {
+      && !isVerificationMessage && !isResponseCompleteMessage && !isAlertStateMessage)) {
     return;
   }
 
-  const panel = findMessageSourcePanel(panels, event);
-  if (!panel || data.provider !== panel.providerId) {
+  let panel = findMessageSourcePanel(panels, event);
+  // Alert-state messages may come from a provider's sign-in redirect (e.g.
+  // login.microsoftonline.com, accounts.google.com) whose origin is not a
+  // provider frame origin. Bind by iframe contentWindow instead.
+  if (!panel && isAlertStateMessage && event?.source) {
+    panel = panels.find((candidate) => candidate && candidate.iframe && candidate.iframe.contentWindow === event.source) || null;
+  }
+  // For alert-state reports, event.source / native panel id already binds the
+  // message to this exact panel iframe (including accounts.google.com redirects
+  // where detectProvider() inside the page no longer matches panel.providerId).
+  if (!panel || (!isAlertStateMessage && data.provider !== panel.providerId)) {
     return;
   }
 
   switch (data.type) {
+    case IKUNCHAT_PROVIDER_ALERT_STATE:
+      if (data.authRedirect === true) {
+        panel.authLoginRedirect = true;
+        syncPanelVerificationIndicator(panel);
+        refreshPanelErrorOverlay(panel);
+        break;
+      }
+      panel.loginRequired = Boolean(data.login);
+      panel.pageErrorActive = Boolean(data.pageError);
+      panel.captchaRequired = Boolean(data.captcha);
+      syncPanelVerificationIndicator(panel);
+      break;
     case IKUNCHAT_PROVIDER_LOCATION:
       if (!isProviderAllowedUrl(panel.providerId, data.url)) {
         return;
@@ -2995,15 +3269,9 @@ function handleProviderStatusMessage(event) {
       break;
     case IKUNCHAT_PROVIDER_VERIFICATION: {
       const required = data.active === true;
-      const wasRequired = panel.verificationRequired === true;
       panel.verificationRequired = required;
       syncPanelVerificationIndicator(panel, required);
-      if (required && !wasRequired) {
-        showToast(getLocalizedText(
-          'qwenVerificationRequired',
-          'Qwen requires slider verification. Complete it in the panel, or click "Verify" in the panel header to finish it in a new tab, then refresh the panel.'
-        ));
-      }
+      updatePanelErrorButton();
       break;
     }
     case IKUNCHAT_PROVIDER_BUSY:
@@ -3283,6 +3551,12 @@ function refreshPanelHeaderLocalizedTexts() {
   });
   document.querySelectorAll('#panel-grid .panel').forEach((panelEl) => {
     const panelId = panelEl.id;
+    const syncLoginBtn = panelEl.querySelector('.sync-login-panel-btn');
+    if (syncLoginBtn) {
+      const label = getLocalizedText('btnSyncLoginPanelTitle', '同步登录信息');
+      syncLoginBtn.title = label;
+      syncLoginBtn.setAttribute('aria-label', label);
+    }
     const refreshBtn = panelEl.querySelector('.refresh-panel-btn');
     if (refreshBtn) {
       const label = getLocalizedText('btnRefreshPanelTitle', 'Refresh');
@@ -3921,6 +4195,7 @@ async function addPanel(providerId, { saveConfig = true, geminiAccountIndex } = 
   renderPanelLoadingContent(loadingEl, provider, getLocalizedText('panelLoadingProvider', 'Loading $1...', [provider.name]));
 
   const iframe = document.createElement('iframe');
+  try { iframe.name = panelId; } catch (_) {}
   const initialFrameUrl = getProviderFrameUrl(providerId, resolvedGeminiAccountIndex);
   const useNativePanel = isNativePanelProvider(providerId) && !cookieSyncBlocked;
   iframe.setAttribute(
@@ -3946,6 +4221,12 @@ async function addPanel(providerId, { saveConfig = true, geminiAccountIndex } = 
     pendingCookieCleanupBlocked: cookieSyncBlocked,
     pageNeededWidth: 0,
     verificationRequired: false,
+    captchaRequired: false,
+    loginRequired: false,
+    syncLoginForced: false,
+    frameErrorUrl: null,
+    authLoginRedirect: false,
+    pageErrorActive: false,
     nativeView: useNativePanel,
     nativeAttached: false,
     nativeLoaded: false,
@@ -4199,6 +4480,13 @@ async function switchPanelProvider(panelId, newProviderId) {
   populatePanelHeaderRight(headerRight, newProviderId, nextGeminiAccountIndex, panelId);
   syncPanelMutedVisual(panelEl, panelId);
   panel.verificationRequired = false;
+  panel.captchaRequired = false;
+  panel.loginRequired = false;
+  panel.syncLoginForced = false;
+  panel.frameErrorUrl = null;
+  panel.authLoginRedirect = false;
+  panel.pageErrorActive = false;
+  removePanelForceLoginOverlay(panel);
   syncPanelVerificationIndicator(panel, false);
   clearPanelResponsePending(panelId);
 
@@ -4250,20 +4538,375 @@ async function switchPanelProvider(panelId, newProviderId) {
   await saveProviderConfiguration();
 }
 
-function syncPanelVerificationIndicator(panel, required = panel?.verificationRequired === true) {
+function isPanelAttentionRequired(panel) {
+  return Boolean(
+    panel && (
+      panel.verificationRequired === true ||
+      panel.captchaRequired === true ||
+      panel.responseSlow === true ||
+      panel.loginRequired === true ||
+      panel.authLoginRedirect === true ||
+      Boolean(panel.frameErrorUrl) ||
+      panel.pageErrorActive === true
+    )
+  );
+}
+
+function getPanelAttentionReasonText(panel) {
+  if (!panel) return '';
+  const reasons = [];
+  if (panel.loginRequired) reasons.push(getLocalizedText('panelAlertLoginReason', '未登录 / 登录已失效'));
+  if (panel.authLoginRedirect) reasons.push(getLocalizedText('panelAlertLoginRedirectReason', '页面跳转到了登录页'));
+  if (panel.verificationRequired) reasons.push(getLocalizedText('panelAlertVerifyReason', '需要完成滑块/人机验证'));
+  if (panel.captchaRequired) reasons.push(getLocalizedText('panelAlertCaptchaReason', '需要点击完成人机/身份验证'));
+  if (panel.pageErrorActive) reasons.push(getLocalizedText('panelAlertErrorReason', '页面报错弹窗或安全验证拦截'));
+  if (panel.frameErrorUrl) reasons.push(getLocalizedText('panelAlertFrameErrorReason', '页面加载失败'));
+  if (panel.responseSlow) reasons.push(getLocalizedText('panelAlertTimeoutReason', '提问后超过 4 分钟未完成回答'));
+  return reasons.join('；');
+}
+
+function getPanelSendErrorReasonText(reason) {
+  const key = String(reason || '').trim();
+  const labels = {
+    'submit-failed': '发送失败，消息未提交',
+    'control-not-found': '未找到输入框或发送按钮',
+    'timeout': '发送超时，未检测到提交',
+    'action-timeout': '发送超时，未检测到提交',
+    'injection-error': '写入问题内容失败',
+    'injection-error-submit': '发送失败，消息未提交'
+  };
+  return labels[key] || `发送失败（${key || '未知错误'}）`;
+}
+
+function getPanelIssueEntries() {
+  return panels
+    .filter((panel) => panel && (isPanelAttentionRequired(panel) || panel.sendError?.reason))
+    .map((panel) => {
+      const provider = getProviderById(panel.providerId);
+      const reasons = [getPanelAttentionReasonText(panel)];
+      if (panel.sendError?.reason) reasons.push(getPanelSendErrorReasonText(panel.sendError.reason));
+      return {
+        panel,
+        providerName: provider?.name || panel.providerId || 'AI',
+        reason: reasons.filter(Boolean).join('；') || '页面异常'
+      };
+    });
+}
+
+function closePanelErrorMenu() {
+  document.querySelector('.panel-error-menu')?.remove();
+  const btn = document.getElementById('panel-error-btn');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function focusPanelFromPanelIssue(panel) {
+  if (!panel) return;
+  const panelEl = document.getElementById(panel.id);
+  if (!panelEl) return;
+
+  // Jump to the problematic panel exactly like clicking its top selector chip:
+  // leave any other maximized panel first, then scroll this panel to the left edge.
+  if (maximizedPanelId && maximizedPanelId !== panel.id) {
+    restoreMaximizedPanel();
+  }
+  if (maximizedPanelId !== panel.id) {
+    scrollPanelToLeftEdge(panel.id, { smooth: false });
+  }
+
+  panelEl.classList.remove('panel-issue-flash');
+  void panelEl.offsetWidth;
+  panelEl.classList.add('panel-issue-flash');
+  setTimeout(() => panelEl.classList.remove('panel-issue-flash'), 1800);
+
+  setTimeout(() => {
+    if (isNativePanel(panel)) {
+      try {
+        getNativePanelBridge()?.focus?.(panel.id);
+      } catch {
+        // ignore
+      }
+    } else if (panel.iframe) {
+      try {
+        panel.iframe.focus({ preventScroll: true });
+      } catch {
+        // ignore
+      }
+    }
+  }, 60);
+}
+
+function renderPanelErrorMenu(btn, issues) {
+  closePanelErrorMenu();
+  if (!btn) return;
+  const menu = document.createElement('div');
+  menu.className = 'panel-error-menu';
+  menu.setAttribute('role', 'menu');
+  menu.dataset.signature = issues.map((item) => `${item.panel.id}:${item.reason}`).join('|');
+
+  const header = document.createElement('div');
+  header.className = 'panel-error-menu-header';
+  header.textContent = issues.length ? `报错信息（${issues.length}）` : '报错信息';
+  menu.appendChild(header);
+
+  if (!issues.length) {
+    const empty = document.createElement('div');
+    empty.className = 'panel-error-menu-empty';
+    empty.textContent = '暂无报错';
+    menu.appendChild(empty);
+  } else {
+    issues.forEach(({ panel, providerName, reason }) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'panel-error-item';
+      item.setAttribute('role', 'menuitem');
+      item.dataset.panelId = panel.id;
+
+      const icon = document.createElement('span');
+      icon.className = 'panel-error-item-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.innerHTML = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>';
+
+      const text = document.createElement('span');
+      text.className = 'panel-error-item-text';
+      const provider = document.createElement('span');
+      provider.className = 'panel-error-item-provider';
+      provider.textContent = providerName;
+      const detail = document.createElement('span');
+      detail.className = 'panel-error-item-reason';
+      detail.textContent = reason;
+      text.append(provider, detail);
+
+      const arrow = document.createElement('span');
+      arrow.className = 'panel-error-item-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>';
+      item.append(icon, text, arrow);
+      item.addEventListener('click', () => {
+        closePanelErrorMenu();
+        focusPanelFromPanelIssue(panel);
+      });
+      menu.appendChild(item);
+    });
+  }
+
+  document.body.appendChild(menu);
+  const rect = btn.getBoundingClientRect();
+  const menuWidth = Math.min(320, window.innerWidth - 24);
+  const left = Math.min(
+    Math.max(12, window.innerWidth - menuWidth - 12),
+    Math.max(12, rect.right - menuWidth)
+  );
+  menu.style.left = `${Math.round(left)}px`;
+  menu.style.top = `${Math.round(rect.bottom + 8)}px`;
+  btn.setAttribute('aria-expanded', 'true');
+}
+
+function updatePanelErrorButton() {
+  const btn = document.getElementById('panel-error-btn');
+  if (!btn) return;
+  const issues = getPanelIssueEntries();
+  btn.classList.toggle('has-error', issues.length > 0);
+  const title = issues.length ? `报错信息（${issues.length}）` : '报错信息';
+  btn.title = title;
+  btn.setAttribute('aria-label', title);
+  const openMenu = document.querySelector('.panel-error-menu');
+  if (openMenu) {
+    const signature = issues.map((item) => `${item.panel.id}:${item.reason}`).join('|');
+    if (openMenu.dataset.signature !== signature) {
+      renderPanelErrorMenu(btn, issues);
+    }
+  }
+}
+
+function togglePanelErrorMenu() {
+  const btn = document.getElementById('panel-error-btn');
+  if (!btn) return;
+  if (document.querySelector('.panel-error-menu')) {
+    closePanelErrorMenu();
+    return;
+  }
+  dismissExistingDropdownMenus('.add-panel-menu, .provider-switcher-menu, .panel-error-menu');
+  renderPanelErrorMenu(btn, getPanelIssueEntries());
+}
+
+function setupPanelErrorMenu() {
+  const btn = document.getElementById('panel-error-btn');
+  if (!btn || btn.dataset.bound === 'true') return;
+  btn.dataset.bound = 'true';
+  btn.setAttribute('aria-haspopup', 'menu');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', togglePanelErrorMenu);
+  document.addEventListener('mousedown', (event) => {
+    const menu = document.querySelector('.panel-error-menu');
+    if (!menu) return;
+    if (menu.contains(event.target) || btn.contains(event.target)) return;
+    closePanelErrorMenu();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closePanelErrorMenu();
+  });
+  window.addEventListener('resize', closePanelErrorMenu);
+  document.addEventListener('scroll', closePanelErrorMenu, true);
+  updatePanelErrorButton();
+  setInterval(updatePanelErrorButton, 1000);
+}
+
+function panelNeedsLoginAttention(panel) {
+  return Boolean(panel && (panel.loginRequired === true || panel.authLoginRedirect === true));
+}
+
+function syncPanelSelectorOverflowLoginIndicator() {
+  const toggle = document.querySelector('#panel-selectors .panel-selector-overflow-toggle');
+  if (!toggle) return;
+  const providerPanels = panels.filter(panel => getProviderById(panel.providerId));
+  const hiddenNeedsLogin = providerPanels
+    .slice(PANEL_SELECTOR_VISIBLE_LIMIT)
+    .some(panelNeedsLoginAttention);
+  const hiddenNeedsAttention = providerPanels
+    .slice(PANEL_SELECTOR_VISIBLE_LIMIT)
+    .some((panel) => isPanelAttentionRequired(panel));
+  toggle.classList.toggle('is-login-required-hidden', hiddenNeedsLogin || hiddenNeedsAttention);
+}
+
+function syncPanelVerificationIndicator(panel) {
   if (!panel) {
     return;
   }
+  const attention = isPanelAttentionRequired(panel);
   const panelEl = document.getElementById(panel.id);
   const badge = panelEl?.querySelector('.panel-verification-badge');
   if (badge) {
-    badge.hidden = !required;
+    badge.hidden = panel.verificationRequired !== true;
   }
   const selector = Array.from(document.querySelectorAll('.panel-selector'))
     .find((el) => el.dataset.panelId === panel.id);
   if (selector) {
-    selector.classList.toggle('is-verification-required', Boolean(required));
+    selector.classList.toggle('is-verification-required', attention);
+    selector.classList.toggle('is-response-timeout', Boolean(panel.responseSlow));
   }
+  syncPanelSelectorOverflowLoginIndicator();
+  updatePanelErrorButton();
+}
+
+// ---------------------------------------------------------------------------
+// Forced "请同步登录信息" error banner for panels that are still logged out
+// after a Chrome login sync. Same layout as the in-page prompt, but its button
+// is 「登录」 and opens that provider's page in Chrome to log in there.
+// ---------------------------------------------------------------------------
+const FORCE_LOGIN_OVERLAY_SELECTOR = '.ikun-force-login-overlay';
+
+function getPanelSyncLoginInfo(panel) {
+  if (!panel || !panel.providerId) return null;
+  const provider = getProviderById(panel.providerId);
+  if (!provider) return null;
+  const iframeSrc = panel.iframe?.src || '';
+  let loginUrl = '';
+  try {
+    loginUrl = getProviderOpenUrl(provider, null, getPanelProviderMode(panel), {
+      geminiAccountIndex: getPanelGeminiAccountIndex(panel)
+    }) || provider.url || iframeSrc;
+  } catch (_) {
+    loginUrl = provider.url || iframeSrc;
+  }
+  if (panel.providerId === 'gemini') loginUrl = 'https://gemini.google.com/';
+  return {
+    providerId: panel.providerId,
+    label: provider.name || panel.providerId,
+    url: loginUrl
+  };
+}
+
+function openPanelLoginInChrome(panel) {
+  const info = getPanelSyncLoginInfo(panel);
+  if (!info || !info.url) return;
+  const bridge = window.__ikunNativePanelBridge;
+  try {
+    if (bridge && typeof bridge.openLoginInChrome === 'function') {
+      bridge.openLoginInChrome({ providerId: info.providerId, label: info.label, url: info.url }).catch(() => {});
+      return;
+    }
+  } catch (_) {}
+  try {
+    if (bridge && typeof bridge.openInChrome === 'function') {
+      bridge.openInChrome(info.url).catch(() => {});
+      return;
+    }
+  } catch (_) {}
+  try { window.open(info.url, '_blank', 'noopener'); } catch (_) {}
+}
+
+function removePanelForceLoginOverlay(panel) {
+  if (!panel) return;
+  const panelEl = document.getElementById(panel.id);
+  if (!panelEl) return;
+  panelEl.querySelectorAll(FORCE_LOGIN_OVERLAY_SELECTOR).forEach((el) => el.remove());
+}
+
+function ensurePanelForceLoginOverlay(panel, attempt = 0) {
+  removePanelForceLoginOverlay(panel);
+  return null;
+}
+
+function isPanelOnErrorFrame(panel) {
+  if (panel && (panel.frameErrorUrl || panel.authLoginRedirect)) return true;
+  try {
+    const liveUrl = panel?.iframe?.contentWindow?.location?.href || '';
+    return /^chrome-error:\/\//i.test(liveUrl) || /^about:blank/i.test(liveUrl);
+  } catch (_) {
+    return false;
+  }
+}
+
+function refreshPanelErrorOverlay(panel) {
+  if (!panel) return;
+  removePanelForceLoginOverlay(panel);
+}
+
+function clearPanelLoginBannerTimers(panel) {
+  if (!panel) return;
+  const timers = Array.isArray(panel._loginBannerTimers) ? panel._loginBannerTimers : [];
+  for (const timer of timers) {
+    try { clearTimeout(timer); } catch (_) {}
+  }
+  panel._loginBannerTimers = [];
+}
+
+function nextPanelLoginBannerToken(panel) {
+  if (!panel) return 0;
+  panel._loginBannerToken = (panel._loginBannerToken || 0) + 1;
+  return panel._loginBannerToken;
+}
+
+function sendPanelForceLoginBanner(panel, show) {
+  try {
+    postToPanelFrame(panel, {
+      context: 'multi-panel',
+      type: 'IKUNCHAT_FORCE_LOGIN_BANNER',
+      show: Boolean(show)
+    });
+  } catch (_) {}
+}
+
+function setPanelForceLoginBanner(panel, show) {
+  if (!panel) return;
+  clearPanelLoginBannerTimers(panel);
+  panel.syncLoginForced = false;
+  removePanelForceLoginOverlay(panel);
+  try { sendPanelForceLoginBanner(panel, false); } catch (_) {}
+}
+
+function applySyncLoginBanners(providerIds) {
+  for (const panel of panels) {
+    if (!panel) continue;
+    clearPanelLoginBannerTimers(panel);
+    panel.syncLoginForced = false;
+    removePanelForceLoginOverlay(panel);
+  }
+}
+
+function handlePanelAttentionAction(panel) {
+  if (!panel) return;
+  scrollPanelToLeftEdge(panel.id);
 }
 
 function isCustomApiProvider(providerId) {
@@ -4348,7 +4991,7 @@ function updatePanelSelectors() {
     const muted = isPanelMuted(panel.id);
     const selector = document.createElement('div');
     selector.className = muted ? 'panel-selector is-muted' : 'panel-selector';
-    if (panel.verificationRequired) {
+    if (isPanelAttentionRequired(panel)) {
       selector.classList.add('is-verification-required');
     }
     if (panel.responseSlow) {
@@ -4426,6 +5069,9 @@ function updatePanelSelectors() {
     overflowToggle.title = overflowLabel;
     overflowToggle.setAttribute('aria-label', overflowLabel);
     overflowToggle.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">expand_more</span>';
+    if (providerPanels.slice(PANEL_SELECTOR_VISIBLE_LIMIT).some(panelNeedsLoginAttention)) {
+      overflowToggle.classList.add('is-login-required-hidden');
+    }
     overflowToggle.addEventListener('click', (e) => {
       e.stopPropagation();
       panelSelectorsExpanded = !panelSelectorsExpanded;
@@ -4947,6 +5593,17 @@ export async function broadcastMessage(text, autoSubmit = true) {
     );
     const rawNormalizedResults = normalizePanelResults(panelResults, targetPanels);
     const runtimeSkippedPanels = [];
+    rawNormalizedResults.forEach(result => {
+      if (!result?.panelId) return;
+      const panel = panels.find(candidate => candidate.id === result.panelId);
+      if (!panel) return;
+      if (result.ok || result.skipped) {
+        panel.sendError = null;
+      } else if (result.reason !== 'unsupported' && result.reason !== 'type-not-accepted') {
+        panel.sendError = { reason: result.reason || 'injection-error', at: Date.now() };
+      }
+    });
+    updatePanelErrorButton();
     const normalizedResults = hasAttachments
       ? rawNormalizedResults.map(result => {
           if (
@@ -5160,23 +5817,12 @@ export async function broadcastMessage(text, autoSubmit = true) {
     }
 
     if (failed > 0) {
-      const failedLabels = failedResults.map(
-        result => getProviderById(result.provider)?.name || result.provider
-      );
       const failedDetails = failedResults.map(
         result => `${result.provider}:${result.reason || 'injection-error'}`
       );
       console.warn(
         `[Multi-Panel] ${shouldAutoSubmit ? 'Send' : 'Fill'} failed for panels: ${failedDetails.join(', ')}`
       );
-      if (failedLabels.length > 0) {
-        const listStr = formatProviderList(failedLabels, getSnapshotLocale());
-        showToast(
-          shouldAutoSubmit
-            ? `Failed to send: ${listStr}`
-            : `Failed to fill: ${listStr}`
-        );
-      }
     }
 
     if (shouldAutoSubmit && totalSuccessful > 0) {
@@ -6358,6 +7004,151 @@ async function newChatAllProviders() {
   }, 1000);
 }
 
+let pendingSinglePanelLoginSync = null;
+
+function clearSinglePanelSyncBusy(btn) {
+  if (!btn) return;
+  btn.disabled = false;
+  btn.classList.remove('is-busy');
+}
+
+// Sync Chrome login cookies/tokens for one AI panel only, then reload that panel.
+async function syncSinglePanelLoginInfo(panelId, btn) {
+  const panel = panels.find((p) => p && p.id === panelId);
+  if (!panel) return;
+  if (btn && btn.disabled) return;
+  if (pendingSinglePanelLoginSync) {
+    if (pendingSinglePanelLoginSync.timer) clearTimeout(pendingSinglePanelLoginSync.timer);
+    clearSinglePanelSyncBusy(pendingSinglePanelLoginSync.button);
+    pendingSinglePanelLoginSync = null;
+  }
+  if (btn) {
+    btn.disabled = true;
+    btn.classList.add('is-busy');
+  }
+  const providerId = panel.providerId;
+  const hosts = getProviderMatchHosts(providerId);
+  try {
+    try {
+      postToPanelFrame(panel, {
+        context: 'multi-panel',
+        type: 'IKUNCHAT_REFRESH_LOGIN_STATE'
+      });
+    } catch (_) {}
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    try { syncPanelVerificationIndicator(panel); } catch (_) {}
+
+    const bridge = window.__ikunNativePanelBridge;
+    let syncRes = null;
+    if (bridge && typeof bridge.requestChromeSync === 'function') {
+      try {
+        syncRes = await bridge.requestChromeSync({
+          providerId,
+          domains: hosts,
+          promptOnUnlogged: false,
+          singleProvider: true
+        });
+      } catch (_) {
+        syncRes = null;
+      }
+    }
+    if (!syncRes || !syncRes.ok) {
+      showToast(getLocalizedText(
+        'msgRefreshLoginNoPlugin',
+        '未检测到 Chrome 登录同步插件，已刷新登录状态识别；请先在 Chrome 中启用“IkunChat 登录同步”插件后再同步。'
+      ));
+      clearSinglePanelSyncBusy(btn);
+      return;
+    }
+    if (Number(syncRes.clientsConnected) === 0) {
+      try {
+        if (panel.loginRequired && typeof window.__ikunApplySyncLoginBanners === 'function') {
+          window.__ikunApplySyncLoginBanners([providerId]);
+        }
+      } catch (_) {}
+      showToast(getLocalizedText(
+        'msgRefreshLoginNoPlugin',
+        '未检测到 Chrome 登录同步插件，已刷新登录状态识别；请先在 Chrome 中启用“IkunChat 登录同步”插件后再同步。'
+      ));
+      clearSinglePanelSyncBusy(btn);
+      return;
+    }
+    const pending = { panelId, providerId, hosts, button: btn, timer: null };
+    pendingSinglePanelLoginSync = pending;
+    pending.timer = setTimeout(() => {
+      if (pendingSinglePanelLoginSync !== pending) return;
+      pendingSinglePanelLoginSync = null;
+      clearSinglePanelSyncBusy(btn);
+      const target = panels.find((p) => p && p.id === panelId);
+      if (target) {
+        setPanelForceLoginBanner(target, false);
+        reloadPanelIframe(target);
+      }
+    }, 5000);
+  } catch (_) {
+    clearSinglePanelSyncBusy(btn);
+  }
+}
+
+// Re-detect each panel's login state right now, then ask the Chrome login-sync
+// plugin to push the latest cookies / tokens.
+async function refreshLoginStatusAndSync() {
+  const btn = document.getElementById('refresh-login-btn');
+  if (!btn || btn.disabled) return;
+  if (pendingSinglePanelLoginSync) {
+    if (pendingSinglePanelLoginSync.timer) clearTimeout(pendingSinglePanelLoginSync.timer);
+    clearSinglePanelSyncBusy(pendingSinglePanelLoginSync.button);
+    pendingSinglePanelLoginSync = null;
+  }
+  btn.disabled = true;
+  btn.classList.add('is-busy');
+  try {
+    for (const p of panels) {
+      try {
+        postToPanelFrame(p, {
+          context: 'multi-panel',
+          type: 'IKUNCHAT_REFRESH_LOGIN_STATE'
+        });
+      } catch (_) {}
+    }
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    for (const p of panels) {
+      try { syncPanelVerificationIndicator(p); } catch (_) {}
+    }
+
+    const bridge = window.__ikunNativePanelBridge;
+    let syncRes = null;
+    if (bridge && typeof bridge.requestChromeSync === 'function') {
+      try {
+        syncRes = await bridge.requestChromeSync({ promptOnUnlogged: true });
+      } catch (_) {
+        syncRes = null;
+      }
+    }
+    if (syncRes && syncRes.ok && Number(syncRes.clientsConnected) === 0) {
+      let status = [];
+      try {
+        status = window.__ikunGetSyncLoginStatus ? window.__ikunGetSyncLoginStatus() : [];
+      } catch (_) {}
+      const unlogged = (Array.isArray(status) ? status : [])
+        .filter((it) => it && it.loginRequired)
+        .map((it) => it.providerId);
+      if (typeof window.__ikunApplySyncLoginBanners === 'function') {
+        window.__ikunApplySyncLoginBanners(unlogged);
+      }
+      showToast(getLocalizedText(
+        'msgRefreshLoginNoPlugin',
+        '未检测到 Chrome 登录同步插件，已刷新登录状态识别；请先在 Chrome 中启用“IkunChat 登录同步”插件后再同步。'
+      ));
+    }
+  } finally {
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.classList.remove('is-busy');
+    }, 1200);
+  }
+}
+
 function scheduleTemporaryChatRetry(panel, delay) {
   const timerId = setTimeout(() => {
     if (!tempChatPendingPanelIds.has(panel.id) || !panel.iframe || !panel.iframe.contentWindow) {
@@ -6870,6 +7661,7 @@ function setupEventListeners() {
 
   // Add panel button
   const addPanelBtn = document.getElementById('add-panel-btn');
+  setupPanelErrorMenu();
   if (addPanelBtn) {
     addPanelBtn.setAttribute('aria-haspopup', 'menu');
     addPanelBtn.setAttribute('aria-expanded', 'false');
@@ -6883,6 +7675,23 @@ function setupEventListeners() {
   }
 
   // One-click conversation export button is wired by setupConversationExport().
+
+  // Refresh login status button (re-detect login state + sync from Chrome)
+  const refreshLoginBtn = document.getElementById('refresh-login-btn');
+  if (refreshLoginBtn) {
+    // Login sync is a desktop-only capability; browser extension panels share
+    // the browser's own login state and have no native Chrome sync bridge.
+    if (!getNativePanelBridge()) {
+      refreshLoginBtn.style.display = 'none';
+      refreshLoginBtn.hidden = true;
+    }
+    const preserveRefreshLoginButtonFocus = (event) => {
+      event.preventDefault();
+    };
+    refreshLoginBtn.addEventListener('pointerdown', preserveRefreshLoginButtonFocus);
+    refreshLoginBtn.addEventListener('mousedown', preserveRefreshLoginButtonFocus);
+    refreshLoginBtn.addEventListener('click', refreshLoginStatusAndSync);
+  }
 
   // New Chat button
   const newChatBtn = document.getElementById('new-chat-btn');
@@ -7775,7 +8584,7 @@ async function showAddPanelMenu() {
   const usedProviders = panels.map(p => p.providerId);
   const availableProviders = enabledProviders.filter(p => !usedProviders.includes(p.id));
 
-  dismissExistingDropdownMenus('.add-panel-menu, .provider-switcher-menu');
+  dismissExistingDropdownMenus('.add-panel-menu, .provider-switcher-menu, .panel-error-menu');
 
   const btn = document.getElementById('add-panel-btn');
   const rect = btn.getBoundingClientRect();

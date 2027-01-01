@@ -1287,5 +1287,320 @@
   },
   "msgAllPanelsMutedShare": {
     "message": "Alle Panels sind stummgeschaltet. Aktivieren Sie mindestens ein Panel zum Teilen."
+  },
+  "sectionDesktop": {
+    "message": "Desktop"
+  },
+  "labelMinimizeToTray": {
+    "message": "Minimize to system tray"
+  },
+  "descMinimizeToTray": {
+    "message": "When enabled, closing the window hides IkunChat in the system tray. Click the tray icon to show it again."
+  },
+  "msgMinimizeToTrayEnabled": {
+    "message": "Enabled: closing the window will minimize to the system tray"
+  },
+  "msgMinimizeToTrayDisabled": {
+    "message": "Disabled: closing the window will exit IkunChat"
+  },
+  "sectionMultiPanel": {
+    "message": "Multi-Panel-Vergleich"
+  },
+  "descMultiPanel": {
+    "message": "Antworten mehrerer KI-Chatbots in einem Fenster nebeneinander vergleichen"
+  },
+  "labelOpenMultiPanel": {
+    "message": "Multi-Panel-Ansicht öffnen"
+  },
+  "descOpenMultiPanel": {
+    "message": "Multi-Panel-Vergleich in einem neuen Tab öffnen (Cmd/Ctrl+Shift+M)"
+  },
+  "btnOpenMultiPanel": {
+    "message": "Multi-Panel öffnen"
+  },
+  "labelDefaultLayout": {
+    "message": "Standardlayout"
+  },
+  "descDefaultLayout": {
+    "message": "Standardmäßige Panel-Anordnung wählen"
+  },
+  "panelVerificationBadge": {
+    "message": "Bestätigen"
+  },
+  "panelVerificationTitle": {
+    "message": "Qwen erfordert eine Schieberegler-Verifizierung. Klicke, um sie in einem neuen Tab abzuschließen, und aktualisiere dann dieses Panel."
+  },
+  "qwenVerificationRequired": {
+    "message": "Qwen erfordert eine Schieberegler-Verifizierung. Schließe sie im Panel ab oder klicke in der Kopfzeile auf Bestätigen, um sie in einem neuen Tab abzuschließen, und aktualisiere dann das Panel."
+  },
+  "labelPanelWidth": {
+    "message": "Panels pro Seite"
+  },
+  "descPanelWidth": {
+    "message": "Wähle, wie viele KI-Panels pro Seite angezeigt werden: 1 = 100 %, 2 = 50 %, bis alle; auf ganze Panels gerastet; Doppelklick stellt 2 pro Seite wieder her"
+  },
+  "btnPanelWidthReset": {
+    "message": "Zurücksetzen"
+  },
+  "valuePanelWidthAuto": {
+    "message": "Automatisch"
+  },
+  "msgPanelWidthUpdated": {
+    "message": "Panelbreite aktualisiert"
+  },
+  "msgPanelWidthReset": {
+    "message": "Panelbreite auf Automatisch zurückgesetzt"
+  },
+  "btnAddPanelTitle": {
+    "message": "Panel hinzufügen"
+  },
+  "btnExportAllTitle": {
+    "message": "Alle Unterhaltungen exportieren"
+  },
+  "btnRefreshLoginTitle": {
+    "message": "Anmeldestatus aktualisieren und synchronisieren"
+  },
+  "msgRefreshLoginNoPlugin": {
+    "message": "Chrome-Anmeldesynchronisierungs-Erweiterung nicht erkannt. Der Anmeldestatus wurde aktualisiert; aktivieren Sie die Erweiterung „IkunChat Login Sync“ in Chrome und synchronisieren Sie erneut."
+  },
+  "btnNewChatAllTitle": {
+    "message": "Neuer Chat für alle"
+  },
+  "btnLayoutTitle": {
+    "message": "Layout ändern"
+  },
+  "btnSettingsTitle": {
+    "message": "Einstellungen"
+  },
+  "btnPromptLibraryTitle": {
+    "message": "Prompt-Bibliothek"
+  },
+  "placeholderUnifiedInput": {
+    "message": "Gib deine Frage ein, die an alle KI-Anbieter gesendet werden soll..."
+  },
+  "btnClearAllTitle": {
+    "message": "Alle Eingaben löschen"
+  },
+  "btnFillInputBoxes": {
+    "message": "Eingabefelder ausfüllen"
+  },
+  "btnFill": {
+    "message": "Ausfüllen"
+  },
+  "btnSendAll": {
+    "message": "An alle senden"
+  },
+  "btnSendAllShort": {
+    "message": "Alle senden"
+  },
+  "btnRetryFailedPanels": {
+    "message": "Fehlgeschlagene Panels erneut versuchen"
+  },
+  "btnRetryFailed": {
+    "message": "Fehlgeschlagene erneut versuchen"
+  },
+  "layoutModalTitle": {
+    "message": "Layout auswählen"
+  },
+  "layoutOptionSinglePanel": {
+    "message": "Einzelpanel"
+  },
+  "layoutOptionRowTitle": {
+    "message": "Zeile $1"
+  },
+  "layoutOptionColumnTitle": {
+    "message": "Spalte $1"
+  },
+  "layoutOptionGridTitle": {
+    "message": "Raster $1"
+  },
+  "layoutWidthValue": {
+    "message": "$1 ($2 Panels)"
+  },
+  "btnNewPromptTitle": {
+    "message": "Neuer Prompt"
+  },
+  "promptEditorEditTitle": {
+    "message": "Prompt bearbeiten"
+  },
+  "labelPromptTitle": {
+    "message": "Titel"
+  },
+  "placeholderPromptTitle": {
+    "message": "Prompt-Titel eingeben..."
+  },
+  "labelPromptContent": {
+    "message": "Inhalt"
+  },
+  "placeholderPromptContent": {
+    "message": "Prompt-Inhalt eingeben... {variable} für Variablen verwenden"
+  },
+  "labelPromptCategory": {
+    "message": "Kategorie"
+  },
+  "placeholderPromptCategory": {
+    "message": "z. B. Schreiben, Programmieren, Recherche"
+  },
+  "labelPromptTags": {
+    "message": "Tags (durch Kommas getrennt)"
+  },
+  "placeholderPromptTags": {
+    "message": "z. B. schreiben, kreativ, blog"
+  },
+  "variableModalTitle": {
+    "message": "Variablen ausfüllen"
+  },
+  "variableInstruction": {
+    "message": "Dieser Prompt enthält Variablen. Bitte Werte eingeben:"
+  },
+  "btnApply": {
+    "message": "Anwenden"
+  },
+  "placeholderVariableValue": {
+    "message": "Wert für $1 eingeben"
+  },
+  "promptNoMatch": {
+    "message": "Keine passenden Prompts"
+  },
+  "promptNoAvailable": {
+    "message": "Keine Prompts verfügbar"
+  },
+  "promptLoadFailed": {
+    "message": "Prompts konnten nicht geladen werden"
+  },
+  "msgPromptRequired": {
+    "message": "Titel und Inhalt sind erforderlich"
+  },
+  "msgPromptUpdated": {
+    "message": "Prompt erfolgreich aktualisiert"
+  },
+  "msgPromptSaved": {
+    "message": "Prompt erfolgreich gespeichert"
+  },
+  "msgPromptSaveFailed": {
+    "message": "Prompt konnte nicht gespeichert werden"
+  },
+  "confirmDeletePrompt": {
+    "message": "Diesen Prompt wirklich löschen?"
+  },
+  "msgPromptDeleted": {
+    "message": "Prompt gelöscht"
+  },
+  "msgPromptDeleteFailed": {
+    "message": "Prompt konnte nicht gelöscht werden"
+  },
+  "msgPromptLoadFailed": {
+    "message": "Prompt konnte nicht geladen werden"
+  },
+  "googleModeTitle": {
+    "message": "Google-Modus"
+  },
+  "googleModeAi": {
+    "message": "KI-Modus"
+  },
+  "googleModeSearch": {
+    "message": "Suche"
+  },
+  "googleAccountTitle": {
+    "message": "Google-Konto (/u/0, /u/1, …)"
+  },
+  "btnSyncLoginPanelTitle": {
+    "message": "Anmeldedaten synchronisieren"
+  },
+  "btnRefreshPanelTitle": {
+    "message": "Aktualisieren"
+  },
+  "btnSwitchProviderTitle": {
+    "message": "Anbieter wechseln"
+  },
+  "btnRemovePanelTitle": {
+    "message": "Panel entfernen"
+  },
+  "msgMaxPanelsReached": {
+    "message": "Maximale Anzahl an Panels erreicht ($1)"
+  },
+  "msgAtLeastOnePanelRequired": {
+    "message": "Mindestens ein Panel ist erforderlich"
+  },
+  "msgImageTooLarge": {
+    "message": "Die Bildgröße muss unter 20 MB liegen"
+  },
+  "msgAttachmentAddFailed": {
+    "message": "Anhang konnte nicht hinzugefügt werden"
+  },
+  "msgNewChatAllCreated": {
+    "message": "Neuer Chat für alle KIs erstellt"
+  },
+  "msgTempChatDisabled": {
+    "message": "Temporärer Chat deaktiviert"
+  },
+  "msgTempChatEnabled": {
+    "message": "Temporärer Chat aktiviert, wo unterstützt"
+  },
+  "panelLoadingProvider": {
+    "message": "$1 wird geladen..."
+  },
+  "panelLoadFailed": {
+    "message": "$1 konnte nicht geladen werden"
+  },
+  "completionProgressTitle": {
+    "message": "Fortschritt der KI-Antworten"
+  },
+  "completionProgressWorking": {
+    "message": "Läuft"
+  },
+  "completionProgressPending": {
+    "message": "Ausstehend"
+  },
+  "completionProgressDone": {
+    "message": "Fertig"
+  },
+  "completionProgressLabel": {
+    "message": "Fortschritt der KI-Antworten: $1 %"
+  },
+  "completionProgressNoPanels": {
+    "message": "Fortschritt der KI-Antworten: keine Panels zu überwachen"
+  },
+  "completionProgressCount": {
+    "message": "Fortschritt der KI-Antworten: $1/$2 fertig"
+  },
+  "completionProgressCountGenerating": {
+    "message": "Fortschritt der KI-Antworten: $1/$2 fertig, $3 werden erstellt"
+  },
+  "completionProgressWaiting": {
+    "message": "Fortschritt der KI-Antworten: wartet auf Senden"
+  },
+  "completionProgressStart": {
+    "message": "Fortschritt der KI-Antworten: 0/$1 fertig"
+  },
+  "completionProgressZero": {
+    "message": "Fortschritt der KI-Antworten: 0 %"
+  },
+  "toastNoPanelsToExport": {
+    "message": "Keine KI-Panels zum Exportieren"
+  },
+  "toastReadingConversations": {
+    "message": "Unterhaltungen aller KIs werden gelesen…"
+  },
+  "toastExportedConversations": {
+    "message": "Unterhaltungen von $1 KIs exportiert"
+  },
+  "toastExportFailed": {
+    "message": "Unterhaltungen konnten nicht exportiert werden. Bitte erneut versuchen."
+  },
+  "msgOpenModeSwitchFailed": {
+    "message": "Der Fenstermodus kann derzeit nicht gewechselt werden. Bitte versuche es erneut."
+  },
+  "panelSelectorsShowMore": {
+    "message": "Weitere Panels anzeigen"
+  },
+  "panelSelectorsShowLess": {
+    "message": "Panels einklappen"
+  },
+  "labelFocusInputShortcut": {
+    "message": "Zurück zum Eingabefeld"
+  },
+  "descFocusInputShortcut": {
+    "message": "Mit Alt + Q zurück zum Eingabefeld springen und direkt tippen"
   }
 }

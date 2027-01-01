@@ -54,6 +54,14 @@ export async function initializeLanguage(preferredLocale = null) {
     translationCache = await loadTranslations('en');
     currentLocale = 'en';
   }
+
+  try {
+    if (typeof document !== 'undefined' && document.documentElement) {
+      document.documentElement.lang = String(currentLocale || 'en').replace('_', '-');
+    }
+  } catch {
+    // ignore
+  }
 }
 
 /**
@@ -190,6 +198,33 @@ export function getTranslationLocale() {
   return currentLocale || 'en';
 }
 
+const PROVIDER_ENGLISH_NAMES = Object.freeze({
+  '豆包': 'Doubao',
+  '千问': 'Qwen',
+  '智谱': 'Zhipu',
+  '元宝': 'Yuanbao',
+  '小红书': 'Xiaohongshu',
+  '灵光': 'Lingguang',
+  '秘塔AI搜索': 'Metaso AI Search',
+  '纳米AI搜索': 'Nano AI Search',
+  '阶跃AI': 'StepFun AI',
+  '知乎直答': 'Zhihu Direct Answer',
+  '硅基流动': 'SiliconFlow'
+});
+
+export function isChineseLocale() {
+  return String(getTranslationLocale() || '').toLowerCase().startsWith('zh');
+}
+
+export function getLocalizedProviderName(name) {
+  if (isChineseLocale()) return name;
+  return PROVIDER_ENGLISH_NAMES[name] || name;
+}
+
+export function uiText(zh, en) {
+  return isChineseLocale() ? zh : en;
+}
+
 /**
  * Initialize i18n for a page
  * Call this on DOMContentLoaded
@@ -207,6 +242,10 @@ export default {
   t,
   translatePage,
   getCurrentLanguage,
+  getTranslationLocale,
+  getLocalizedProviderName,
+  isChineseLocale,
+  uiText,
   initI18n,
   initializeLanguage
 };
