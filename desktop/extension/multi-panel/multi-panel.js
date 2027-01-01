@@ -1018,6 +1018,12 @@ function isNativePanelOccluded() {
   if (document.hidden) {
     return true;
   }
+  // Dropdown menus rendered inside the renderer (add panel, provider switcher,
+  // error list) are still painted below native WebContentsView panels. Hide
+  // native views while any dropdown is open so the menu is not covered.
+  if (document.querySelector('.add-panel-menu, .provider-switcher-menu, .panel-error-menu')) {
+    return true;
+  }
   for (const modalId of NATIVE_PANEL_OCCLUDING_MODAL_IDS) {
     const modal = document.getElementById(modalId);
     if (modal && modal.style.display && modal.style.display !== 'none') {
@@ -4590,9 +4596,11 @@ function getPanelIssueEntries() {
 }
 
 function closePanelErrorMenu() {
-  document.querySelector('.panel-error-menu')?.remove();
+  const menu = document.querySelector('.panel-error-menu');
+  menu?.remove();
   const btn = document.getElementById('panel-error-btn');
   if (btn) btn.setAttribute('aria-expanded', 'false');
+  if (menu) syncAllNativePanelBounds(true);
 }
 
 function focusPanelFromPanelIssue(panel) {
@@ -4695,6 +4703,7 @@ function renderPanelErrorMenu(btn, issues) {
   menu.style.left = `${Math.round(left)}px`;
   menu.style.top = `${Math.round(rect.bottom + 8)}px`;
   btn.setAttribute('aria-expanded', 'true');
+  syncAllNativePanelBounds(true);
 }
 
 function updatePanelErrorButton() {
@@ -8500,6 +8509,7 @@ async function showProviderSwitcher(panelId) {
     }
     triggerBtn.setAttribute('aria-expanded', 'false');
     menu.remove();
+    syncAllNativePanelBounds(true);
     if (restoreFocus && triggerBtn.isConnected) {
       triggerBtn.focus?.({ preventScroll: true });
     }
@@ -8551,6 +8561,7 @@ async function showProviderSwitcher(panelId) {
   document.body.appendChild(menu);
   clampMenuHorizontalPosition(menu, rect.left);
   bindDropdownMenuKeyboardNavigation(menu, triggerBtn, dismissMenu);
+  syncAllNativePanelBounds(true);
 
   // Close on outside click
   closeMenu = (e) => {
@@ -8647,6 +8658,7 @@ async function showAddPanelMenu() {
     }
     btn.setAttribute('aria-expanded', 'false');
     menu.remove();
+    syncAllNativePanelBounds(true);
     if (restoreFocus && btn.isConnected) {
       btn.focus?.({ preventScroll: true });
     }
@@ -8682,6 +8694,7 @@ async function showAddPanelMenu() {
   document.body.appendChild(menu);
   clampMenuHorizontalPosition(menu, rect.left);
   bindDropdownMenuKeyboardNavigation(menu, btn, dismissMenu);
+  syncAllNativePanelBounds(true);
 
   closeMenu = (e) => {
     if (!menu.contains(e.target)) {
