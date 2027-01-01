@@ -1504,6 +1504,9 @@
   "googleAccountTitle": {
     "message": "Google アカウント（/u/0、/u/1、…）"
   },
+  "btnSyncLoginPanelTitle": {
+    "message": "ログイン情報を同期"
+  },
   "btnRefreshPanelTitle": {
     "message": "更新"
   },

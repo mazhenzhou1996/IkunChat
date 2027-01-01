@@ -1217,15 +1217,6 @@ export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
       capabilities: GENERIC_OPTIONAL_CAPABILITIES
     },
     {
-      id: 'copilot',
-      name: 'Copilot',
-      url: 'https://copilot.com/chat',
-      hosts: ['copilot.com', 'www.copilot.com'],
-      icon: '/icons/providers/copilot.png',
-      frameRuleId: 1012,
-      capabilities: GENERIC_OPTIONAL_CAPABILITIES
-    },
-    {
       id: 'dola',
       name: 'Dola',
       url: 'https://www.dola.com/',
@@ -1253,15 +1244,6 @@ export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
       capabilities: GENERIC_OPTIONAL_CAPABILITIES
     },
     {
-      id: 'kimi-ai',
-      name: 'Kimi.ai',
-      url: 'https://www.kimi.ai/',
-      hosts: ['www.kimi.ai', 'kimi.ai'],
-      icon: '/icons/providers/kimi-ai.png',
-      frameRuleId: 1016,
-      capabilities: GENERIC_OPTIONAL_CAPABILITIES
-    },
-    {
       id: 'liner',
       name: 'Liner',
       url: 'https://app.liner.com/',
@@ -1280,24 +1262,6 @@ export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
       capabilities: GENERIC_OPTIONAL_CAPABILITIES
     },
     {
-      id: 'meta-ai',
-      name: 'Meta AI',
-      url: 'https://www.meta.ai/',
-      hosts: ['www.meta.ai', 'meta.ai'],
-      icon: '/icons/providers/meta-ai.svg',
-      frameRuleId: 1019,
-      capabilities: GENERIC_OPTIONAL_CAPABILITIES
-    },
-    {
-      id: 'minimax-agent',
-      name: 'MiniMax Agent',
-      url: 'https://agent.minimax.io/',
-      hosts: ['agent.minimax.io'],
-      icon: '/icons/providers/minimax-agent.png',
-      frameRuleId: 1020,
-      capabilities: GENERIC_OPTIONAL_CAPABILITIES
-    },
-    {
       id: 'mistral',
       name: 'Mistral',
       url: 'https://chat.mistral.ai/',
@@ -1305,24 +1269,6 @@ export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
       icon: '/icons/providers/mistral.png',
       frameRuleId: 1021,
       capabilities: GENERIC_OPTIONAL_CAPABILITIES
-    },
-    {
-      id: 'qwen-global',
-      name: 'Qwen.ai',
-      url: 'https://chat.qwen.ai/',
-      hosts: ['chat.qwen.ai'],
-      icon: '/icons/providers/qwen.png',
-      frameRuleId: 1022,
-      capabilities: DEFAULT_BUILTIN_CAPABILITIES
-    },
-    {
-      id: 'zai-global',
-      name: 'Z.ai',
-      url: 'https://chat.z.ai/',
-      hosts: ['chat.z.ai'],
-      icon: '/icons/providers/zai.svg',
-      frameRuleId: 1023,
-      capabilities: DEFAULT_BUILTIN_CAPABILITIES
     },
     {
       id: 'lingguang',
@@ -1343,15 +1289,6 @@ export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
       capabilities: GENERIC_OPTIONAL_CAPABILITIES
     },
     {
-      id: 'metaso',
-      name: '秘塔AI搜索',
-      url: 'https://metaso.cn/',
-      hosts: ['metaso.cn', 'www.metaso.cn'],
-      icon: '/icons/providers/metaso.png',
-      frameRuleId: 1026,
-      capabilities: GENERIC_OPTIONAL_CAPABILITIES
-    },
-    {
       id: 'mimo',
       name: 'MiMo',
       url: 'https://mimo.mi.com/studio/',
@@ -1362,38 +1299,11 @@ export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
     },
     {
       id: 'minimax-ai',
-      name: 'MiniMax AI',
+      name: 'MiniMax',
       url: 'https://agent.minimax.cn/',
       hosts: ['agent.minimax.cn'],
       icon: '/icons/providers/minimax-ai.png',
       frameRuleId: 1028,
-      capabilities: GENERIC_OPTIONAL_CAPABILITIES
-    },
-    {
-      id: 'nami-search',
-      name: '纳米AI搜索',
-      url: 'https://bot.n.cn/',
-      hosts: ['bot.n.cn', 'www.n.cn', 'n.cn'],
-      icon: '/icons/providers/nami-search.png',
-      frameRuleId: 1029,
-      capabilities: GENERIC_OPTIONAL_CAPABILITIES
-    },
-    {
-      id: 'stepfun',
-      name: '阶跃AI',
-      url: 'https://chat.stepfun.com/chats/new',
-      hosts: ['chat.stepfun.com'],
-      icon: '/icons/providers/stepfun.png',
-      frameRuleId: 1030,
-      capabilities: GENERIC_OPTIONAL_CAPABILITIES
-    },
-    {
-      id: 'zai-cn',
-      name: 'Z.ai (CN)',
-      url: 'https://zchat.z.ai/',
-      hosts: ['zchat.z.ai'],
-      icon: '/icons/providers/zai.svg',
-      frameRuleId: 1031,
       capabilities: GENERIC_OPTIONAL_CAPABILITIES
     },
     {
@@ -1403,6 +1313,42 @@ export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
       hosts: ['zhida.zhihu.com'],
       icon: '/icons/providers/zhihu-zhida.png',
       frameRuleId: 1032,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'duck-ai',
+      name: 'Duck.ai',
+      url: 'https://duck.ai/',
+      hosts: ['duck.ai', 'www.duck.ai'],
+      icon: '/icons/providers/duck-ai.png',
+      frameRuleId: 1033,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'xiaohuanxiong',
+      name: '商汤小熊猫',
+      url: 'https://xiaohuanxiong.com/work',
+      hosts: ['xiaohuanxiong.com', 'www.xiaohuanxiong.com'],
+      icon: '/icons/providers/xiaohuanxiong.png',
+      frameRuleId: 1034,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'xinghuo',
+      name: '讯飞星火',
+      url: 'https://xinghuo.xfyun.cn/desk',
+      hosts: ['xinghuo.xfyun.cn'],
+      icon: '/icons/providers/xinghuo.png',
+      frameRuleId: 1035,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'stepfun-studio',
+      name: '阶跃AI Studio',
+      url: 'https://studio.stepfun.com/',
+      hosts: ['studio.stepfun.com'],
+      icon: '/icons/providers/stepfun.png',
+      frameRuleId: 1036,
       capabilities: GENERIC_OPTIONAL_CAPABILITIES
     }
   ].map(createOptionalProviderDescriptor)

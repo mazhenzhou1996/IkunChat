@@ -1504,6 +1504,9 @@
   "googleAccountTitle": {
     "message": "Compte Google (/u/0, /u/1, …)"
   },
+  "btnSyncLoginPanelTitle": {
+    "message": "Synchroniser la connexion"
+  },
   "btnRefreshPanelTitle": {
     "message": "Actualiser"
   },

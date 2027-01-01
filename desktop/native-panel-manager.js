@@ -23,24 +23,31 @@ const PROVIDER_CONFIGS = {
       'alicdn.com'
     ]
   },
-  // Copilot's send flow runs Cloudflare Turnstile, which rejects the
-  // custom-scheme iframe embedding (error 300010). Run it as a real top-level
-  // view like Qwen so its origin is https://copilot.com.
-  copilot: {
-    defaultUrl: 'https://copilot.com/chat',
+  // Duck.ai disables its composer/submit when embedded in an iframe (it works
+  // normally as a top-level document), so run it in a native WebContentsView.
+  'duck-ai': {
+    defaultUrl: 'https://duck.ai/',
     allowedHostSuffixes: [
-      'copilot.com',
-      'copilot.microsoft.com',
-      'microsoft.com',
-      'live.com',
-      'microsoftonline.com',
-      'msftauth.net',
-      'msftauth.com',
-      'msauth.net',
-      'msauth.com',
-      'office.com',
-      'msn.com',
-      'bing.com'
+      'duck.ai'
+    ]
+  },
+  xiaohuanxiong: {
+    defaultUrl: 'https://xiaohuanxiong.com/work',
+    allowedHostSuffixes: [
+      'xiaohuanxiong.com'
+    ]
+  },
+  xinghuo: {
+    defaultUrl: 'https://xinghuo.xfyun.cn/desk',
+    allowedHostSuffixes: [
+      'xfyun.cn',
+      'xf-yun.com'
+    ]
+  },
+  'stepfun-studio': {
+    defaultUrl: 'https://studio.stepfun.com/',
+    allowedHostSuffixes: [
+      'stepfun.com'
     ]
   }
 };

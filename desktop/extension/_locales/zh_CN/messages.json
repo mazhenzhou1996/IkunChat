@@ -1498,6 +1498,9 @@
   "googleAccountTitle": {
     "message": "Google 账号（/u/0、/u/1、…）"
   },
+  "btnSyncLoginPanelTitle": {
+    "message": "同步登录信息"
+  },
   "btnRefreshPanelTitle": {
     "message": "刷新"
   },

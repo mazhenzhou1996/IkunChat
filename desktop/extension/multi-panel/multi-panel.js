@@ -540,7 +540,7 @@ function updatePanelGridScrollTail() {
 
 // Clicking a top provider tab jumps to that panel window and aligns its left
 // edge with the left edge of the panel grid.
-function scrollPanelToLeftEdge(panelId) {
+function scrollPanelToLeftEdge(panelId, { smooth = true } = {}) {
   const grid = document.getElementById('panel-grid');
   if (!grid) return;
 
@@ -564,8 +564,11 @@ function scrollPanelToLeftEdge(panelId) {
   markPanelGridUserScrollIntent(1800);
   panelGridTrustedScrollLeft = clampedTarget;
   if (typeof grid.scrollTo === 'function') {
-    grid.scrollTo({ left: clampedTarget, behavior: 'smooth' });
+    grid.scrollTo({ left: clampedTarget, behavior: smooth ? 'smooth' : 'instant' });
   } else {
+    grid.scrollLeft = clampedTarget;
+  }
+  if (!smooth) {
     grid.scrollLeft = clampedTarget;
   }
 }
@@ -576,6 +579,9 @@ const MUTE_ACTIVE_ICON_SVG = '<svg class="panel-icon-svg" viewBox="0 0 24 24" ar
 const MUTE_MUTED_ICON_SVG = '<svg class="panel-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>';
 const MAXIMIZE_ICON_SVG = '<svg class="panel-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6h-2V7.41l-4.29 4.3-1.42-1.42L16.59 6H14V4zM4 14h2v2.59l4.29-4.3 1.42 1.42L7.41 18H10v2H4v-6z"/></svg>';
 const RESTORE_ICON_SVG = '<svg class="panel-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 5.41L15.41 10H18v2h-6V6h2v2.59L18.59 4 20 5.41zM4 18.59L8.59 14H6v-2h6v6h-2v-2.59L5.41 20 4 18.59z"/></svg>';
+// Paired up/down arrows: the up arrow keeps only its left head wing,
+// the down arrow keeps only its right head wing.
+const SYNC_LOGIN_ICON_SVG = '<svg class="panel-icon-svg sync-login-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 2.5L2 9.5L6.5 8.6V21H8.5V2.5Z"/><path d="M16.5 21.5L22 14.5L17.5 15.4V3H15.5V21.5Z"/></svg>';
 const CHIP_MUTED_ICON_SVG = '<svg class="panel-selector-mute-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>';
 
 function getResolvedHostTheme() {
@@ -951,7 +957,7 @@ function getPanelProviderMode(panel) {
 // (so legacy code touching panel.iframe / contentWindow keeps working) and
 // forwards messages / bounds through window.__ikunNativePanelBridge.
 // ---------------------------------------------------------------------------
-const NATIVE_PANEL_PROVIDER_IDS = new Set(['qwen-cn', 'copilot']);
+const NATIVE_PANEL_PROVIDER_IDS = new Set(['qwen-cn', 'duck-ai', 'xiaohuanxiong', 'xinghuo', 'stepfun-studio']);
 const NATIVE_PANEL_OCCLUDING_MODAL_IDS = [
   'layout-modal',
   'prompt-modal',
@@ -1413,6 +1419,19 @@ function setupNativePanelBridge() {
       const pendingChromeSyncDomains = new Set();
       bridge.onChromeLoginSynced((payload) => {
         const domains = Array.isArray(payload?.domains) ? payload.domains.filter(Boolean).map((d) => String(d).toLowerCase()) : [];
+        const activeSingleSync = pendingSinglePanelLoginSync;
+        if (activeSingleSync) {
+          const targetPanel = panels.find((p) => p && p.id === activeSingleSync.panelId);
+          const targetDomains = activeSingleSync.hosts || [];
+          const matchesSingle = !domains.length || !targetDomains.length || domains.some((d) => targetDomains.some((h) => h === d || h.endsWith('.' + d) || d.endsWith('.' + h)));
+          if (targetPanel && matchesSingle) {
+            if (activeSingleSync.timer) clearTimeout(activeSingleSync.timer);
+            pendingSinglePanelLoginSync = null;
+            clearSinglePanelSyncBusy(activeSingleSync.button);
+            setPanelForceLoginBanner(targetPanel, false);
+            reloadPanelIframe(targetPanel);
+          }
+        }
         for (const d of domains) pendingChromeSyncDomains.add(d);
         if (chromeSyncReloadTimer) clearTimeout(chromeSyncReloadTimer);
         chromeSyncReloadTimer = setTimeout(() => {
@@ -2201,6 +2220,11 @@ function populatePanelHeaderRight(
   }
   children.push(
     createIconButtonWithMarkup(
+      'sync-login-panel-btn',
+      getLocalizedText('btnSyncLoginPanelTitle', '同步登录信息'),
+      SYNC_LOGIN_ICON_SVG
+    ),
+    createIconButtonWithMarkup(
       'refresh-panel-btn',
       getLocalizedText('btnRefreshPanelTitle', 'Refresh'),
       '<span class="material-symbols-outlined">refresh</span>'
@@ -2343,6 +2367,7 @@ async function reloadPanelIframe(panel, overrideUrl = null, { isRecoveryReload =
   clearPanelResponsePending(panel.id);
 
   panel.verificationRequired = false;
+  panel.captchaRequired = false;
   panel.frameErrorUrl = null;
   panel.authLoginRedirect = false;
   panel.loginRequired = false;
@@ -2459,6 +2484,13 @@ function bindPanelHeaderActions(panelId) {
   if (openTopLevelBtn) {
     openTopLevelBtn.addEventListener('click', () => {
       openProviderTopLevel(panel);
+    });
+  }
+
+  const syncLoginBtn = panelEl.querySelector('.sync-login-panel-btn');
+  if (syncLoginBtn) {
+    syncLoginBtn.addEventListener('click', () => {
+      syncSinglePanelLoginInfo(panelId, syncLoginBtn);
     });
   }
 
@@ -3148,6 +3180,14 @@ function handleProviderStatusMessage(event) {
     try { window.__ikunNativePanelBridge?.openChromeSyncSettings?.(); } catch (_) {}
     return;
   }
+  if (data.type === 'IKUNCHAT_SYNC_PROVIDER_LOGIN') {
+    const sourcePanel = findMessageSourcePanel(panels, event);
+    if (sourcePanel) {
+      const headerSyncBtn = document.getElementById(sourcePanel.id)?.querySelector('.sync-login-panel-btn') || null;
+      syncSinglePanelLoginInfo(sourcePanel.id, headerSyncBtn);
+    }
+    return;
+  }
   if (data.type === 'IKUNCHAT_OPEN_PROVIDER_LOGIN_IN_CHROME') {
     const sourcePanel = findMessageSourcePanel(panels, event);
     if (sourcePanel) openPanelLoginInChrome(sourcePanel);
@@ -3191,6 +3231,7 @@ function handleProviderStatusMessage(event) {
       }
       panel.loginRequired = Boolean(data.login);
       panel.pageErrorActive = Boolean(data.pageError);
+      panel.captchaRequired = Boolean(data.captcha);
       syncPanelVerificationIndicator(panel);
       break;
     case IKUNCHAT_PROVIDER_LOCATION:
@@ -3224,15 +3265,9 @@ function handleProviderStatusMessage(event) {
       break;
     case IKUNCHAT_PROVIDER_VERIFICATION: {
       const required = data.active === true;
-      const wasRequired = panel.verificationRequired === true;
       panel.verificationRequired = required;
       syncPanelVerificationIndicator(panel, required);
-      if (required && !wasRequired) {
-        showToast(getLocalizedText(
-          'qwenVerificationRequired',
-          'Qwen requires slider verification. Complete it in the panel, or click "Verify" in the panel header to finish it in a new tab, then refresh the panel.'
-        ));
-      }
+      updatePanelErrorButton();
       break;
     }
     case IKUNCHAT_PROVIDER_BUSY:
@@ -3512,6 +3547,12 @@ function refreshPanelHeaderLocalizedTexts() {
   });
   document.querySelectorAll('#panel-grid .panel').forEach((panelEl) => {
     const panelId = panelEl.id;
+    const syncLoginBtn = panelEl.querySelector('.sync-login-panel-btn');
+    if (syncLoginBtn) {
+      const label = getLocalizedText('btnSyncLoginPanelTitle', '同步登录信息');
+      syncLoginBtn.title = label;
+      syncLoginBtn.setAttribute('aria-label', label);
+    }
     const refreshBtn = panelEl.querySelector('.refresh-panel-btn');
     if (refreshBtn) {
       const label = getLocalizedText('btnRefreshPanelTitle', 'Refresh');
@@ -4176,6 +4217,7 @@ async function addPanel(providerId, { saveConfig = true, geminiAccountIndex } = 
     pendingCookieCleanupBlocked: cookieSyncBlocked,
     pageNeededWidth: 0,
     verificationRequired: false,
+    captchaRequired: false,
     loginRequired: false,
     syncLoginForced: false,
     frameErrorUrl: null,
@@ -4434,6 +4476,7 @@ async function switchPanelProvider(panelId, newProviderId) {
   populatePanelHeaderRight(headerRight, newProviderId, nextGeminiAccountIndex, panelId);
   syncPanelMutedVisual(panelEl, panelId);
   panel.verificationRequired = false;
+  panel.captchaRequired = false;
   panel.loginRequired = false;
   panel.syncLoginForced = false;
   panel.frameErrorUrl = null;
@@ -4495,6 +4538,7 @@ function isPanelAttentionRequired(panel) {
   return Boolean(
     panel && (
       panel.verificationRequired === true ||
+      panel.captchaRequired === true ||
       panel.responseSlow === true ||
       panel.loginRequired === true ||
       panel.authLoginRedirect === true ||
@@ -4510,21 +4554,37 @@ function getPanelAttentionReasonText(panel) {
   if (panel.loginRequired) reasons.push(getLocalizedText('panelAlertLoginReason', '未登录 / 登录已失效'));
   if (panel.authLoginRedirect) reasons.push(getLocalizedText('panelAlertLoginRedirectReason', '页面跳转到了登录页'));
   if (panel.verificationRequired) reasons.push(getLocalizedText('panelAlertVerifyReason', '需要完成滑块/人机验证'));
+  if (panel.captchaRequired) reasons.push(getLocalizedText('panelAlertCaptchaReason', '需要点击完成人机/身份验证'));
   if (panel.pageErrorActive) reasons.push(getLocalizedText('panelAlertErrorReason', '页面报错弹窗或安全验证拦截'));
   if (panel.frameErrorUrl) reasons.push(getLocalizedText('panelAlertFrameErrorReason', '页面加载失败'));
   if (panel.responseSlow) reasons.push(getLocalizedText('panelAlertTimeoutReason', '提问后超过 4 分钟未完成回答'));
   return reasons.join('；');
 }
 
+function getPanelSendErrorReasonText(reason) {
+  const key = String(reason || '').trim();
+  const labels = {
+    'submit-failed': '发送失败，消息未提交',
+    'control-not-found': '未找到输入框或发送按钮',
+    'timeout': '发送超时，未检测到提交',
+    'action-timeout': '发送超时，未检测到提交',
+    'injection-error': '写入问题内容失败',
+    'injection-error-submit': '发送失败，消息未提交'
+  };
+  return labels[key] || `发送失败（${key || '未知错误'}）`;
+}
+
 function getPanelIssueEntries() {
   return panels
-    .filter((panel) => panel && isPanelAttentionRequired(panel))
+    .filter((panel) => panel && (isPanelAttentionRequired(panel) || panel.sendError?.reason))
     .map((panel) => {
       const provider = getProviderById(panel.providerId);
+      const reasons = [getPanelAttentionReasonText(panel)];
+      if (panel.sendError?.reason) reasons.push(getPanelSendErrorReasonText(panel.sendError.reason));
       return {
         panel,
         providerName: provider?.name || panel.providerId || 'AI',
-        reason: getPanelAttentionReasonText(panel) || '页面异常'
+        reason: reasons.filter(Boolean).join('；') || '页面异常'
       };
     });
 }
@@ -4539,22 +4599,36 @@ function focusPanelFromPanelIssue(panel) {
   if (!panel) return;
   const panelEl = document.getElementById(panel.id);
   if (!panelEl) return;
-  try {
-    panelEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
-  } catch {
-    panelEl.scrollIntoView();
+
+  // Jump to the problematic panel exactly like clicking its top selector chip:
+  // leave any other maximized panel first, then scroll this panel to the left edge.
+  if (maximizedPanelId && maximizedPanelId !== panel.id) {
+    restoreMaximizedPanel();
   }
+  if (maximizedPanelId !== panel.id) {
+    scrollPanelToLeftEdge(panel.id, { smooth: false });
+  }
+
   panelEl.classList.remove('panel-issue-flash');
   void panelEl.offsetWidth;
   panelEl.classList.add('panel-issue-flash');
   setTimeout(() => panelEl.classList.remove('panel-issue-flash'), 1800);
-  if (isNativePanel(panel)) {
-    try {
-      getNativePanelBridge()?.focus?.(panel.id);
-    } catch {
-      // ignore
+
+  setTimeout(() => {
+    if (isNativePanel(panel)) {
+      try {
+        getNativePanelBridge()?.focus?.(panel.id);
+      } catch {
+        // ignore
+      }
+    } else if (panel.iframe) {
+      try {
+        panel.iframe.focus({ preventScroll: true });
+      } catch {
+        // ignore
+      }
     }
-  }
+  }, 60);
 }
 
 function renderPanelErrorMenu(btn, issues) {
@@ -4584,9 +4658,9 @@ function renderPanelErrorMenu(btn, issues) {
       item.dataset.panelId = panel.id;
 
       const icon = document.createElement('span');
-      icon.className = 'material-symbols-outlined panel-error-item-icon';
+      icon.className = 'panel-error-item-icon';
       icon.setAttribute('aria-hidden', 'true');
-      icon.textContent = 'error';
+      icon.innerHTML = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>';
 
       const text = document.createElement('span');
       text.className = 'panel-error-item-text';
@@ -4599,10 +4673,9 @@ function renderPanelErrorMenu(btn, issues) {
       text.append(provider, detail);
 
       const arrow = document.createElement('span');
-      arrow.className = 'material-symbols-outlined panel-error-item-arrow';
+      arrow.className = 'panel-error-item-arrow';
       arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = 'chevron_right';
-
+      arrow.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>';
       item.append(icon, text, arrow);
       item.addEventListener('click', () => {
         closePanelErrorMenu();
@@ -4766,41 +4839,8 @@ function removePanelForceLoginOverlay(panel) {
 }
 
 function ensurePanelForceLoginOverlay(panel, attempt = 0) {
-  const panelEl = document.getElementById(panel.id);
-  if (!panelEl) {
-    if (attempt < 5) setTimeout(() => ensurePanelForceLoginOverlay(panel, attempt + 1), 250);
-    return null;
-  }
-  const container = panelEl.querySelector('.panel-iframe-container');
-  if (!container) {
-    if (attempt < 5) setTimeout(() => ensurePanelForceLoginOverlay(panel, attempt + 1), 250);
-    return null;
-  }
-  const existing = container.querySelector(FORCE_LOGIN_OVERLAY_SELECTOR);
-  if (existing) return existing;
-  const overlay = document.createElement('div');
-  overlay.className = FORCE_LOGIN_OVERLAY_SELECTOR.slice(1);
-  overlay.style.cssText = 'position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#ffffff;cursor:not-allowed;user-select:none;';
-  const box = document.createElement('div');
-  box.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:17px;padding:23px 37px 22px;background:rgba(255,255,255,0.97);border:3px solid #dc2626;border-radius:20px;box-shadow:0 12px 37px rgba(220,38,38,0.18);pointer-events:none;';
-  box.innerHTML = '<div style="display:flex;align-items:center;gap:16px;"><div style="width:49px;height:49px;border-radius:50%;background:#dc2626;color:#ffffff;font-size:32px;font-weight:700;line-height:49px;text-align:center;font-family:Arial,sans-serif;">!</div><div style="font-size:29px;font-weight:500;color:#dc2626;letter-spacing:0.7px;font-family:\'Microsoft YaHei\',system-ui,sans-serif;white-space:nowrap;">请同步登录信息</div></div><button type="button" id="ikun-panel-force-login-btn" style="pointer-events:auto;cursor:pointer;border:none;outline:none;border-radius:999px;background:#dc2626;color:#ffffff;font-size:20px;font-weight:500;padding:7px 40px;font-family:\'Microsoft YaHei\',system-ui,sans-serif;letter-spacing:1.4px;box-shadow:0 4px 12px rgba(220,38,38,0.25);">登录</button>';
-  const btn = box.querySelector('#ikun-panel-force-login-btn');
-  if (btn) {
-    btn.addEventListener('click', (ev) => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      openPanelLoginInChrome(panel);
-    });
-  }
-  overlay.appendChild(box);
-  ['wheel', 'touchmove', 'contextmenu', 'mousedown', 'pointerdown', 'keydown'].forEach((type) => {
-    overlay.addEventListener(type, (ev) => {
-      ev.preventDefault();
-      ev.stopPropagation();
-    }, { passive: false });
-  });
-  container.appendChild(overlay);
-  return overlay;
+  removePanelForceLoginOverlay(panel);
+  return null;
 }
 
 function isPanelOnErrorFrame(panel) {
@@ -4815,16 +4855,7 @@ function isPanelOnErrorFrame(panel) {
 
 function refreshPanelErrorOverlay(panel) {
   if (!panel) return;
-  const shouldShow = Boolean(
-    panel.frameErrorUrl ||
-    panel.authLoginRedirect ||
-    (panel.syncLoginForced && isPanelOnErrorFrame(panel))
-  );
-  if (shouldShow && !isNativePanel(panel)) {
-    ensurePanelForceLoginOverlay(panel);
-  } else {
-    removePanelForceLoginOverlay(panel);
-  }
+  removePanelForceLoginOverlay(panel);
 }
 
 function clearPanelLoginBannerTimers(panel) {
@@ -4855,67 +4886,23 @@ function sendPanelForceLoginBanner(panel, show) {
 function setPanelForceLoginBanner(panel, show) {
   if (!panel) return;
   clearPanelLoginBannerTimers(panel);
-  const token = nextPanelLoginBannerToken(panel);
-  panel.syncLoginForced = Boolean(show);
-  if (!show) {
-    refreshPanelErrorOverlay(panel);
-    sendPanelForceLoginBanner(panel, false);
-    return;
-  }
-  if (!isNativePanel(panel) && isPanelOnErrorFrame(panel)) {
-    ensurePanelForceLoginOverlay(panel);
-    return;
-  }
-  sendPanelForceLoginBanner(panel, true);
-  // Content script may still be booting after the post-sync iframe reload.
-  panel._loginBannerTimers = [];
-  [900, 2200, 4500].forEach((delay) => {
-    const timer = setTimeout(() => {
-      if (panel._loginBannerToken !== token || !panel.syncLoginForced || panels.indexOf(panel) === -1) return;
-      if (!isNativePanel(panel) && isPanelOnErrorFrame(panel)) {
-        ensurePanelForceLoginOverlay(panel);
-        return;
-      }
-      sendPanelForceLoginBanner(panel, true);
-    }, delay);
-    panel._loginBannerTimers.push(timer);
-  });
+  panel.syncLoginForced = false;
+  removePanelForceLoginOverlay(panel);
+  try { sendPanelForceLoginBanner(panel, false); } catch (_) {}
 }
 
 function applySyncLoginBanners(providerIds) {
-  const required = new Set(Array.isArray(providerIds) ? providerIds.filter(Boolean) : []);
   for (const panel of panels) {
-    if (!panel || !panel.providerId) continue;
-    setPanelForceLoginBanner(panel, required.has(panel.providerId));
+    if (!panel) continue;
+    clearPanelLoginBannerTimers(panel);
+    panel.syncLoginForced = false;
+    removePanelForceLoginOverlay(panel);
   }
 }
 
 function handlePanelAttentionAction(panel) {
   if (!panel) return;
-  const provider = getProviderById(panel.providerId);
-  const providerName = provider?.name || panel.providerId;
-  if (panel.loginRequired) {
-    let loginUrl = provider?.topLevelUrl || provider?.url || getProviderFrameUrl(panel.providerId, panel);
-    if (panel.providerId === 'gemini') loginUrl = 'https://gemini.google.com/app';
-    else if (panel.providerId === 'google') loginUrl = 'https://www.google.com/search?udm=50';
-    else if (panel.providerId === 'chatglm') loginUrl = 'https://chatglm.cn/';
-
-    const bridge = getNativePanelBridge();
-    if (bridge && typeof bridge.openLoginWindow === 'function') {
-      bridge.openLoginWindow(panel.providerId, loginUrl).catch(() => {});
-      showToast(getLocalizedText(
-        'panelLoginWindowOpenedTip',
-        '已打开 $1 独立登录窗口（与软件共享登录态）。登录完成后直接关闭该窗口，面板会自动刷新。',
-        [providerName]
-      ));
-      return;
-    }
-    window.open(loginUrl, '_blank', 'noopener');
-    return;
-  }
-
   scrollPanelToLeftEdge(panel.id);
-  showToast(getPanelAttentionReasonText(panel) || getLocalizedText('panelAlertGenericTip', '该面板需要关注处理'));
 }
 
 function isCustomApiProvider(providerId) {
@@ -5602,6 +5589,17 @@ export async function broadcastMessage(text, autoSubmit = true) {
     );
     const rawNormalizedResults = normalizePanelResults(panelResults, targetPanels);
     const runtimeSkippedPanels = [];
+    rawNormalizedResults.forEach(result => {
+      if (!result?.panelId) return;
+      const panel = panels.find(candidate => candidate.id === result.panelId);
+      if (!panel) return;
+      if (result.ok || result.skipped) {
+        panel.sendError = null;
+      } else if (result.reason !== 'unsupported' && result.reason !== 'type-not-accepted') {
+        panel.sendError = { reason: result.reason || 'injection-error', at: Date.now() };
+      }
+    });
+    updatePanelErrorButton();
     const normalizedResults = hasAttachments
       ? rawNormalizedResults.map(result => {
           if (
@@ -5815,23 +5813,12 @@ export async function broadcastMessage(text, autoSubmit = true) {
     }
 
     if (failed > 0) {
-      const failedLabels = failedResults.map(
-        result => getProviderById(result.provider)?.name || result.provider
-      );
       const failedDetails = failedResults.map(
         result => `${result.provider}:${result.reason || 'injection-error'}`
       );
       console.warn(
         `[Multi-Panel] ${shouldAutoSubmit ? 'Send' : 'Fill'} failed for panels: ${failedDetails.join(', ')}`
       );
-      if (failedLabels.length > 0) {
-        const listStr = formatProviderList(failedLabels, getSnapshotLocale());
-        showToast(
-          shouldAutoSubmit
-            ? `Failed to send: ${listStr}`
-            : `Failed to fill: ${listStr}`
-        );
-      }
     }
 
     if (shouldAutoSubmit && totalSuccessful > 0) {
@@ -7013,11 +7000,102 @@ async function newChatAllProviders() {
   }, 1000);
 }
 
+let pendingSinglePanelLoginSync = null;
+
+function clearSinglePanelSyncBusy(btn) {
+  if (!btn) return;
+  btn.disabled = false;
+  btn.classList.remove('is-busy');
+}
+
+// Sync Chrome login cookies/tokens for one AI panel only, then reload that panel.
+async function syncSinglePanelLoginInfo(panelId, btn) {
+  const panel = panels.find((p) => p && p.id === panelId);
+  if (!panel) return;
+  if (btn && btn.disabled) return;
+  if (pendingSinglePanelLoginSync) {
+    if (pendingSinglePanelLoginSync.timer) clearTimeout(pendingSinglePanelLoginSync.timer);
+    clearSinglePanelSyncBusy(pendingSinglePanelLoginSync.button);
+    pendingSinglePanelLoginSync = null;
+  }
+  if (btn) {
+    btn.disabled = true;
+    btn.classList.add('is-busy');
+  }
+  const providerId = panel.providerId;
+  const hosts = getProviderMatchHosts(providerId);
+  try {
+    try {
+      postToPanelFrame(panel, {
+        context: 'multi-panel',
+        type: 'IKUNCHAT_REFRESH_LOGIN_STATE'
+      });
+    } catch (_) {}
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    try { syncPanelVerificationIndicator(panel); } catch (_) {}
+
+    const bridge = window.__ikunNativePanelBridge;
+    let syncRes = null;
+    if (bridge && typeof bridge.requestChromeSync === 'function') {
+      try {
+        syncRes = await bridge.requestChromeSync({
+          providerId,
+          domains: hosts,
+          promptOnUnlogged: false,
+          singleProvider: true
+        });
+      } catch (_) {
+        syncRes = null;
+      }
+    }
+    if (!syncRes || !syncRes.ok) {
+      showToast(getLocalizedText(
+        'msgRefreshLoginNoPlugin',
+        '未检测到 Chrome 登录同步插件，已刷新登录状态识别；请先在 Chrome 中启用“IkunChat 登录同步”插件后再同步。'
+      ));
+      clearSinglePanelSyncBusy(btn);
+      return;
+    }
+    if (Number(syncRes.clientsConnected) === 0) {
+      try {
+        if (panel.loginRequired && typeof window.__ikunApplySyncLoginBanners === 'function') {
+          window.__ikunApplySyncLoginBanners([providerId]);
+        }
+      } catch (_) {}
+      showToast(getLocalizedText(
+        'msgRefreshLoginNoPlugin',
+        '未检测到 Chrome 登录同步插件，已刷新登录状态识别；请先在 Chrome 中启用“IkunChat 登录同步”插件后再同步。'
+      ));
+      clearSinglePanelSyncBusy(btn);
+      return;
+    }
+    const pending = { panelId, providerId, hosts, button: btn, timer: null };
+    pendingSinglePanelLoginSync = pending;
+    pending.timer = setTimeout(() => {
+      if (pendingSinglePanelLoginSync !== pending) return;
+      pendingSinglePanelLoginSync = null;
+      clearSinglePanelSyncBusy(btn);
+      const target = panels.find((p) => p && p.id === panelId);
+      if (target) {
+        setPanelForceLoginBanner(target, false);
+        reloadPanelIframe(target);
+      }
+    }, 5000);
+  } catch (_) {
+    clearSinglePanelSyncBusy(btn);
+  }
+}
+
 // Re-detect each panel's login state right now, then ask the Chrome login-sync
 // plugin to push the latest cookies / tokens.
 async function refreshLoginStatusAndSync() {
   const btn = document.getElementById('refresh-login-btn');
   if (!btn || btn.disabled) return;
+  if (pendingSinglePanelLoginSync) {
+    if (pendingSinglePanelLoginSync.timer) clearTimeout(pendingSinglePanelLoginSync.timer);
+    clearSinglePanelSyncBusy(pendingSinglePanelLoginSync.button);
+    pendingSinglePanelLoginSync = null;
+  }
   btn.disabled = true;
   btn.classList.add('is-busy');
   try {

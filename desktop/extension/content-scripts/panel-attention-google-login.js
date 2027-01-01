@@ -94,6 +94,11 @@
     try { if (document.body) document.body.style.overflow = loginLock.prevBodyOverflow || ''; } catch (_) {}
   }
   function syncLoginIndicator(show, forceLogin) {
+    // 登录/同步提示弹窗已关闭：不再展示遮罩，也不锁定页面操作。
+    try { document.getElementById(LOGIN_BADGE_ID)?.remove(); } catch (_) {}
+    loginBadgeMode = '';
+    try { unlockLoginPage(); } catch (_) {}
+    return;
     const mode = show ? (forceLogin ? 'login' : 'confirm') : '';
     const existing = document.getElementById(LOGIN_BADGE_ID);
     if (!show) {
@@ -113,17 +118,21 @@
     }
     if (!document.body) return;
     const btnLabel = forceLogin ? '登录' : '确定';
+    const syncIconSvg = forceLogin ? '' : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:20px;height:20px;fill:currentColor;display:block;flex:0 0 auto;"><path d="M7.5 2.5L2 9.5L6.5 8.6V21H8.5V2.5Z"></path><path d="M16.5 21.5L22 14.5L17.5 15.4V3H15.5V21.5Z"></path></svg>';
+    const btnStyle = forceLogin
+      ? 'pointer-events:auto;cursor:pointer;border:none;outline:none;border-radius:999px;background:#dc2626;color:#ffffff;font-size:20px;font-weight:500;padding:7px 40px;font-family:\'Microsoft YaHei\',system-ui,sans-serif;letter-spacing:1.4px;box-shadow:0 4px 12px rgba(220,38,38,0.25);'
+      : 'pointer-events:auto;cursor:pointer;border:none;outline:none;border-radius:999px;background:#dc2626;color:#ffffff;font-size:20px;font-weight:500;padding:7px 34px;font-family:\'Microsoft YaHei\',system-ui,sans-serif;letter-spacing:1.4px;box-shadow:0 4px 12px rgba(220,38,38,0.25);display:inline-flex;align-items:center;justify-content:center;gap:8px;';
     const badge = document.createElement('div');
     badge.id = LOGIN_BADGE_ID;
     badge.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483647;display:flex;flex-direction:column;align-items:center;gap:17px;padding:23px 37px 22px;background:rgba(255,255,255,0.97);border:3px solid #dc2626;border-radius:20px;box-shadow:0 12px 37px rgba(220,38,38,0.18);pointer-events:none;user-select:none;';
-    badge.innerHTML = '<div style="display:flex;align-items:center;gap:16px;"><div style="width:49px;height:49px;border-radius:50%;background:#dc2626;color:#ffffff;font-size:32px;font-weight:700;line-height:49px;text-align:center;font-family:Arial,sans-serif;">!</div><div style="font-size:29px;font-weight:500;color:#dc2626;letter-spacing:0.7px;font-family:\'Microsoft YaHei\',system-ui,sans-serif;white-space:nowrap;">请同步登录信息</div></div><button type="button" id="ikun-login-sync-open-btn" style="pointer-events:auto;cursor:pointer;border:none;outline:none;border-radius:999px;background:#dc2626;color:#ffffff;font-size:20px;font-weight:500;padding:7px 40px;font-family:\'Microsoft YaHei\',system-ui,sans-serif;letter-spacing:1.4px;box-shadow:0 4px 12px rgba(220,38,38,0.25);">' + btnLabel + '</button>';
+    badge.innerHTML = '<div style="display:flex;align-items:center;gap:16px;"><div style="width:49px;height:49px;border-radius:50%;background:#dc2626;color:#ffffff;font-size:32px;font-weight:700;line-height:49px;text-align:center;font-family:Arial,sans-serif;">!</div><div style="font-size:29px;font-weight:500;color:#dc2626;letter-spacing:0.7px;font-family:\'Microsoft YaHei\',system-ui,sans-serif;white-space:nowrap;">请同步登录信息</div></div><button type="button" id="ikun-login-sync-open-btn" style="' + btnStyle + '">' + syncIconSvg + '<span>' + btnLabel + '</span></button>';
     badge.querySelector('#ikun-login-sync-open-btn')?.addEventListener('click', (ev) => {
       ev.preventDefault();
       ev.stopPropagation();
       try {
         window.parent.postMessage({
           context: CONTEXT,
-          type: forceLogin ? 'IKUNCHAT_OPEN_PROVIDER_LOGIN_IN_CHROME' : 'IKUNCHAT_OPEN_CHROME_SYNC_SETTINGS'
+          type: forceLogin ? 'IKUNCHAT_OPEN_PROVIDER_LOGIN_IN_CHROME' : 'IKUNCHAT_SYNC_PROVIDER_LOGIN'
         }, EXT_ORIGIN);
       } catch (_) {}
     }, true);

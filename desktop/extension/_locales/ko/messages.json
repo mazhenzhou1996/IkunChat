@@ -1504,6 +1504,9 @@
   "googleAccountTitle": {
     "message": "Google 계정 (/u/0, /u/1, …)"
   },
+  "btnSyncLoginPanelTitle": {
+    "message": "로그인 정보 동기화"
+  },
   "btnRefreshPanelTitle": {
     "message": "새로고침"
   },

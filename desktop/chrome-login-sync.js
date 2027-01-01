@@ -49,11 +49,18 @@ const COOKIE_QUERIES = [
   { domain: 'x.ai' },
   { domain: 'perplexity.ai' },
   { domain: 'muse.ai' },
-  { domain: 'copilot.com' },
   { domain: 'microsoft.com' },
   { domain: 'live.com' },
   { domain: 'microsoftonline.com' },
-  { domain: 'msftauth.net' }
+  { domain: 'msftauth.net' },
+  { domain: 'xiaohuanxiong.com' },
+  { url: 'https://xiaohuanxiong.com/' },
+  { domain: 'minimax.cn' },
+  { url: 'https://agent.minimax.cn/' },
+  { domain: 'xfyun.cn' },
+  { url: 'https://xinghuo.xfyun.cn/' },
+  { domain: 'stepfun.com' },
+  { url: 'https://studio.stepfun.com/' }
 ];
 
 const STORAGE_ORIGINS = [
@@ -68,10 +75,71 @@ const STORAGE_ORIGINS = [
   'https://longcat.chat',
   'https://gemini.google.com',
   'https://muse.ai',
-  'https://copilot.com'
+  'https://xiaohuanxiong.com',
+  'https://agent.minimax.cn',
+  'https://xinghuo.xfyun.cn',
+  'https://studio.stepfun.com'
 ];
 
 const PLUGIN_FILES = ['manifest.json', 'background.js', 'popup.html', 'popup.js', 'icon-16.png', 'icon-48.png', 'icon-128.png'];
+
+// Extra cookie/storage domains needed by providers whose login spans more than
+// the visible chat host (e.g. Google auth cookies, Qwen's Alibaba SSO).
+const PROVIDER_SYNC_DOMAINS = {
+  'qwen-cn': ['qianwen.com', 'tongyi.com', 'taobao.com', 'alibaba.com', 'alipay.com', 'aliyun.com', 'tmall.com'],
+  gemini: ['google.com', 'google.com.hk', 'google.co.jp', 'gemini.google.com', 'accounts.google.com', 'mail.google.com'],
+  google: ['google.com', 'google.com.hk', 'google.co.jp', 'google.com', 'accounts.google.com', 'mail.google.com'],
+  kimi: ['kimi.com', 'moonshot.cn'],
+  chatglm: ['chatglm.cn', 'bigmodel.cn'],
+  doubao: ['doubao.com'],
+  yuanbao: ['yuanbao.tencent.com'],
+  lingguang: ['lingguang.com'],
+  longcat: ['longcat.chat'],
+  grok: ['grok.com', 'x.ai'],
+  deepseek: ['deepseek.com'],
+  xiaohongshu: ['xiaohongshu.com'],
+  muse: ['muse.ai'],
+  'duck-ai': ['duck.ai'],
+  xiaohuanxiong: ['xiaohuanxiong.com'],
+  'minimax-ai': ['minimax.cn', 'agent.minimax.cn'],
+  xinghuo: ['xfyun.cn'],
+  'stepfun-studio': ['stepfun.com']
+};
+
+function normalizeScopeDomain(value) {
+  return String(value || '').trim().toLowerCase().replace(/^\.+/, '').replace(/\/.*$/, '');
+}
+
+function hostMatchesScopeDomains(host, domains) {
+  const h = normalizeScopeDomain(host);
+  if (!h) return false;
+  return domains.some((d) => h === d || h.endsWith('.' + d) || d.endsWith('.' + h));
+}
+
+function getCookieQueryHost(query) {
+  if (!query || typeof query !== 'object') return '';
+  if (query.domain) return normalizeScopeDomain(query.domain);
+  if (query.url) {
+    try { return new URL(query.url).hostname.toLowerCase(); } catch (_) { return ''; }
+  }
+  return '';
+}
+
+function getScopedDomainsPayload() {
+  const scope = state.syncScope;
+  if (!scope || !Array.isArray(scope.domains) || !scope.domains.length) {
+    return { queries: COOKIE_QUERIES, storageOrigins: STORAGE_ORIGINS };
+  }
+  const domains = scope.domains;
+  const queries = COOKIE_QUERIES.filter((q) => hostMatchesScopeDomains(getCookieQueryHost(q), domains));
+  const storageOrigins = STORAGE_ORIGINS.filter((origin) => {
+    try { return hostMatchesScopeDomains(new URL(origin).hostname, domains); } catch (_) { return false; }
+  });
+  if (!queries.length) {
+    for (const d of domains) queries.push({ domain: d });
+  }
+  return { queries, storageOrigins };
+}
 
 const state = {
   server: null,
@@ -91,6 +159,7 @@ const state = {
   heartbeatTimer: null,
   applying: false,
   promptOnUnloggedSync: false,
+  syncScope: null,
   postSyncCheckTimer: null,
   loginDialogWin: null,
   loginDialogMode: 'unlogged',
@@ -157,7 +226,7 @@ function getStatusPayload() {
     pluginDir: state.pluginDir,
     wantSync: state.wantSync,
     clientsConnected: state.clients.size,
-    pluginConnected: state.clients.size > 0 || (Date.now() - state.pluginLastSeenAt < 45000),
+    pluginConnected: state.clients.size > 0,
     pluginLastSeenAt: state.pluginLastSeenAt,
     autoImporting: state.autoImportStatus === 'running',
     autoImportStatus: state.autoImportStatus,
@@ -387,7 +456,23 @@ async function doPrimeGoogleEmbeddedSession() {
 }
 
 async function applyLoginBundle(body) {
-  const rawCookies = Array.isArray(body.cookies) ? body.cookies : [];
+  const scopeDomains = state.syncScope && Array.isArray(state.syncScope.domains) && state.syncScope.domains.length
+    ? state.syncScope.domains
+    : null;
+  const rawCookiesAll = Array.isArray(body.cookies) ? body.cookies : [];
+  const rawCookies = scopeDomains
+    ? rawCookiesAll.filter((c) => {
+      const domain = normalizeScopeDomain(c && c.domain);
+      if (domain) return hostMatchesScopeDomains(domain, scopeDomains);
+      try { return hostMatchesScopeDomains(new URL(String(c && c.url || '')).hostname, scopeDomains); } catch (_) { return false; }
+    })
+    : rawCookiesAll;
+  const localStorageBundlesAll = Array.isArray(body.localStorage) ? body.localStorage : [];
+  const localStorageBundles = scopeDomains
+    ? localStorageBundlesAll.filter((bundle) => {
+      try { return hostMatchesScopeDomains(new URL(String(bundle && bundle.origin || '')).hostname, scopeDomains); } catch (_) { return false; }
+    })
+    : localStorageBundlesAll;
   const dedup = new Map();
   for (const c of rawCookies) {
     const details = normalizeCookieDetails(c || {});
@@ -444,7 +529,7 @@ async function applyLoginBundle(body) {
   let primedGoogle = false;
   let storageResult = { appliedCount: 0, applied: [] };
   try {
-    storageResult = await writeLocalStorageBundles(body.localStorage);
+    storageResult = await writeLocalStorageBundles(localStorageBundles);
   } catch (err) {
     warnings.push('local_storage_failed: ' + String(err && err.message ? err.message : err));
   }
@@ -473,7 +558,7 @@ async function applyLoginBundle(body) {
   broadcastStatus();
 
   const domainSet = new Set(rawCookies.map((c) => String(c?.domain || '').replace(/^\./, '').toLowerCase()).filter(Boolean));
-  for (const bundle of Array.isArray(body.localStorage) ? body.localStorage : []) {
+  for (const bundle of localStorageBundles) {
     try {
       const host = new URL(String(bundle?.origin || '')).hostname.toLowerCase();
       if (host) domainSet.add(host);
@@ -540,14 +625,13 @@ function handleHttpRequest(req, res) {
   const pathname = parsedUrl.pathname;
 
   if (pathname === '/status' && req.method === 'GET') {
-    state.pluginLastSeenAt = Date.now();
     sendJson(req, res, 200, getStatusPayload());
     return;
   }
 
   if (pathname === '/domains' && req.method === 'GET') {
-    state.pluginLastSeenAt = Date.now();
-    sendJson(req, res, 200, { ok: true, queries: COOKIE_QUERIES, storageOrigins: STORAGE_ORIGINS });
+    const scoped = getScopedDomainsPayload();
+    sendJson(req, res, 200, { ok: true, queries: scoped.queries, storageOrigins: scoped.storageOrigins });
     return;
   }
 
@@ -570,7 +654,9 @@ function handleHttpRequest(req, res) {
     state.clients.add(res);
     broadcastStatus();
     req.on('close', () => {
-      state.clients.delete(res);
+      if (state.clients.delete(res)) {
+        broadcastStatus();
+      }
     });
     return;
   }
@@ -618,6 +704,7 @@ function handleHttpRequest(req, res) {
         sendJson(req, res, 400, { ok: false, error: String(err && err.message ? err.message : err) });
       } finally {
         state.applying = false;
+        state.syncScope = null;
       }
     });
     return;
@@ -640,7 +727,11 @@ function startServer() {
       state.port = PORTS[index];
       state.heartbeatTimer = setInterval(() => {
         for (const res of state.clients) {
-          try { res.write(`: ping ${Date.now()}\n\n`); } catch (_) { state.clients.delete(res); }
+          try { res.write(`: ping ${Date.now()}\n\n`); } catch (_) {
+            if (state.clients.delete(res)) {
+              broadcastStatus();
+            }
+          }
         }
       }, 20000);
       if (typeof state.heartbeatTimer.unref === 'function') state.heartbeatTimer.unref();
@@ -651,11 +742,26 @@ function startServer() {
 }
 
 function requestSyncFromIkunChat(opts = {}) {
-  if (opts && opts.promptOnUnlogged) state.promptOnUnloggedSync = true;
+  const options = opts && typeof opts === 'object' ? opts : {};
+  const providerId = String(options.providerId || '').trim();
+  const scopedDomainSet = new Set();
+  if (providerId || Array.isArray(options.domains)) {
+    for (const d of Array.isArray(options.domains) ? options.domains : []) {
+      const n = normalizeScopeDomain(d);
+      if (n) scopedDomainSet.add(n);
+    }
+    for (const d of PROVIDER_SYNC_DOMAINS[providerId] || []) {
+      const n = normalizeScopeDomain(d);
+      if (n) scopedDomainSet.add(n);
+    }
+  }
+  const scoped = providerId || scopedDomainSet.size > 0;
+  state.syncScope = scoped ? { providerId, domains: Array.from(scopedDomainSet) } : null;
+  if (!scoped && options.promptOnUnlogged) state.promptOnUnloggedSync = true;
   state.wantSync = true;
   sendSseSyncEvent();
   broadcastStatus();
-  return { ok: true, clientsConnected: state.clients.size, wantSync: state.wantSync };
+  return { ok: true, clientsConnected: state.clients.size, wantSync: state.wantSync, scoped };
 }
 
 async function normalizeGoogleCookiesSameSiteNone() {
@@ -1133,32 +1239,16 @@ function openUrlsInChrome(urls) {
   if (!list.length) {
     return { ok: false, error: 'invalid_url' };
   }
-  const exe = findChromeExecutable();
-  if (exe) {
-    try {
-      const launchOne = (url) => {
-        const child = spawn(exe, ['--new-tab', url], {
-          detached: true,
-          stdio: 'ignore'
-        });
-        child.on('error', () => {});
-        child.unref();
-      };
-      launchOne(list[0]);
-      // 多页面按间隔依次交给 Chrome，避免并发拉起多个实例导致异常退出
-      for (let i = 1; i < list.length; i += 1) {
-        setTimeout(() => {
-          try { launchOne(list[i]); } catch (_) {}
-        }, 1500 * i);
-      }
-      setTimeout(bringChromeWindowToFront, 1200);
-      return { ok: true, via: 'chrome', count: list.length, urls: list };
-    } catch (_) {
-      // fall back to system default browser below
-    }
-  }
-  for (const url of list) {
+  // Use the Windows shell (default browser, Chrome on this machine) instead of
+  // spawning chrome.exe directly from Electron. A direct detached spawn when
+  // Chrome is running in background mode creates the browser window hidden, so
+  // it looks like Chrome flashed and crashed; ShellExecute shows it normally.
+  const openOne = (url) => {
     try { shell.openExternal(url); } catch (_) {}
+  };
+  openOne(list[0]);
+  for (let i = 1; i < list.length; i += 1) {
+    setTimeout(() => openOne(list[i]), 500 * i);
   }
   return { ok: true, via: 'default-browser', count: list.length, urls: list };
 }

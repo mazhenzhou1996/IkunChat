@@ -367,6 +367,13 @@ body {
   color: var(--accent);
 }
 
+.panel-error-btn-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
 #panel-error-btn.has-error,
 #panel-error-btn.has-error:hover {
   color: var(--danger);
@@ -431,9 +438,11 @@ body {
 }
 
 .panel-error-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
   color: var(--danger);
-  font-size: 19px;
 }
 
 .panel-error-item-text {
@@ -461,9 +470,11 @@ body {
 }
 
 .panel-error-item-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
   color: var(--ink-4);
-  font-size: 18px;
 }
 
 .panel-issue-flash {
@@ -1481,6 +1492,7 @@ body {
   .panel-header-left .panel-drag-handle,
   .panel-header-right .mute-panel-btn,
   .panel-header-right .maximize-panel-btn,
+  .panel-header-right .sync-login-panel-btn,
   .panel-header-right .refresh-panel-btn,
   .panel-header-right .switch-provider-btn {
     display: none;
@@ -1551,6 +1563,12 @@ body {
 
 .panel-header-right .material-symbols-outlined {
   font-size: 16px;
+}
+
+.panel-header-right .sync-login-panel-btn .sync-login-icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
 }
 
 .panel-iframe-container {
@@ -3849,4 +3867,18 @@ html.snapshot-hide-cursor *::after {
 
 @keyframes export-all-spin {
   to { transform: rotate(360deg); }
+}
+
+.panel-header-right .sync-login-panel-btn.is-busy {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.panel-header-right .sync-login-panel-btn.is-busy .sync-login-icon {
+  animation: sync-login-panel-pulse 0.8s ease-in-out infinite;
+}
+
+@keyframes sync-login-panel-pulse {
+  0%, 100% { transform: translateY(-1px); opacity: 0.45; }
+  50% { transform: translateY(1px); opacity: 1; }
 }

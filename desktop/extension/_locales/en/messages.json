@@ -1498,6 +1498,9 @@
   "googleAccountTitle": {
     "message": "Google account (/u/0, /u/1, …)"
   },
+  "btnSyncLoginPanelTitle": {
+    "message": "Sync login info"
+  },
   "btnRefreshPanelTitle": {
     "message": "Refresh"
   },
