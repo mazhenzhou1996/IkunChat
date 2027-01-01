@@ -134,7 +134,7 @@
   const CHATGPT_PREVIEW_ATTEMPT_TIMEOUT_MS = 2500;
   const CHATGPT_PREVIEW_RETRY_DELAY_MS = 300;
   const SLOW_COMPOSER_PROVIDERS = new Set([
-    'deepseek', 'kimi', 'doubao', 'chatglm', 'zai-global', 'yuanbao'
+    'deepseek', 'kimi', 'doubao', 'chatglm', 'zai-global', 'yuanbao', 'qwen-cn'
   ]);
   const IMAGE_INJECTION_REASONS = Object.freeze({
     CONTROL_NOT_FOUND: 'control-not-found',
@@ -548,7 +548,9 @@
       'button[type="submit"]'
     ],
     'qwen-cn': [
-      '[data-chat-input-layout="true"] button[aria-label="发送消息"]'
+      '[data-chat-input-layout="true"] button[aria-label="发送消息"]',
+      '[data-chat-input-layout="true"] button[aria-label*="发送"]',
+      '[data-chat-input-layout="true"] button[type="submit"]'
     ],
     'qwen-global': [
       '#message-input-container .chat-prompt-send-button button.send-button',
@@ -592,10 +594,12 @@
       'form button:has(svg)'
     ],
     muse: [
+      'button[data-testid*="send" i]',
       'button[aria-label*="Send" i]',
       'button[aria-label*="发送"]',
       'button[type="submit"]',
-      'form button:has(svg)'
+      'form button:has(svg)',
+      'button[class*="send" i]:not([disabled])'
     ]
   };
 
@@ -3178,8 +3182,16 @@
       provider === 'chatglm' ||
       provider === 'zai-global' ||
       provider === 'perplexity' ||
+      provider === 'muse' ||
       GENERIC_OPTIONAL_PROVIDER_IDS.has(provider)
     ) {
+      if (provider === 'qwen-cn') {
+        const qwenSendButton = document.querySelector('[data-chat-input-layout="true"] button[aria-label*="发送"]');
+        if (qwenSendButton && !isElementEnabled(qwenSendButton)) {
+          console.log('[Text Injection] Qwen send button is still disabled; send is pending');
+          return false;
+        }
+      }
       console.log('[Text Injection] Provider send button not found, trying Enter key on input:', provider);
       try {
         const input = findProviderInput(provider);
@@ -3222,6 +3234,10 @@
     }
     if (provider === 'chatglm') {
       return hasDisabledChatGLMGlm54SendButton();
+    }
+    if (provider === 'qwen-cn') {
+      const qwenSendButton = document.querySelector('[data-chat-input-layout="true"] button[aria-label*="发送"]');
+      return Boolean(qwenSendButton && !isElementEnabled(qwenSendButton));
     }
     return false;
   }
@@ -4367,8 +4383,15 @@
         if (provider === 'qwen-cn') {
           // Qwen China uses Slate's beforeinput handler as its source of truth.
           // A DOM-only insertion is visible but leaves the send control disabled.
-          if (dispatchSyntheticBeforeInput(element, text)) {
+          if (dispatchSyntheticBeforeInput(element, text) && didTextInjectionPersist(element, text, beforeText)) {
             return true;
+          }
+          try {
+            if (document.execCommand && document.execCommand('insertText', false, text) && didTextInjectionPersist(element, text, beforeText)) {
+              return true;
+            }
+          } catch {
+            // fall through to the generic contenteditable insertion below
           }
         }
 

@@ -4508,10 +4508,170 @@ function getPanelAttentionReasonText(panel) {
   if (!panel) return '';
   const reasons = [];
   if (panel.loginRequired) reasons.push(getLocalizedText('panelAlertLoginReason', '未登录 / 登录已失效'));
+  if (panel.authLoginRedirect) reasons.push(getLocalizedText('panelAlertLoginRedirectReason', '页面跳转到了登录页'));
   if (panel.verificationRequired) reasons.push(getLocalizedText('panelAlertVerifyReason', '需要完成滑块/人机验证'));
   if (panel.pageErrorActive) reasons.push(getLocalizedText('panelAlertErrorReason', '页面报错弹窗或安全验证拦截'));
+  if (panel.frameErrorUrl) reasons.push(getLocalizedText('panelAlertFrameErrorReason', '页面加载失败'));
   if (panel.responseSlow) reasons.push(getLocalizedText('panelAlertTimeoutReason', '提问后超过 4 分钟未完成回答'));
   return reasons.join('；');
+}
+
+function getPanelIssueEntries() {
+  return panels
+    .filter((panel) => panel && isPanelAttentionRequired(panel))
+    .map((panel) => {
+      const provider = getProviderById(panel.providerId);
+      return {
+        panel,
+        providerName: provider?.name || panel.providerId || 'AI',
+        reason: getPanelAttentionReasonText(panel) || '页面异常'
+      };
+    });
+}
+
+function closePanelErrorMenu() {
+  document.querySelector('.panel-error-menu')?.remove();
+  const btn = document.getElementById('panel-error-btn');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function focusPanelFromPanelIssue(panel) {
+  if (!panel) return;
+  const panelEl = document.getElementById(panel.id);
+  if (!panelEl) return;
+  try {
+    panelEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+  } catch {
+    panelEl.scrollIntoView();
+  }
+  panelEl.classList.remove('panel-issue-flash');
+  void panelEl.offsetWidth;
+  panelEl.classList.add('panel-issue-flash');
+  setTimeout(() => panelEl.classList.remove('panel-issue-flash'), 1800);
+  if (isNativePanel(panel)) {
+    try {
+      getNativePanelBridge()?.focus?.(panel.id);
+    } catch {
+      // ignore
+    }
+  }
+}
+
+function renderPanelErrorMenu(btn, issues) {
+  closePanelErrorMenu();
+  if (!btn) return;
+  const menu = document.createElement('div');
+  menu.className = 'panel-error-menu';
+  menu.setAttribute('role', 'menu');
+  menu.dataset.signature = issues.map((item) => `${item.panel.id}:${item.reason}`).join('|');
+
+  const header = document.createElement('div');
+  header.className = 'panel-error-menu-header';
+  header.textContent = issues.length ? `报错信息（${issues.length}）` : '报错信息';
+  menu.appendChild(header);
+
+  if (!issues.length) {
+    const empty = document.createElement('div');
+    empty.className = 'panel-error-menu-empty';
+    empty.textContent = '暂无报错';
+    menu.appendChild(empty);
+  } else {
+    issues.forEach(({ panel, providerName, reason }) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'panel-error-item';
+      item.setAttribute('role', 'menuitem');
+      item.dataset.panelId = panel.id;
+
+      const icon = document.createElement('span');
+      icon.className = 'material-symbols-outlined panel-error-item-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = 'error';
+
+      const text = document.createElement('span');
+      text.className = 'panel-error-item-text';
+      const provider = document.createElement('span');
+      provider.className = 'panel-error-item-provider';
+      provider.textContent = providerName;
+      const detail = document.createElement('span');
+      detail.className = 'panel-error-item-reason';
+      detail.textContent = reason;
+      text.append(provider, detail);
+
+      const arrow = document.createElement('span');
+      arrow.className = 'material-symbols-outlined panel-error-item-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = 'chevron_right';
+
+      item.append(icon, text, arrow);
+      item.addEventListener('click', () => {
+        closePanelErrorMenu();
+        focusPanelFromPanelIssue(panel);
+      });
+      menu.appendChild(item);
+    });
+  }
+
+  document.body.appendChild(menu);
+  const rect = btn.getBoundingClientRect();
+  const menuWidth = Math.min(320, window.innerWidth - 24);
+  const left = Math.min(
+    Math.max(12, window.innerWidth - menuWidth - 12),
+    Math.max(12, rect.right - menuWidth)
+  );
+  menu.style.left = `${Math.round(left)}px`;
+  menu.style.top = `${Math.round(rect.bottom + 8)}px`;
+  btn.setAttribute('aria-expanded', 'true');
+}
+
+function updatePanelErrorButton() {
+  const btn = document.getElementById('panel-error-btn');
+  if (!btn) return;
+  const issues = getPanelIssueEntries();
+  btn.classList.toggle('has-error', issues.length > 0);
+  const title = issues.length ? `报错信息（${issues.length}）` : '报错信息';
+  btn.title = title;
+  btn.setAttribute('aria-label', title);
+  const openMenu = document.querySelector('.panel-error-menu');
+  if (openMenu) {
+    const signature = issues.map((item) => `${item.panel.id}:${item.reason}`).join('|');
+    if (openMenu.dataset.signature !== signature) {
+      renderPanelErrorMenu(btn, issues);
+    }
+  }
+}
+
+function togglePanelErrorMenu() {
+  const btn = document.getElementById('panel-error-btn');
+  if (!btn) return;
+  if (document.querySelector('.panel-error-menu')) {
+    closePanelErrorMenu();
+    return;
+  }
+  dismissExistingDropdownMenus('.add-panel-menu, .provider-switcher-menu, .panel-error-menu');
+  renderPanelErrorMenu(btn, getPanelIssueEntries());
+}
+
+function setupPanelErrorMenu() {
+  const btn = document.getElementById('panel-error-btn');
+  if (!btn || btn.dataset.bound === 'true') return;
+  btn.dataset.bound = 'true';
+  btn.setAttribute('aria-haspopup', 'menu');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', togglePanelErrorMenu);
+  document.addEventListener('mousedown', (event) => {
+    const menu = document.querySelector('.panel-error-menu');
+    if (!menu) return;
+    if (menu.contains(event.target) || btn.contains(event.target)) return;
+    closePanelErrorMenu();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closePanelErrorMenu();
+  });
+  window.addEventListener('resize', closePanelErrorMenu);
+  document.addEventListener('scroll', closePanelErrorMenu, true);
+  updatePanelErrorButton();
+  setInterval(updatePanelErrorButton, 1000);
 }
 
 function panelNeedsLoginAttention(panel) {
@@ -4548,6 +4708,7 @@ function syncPanelVerificationIndicator(panel) {
     selector.classList.toggle('is-response-timeout', Boolean(panel.responseSlow));
   }
   syncPanelSelectorOverflowLoginIndicator();
+  updatePanelErrorButton();
 }
 
 // ---------------------------------------------------------------------------
@@ -7418,6 +7579,7 @@ function setupEventListeners() {
 
   // Add panel button
   const addPanelBtn = document.getElementById('add-panel-btn');
+  setupPanelErrorMenu();
   if (addPanelBtn) {
     addPanelBtn.setAttribute('aria-haspopup', 'menu');
     addPanelBtn.setAttribute('aria-expanded', 'false');
@@ -8334,7 +8496,7 @@ async function showAddPanelMenu() {
   const usedProviders = panels.map(p => p.providerId);
   const availableProviders = enabledProviders.filter(p => !usedProviders.includes(p.id));
 
-  dismissExistingDropdownMenus('.add-panel-menu, .provider-switcher-menu');
+  dismissExistingDropdownMenus('.add-panel-menu, .provider-switcher-menu, .panel-error-menu');
 
   const btn = document.getElementById('add-panel-btn');
   const rect = btn.getBoundingClientRect();
