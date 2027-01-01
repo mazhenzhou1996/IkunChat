@@ -4202,7 +4202,7 @@ async function addPanel(providerId, { saveConfig = true, geminiAccountIndex } = 
   const useNativePanel = isNativePanelProvider(providerId) && !cookieSyncBlocked;
   iframe.setAttribute(
     'sandbox',
-    'allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox'
+    'allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads'
   );
   iframe.setAttribute('allow', 'clipboard-read; clipboard-write');
   if (useNativePanel) {

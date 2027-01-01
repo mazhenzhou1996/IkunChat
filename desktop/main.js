@@ -1319,7 +1319,89 @@ async function applyQianwenProxyBypass(ses) {
   }
 }
 
+const DOWNLOAD_MIME_EXTENSIONS = {
+  'image/png': '.png',
+  'image/jpeg': '.jpg',
+  'image/jpg': '.jpg',
+  'image/webp': '.webp',
+  'image/gif': '.gif',
+  'image/avif': '.avif',
+  'image/svg+xml': '.svg',
+  'image/bmp': '.bmp',
+  'video/mp4': '.mp4',
+  'video/webm': '.webm',
+  'application/pdf': '.pdf',
+  'application/json': '.json',
+  'application/zip': '.zip',
+  'text/plain': '.txt'
+};
+
+function makeSafeDownloadFilename(rawName, mimeType, sourceUrl) {
+  let name = String(rawName || '').split(/[\\/]/).pop() || '';
+  name = name.replace(/[\u0000-\u001f<>:"/\\|?*]/g, '_').trim().replace(/[. ]+$/g, '');
+  if (!name) {
+    try {
+      const pathname = decodeURIComponent(new URL(String(sourceUrl || '')).pathname || '');
+      name = path.posix.basename(pathname);
+    } catch {
+      name = '';
+    }
+  }
+  name = name.replace(/[\u0000-\u001f<>:"/\\|?*]/g, '_').trim().replace(/[. ]+$/g, '');
+  if (!name || name === '.' || name === '..') name = 'IkunChat-download';
+  if (!path.extname(name)) {
+    const mime = String(mimeType || '').split(';')[0].trim().toLowerCase();
+    const ext = DOWNLOAD_MIME_EXTENSIONS[mime];
+    if (ext) name += ext;
+  }
+  if (name.length > 180) {
+    const ext = path.extname(name).slice(0, 16);
+    name = name.slice(0, Math.max(1, 180 - ext.length)) + ext;
+  }
+  return name;
+}
+
+function getUniqueDownloadPath(dir, filename) {
+  const parsed = path.parse(filename);
+  let candidate = path.join(dir, filename);
+  let index = 1;
+  while (fs.existsSync(candidate)) {
+    candidate = path.join(dir, `${parsed.name} (${index})${parsed.ext}`);
+    index += 1;
+  }
+  return candidate;
+}
+
 function configureSession(ses) {
+  // Downloads triggered inside provider iframes/native panels (e.g. "Download"
+  // buttons on AI-generated images) go through the default session. Save them
+  // directly into the user's Downloads folder with a unique filename instead of
+  // silently dropping them.
+  if (ses && !ses.__ikunDownloadHandlerHooked) {
+    ses.__ikunDownloadHandlerHooked = true;
+    ses.on('will-download', (_event, item) => {
+      if (!item) return;
+      try {
+        const downloadsDir = app.getPath('downloads');
+        fs.mkdirSync(downloadsDir, { recursive: true });
+        const filename = makeSafeDownloadFilename(
+          item.getFilename(),
+          item.getMimeType(),
+          item.getURL()
+        );
+        const savePath = getUniqueDownloadPath(downloadsDir, filename);
+        item.setSavePath(savePath);
+        item.once('done', (_doneEvent, state) => {
+          if (state !== 'completed') {
+            console.warn('[download] stopped:', state, savePath);
+          }
+        });
+      } catch (err) {
+        console.warn('[download] failed to prepare save path:', err && err.message);
+      }
+    });
+  }
+
   // Google auth cookies often arrive without SameSite=None (defaulting to Lax),
   // which prevents them from being sent inside cross-site provider iframes.
   // Normalize Google cookies to SameSite=None; Secure once set so a session
