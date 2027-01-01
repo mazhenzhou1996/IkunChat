@@ -17,7 +17,15 @@ const MAX_BODY_BYTES = 24 * 1024 * 1024;
 const COOKIE_QUERIES = [
   { domain: 'google.com' },
   { domain: 'google.com.hk' },
-  { domain: 'google.com.jp' },
+  { domain: 'google.co.jp' },
+  // Explicit URL queries make sure host-only Google auth cookies (e.g. OSID on
+  // gemini.google.com, which Gemini's embedded iframe needs to stay signed in)
+  // are included alongside domain cookies.
+  { url: 'https://gemini.google.com/' },
+  { url: 'https://gemini.google.com/app' },
+  { url: 'https://www.google.com/' },
+  { url: 'https://accounts.google.com/' },
+  { url: 'https://mail.google.com/' },
   { domain: 'chatgpt.com' },
   { domain: 'openai.com' },
   { domain: 'claude.ai' },
@@ -40,6 +48,7 @@ const COOKIE_QUERIES = [
   { domain: 'grok.com' },
   { domain: 'x.ai' },
   { domain: 'perplexity.ai' },
+  { domain: 'muse.ai' },
   { domain: 'copilot.com' },
   { domain: 'microsoft.com' },
   { domain: 'live.com' },
@@ -57,7 +66,9 @@ const STORAGE_ORIGINS = [
   'https://www.qianwen.com',
   'https://www.lingguang.com',
   'https://longcat.chat',
-  'https://gemini.google.com'
+  'https://gemini.google.com',
+  'https://muse.ai',
+  'https://copilot.com'
 ];
 
 const PLUGIN_FILES = ['manifest.json', 'background.js', 'popup.html', 'popup.js', 'icon-16.png', 'icon-48.png', 'icon-128.png'];
@@ -177,12 +188,14 @@ function sendSseSyncEvent() {
 
 function isOriginAllowed(req) {
   const origin = String(req.headers.origin || '');
-  // Browser web pages always attach an Origin header on cross-origin requests;
-  // only Chrome extensions (or local CLI tools without Origin) may push/sync.
-  return origin === '' || origin.startsWith('chrome-extension://');
+  // Only the installed Chrome sync extension may push session data. Reject
+  // Origin-less local requests and regular web pages alike.
+  return origin.startsWith('chrome-extension://');
 }
 
 function setCors(req, res) {
+  // Read-only status/event endpoints stay reachable by the extension's SSE and
+  // polling requests; write access to /sync is gated by isOriginAllowed().
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -246,6 +259,7 @@ async function writeLocalStorageInHiddenWindow(origin, items) {
       backgroundThrottling: false
     }
   });
+  win.__ikunSyncHelper = true;
   try {
     const loadPromise = win.loadURL(origin + '/');
     await Promise.race([
@@ -319,18 +333,77 @@ async function writeLocalStorageBundles(bundles) {
   return { appliedCount, applied };
 }
 
+// Gemini's embedded iframe needs the host-only `OSID` cookie on gemini.google.com.
+// Chrome's cookie API does not always expose it, but a brief hidden top-level visit
+// to Gemini makes Google issue that cookie into IkunChat's shared session.
+let primeGooglePromise = null;
+
+async function primeGoogleEmbeddedSession() {
+  if (primeGooglePromise) return primeGooglePromise;
+  primeGooglePromise = doPrimeGoogleEmbeddedSession().finally(() => {
+    primeGooglePromise = null;
+  });
+  return primeGooglePromise;
+}
+
+async function doPrimeGoogleEmbeddedSession() {
+  if (!app.isReady()) return false;
+  const existing = await session.defaultSession.cookies.get({ domain: 'gemini.google.com' });
+  if (existing.some((c) => c.name === 'OSID' && c.value)) return false;
+  let win = null;
+  try {
+    win = new BrowserWindow({
+      show: false,
+      width: 1200,
+      height: 800,
+      skipTaskbar: true,
+      focusable: false,
+      webPreferences: {
+        session: session.defaultSession,
+        nodeIntegration: false,
+        contextIsolation: true,
+        backgroundThrottling: false,
+      },
+    });
+    win.__ikunSyncHelper = true;
+    try {
+      await Promise.race([
+        win.loadURL('https://gemini.google.com/app'),
+        new Promise((resolve) => setTimeout(resolve, 12000)),
+      ]);
+    } catch (_) {}
+    const deadline = Date.now() + 6000;
+    while (Date.now() < deadline && !win.isDestroyed()) {
+      const cookies = await session.defaultSession.cookies.get({ domain: 'gemini.google.com' });
+      if (cookies.some((c) => c.name === 'OSID' && c.value)) break;
+      await new Promise((resolve) => setTimeout(resolve, 300));
+    }
+  } finally {
+    if (win && !win.isDestroyed()) {
+      try { win.destroy(); } catch (_) {}
+    }
+  }
+  return true;
+}
+
 async function applyLoginBundle(body) {
   const rawCookies = Array.isArray(body.cookies) ? body.cookies : [];
   const dedup = new Map();
   for (const c of rawCookies) {
     const details = normalizeCookieDetails(c || {});
     if (!details) continue;
-    const key = `${(details.domain || '').toLowerCase()}|${details.path}|${details.name}`;
+    // Distinguish host-only cookies per subdomain (e.g. gemini.google.com OSID
+    // vs accounts.google.com OSID) from domain-wide `.google.com` cookies.
+    let host = '';
+    try { host = new URL(details.url).hostname.toLowerCase(); } catch (_) { continue; }
+    const scope = details.domain ? String(details.domain).toLowerCase() : `host:${host}`;
+    const key = `${scope}|${details.path}|${details.name}`;
     dedup.set(key, details);
   }
 
   const allDetails = Array.from(dedup.values());
   let cookieOk = 0;
+  let cookieFallback = 0;
   let cookieFail = 0;
   const batchSize = 24;
   for (let i = 0; i < allDetails.length; i += batchSize) {
@@ -346,6 +419,7 @@ async function applyLoginBundle(body) {
         try {
           await session.defaultSession.cookies.set(fallback);
           cookieOk++;
+          cookieFallback++;
         } catch (_) {
           cookieFail++;
         }
@@ -353,8 +427,27 @@ async function applyLoginBundle(body) {
     }
   }
 
-  await normalizeGoogleCookiesSameSiteNone();
-  const storageResult = await writeLocalStorageBundles(body.localStorage);
+  const warnings = [];
+  let normalizeOk = true;
+  try {
+    await normalizeGoogleCookiesSameSiteNone();
+  } catch (err) {
+    normalizeOk = false;
+    warnings.push('google_normalize_failed: ' + String(err && err.message ? err.message : err));
+  }
+  const cookieDomains = rawCookies.map((c) => String(c?.domain || '').toLowerCase());
+  const hasGoogleAuthCookie = cookieDomains.some((d) => d.includes('google')) && rawCookies.some((c) => {
+    const domain = String(c?.domain || '').toLowerCase();
+    if (!domain.includes('google')) return false;
+    return /^(SID|HSID|SSID|APISID|SAPISID|__Secure-1PSID|__Secure-3PSID|__Secure-1PSIDTS|__Secure-3PSIDTS)$/i.test(String(c?.name || ''));
+  });
+  let primedGoogle = false;
+  let storageResult = { appliedCount: 0, applied: [] };
+  try {
+    storageResult = await writeLocalStorageBundles(body.localStorage);
+  } catch (err) {
+    warnings.push('local_storage_failed: ' + String(err && err.message ? err.message : err));
+  }
   const storageOrigins = storageResult.appliedCount;
 
   state.lastSyncAt = Date.now();
@@ -365,19 +458,66 @@ async function applyLoginBundle(body) {
     state.pluginVersions.add(String(body.pluginVersion || body.extensionVersion));
   }
   state.lastStorageReport = { received: body.storageReport || null, applied: storageResult.applied };
-  state.lastApplyDetail = { cookieOk, cookieFail, storageOrigins, storageApplied: storageResult.applied };
-  state.lastSummary = `已同步 ${cookieOk} 条 Cookie、${storageOrigins} 个站点的网页令牌`;
+  state.lastApplyDetail = {
+    cookieOk,
+    cookieFallback,
+    cookieFail,
+    storageOrigins,
+    storageApplied: storageResult.applied,
+    normalizeOk,
+    primedGoogle,
+    warnings
+  };
+  const fallbackNote = cookieFallback > 0 ? `（其中 ${cookieFallback} 条仅回退为 Lax）` : '';
+  state.lastSummary = `已同步 ${cookieOk} 条 Cookie${fallbackNote}、${storageOrigins} 个站点的网页令牌`;
   broadcastStatus();
 
-  const domains = Array.from(new Set(rawCookies.map((c) => String(c?.domain || '').replace(/^\./, '').toLowerCase()).filter(Boolean)));
-  for (const win of BrowserWindow.getAllWindows()) {
-    if (!win.isDestroyed()) {
-      win.webContents.send('ikun-chrome-login-synced', { domains, summary: state.lastSummary });
-    }
+  const domainSet = new Set(rawCookies.map((c) => String(c?.domain || '').replace(/^\./, '').toLowerCase()).filter(Boolean));
+  for (const bundle of Array.isArray(body.localStorage) ? body.localStorage : []) {
+    try {
+      const host = new URL(String(bundle?.origin || '')).hostname.toLowerCase();
+      if (host) domainSet.add(host);
+    } catch (_) {}
   }
-  if (state.promptOnUnloggedSync) {
-    state.promptOnUnloggedSync = false;
-    schedulePostSyncLoginCheck();
+  const domains = Array.from(domainSet);
+
+  const finishPostSync = async () => {
+    if (hasGoogleAuthCookie) {
+      try {
+        primedGoogle = Boolean(await primeGoogleEmbeddedSession());
+        if (primedGoogle) {
+          try { await normalizeGoogleCookiesSameSiteNone(); } catch (err) {
+            warnings.push('google_post_prime_normalize_failed: ' + String(err && err.message ? err.message : err));
+          }
+        }
+      } catch (err) {
+        warnings.push('google_prime_failed: ' + String(err && err.message ? err.message : err));
+      }
+    }
+    state.lastApplyDetail = { ...state.lastApplyDetail, primedGoogle, warnings };
+    broadcastStatus();
+    const hasAppliedChanges = cookieOk > 0 || storageOrigins > 0 || primedGoogle;
+    if (hasAppliedChanges) {
+      for (const win of BrowserWindow.getAllWindows()) {
+        if (!win.isDestroyed()) {
+          win.webContents.send('ikun-chrome-login-synced', { domains, summary: state.lastSummary });
+        }
+      }
+    }
+    if (state.promptOnUnloggedSync) {
+      state.promptOnUnloggedSync = false;
+      schedulePostSyncLoginCheck();
+    }
+  };
+
+  if (hasGoogleAuthCookie) {
+    // Do not block the HTTP sync response while the hidden Gemini visit obtains
+    // host-only OSID; broadcast the panel reload only after priming completes.
+    finishPostSync().catch((err) => {
+      console.warn('[chrome-login-sync] finishPostSync failed', err);
+    });
+  } else {
+    await finishPostSync();
   }
   return state.lastApplyDetail;
 }
@@ -412,7 +552,8 @@ function handleHttpRequest(req, res) {
   }
 
   if (pathname === '/events' && req.method === 'GET') {
-    if (!isOriginAllowed(req)) {
+    const eventOrigin = String(req.headers.origin || '');
+    if (eventOrigin && !eventOrigin.startsWith('chrome-extension://')) {
       sendJson(req, res, 403, { ok: false, error: 'forbidden_origin' });
       return;
     }
@@ -441,23 +582,36 @@ function handleHttpRequest(req, res) {
     }
     state.pluginLastSeenAt = Date.now();
     if (state.applying) {
-      sendJson(req, res, 202, { ok: true, busy: true });
+      sendJson(req, res, 409, { ok: false, busy: true, code: 'busy', error: '正在同步，请稍候' });
       return;
     }
+    state.applying = true;
     let size = 0;
+    let oversized = false;
     const chunks = [];
     req.on('data', (chunk) => {
+      if (oversized) return;
       size += chunk.length;
       if (size > MAX_BODY_BYTES) {
-        req.destroy();
+        oversized = true;
+        state.applying = false;
+        chunks.length = 0;
+        sendJson(req, res, 413, { ok: false, error: 'payload_too_large' });
         return;
       }
       chunks.push(chunk);
     });
+    req.on('error', () => {
+      state.applying = false;
+      try { if (!res.headersSent) sendJson(req, res, 400, { ok: false, error: 'read_error' }); } catch (_) {}
+    });
     req.on('end', async () => {
+      if (oversized) return;
       try {
-        const body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
-        state.applying = true;
+        const text = Buffer.concat(chunks).toString('utf8') || '{}';
+        let body;
+        try { body = JSON.parse(text); } catch (_) { throw new Error('bad_json'); }
+        if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error('bad_body');
         const detail = await applyLoginBundle(body);
         sendJson(req, res, 200, { ok: true, ...detail, summary: state.lastSummary });
       } catch (err) {
@@ -508,7 +662,18 @@ async function normalizeGoogleCookiesSameSiteNone() {
   const ses = session.defaultSession;
   if (!ses) return;
   const map = new Map();
-  for (const q of [{ domain: 'google.com' }, { domain: 'gemini.google.com' }, { domain: 'accounts.google.com' }]) {
+  const queries = [
+    { domain: 'google.com' },
+    { domain: 'google.com.hk' },
+    { domain: 'google.co.jp' },
+    { domain: 'gemini.google.com' },
+    { domain: 'accounts.google.com' },
+    { domain: 'mail.google.com' },
+    { url: 'https://gemini.google.com/' },
+    { url: 'https://www.google.com/' },
+    { url: 'https://accounts.google.com/' },
+  ];
+  for (const q of queries) {
     try {
       const list = await ses.cookies.get(q);
       for (const c of list || []) map.set(`${c.domain}|${c.path || '/'}|${c.name}`, c);
@@ -540,55 +705,43 @@ function buildLoginDialogHtml() {
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>登录提示</title><style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: #ffffff; font-family: "Microsoft YaHei", system-ui, sans-serif; color: #111827; user-select: none; overflow: hidden; }
-  .wrap { padding: 20px 24px 22px; }
-  h2 { margin: 0 0 9px; font-size: 17px; font-weight: 600; color: #111827; }
-  p.desc { margin: 0 0 14px; font-size: 13px; line-height: 1.6; color: #4b5563; }
-  #list { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; margin-bottom: 18px; }
-  .item { display: flex; align-items: center; justify-content: space-between; padding: 9px 13px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; cursor: pointer; color: #374151; }
-  .item.sel { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; font-weight: 500; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #d1d5db; }
-  .item.sel .dot { background: #2563eb; }
-  .bar { display: flex; justify-content: flex-end; gap: 10px; }
-  button { border-radius: 8px; padding: 8px 20px; font-size: 14px; cursor: pointer; font-family: inherit; }
-  #secondary { border: 1px solid #d1d5db; background: #ffffff; color: #374151; }
-  #secondary:hover { background: #f9fafb; }
-  #primary { border: none; background: #2563eb; color: #ffffff; font-weight: 500; }
+  .wrap { padding: 28px 32px 30px; }
+  h2 { margin: 0 0 12px; font-size: 22px; font-weight: 600; color: #111827; }
+  p.desc { margin: 0 0 18px; font-size: 16px; line-height: 1.68; color: #4b5563; }
+  #list { display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto; margin-bottom: 22px; }
+  .item { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 18px; border: 1px solid #e5e7eb; border-radius: 10px; font-size: 17px; color: #374151; }
+  .dot { width: 10px; height: 10px; flex: 0 0 auto; border-radius: 50%; background: #ef4444; }
+  .bar { display: flex; justify-content: flex-end; gap: 12px; }
+  button { border-radius: 10px; padding: 11px 26px; font-size: 16px; cursor: pointer; font-family: inherit; }
+  #primary { border: none; background: #2563eb; color: #ffffff; font-size: 17px; font-weight: 500; }
   #primary:hover { background: #1d4ed8; }
   </style></head><body><div class="wrap">
     <h2 id="title"></h2>
     <p class="desc" id="desc"></p>
     <div id="list"></div>
-    <div class="bar"><button id="secondary" type="button"></button><button id="primary" type="button"></button></div>
+    <div class="bar"><button id="primary" type="button"></button></div>
   </div>
   <script>
-    let mode = 'unlogged', items = [], selId = '';
+    let mode = 'unlogged', items = [];
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     function renderList() {
       const listEl = document.getElementById('list');
-      listEl.innerHTML = items.map((it) => '<div class="item' + (it.providerId === selId ? ' sel' : '') + '" data-id="' + esc(it.providerId) + '"><span>' + esc(it.label) + '</span><span class="dot"></span></div>').join('');
-      listEl.querySelectorAll('.item').forEach((el) => {
-        el.addEventListener('click', () => { selId = el.getAttribute('data-id'); renderList(); });
-      });
+      listEl.innerHTML = items.map((it) => '<div class="item" data-id="' + esc(it.providerId) + '"><span>' + esc(it.label) + '</span><span class="dot"></span></div>').join('');
     }
     window.ikunSyncDialog.onRender((data) => {
       mode = data.mode || 'unlogged';
       items = Array.isArray(data.items) ? data.items : [];
-      selId = (data.selectedId && items.some((i) => i.providerId === data.selectedId)) ? data.selectedId : (items[0] && items[0].providerId) || '';
       document.getElementById('title').textContent = mode === 'resync' ? '是否已完成浏览器登录？' : '需要先在浏览器中登录';
       const names = items.map((i) => i.label).join('、');
       document.getElementById('desc').textContent = mode === 'resync'
         ? ('如已在 Chrome 中完成登录，请点击下方「立即同步」更新到桌面端。')
         : ('同步后仍检测到未登录：' + names + '。请先在 Chrome 浏览器中登录：');
       document.getElementById('primary').textContent = mode === 'resync' ? '立即同步' : '点击登录';
-      document.getElementById('secondary').textContent = mode === 'resync' ? '暂不' : '稍后';
       document.getElementById('list').style.display = mode === 'resync' ? 'none' : 'flex';
       renderList();
     });
     document.getElementById('primary').addEventListener('click', () => {
-      window.ikunSyncDialog.send(mode === 'resync' ? 'resync' : 'login', { providerId: selId });
-    });
-    document.getElementById('secondary').addEventListener('click', () => {
-      window.ikunSyncDialog.send('close', {});
+      window.ikunSyncDialog.send(mode === 'resync' ? 'resync' : 'login', {});
     });
   </script></body></html>`;
 }
@@ -596,8 +749,8 @@ function buildLoginDialogHtml() {
 function ensureLoginDialogWindow() {
   if (state.loginDialogWin && !state.loginDialogWin.isDestroyed()) return state.loginDialogWin;
   const win = new BrowserWindow({
-    width: 450,
-    height: 340,
+    width: 580,
+    height: 440,
     resizable: false,
     minimizable: false,
     maximizable: false,
@@ -628,9 +781,9 @@ function showSyncLoginDialog(mode, items) {
   state.dialogItems = items;
   state.selectedLoginProviderId = items[0].providerId;
   const win = ensureLoginDialogWindow();
-  const listHeight = mode === 'resync' ? 0 : Math.min(260, items.length * 44 + Math.max(0, items.length - 1) * 8 + 18);
-  const height = mode === 'resync' ? 220 : Math.max(240, 175 + listHeight);
-  win.setSize(450, height);
+  const listHeight = mode === 'resync' ? 0 : Math.min(360, items.length * 52 + Math.max(0, items.length - 1) * 10 + 20);
+  const height = mode === 'resync' ? 280 : Math.max(300, 240 + listHeight);
+  win.setSize(580, height);
   win.center();
   const payload = { mode, items, selectedId: state.selectedLoginProviderId };
   const sendRender = () => {
@@ -701,16 +854,27 @@ function handleSyncDialogAction(_event, { action, payload } = {}) {
     return;
   }
   if (action === 'login') {
-    const pid = payload && payload.providerId;
-    const item = state.dialogItems.find((it) => it.providerId === pid) || state.dialogItems[0];
-    if (!item) { closeSyncLoginDialog(); return; }
+    const items = (state.dialogItems || []).filter((it) => it && typeof it.url === 'string' && /^https?:/i.test(it.url.trim()));
+    if (!items.length) { closeSyncLoginDialog(); return; }
     closeSyncLoginDialog();
-    openUrlInChrome(item.url);
+    const seen = new Set();
+    const opened = [];
+    for (const item of items) {
+      const url = item.url.trim();
+      if (seen.has(url)) continue;
+      seen.add(url);
+      opened.push({ ...item, url });
+    }
+    if (!opened.length) return;
+    const result = openUrlsInChrome(opened.map((item) => item.url));
+    if (!result || !result.ok) return;
+    const first = opened[0];
     state.pendingBrowserLogin = {
-      providerId: item.providerId,
-      label: item.label,
-      url: item.url,
-      openedAt: Date.now()
+      providerId: first.providerId,
+      label: first.label,
+      url: first.url,
+      openedAt: Date.now(),
+      openedCount: opened.length
     };
     return;
   }
@@ -957,28 +1121,51 @@ function bringChromeWindowToFront() {
   } catch (_) {}
 }
 
-function openUrlInChrome(url) {
-  if (typeof url !== 'string' || !/^https?:/i.test(url)) {
+function openUrlsInChrome(urls) {
+  const list = [];
+  const seen = new Set();
+  for (const raw of Array.isArray(urls) ? urls : [urls]) {
+    const url = typeof raw === 'string' ? raw.trim() : '';
+    if (!/^https?:/i.test(url) || seen.has(url)) continue;
+    seen.add(url);
+    list.push(url);
+  }
+  if (!list.length) {
     return { ok: false, error: 'invalid_url' };
   }
   const exe = findChromeExecutable();
   if (exe) {
     try {
-      const child = spawn(exe, ['--new-tab', url], {
-        detached: true,
-        stdio: 'ignore',
-        windowsHide: true
-      });
-      child.on('error', () => {});
-      child.unref();
+      const launchOne = (url) => {
+        const child = spawn(exe, ['--new-tab', url], {
+          detached: true,
+          stdio: 'ignore'
+        });
+        child.on('error', () => {});
+        child.unref();
+      };
+      launchOne(list[0]);
+      // 多页面按间隔依次交给 Chrome，避免并发拉起多个实例导致异常退出
+      for (let i = 1; i < list.length; i += 1) {
+        setTimeout(() => {
+          try { launchOne(list[i]); } catch (_) {}
+        }, 1500 * i);
+      }
       setTimeout(bringChromeWindowToFront, 1200);
-      return { ok: true, via: 'chrome' };
+      return { ok: true, via: 'chrome', count: list.length, urls: list };
     } catch (_) {
       // fall back to system default browser below
     }
   }
-  shell.openExternal(url);
-  return { ok: true, via: 'default-browser' };
+  for (const url of list) {
+    try { shell.openExternal(url); } catch (_) {}
+  }
+  return { ok: true, via: 'default-browser', count: list.length, urls: list };
+}
+
+function openUrlInChrome(url) {
+  const result = openUrlsInChrome([url]);
+  return result.ok ? { ok: true, via: result.via } : result;
 }
 
 function openProviderLoginInChrome(payload) {

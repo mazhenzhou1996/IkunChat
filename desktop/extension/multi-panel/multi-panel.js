@@ -951,7 +951,7 @@ function getPanelProviderMode(panel) {
 // (so legacy code touching panel.iframe / contentWindow keeps working) and
 // forwards messages / bounds through window.__ikunNativePanelBridge.
 // ---------------------------------------------------------------------------
-const NATIVE_PANEL_PROVIDER_ID = 'qwen-cn';
+const NATIVE_PANEL_PROVIDER_IDS = new Set(['qwen-cn', 'copilot']);
 const NATIVE_PANEL_OCCLUDING_MODAL_IDS = [
   'layout-modal',
   'prompt-modal',
@@ -975,15 +975,32 @@ function getNativePanelBridge() {
   }
 }
 
+// Resolve allowedHosts / frameOrigins from the full provider descriptor.
+// getProviderById() intentionally returns a slim UI object without host rules,
+// so using it here yields an empty host list and breaks sync reload matching.
+function getProviderMatchHosts(providerId) {
+  const provider = getProviderDescriptor(providerId);
+  if (!provider) return [];
+  return Array.from(new Set([
+    ...(provider.allowedHosts || []).map((h) => String(h).toLowerCase()),
+    ...(provider.frameOrigins || []).map((u) => {
+      try {
+        const parsed = new URL(u);
+        return /^https?:$/i.test(parsed.protocol) ? parsed.hostname.toLowerCase() : '';
+      } catch { return ''; }
+    })
+  ].filter(Boolean)));
+}
+
 function isNativePanelProvider(providerId) {
-  return providerId === NATIVE_PANEL_PROVIDER_ID && Boolean(getNativePanelBridge());
+  return NATIVE_PANEL_PROVIDER_IDS.has(providerId) && Boolean(getNativePanelBridge());
 }
 
 function isNativePanel(panel) {
   return Boolean(
     panel &&
     panel.nativeView === true &&
-    panel.providerId === NATIVE_PANEL_PROVIDER_ID &&
+    NATIVE_PANEL_PROVIDER_IDS.has(panel.providerId) &&
     getNativePanelBridge()
   );
 }
@@ -1151,7 +1168,11 @@ async function attachNativePanelView(panel, url) {
   const token = (panel.nativeAttachToken || 0) + 1;
   panel.nativeAttachToken = token;
   try {
-    const result = await bridge.attach(panel.id, url || getProviderFrameUrl(panel.providerId, panel));
+    const result = await bridge.attach(
+      panel.id,
+      url || getProviderFrameUrl(panel.providerId, panel),
+      panel.providerId
+    );
     if (!panels.includes(panel) || panel.nativeAttachToken !== token || !isNativePanel(panel)) {
       return;
     }
@@ -1223,7 +1244,9 @@ function handleNativeViewEvent(payload) {
       loadingEl.classList.remove('hidden');
     }
     panel.nativeLoaded = false;
+    panel.pageErrorActive = true;
     loadingPanelIds.delete(panel.id);
+    syncPanelVerificationIndicator(panel);
   } else if (payload.type === 'did-navigate') {
     syncNativePanelBounds(panel, true);
   }
@@ -1343,16 +1366,13 @@ function setupNativePanelBridge() {
       bridge.onPanelFrameFailed((payload) => {
         const failedUrl = payload && typeof payload.url === 'string' ? payload.url : '';
         if (!failedUrl) return;
+        const targetPanelId = payload && payload.panelId ? String(payload.panelId) : '';
         let failedHost = '';
         try { failedHost = new URL(failedUrl).hostname.toLowerCase(); } catch (_) { return; }
         for (const p of panels) {
           if (!p || p.nativeView || !p.iframe) continue;
-          const provider = getProviderById(p.providerId);
-          if (!provider) continue;
-          const hosts = [
-            ...(provider.allowedHosts || []),
-            ...(provider.frameOrigins || []).map((u) => { try { return new URL(u).hostname.toLowerCase(); } catch { return ''; } })
-          ].filter(Boolean).map((h) => h.toLowerCase());
+          if (targetPanelId && p.id !== targetPanelId) continue;
+          const hosts = getProviderMatchHosts(p.providerId);
           const matched = hosts.some((h) => failedHost === h || failedHost.endsWith('.' + h));
           if (!matched) continue;
           p.frameErrorUrl = failedUrl;
@@ -1366,16 +1386,13 @@ function setupNativePanelBridge() {
       bridge.onPanelFrameNavigated((payload) => {
         const navUrl = payload && typeof payload.url === 'string' ? payload.url : '';
         if (!/^https?:/i.test(navUrl)) return;
+        const targetPanelId = payload && payload.panelId ? String(payload.panelId) : '';
         let navHost = '';
         try { navHost = new URL(navUrl).hostname.toLowerCase(); } catch (_) { return; }
         for (const p of panels) {
           if (!p || p.nativeView || !p.iframe) continue;
-          const provider = getProviderById(p.providerId);
-          if (!provider) continue;
-          const hosts = [
-            ...(provider.allowedHosts || []),
-            ...(provider.frameOrigins || []).map((u) => { try { return new URL(u).hostname.toLowerCase(); } catch { return ''; } })
-          ].filter(Boolean).map((h) => h.toLowerCase());
+          if (targetPanelId && p.id !== targetPanelId) continue;
+          const hosts = getProviderMatchHosts(p.providerId);
           const matched = hosts.some((h) => navHost === h || navHost.endsWith('.' + h));
           if (!matched) continue;
           let changed = false;
@@ -1393,26 +1410,32 @@ function setupNativePanelBridge() {
 
     if (typeof bridge.onChromeLoginSynced === 'function') {
       let chromeSyncReloadTimer = null;
+      const pendingChromeSyncDomains = new Set();
       bridge.onChromeLoginSynced((payload) => {
-        if (chromeSyncReloadTimer) clearTimeout(chromeSyncReloadTimer);
         const domains = Array.isArray(payload?.domains) ? payload.domains.filter(Boolean).map((d) => String(d).toLowerCase()) : [];
-        for (const p of panels) {
-          if (!p) continue;
-          setPanelForceLoginBanner(p, false);
-        }
+        for (const d of domains) pendingChromeSyncDomains.add(d);
+        if (chromeSyncReloadTimer) clearTimeout(chromeSyncReloadTimer);
         chromeSyncReloadTimer = setTimeout(() => {
           chromeSyncReloadTimer = null;
-          const hostMatches = (host, d) => host === d || host.endsWith('.' + d);
+          const batchDomains = Array.from(pendingChromeSyncDomains);
+          pendingChromeSyncDomains.clear();
+          if (!batchDomains.length) return;
+          const hostMatches = (host, d) => host === d || host.endsWith('.' + d) || d.endsWith('.' + host);
           for (const p of panels) {
-            if (!p || p.nativeView) continue;
-            const provider = getProviderById(p.providerId);
-            if (!provider) continue;
-            const hosts = [
-              ...(provider.allowedHosts || []),
-              ...(provider.frameOrigins || []).map((u) => { try { return new URL(u).hostname.toLowerCase(); } catch { return ''; } })
-            ].filter(Boolean).map((h) => h.toLowerCase());
-            const matched = domains.length === 0 || domains.some((d) => hosts.some((h) => hostMatches(h, d)));
-            if (matched) reloadPanelIframe(p);
+            if (!p) continue;
+            const needsLoginRefresh = Boolean(
+              p.loginRequired || p.frameErrorUrl || p.authLoginRedirect ||
+              p.syncLoginForced || p.pageErrorActive || p.verificationRequired
+            );
+            if (!needsLoginRefresh) continue;
+            // Never interrupt an answer that is currently streaming.
+            if (p.responsePendingStartedAt) continue;
+            const hosts = getProviderMatchHosts(p.providerId);
+            if (!hosts.length) continue;
+            const matched = batchDomains.some((d) => hosts.some((h) => hostMatches(h, d)));
+            if (!matched) continue;
+            setPanelForceLoginBanner(p, false);
+            reloadPanelIframe(p);
           }
         }, 600);
       });
@@ -2322,20 +2345,26 @@ async function reloadPanelIframe(panel, overrideUrl = null, { isRecoveryReload =
   panel.verificationRequired = false;
   panel.frameErrorUrl = null;
   panel.authLoginRedirect = false;
+  panel.loginRequired = false;
+  panel.pageErrorActive = false;
   syncPanelVerificationIndicator(panel, false);
 
   const nextUrl = overrideUrl || getProviderFrameUrl(panel.providerId, panel);
+  clearPanelLoginBannerTimers(panel);
+  const bannerToken = nextPanelLoginBannerToken(panel);
   removePanelForceLoginOverlay(panel);
   if (panel.syncLoginForced) {
+    panel._loginBannerTimers = [];
     [1800, 4200].forEach((delay) => {
-      setTimeout(() => {
-        if (!panel.syncLoginForced || panels.indexOf(panel) === -1) return;
+      const timer = setTimeout(() => {
+        if (panel._loginBannerToken !== bannerToken || !panel.syncLoginForced || panels.indexOf(panel) === -1) return;
         if (!isNativePanel(panel) && isPanelOnErrorFrame(panel)) {
           ensurePanelForceLoginOverlay(panel);
           return;
         }
         sendPanelForceLoginBanner(panel, true);
       }, delay);
+      panel._loginBannerTimers.push(timer);
     });
   }
   showPanelLoadingState(panelEl, provider);
@@ -4121,6 +4150,7 @@ async function addPanel(providerId, { saveConfig = true, geminiAccountIndex } = 
   renderPanelLoadingContent(loadingEl, provider, getLocalizedText('panelLoadingProvider', 'Loading $1...', [provider.name]));
 
   const iframe = document.createElement('iframe');
+  try { iframe.name = panelId; } catch (_) {}
   const initialFrameUrl = getProviderFrameUrl(providerId, resolvedGeminiAccountIndex);
   const useNativePanel = isNativePanelProvider(providerId) && !cookieSyncBlocked;
   iframe.setAttribute(
@@ -4484,6 +4514,23 @@ function getPanelAttentionReasonText(panel) {
   return reasons.join('；');
 }
 
+function panelNeedsLoginAttention(panel) {
+  return Boolean(panel && (panel.loginRequired === true || panel.authLoginRedirect === true));
+}
+
+function syncPanelSelectorOverflowLoginIndicator() {
+  const toggle = document.querySelector('#panel-selectors .panel-selector-overflow-toggle');
+  if (!toggle) return;
+  const providerPanels = panels.filter(panel => getProviderById(panel.providerId));
+  const hiddenNeedsLogin = providerPanels
+    .slice(PANEL_SELECTOR_VISIBLE_LIMIT)
+    .some(panelNeedsLoginAttention);
+  const hiddenNeedsAttention = providerPanels
+    .slice(PANEL_SELECTOR_VISIBLE_LIMIT)
+    .some((panel) => isPanelAttentionRequired(panel));
+  toggle.classList.toggle('is-login-required-hidden', hiddenNeedsLogin || hiddenNeedsAttention);
+}
+
 function syncPanelVerificationIndicator(panel) {
   if (!panel) {
     return;
@@ -4500,6 +4547,7 @@ function syncPanelVerificationIndicator(panel) {
     selector.classList.toggle('is-verification-required', attention);
     selector.classList.toggle('is-response-timeout', Boolean(panel.responseSlow));
   }
+  syncPanelSelectorOverflowLoginIndicator();
 }
 
 // ---------------------------------------------------------------------------
@@ -4618,6 +4666,21 @@ function refreshPanelErrorOverlay(panel) {
   }
 }
 
+function clearPanelLoginBannerTimers(panel) {
+  if (!panel) return;
+  const timers = Array.isArray(panel._loginBannerTimers) ? panel._loginBannerTimers : [];
+  for (const timer of timers) {
+    try { clearTimeout(timer); } catch (_) {}
+  }
+  panel._loginBannerTimers = [];
+}
+
+function nextPanelLoginBannerToken(panel) {
+  if (!panel) return 0;
+  panel._loginBannerToken = (panel._loginBannerToken || 0) + 1;
+  return panel._loginBannerToken;
+}
+
 function sendPanelForceLoginBanner(panel, show) {
   try {
     postToPanelFrame(panel, {
@@ -4630,6 +4693,8 @@ function sendPanelForceLoginBanner(panel, show) {
 
 function setPanelForceLoginBanner(panel, show) {
   if (!panel) return;
+  clearPanelLoginBannerTimers(panel);
+  const token = nextPanelLoginBannerToken(panel);
   panel.syncLoginForced = Boolean(show);
   if (!show) {
     refreshPanelErrorOverlay(panel);
@@ -4642,15 +4707,17 @@ function setPanelForceLoginBanner(panel, show) {
   }
   sendPanelForceLoginBanner(panel, true);
   // Content script may still be booting after the post-sync iframe reload.
+  panel._loginBannerTimers = [];
   [900, 2200, 4500].forEach((delay) => {
-    setTimeout(() => {
-      if (!panel.syncLoginForced || panels.indexOf(panel) === -1) return;
+    const timer = setTimeout(() => {
+      if (panel._loginBannerToken !== token || !panel.syncLoginForced || panels.indexOf(panel) === -1) return;
       if (!isNativePanel(panel) && isPanelOnErrorFrame(panel)) {
         ensurePanelForceLoginOverlay(panel);
         return;
       }
       sendPanelForceLoginBanner(panel, true);
     }, delay);
+    panel._loginBannerTimers.push(timer);
   });
 }
 
@@ -4850,6 +4917,9 @@ function updatePanelSelectors() {
     overflowToggle.title = overflowLabel;
     overflowToggle.setAttribute('aria-label', overflowLabel);
     overflowToggle.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">expand_more</span>';
+    if (providerPanels.slice(PANEL_SELECTOR_VISIBLE_LIMIT).some(panelNeedsLoginAttention)) {
+      overflowToggle.classList.add('is-login-required-hidden');
+    }
     overflowToggle.addEventListener('click', (e) => {
       e.stopPropagation();
       panelSelectorsExpanded = !panelSelectorsExpanded;

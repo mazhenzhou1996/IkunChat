@@ -654,6 +654,15 @@ body {
   transition: transform var(--dur-1) var(--ease-out);
 }
 
+.panel-selector-overflow-toggle.is-login-required-hidden {
+  border-color: var(--warning-border);
+}
+
+.panel-selector-overflow-toggle.is-login-required-hidden .material-symbols-outlined,
+.panel-selector-overflow-toggle.is-login-required-hidden:hover .material-symbols-outlined {
+  color: var(--warning);
+}
+
 .panel-selector-overflow-toggle[aria-expanded="true"] .material-symbols-outlined {
   transform: rotate(180deg);
 }

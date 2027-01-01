@@ -1072,6 +1072,14 @@ async function injectIntoFrame(frame) {
 
 function attachInjection(contents, options = {}) {
   const includeMainFrame = options && options.includeMainFrame === true;
+  const isSyncHelperContents = () => {
+    try {
+      const owner = BrowserWindow.fromWebContents(contents);
+      return Boolean(owner && owner.__ikunSyncHelper);
+    } catch (_) {
+      return false;
+    }
+  };
   contents.on('did-frame-finish-load', (_event, isMainFrame, frameProcessId, frameRoutingId) => {
     if (isMainFrame && !includeMainFrame) return;
     try {
@@ -1106,11 +1114,17 @@ function attachInjection(contents, options = {}) {
       isDirectChild = Boolean(frame && frame.parent && frame.parent === contents.mainFrame);
     } catch (_) {}
     if (!isDirectChild) return;
+    if (isSyncHelperContents()) return;
+    let frameName = '';
+    try {
+      const frame = webFrameMain.fromId(frameProcessId, frameRoutingId);
+      frameName = frame && frame.name ? String(frame.name) : '';
+    } catch (_) {}
     const hostWin = BrowserWindow.getAllWindows().find(
       (w) => !w.isDestroyed() && w.webContents.getURL().includes('multi-panel.html')
     );
     if (hostWin) {
-      hostWin.webContents.send('ikun-panel-frame-navigated', { url });
+      hostWin.webContents.send('ikun-panel-frame-navigated', { url, panelId: frameName || undefined });
     }
   });
   // Recover Gemini/Google subframes that fail with ERR_BLOCKED_BY_RESPONSE (e.g.
@@ -1129,14 +1143,21 @@ function attachInjection(contents, options = {}) {
         isDirectChild = Boolean(frame && frame.parent && frame.parent === contents.mainFrame);
       } catch (_) {}
       if (!isDirectChild || !/^https?:/i.test(validatedURL)) return;
+      if (isSyncHelperContents()) return;
+      let frameName = '';
+      try {
+        const frame = webFrameMain.fromId(frameProcessId, frameRoutingId);
+        frameName = frame && frame.name ? String(frame.name) : '';
+      } catch (_) {}
       const hostWin = BrowserWindow.getAllWindows().find(
         (w) => !w.isDestroyed() && w.webContents.getURL().includes('multi-panel.html')
       );
       if (hostWin) {
-        hostWin.webContents.send('ikun-panel-frame-failed', { url: validatedURL, errorCode });
+        hostWin.webContents.send('ikun-panel-frame-failed', { url: validatedURL, errorCode, panelId: frameName || undefined });
       }
       return;
     }
+    if (isSyncHelperContents()) return;
     const hostWin = BrowserWindow.getAllWindows().find(
       (w) => !w.isDestroyed() && w.webContents.getURL().includes('multi-panel.html')
     );
@@ -1213,6 +1234,91 @@ function registerProtocol() {
 // ---------------------------------------------------------------------------
 // Session configuration: allow provider pages to be framed
 // ---------------------------------------------------------------------------
+// Qwen sits behind Alibaba risk control. When the Windows system proxy sends
+// Qwen traffic through an overseas/proxy exit, the risk score spikes and the
+// baxia slider challenge appears. Keep the system proxy for overseas providers,
+// but bypass it for Qwen/Alibaba auth and CDN domains.
+const QIANWEN_DIRECT_PROXY_BYPASS_RULES = [
+  '<local>',
+  'localhost',
+  '127.0.0.1',
+  '[::1]',
+  '*.qianwen.com',
+  'qianwen.com',
+  '*.alicdn.com',
+  '*.taobao.com',
+  '*.alibaba.com',
+  '*.alipay.com',
+  '*.aliyun.com',
+  '*.tmall.com',
+  '*.aliapp.org',
+  '*.mmstat.com',
+  '*.cnzz.com'
+].join(';');
+
+function getWindowsSystemProxyRules() {
+  if (process.platform !== 'win32') return '';
+  try {
+    const { execFileSync } = require('node:child_process');
+    const out = execFileSync(
+      'reg',
+      ['query', 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings'],
+      { windowsHide: true, encoding: 'utf8', timeout: 2000 }
+    );
+    const values = {};
+    for (const line of String(out).split(/\r?\n/)) {
+      const match = line.match(/^\s*([A-Za-z0-9_]+)\s+REG_[A-Z_]+\s+(.*)$/);
+      if (match) values[match[1]] = match[2].trim();
+    }
+    if (values.AutoConfigURL) return '';
+    const enabled = values.ProxyEnable && (/^0x1$/i.test(values.ProxyEnable) || values.ProxyEnable === '1');
+    if (!enabled) return '';
+    const server = values.ProxyServer || '';
+    if (!server) return '';
+    if (!server.includes('=')) {
+      const target = server.trim();
+      if (!target) return '';
+      if (/^socks/i.test(target)) {
+        const bare = target.replace(/^socks5?:\/\//i, '');
+        return `socks5://${bare}`;
+      }
+      return `http=${target};https=${target}`;
+    }
+    const parts = [];
+    for (const segment of server.split(';')) {
+      const eq = segment.indexOf('=');
+      if (eq <= 0) continue;
+      const proto = segment.slice(0, eq).trim().toLowerCase();
+      const target = segment.slice(eq + 1).trim();
+      if (!target) continue;
+      if (proto === 'socks' || proto === 'socks5') parts.push(`socks5://${target.replace(/^socks5?:\/\//i, '')}`);
+      else if (proto === 'http' || proto === 'https') parts.push(`${proto}=${target}`);
+    }
+    if (parts.length === 0) return '';
+    if (!parts.some((part) => part.startsWith('https='))) {
+      const httpPart = parts.find((part) => part.startsWith('http='));
+      if (httpPart) parts.push(`https=${httpPart.slice('http='.length)}`);
+    }
+    return parts.join(';');
+  } catch {
+    return '';
+  }
+}
+
+async function applyQianwenProxyBypass(ses) {
+  try {
+    const proxyRules = getWindowsSystemProxyRules();
+    if (!proxyRules) return;
+    await ses.setProxy({
+      mode: 'fixed_servers',
+      proxyRules,
+      proxyBypassRules: QIANWEN_DIRECT_PROXY_BYPASS_RULES
+    });
+  } catch (err) {
+    console.warn('[proxy] failed to apply Qwen direct bypass:', err && err.message);
+  }
+}
+
 function configureSession(ses) {
   // Google auth cookies often arrive without SameSite=None (defaulting to Lax),
   // which prevents them from being sent inside cross-site provider iframes.
@@ -1342,10 +1448,11 @@ if (!gotLock) {
 
   app.userAgentFallback = CHROME_UA;
 
-  app.whenReady().then(() => {
+  app.whenReady().then(async () => {
     loadStorage();
     Menu.setApplicationMenu(null);
     registerProtocol();
+    await applyQianwenProxyBypass(session.defaultSession);
     configureSession(session.defaultSession);
     webContents.getAllWebContents().forEach(attachInjection);
 

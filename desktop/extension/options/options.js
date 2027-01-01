@@ -4619,6 +4619,7 @@ export const initPromise = init();
   let importStartedAt = 0;
   let lastKnownSyncAt = 0;
   let noticeText = '';
+  let noticeTimer = null;
 
   function fmtTime(ts) {
     if (!ts) return '';
@@ -4626,17 +4627,37 @@ export const initPromise = init();
     return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
   }
 
+  function completeSyncNotice() {
+    pendingRequest = false;
+    noticeText = '✓ 同步完成';
+    if (noticeTimer) clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => {
+      noticeTimer = null;
+      noticeText = '';
+      refresh();
+    }, 10000);
+  }
+
+  function setStatusBadge(text, tone) {
+    label.textContent = text;
+    label.className = 'chrome-sync-status' + (text ? ' is-visible is-' + tone : '');
+    label.title = '';
+  }
+
   function renderStatus(s) {
     if (noticeText) {
-      label.textContent = noticeText;
+      const tone = noticeText.startsWith('✓') ? 'green'
+        : (/未找到|未完成|失败/.test(noticeText) ? 'red' : 'yellow');
+      setStatusBadge(noticeText, tone);
     } else if (importingPlugin || (s && s.autoImporting)) {
-      label.textContent = '正在自动导入…';
-    } else if (s && s.lastSyncAt) {
-      label.textContent = `上次同步：${fmtTime(s.lastSyncAt)}`;
+      setStatusBadge('正在自动导入…', 'yellow');
     } else if (s && s.pluginConnected) {
-      label.textContent = '插件已连接';
+      const lastSync = s.lastSyncAt ? ` · 上次同步：${fmtTime(s.lastSyncAt)}` : '';
+      setStatusBadge(`插件已连接${lastSync}`, 'yellow');
+    } else if (s && s.lastSyncAt) {
+      setStatusBadge(`上次同步：${fmtTime(s.lastSyncAt)}`, 'muted');
     } else {
-      label.textContent = '';
+      setStatusBadge('', 'muted');
     }
     if (dirText && s && s.pluginDir) {
       dirText.textContent = s.pluginDir;
@@ -4657,9 +4678,7 @@ export const initPromise = init();
         setTimeout(() => { noticeText = ''; refresh(); }, 8000);
       }
       if (pendingRequest && s && s.lastSyncAt > lastKnownSyncAt) {
-        pendingRequest = false;
-        noticeText = '✓ 同步完成';
-        setTimeout(() => { noticeText = ''; refresh(); }, 8000);
+        completeSyncNotice();
       }
       if (s && s.lastSyncAt) lastKnownSyncAt = Math.max(lastKnownSyncAt, s.lastSyncAt);
       renderStatus(s);
@@ -4673,13 +4692,22 @@ export const initPromise = init();
     if (!bridge || typeof bridge.requestChromeSync !== 'function') return;
     nowBtn.disabled = true;
     try {
-      const before = await bridge.getChromeSyncStatus();
+      const before = await bridge.getChromeSyncStatus().catch(() => null);
       lastKnownSyncAt = before?.lastSyncAt || 0;
       pendingRequest = true;
       await bridge.requestChromeSync({ promptOnUnlogged: true });
-      noticeText = '正在同步…';
+      if (pendingRequest) {
+        if (noticeTimer) { clearTimeout(noticeTimer); noticeTimer = null; }
+        noticeText = '正在同步…';
+      }
       refresh();
-      setTimeout(() => { pendingRequest = false; noticeText = ''; refresh(); }, 15000);
+      setTimeout(() => {
+        if (pendingRequest) {
+          pendingRequest = false;
+          noticeText = '';
+          refresh();
+        }
+      }, 90000);
     } catch (_) {
       noticeText = '';
       refresh();
@@ -4745,9 +4773,15 @@ export const initPromise = init();
     getBridge()?.openChromeSyncPluginFolder?.();
   });
 
+  const requiredModal = document.getElementById('chrome-sync-required-modal');
+  if (requiredModal) requiredModal.remove();
+
   const bridge = getBridge();
   if (bridge && typeof bridge.onChromeSyncStatus === 'function') {
     bridge.onChromeSyncStatus((s) => {
+      if (pendingRequest && s && s.lastSyncAt > lastKnownSyncAt) {
+        completeSyncNotice();
+      }
       if (s && s.lastSyncAt) lastKnownSyncAt = Math.max(lastKnownSyncAt, s.lastSyncAt);
       renderStatus(s);
     });

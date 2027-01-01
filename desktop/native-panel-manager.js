@@ -10,38 +10,71 @@ const path = require('node:path');
 const { app, BrowserWindow, WebContentsView, ipcMain } = require('electron');
 
 const DEFAULT_PROVIDER_ID = 'qwen-cn';
-const DEFAULT_URL = 'https://www.qianwen.com/';
+const PROVIDER_CONFIGS = {
+  'qwen-cn': {
+    defaultUrl: 'https://www.qianwen.com/',
+    allowedHostSuffixes: [
+      'qianwen.com',
+      'taobao.com',
+      'alibaba.com',
+      'alipay.com',
+      'aliyun.com',
+      'tmall.com',
+      'alicdn.com'
+    ]
+  },
+  // Copilot's send flow runs Cloudflare Turnstile, which rejects the
+  // custom-scheme iframe embedding (error 300010). Run it as a real top-level
+  // view like Qwen so its origin is https://copilot.com.
+  copilot: {
+    defaultUrl: 'https://copilot.com/chat',
+    allowedHostSuffixes: [
+      'copilot.com',
+      'copilot.microsoft.com',
+      'microsoft.com',
+      'live.com',
+      'microsoftonline.com',
+      'msftauth.net',
+      'msftauth.com',
+      'msauth.net',
+      'msauth.com',
+      'office.com',
+      'msn.com',
+      'bing.com'
+    ]
+  }
+};
+const DEFAULT_URL = PROVIDER_CONFIGS[DEFAULT_PROVIDER_ID].defaultUrl;
 
-// Hosts the provider view may navigate to on its own (login / auth redirects
-// stay inside the view instead of opening the system browser).
-const ALLOWED_NAV_HOST_SUFFIXES = [
-  'qianwen.com',
-  'taobao.com',
-  'alibaba.com',
-  'alipay.com',
-  'aliyun.com',
-  'tmall.com',
-  'alicdn.com'
-];
+function getProviderConfig(providerId) {
+  return PROVIDER_CONFIGS[providerId] || PROVIDER_CONFIGS[DEFAULT_PROVIDER_ID];
+}
 
-function isAllowedNativeNavUrl(rawUrl) {
+function resolveProviderId(providerId) {
+  return typeof providerId === 'string' && PROVIDER_CONFIGS[providerId]
+    ? providerId
+    : DEFAULT_PROVIDER_ID;
+}
+
+function isAllowedNativeNavUrl(rawUrl, providerId = DEFAULT_PROVIDER_ID) {
   if (!rawUrl || typeof rawUrl !== 'string') return false;
   if (rawUrl === 'about:blank') return true;
   try {
     const parsed = new URL(rawUrl);
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
     const host = parsed.hostname.toLowerCase();
-    return ALLOWED_NAV_HOST_SUFFIXES.some((suffix) => host === suffix || host.endsWith(`.${suffix}`));
+    const suffixes = getProviderConfig(providerId).allowedHostSuffixes || [];
+    return suffixes.some((suffix) => host === suffix || host.endsWith(`.${suffix}`));
   } catch {
     return false;
   }
 }
 
-function normalizeAttachUrl(rawUrl) {
-  if (typeof rawUrl === 'string' && /^https?:\/\//i.test(rawUrl) && isAllowedNativeNavUrl(rawUrl)) {
+function normalizeAttachUrl(rawUrl, providerId = DEFAULT_PROVIDER_ID) {
+  if (typeof rawUrl === 'string' && /^https?:\/\//i.test(rawUrl) && isAllowedNativeNavUrl(rawUrl, providerId)) {
     return rawUrl;
   }
-  return DEFAULT_URL;
+  return getProviderConfig(providerId).defaultUrl;
 }
 
 function normalizeBounds(rawBounds) {
@@ -119,7 +152,11 @@ function createNativePanelManager({ attachInjection, focusHostUnifiedInput } = {
     // Keep the view attached to contentView even when hidden or scrolled offscreen:
     // removing it collapses Chromium's viewport to 0x0, which breaks Qwen's
     // virtualized message list and makes background send/export extract 0 turns.
-    // Parking it at a far offscreen x-position preserves real innerWidth/innerHeight.
+    // Also never park it completely outside the window: Chromium marks a fully
+    // off-window view as occluded and stops producing frames, so Qwen's send
+    // flow adds the question bubble locally but never issues the chat request.
+    // Leaving a 1x1 pixel inside the window's bottom-right corner keeps frames
+    // alive while preserving the view's real innerWidth/innerHeight layout.
     try {
       if (!entry.childAttached) {
         win.contentView.addChildView(view);
@@ -133,9 +170,18 @@ function createNativePanelManager({ attachInjection, focusHostUnifiedInput } = {
           height: size.height
         });
       } else {
+        let cornerX = 0;
+        let cornerY = 0;
+        try {
+          const [winWidth, winHeight] = win.getContentSize();
+          cornerX = Math.max(0, Math.round(winWidth) - 1);
+          cornerY = Math.max(0, Math.round(winHeight) - 1);
+        } catch {
+          // ignore and use top-left fallback
+        }
         view.setBounds({
-          x: -20000,
-          y: 0,
+          x: cornerX,
+          y: cornerY,
           width: size.width,
           height: size.height
         });
@@ -189,6 +235,27 @@ function createNativePanelManager({ attachInjection, focusHostUnifiedInput } = {
     }
   }
 
+  // Hidden native views are parked at the window's bottom-right corner with a
+  // 1px sliver inside the window (keeps Chromium producing frames). When the
+  // window is resized/maximized the old corner can end up inside the new
+  // viewport, so move hidden views to the updated corner.
+  function repositionHiddenEntriesForWindow(win) {
+    for (const entry of entries.values()) {
+      if (entry.hostWin !== win) continue;
+      const b = entry.lastBounds;
+      const visible = Boolean(
+        entry.desiredVisible &&
+        b &&
+        b.visible &&
+        b.width >= 4 &&
+        b.height >= 4 &&
+        win.isVisible() &&
+        !win.isMinimized()
+      );
+      if (!visible) applyEntryVisibility(entry);
+    }
+  }
+
   function bindHostWindow(win) {
     const id = win.webContents.id;
     if (boundWindows.has(id)) return;
@@ -197,6 +264,11 @@ function createNativePanelManager({ attachInjection, focusHostUnifiedInput } = {
     win.on('minimize', () => hideEntriesForWindow(win));
     win.on('show', () => showEntriesForWindow(win));
     win.on('restore', () => showEntriesForWindow(win));
+    win.on('resize', () => repositionHiddenEntriesForWindow(win));
+    win.on('maximize', () => repositionHiddenEntriesForWindow(win));
+    win.on('unmaximize', () => repositionHiddenEntriesForWindow(win));
+    win.on('enter-full-screen', () => repositionHiddenEntriesForWindow(win));
+    win.on('leave-full-screen', () => repositionHiddenEntriesForWindow(win));
     // The host page reloaded or navigated away: its panel ids are gone, so
     // destroy the views it owned instead of leaking them.
     try {
@@ -218,7 +290,7 @@ function createNativePanelManager({ attachInjection, focusHostUnifiedInput } = {
 
     wc.setWindowOpenHandler(({ url: target }) => {
       // Keep provider-internal links inside the view; never launch the system browser.
-      if (isAllowedNativeNavUrl(target)) {
+      if (isAllowedNativeNavUrl(target, entry.providerId)) {
         try {
           wc.loadURL(target).catch(() => {});
         } catch {
@@ -229,13 +301,13 @@ function createNativePanelManager({ attachInjection, focusHostUnifiedInput } = {
     });
 
     wc.on('will-navigate', (event, target) => {
-      if (!isAllowedNativeNavUrl(target)) {
+      if (!isAllowedNativeNavUrl(target, entry.providerId)) {
         event.preventDefault();
       }
     });
 
     wc.on('will-redirect', (event, target) => {
-      if (!isAllowedNativeNavUrl(target)) {
+      if (!isAllowedNativeNavUrl(target, entry.providerId)) {
         event.preventDefault();
       }
     });
@@ -311,19 +383,22 @@ function createNativePanelManager({ attachInjection, focusHostUnifiedInput } = {
     handlersRegistered.push(channel);
   }
 
-  registerHandle('native-view:attach', (event, panelId, url) => {
+  registerHandle('native-view:attach', (event, panelId, url, providerId) => {
     if (typeof panelId !== 'string' || !panelId) {
       return { ok: false, reason: 'invalid-panel-id' };
     }
     const win = getHostWindow(event);
     if (!win) return { ok: false, reason: 'no-window' };
 
-    const nextUrl = normalizeAttachUrl(url);
+    const resolvedProviderId = resolveProviderId(providerId);
+    const nextUrl = normalizeAttachUrl(url, resolvedProviderId);
     let entry = entries.get(panelId);
     if (entry) {
       let usable = false;
       try {
-        usable = entry.hostWin === win && !entry.view.webContents.isDestroyed();
+        usable = entry.hostWin === win &&
+          entry.providerId === resolvedProviderId &&
+          !entry.view.webContents.isDestroyed();
       } catch {
         usable = false;
       }
@@ -351,7 +426,7 @@ function createNativePanelManager({ attachInjection, focusHostUnifiedInput } = {
         sandbox: false,
         backgroundThrottling: false,
         additionalArguments: [
-          `--ikun-native-panel=${DEFAULT_PROVIDER_ID}`,
+          `--ikun-native-panel=${resolvedProviderId}`,
           `--ikun-native-panel-id=${panelId}`
         ]
       }
@@ -367,7 +442,7 @@ function createNativePanelManager({ attachInjection, focusHostUnifiedInput } = {
 
     entry = {
       panelId,
-      providerId: DEFAULT_PROVIDER_ID,
+      providerId: resolvedProviderId,
       view,
       hostWin: win,
       lastBounds: null,
@@ -428,7 +503,7 @@ function createNativePanelManager({ attachInjection, focusHostUnifiedInput } = {
       const wc = entry.view.webContents;
       if (wc.isDestroyed()) return { ok: false, reason: 'destroyed' };
       entry.loaded = false;
-      if (typeof url === 'string' && /^https?:\/\//i.test(url) && isAllowedNativeNavUrl(url)) {
+      if (typeof url === 'string' && /^https?:\/\//i.test(url) && isAllowedNativeNavUrl(url, entry.providerId)) {
         if (url === wc.getURL()) wc.reload();
         else await wc.loadURL(url);
       } else {
@@ -454,6 +529,61 @@ function createNativePanelManager({ attachInjection, focusHostUnifiedInput } = {
     if (!win || !entry || entry.hostWin !== win) return { ok: false, reason: 'not-found' };
     try {
       entry.view.webContents.focus();
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, reason: String((err && err.message) || err) };
+    }
+  });
+
+  registerHandle('native-view:insert-text', (event, panelId, text) => {
+    const win = getHostWindow(event);
+    const entry = entries.get(panelId);
+    if (!win || !entry || entry.hostWin !== win) return { ok: false, reason: 'not-found' };
+    try {
+      const wc = entry.view.webContents;
+      if (wc.isDestroyed()) return { ok: false, reason: 'destroyed' };
+      if (typeof text !== 'string' || !text) return { ok: false, reason: 'empty-text' };
+      wc.focus();
+      wc.insertText(text);
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, reason: String((err && err.message) || err) };
+    }
+  });
+
+  registerHandle('native-view:press-enter', (event, panelId) => {
+    const win = getHostWindow(event);
+    const entry = entries.get(panelId);
+    if (!win || !entry || entry.hostWin !== win) return { ok: false, reason: 'not-found' };
+    try {
+      const wc = entry.view.webContents;
+      if (wc.isDestroyed()) return { ok: false, reason: 'destroyed' };
+      wc.focus();
+      wc.sendInputEvent({ type: 'keyDown', keyCode: 'Enter' });
+      wc.sendInputEvent({ type: 'char', keyCode: '\r' });
+      wc.sendInputEvent({ type: 'keyUp', keyCode: 'Enter' });
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, reason: String((err && err.message) || err) };
+    }
+  });
+
+  registerHandle('native-view:click-at', (event, panelId, rawX, rawY) => {
+    const win = getHostWindow(event);
+    const entry = entries.get(panelId);
+    if (!win || !entry || entry.hostWin !== win) return { ok: false, reason: 'not-found' };
+    try {
+      const wc = entry.view.webContents;
+      if (wc.isDestroyed()) return { ok: false, reason: 'destroyed' };
+      const x = Math.round(Number(rawX));
+      const y = Math.round(Number(rawY));
+      if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0) {
+        return { ok: false, reason: 'invalid-point' };
+      }
+      wc.focus();
+      wc.sendInputEvent({ type: 'mouseMove', x, y });
+      wc.sendInputEvent({ type: 'mouseDown', x, y, button: 'left', clickCount: 1 });
+      wc.sendInputEvent({ type: 'mouseUp', x, y, button: 'left', clickCount: 1 });
       return { ok: true };
     } catch (err) {
       return { ok: false, reason: String((err && err.message) || err) };

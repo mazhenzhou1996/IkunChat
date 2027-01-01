@@ -154,7 +154,23 @@
       && /ServiceLogin|signin/i.test(location.pathname || '');
     const bodyText = (document.body && document.body.innerText ? document.body.innerText : '').replace(/\s+/g, ' ').trim();
     const hasErrorPage = bodyText.length < 900 && /401\. 出现了错误|401 Unauthorized/i.test(bodyText);
-    const login = onServiceLogin || hasErrorPage;
+    // Google AI Mode (www.google.com/search?udm=50) stays on google.com when
+    // signed out and only shows a "登录 / Sign in" link pointing at accounts.google.com.
+    const onGoogleSearch = /(^|\.)google\.(com|com\.hk|co\.jp)$/i.test(location.hostname)
+      && /\/search\/?$/.test(location.pathname || '');
+    let hasSignInLink = false;
+    if (onGoogleSearch) {
+      try {
+        const links = document.querySelectorAll('a[href], button[href]');
+        for (const el of links) {
+          const href = String(el.getAttribute('href') || '');
+          if (!/accounts\.google\.com\/(ServiceLogin|signin|v3\/signin)/i.test(href)) continue;
+          const text = String(el.textContent || '').trim();
+          if (/^(登录|登入|Sign in|Sign-in|Log in)$/i.test(text)) { hasSignInLink = true; break; }
+        }
+      } catch (_) {}
+    }
+    const login = onServiceLogin || hasErrorPage || hasSignInLink;
     const pageError = hasErrorPage;
     const showBanner = login || forcedLogin;
     try { syncLoginIndicator(showBanner, forcedLogin); } catch (_) {}

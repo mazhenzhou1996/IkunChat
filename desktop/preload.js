@@ -700,7 +700,7 @@ function installMainChrome() {
     Object.defineProperty(window, '__ikunNativePanelBridge', {
       value: {
         isAvailable: true,
-        attach: (panelId, url) => ipcRenderer.invoke('native-view:attach', panelId, url),
+        attach: (panelId, url, providerId) => ipcRenderer.invoke('native-view:attach', panelId, url, providerId),
         setBounds: (panelId, bounds) => ipcRenderer.invoke('native-view:set-bounds', panelId, bounds),
         send: (panelId, message) => ipcRenderer.invoke('native-view:send', panelId, message),
         reload: (panelId, url) => ipcRenderer.invoke('native-view:reload', panelId, url),
@@ -1068,6 +1068,23 @@ function installNativePanelFrameChrome() {
   try {
     Object.defineProperty(window, '__ikunNativePostToHost', {
       value: postToHost,
+      enumerable: false,
+      configurable: false,
+      writable: false
+    });
+  } catch {
+    // ignore
+  }
+
+  // Native top-level views (Qwen / Copilot) can request real browser input
+  // from the main process, which is treated as trusted by anti-bot checks.
+  try {
+    Object.defineProperty(window, '__ikunNativeInput', {
+      value: Object.freeze({
+        insertText: (text) => ipcRenderer.invoke('native-view:insert-text', panelId, text),
+        pressEnter: () => ipcRenderer.invoke('native-view:press-enter', panelId),
+        clickAt: (x, y) => ipcRenderer.invoke('native-view:click-at', panelId, x, y)
+      }),
       enumerable: false,
       configurable: false,
       writable: false

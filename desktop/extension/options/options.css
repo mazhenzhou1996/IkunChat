@@ -250,6 +250,127 @@ header p {
   border-bottom: 1px solid var(--line);
 }
 
+.chrome-sync-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.chrome-sync-title-row .section-title {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.chrome-sync-status {
+  display: none;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.chrome-sync-status.is-visible {
+  display: inline-flex;
+}
+
+.chrome-sync-status.is-yellow {
+  color: #92400e;
+  background: #fef3c7;
+  border-color: #fcd34d;
+}
+
+.chrome-sync-status.is-green {
+  color: #166534;
+  background: #dcfce7;
+  border-color: #86efac;
+}
+
+.chrome-sync-status.is-red {
+  color: #991b1b;
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.chrome-sync-status.is-muted {
+  color: var(--ink-3);
+  background: var(--surface-muted);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .chrome-sync-status.is-yellow {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(252, 211, 77, 0.45);
+}
+
+[data-theme="dark"] .chrome-sync-status.is-green {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(134, 239, 172, 0.45);
+}
+
+[data-theme="dark"] .chrome-sync-status.is-red {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+.sync-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.sync-modal-backdrop[hidden] {
+  display: none;
+}
+
+.sync-modal {
+  width: min(460px, 100%);
+  padding: 24px 26px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.sync-modal h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.sync-modal p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.sync-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .section-title--danger {
   color: var(--danger);
   border-bottom-color: var(--danger-border);

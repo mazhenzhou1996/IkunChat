@@ -1377,7 +1377,29 @@
     schedule();
   }
 
+  let qwenVerificationCooldownUntil = 0;
+
+  function getVisibleBaxiaDialog() {
+    const nodes = document.querySelectorAll(
+      '.baxia-dialog, .baxia-dialog-mask, iframe#baxia-dialog-content, iframe[src*="/_____tmd_____/punish"]'
+    );
+    for (const node of nodes) {
+      if (!(node instanceof HTMLElement)) continue;
+      const style = getComputedStyle(node);
+      if (style.display === 'none' || style.visibility === 'hidden') continue;
+      const rect = node.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) return node;
+    }
+    return null;
+  }
+
   function isQwenVerificationChallengeShowing() {
+    if (Date.now() < qwenVerificationCooldownUntil) {
+      return true;
+    }
+    if (getVisibleBaxiaDialog()) {
+      return true;
+    }
     const root = document.body || document.documentElement;
     if (!root) {
       return false;
@@ -1385,17 +1407,64 @@
     const text = typeof root.innerText === 'string'
       ? root.innerText
       : (root.textContent || '');
-    return QWEN_VERIFICATION_TEXT_MARKERS.some((marker) => text.includes(marker));
+    if (QWEN_VERIFICATION_TEXT_MARKERS.some((marker) => text.includes(marker))) {
+      return true;
+    }
+    // Some Alibaba captcha builds live in an open shadow root, which is not
+    // included in innerText. Walk open shadow roots as a fallback.
+    try {
+      const stack = Array.from(root.children || []);
+      let visited = 0;
+      while (stack.length && visited < 2500) {
+        const el = stack.pop();
+        visited += 1;
+        if (el.shadowRoot) {
+          const shadowText = el.shadowRoot.textContent || '';
+          if (QWEN_VERIFICATION_TEXT_MARKERS.some((marker) => shadowText.includes(marker))) {
+            return true;
+          }
+          stack.push(...Array.from(el.shadowRoot.children || []));
+        }
+        if (el.children) stack.push(...Array.from(el.children));
+      }
+    } catch {
+      // ignore
+    }
+    return false;
   }
 
   /**
    * Dismiss Qwen's risk-control slider popup when it shows up unexpectedly in
-   * the embedded panel. We intentionally do not automate the slider itself;
-   * closing the dialog and reloading a clean new-chat URL avoids the flow.
+   * the panel. We intentionally do not automate the slider itself; closing the
+   * dialog and reloading a clean new-chat URL avoids the flow.
    */
   function dismissQwenVerificationChallenge() {
     if (!isQwenVerificationChallengeShowing()) {
       return false;
+    }
+    // Alibaba baxia renders the slider inside a cross-origin iframe
+    // (#baxia-dialog-content); its text is therefore invisible to innerText.
+    // The parent .baxia-dialog is same-origin and can be removed directly.
+    const baxiaDialog = document.querySelector('.baxia-dialog');
+    if (baxiaDialog) {
+      qwenVerificationCooldownUntil = Date.now() + 20000;
+      try {
+        baxiaDialog.style.setProperty('display', 'none', 'important');
+        baxiaDialog.remove();
+      } catch {
+        // ignore
+      }
+      document.querySelectorAll('.baxia-dialog-mask').forEach((mask) => {
+        try { mask.remove(); } catch {}
+      });
+      try {
+        document.body.style.removeProperty('overflow');
+        document.documentElement.style.removeProperty('overflow');
+        document.body.style.removeProperty('padding-right');
+      } catch {
+        // ignore
+      }
+      return true;
     }
     const markers = Array.from(document.querySelectorAll('div, span, p')).filter((el) => {
       return isVisibleElement(el) &&
@@ -1493,9 +1562,7 @@
     window.addEventListener('load', schedule, { once: true });
     setTimeout(schedule, 1000);
     setInterval(() => {
-      if (isQwenVerificationChallengeShowing()) {
-        dismissQwenVerificationChallenge();
-      }
+      schedule();
     }, 1800);
   }
 
@@ -1516,6 +1583,19 @@
 
     let lastKey = '';
     let timer = null;
+    let blankWhiteSince = 0;
+    const FOREIGN_AI_BLANK_PROVIDERS = new Set([
+      'chatgpt',
+      'gemini',
+      'google',
+      'aistudio',
+      'grok',
+      'perplexity',
+      'muse',
+      'copilot',
+      'qwen-global',
+      'zai-global'
+    ]);
 
     const isAlertElVisible = (el) => {
       if (!el || !el.isConnected || typeof el.getBoundingClientRect !== 'function') return false;
@@ -1549,6 +1629,13 @@
       const pwd = Array.from(document.querySelectorAll('input[type="password"]')).find(isAlertElVisible);
       if (pwd) return true;
 
+      // Copilot keeps its login flow on copilot.com/login; its signed-in chat
+      // header can still contain a visible "Sign in" text for guest/share UI,
+      // so only trust the login path (or a real password field) here.
+      if (host === 'copilot.com' || host === 'www.copilot.com') {
+        return /^\/(login|signin|sign-in|auth)(\/|$|\?)/i.test(path);
+      }
+
       const loginLabelRe = /^(登录|Sign in|Log in|登录\/注册|登錄)$/i;
       const buttons = Array.from(document.querySelectorAll('button, a, [role="button"]')).slice(0, 400);
       for (const el of buttons) {
@@ -1578,7 +1665,7 @@
 
     const detectPageError = () => {
       const errRe = /(登录已过期|登录状态(已)?失效|请重新登录|账号异常|账户异常|会话已过期|出错了|发生了错误|出现错误|系统繁忙|服务繁忙|服务异常|网络异常|稍后重试|操作过于频繁|访问过于频繁|频率限制|401\. 出现了错误|Something went wrong|An error occurred|Session expired|Too Many Requests)/i;
-      const captchaRe = /(请拖动下方滑块|拖动下方滑块|拖动滑块完成验证|请完成安全验证|安全验证|人机验证|验证你是人类|Verify you are human|请完成验证)/;
+      const captchaRe = /(请拖动下方滑块|拖动下方滑块|拖动滑块完成验证|请完成安全验证|安全验证|人机验证|验证你是人类|请验证您是真人|需要验证|Verify you are human|请完成验证)/;
       const bodyText = normText(document.body && document.body.innerText);
       if (bodyText.length < 900 && /(401\. 出现了错误|403 Forbidden|Access denied|Error 1020)/i.test(bodyText)) {
         return true;
@@ -1600,6 +1687,65 @@
         if (isAlertElVisible(el)) return true;
       }
       return false;
+    };
+
+    const detectBlankWhitePage = (provider) => {
+      if (!provider || !FOREIGN_AI_BLANK_PROVIDERS.has(provider)) {
+        blankWhiteSince = 0;
+        return false;
+      }
+      const body = document.body;
+      if (!body || document.readyState !== 'complete') {
+        blankWhiteSince = 0;
+        return false;
+      }
+
+      let bodyText = '';
+      try {
+        bodyText = normText(body.innerText || body.textContent || '');
+      } catch (_) {
+        bodyText = '';
+      }
+      if (bodyText.length >= 12) {
+        blankWhiteSince = 0;
+        return false;
+      }
+
+      const candidates = Array.from(document.querySelectorAll(
+        'button, a[href], input, textarea, select, iframe, img, video, canvas, [role="button"], [role="textbox"], [role="link"], [contenteditable="true"]'
+      )).slice(0, 1400);
+      const viewportWidth = window.innerWidth || 0;
+      const viewportHeight = window.innerHeight || 0;
+      const hasVisibleContent = candidates.some((el) => {
+        if (!el || !el.isConnected) return false;
+        if (typeof el.closest === 'function' && el.closest(`#${LOGIN_BADGE_ID}`)) return false;
+        const rect = el.getBoundingClientRect();
+        if (rect.width < 24 || rect.height < 24) return false;
+        if (rect.bottom <= 0 || rect.top >= viewportHeight || rect.right <= 0 || rect.left >= viewportWidth) return false;
+        let node = el;
+        for (let i = 0; i < 6 && node; i++) {
+          let style = null;
+          try {
+            style = window.getComputedStyle(node);
+          } catch (_) {
+            style = null;
+          }
+          if (!style) break;
+          if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) {
+            return false;
+          }
+          node = node.parentElement;
+        }
+        return true;
+      });
+
+      if (hasVisibleContent) {
+        blankWhiteSince = 0;
+        return false;
+      }
+
+      if (!blankWhiteSince) blankWhiteSince = Date.now();
+      return Date.now() - blankWhiteSince >= 4500;
     };
 
     const LOGIN_BADGE_ID = 'ikun-login-sync-banner';
@@ -1701,8 +1847,25 @@
       const badge = document.createElement('div');
       badge.id = LOGIN_BADGE_ID;
       badge.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483647;display:flex;flex-direction:column;align-items:center;gap:17px;padding:23px 37px 22px;background:rgba(255,255,255,0.97);border:3px solid #dc2626;border-radius:20px;box-shadow:0 12px 37px rgba(220,38,38,0.18);pointer-events:none;user-select:none;';
-      badge.innerHTML = '<div style="display:flex;align-items:center;gap:16px;"><div style="width:49px;height:49px;border-radius:50%;background:#dc2626;color:#ffffff;font-size:32px;font-weight:700;line-height:49px;text-align:center;font-family:Arial,sans-serif;">!</div><div style="font-size:29px;font-weight:500;color:#dc2626;letter-spacing:0.7px;font-family:\'Microsoft YaHei\',system-ui,sans-serif;white-space:nowrap;">请同步登录信息</div></div><button type="button" id="ikun-login-sync-open-btn" style="pointer-events:auto;cursor:pointer;border:none;outline:none;border-radius:999px;background:#dc2626;color:#ffffff;font-size:20px;font-weight:500;padding:7px 40px;font-family:\'Microsoft YaHei\',system-ui,sans-serif;letter-spacing:1.4px;box-shadow:0 4px 12px rgba(220,38,38,0.25);">' + btnLabel + '</button>';
-      badge.querySelector('#ikun-login-sync-open-btn')?.addEventListener('click', (ev) => {
+      // Build nodes with DOM APIs instead of innerHTML: Google / Gemini pages
+      // enforce Trusted Types CSP, where innerHTML assignment throws and would
+      // silently prevent this login badge from ever appearing.
+      const badgeRow = document.createElement('div');
+      badgeRow.style.cssText = 'display:flex;align-items:center;gap:16px;';
+      const badgeIcon = document.createElement('div');
+      badgeIcon.textContent = '!';
+      badgeIcon.style.cssText = 'width:49px;height:49px;border-radius:50%;background:#dc2626;color:#ffffff;font-size:32px;font-weight:700;line-height:49px;text-align:center;font-family:Arial,sans-serif;';
+      const badgeText = document.createElement('div');
+      badgeText.textContent = '请同步登录信息';
+      badgeText.style.cssText = 'font-size:29px;font-weight:500;color:#dc2626;letter-spacing:0.7px;font-family:\'Microsoft YaHei\',system-ui,sans-serif;white-space:nowrap;';
+      badgeRow.appendChild(badgeIcon);
+      badgeRow.appendChild(badgeText);
+      const badgeBtn = document.createElement('button');
+      badgeBtn.type = 'button';
+      badgeBtn.id = 'ikun-login-sync-open-btn';
+      badgeBtn.textContent = btnLabel;
+      badgeBtn.style.cssText = 'pointer-events:auto;cursor:pointer;border:none;outline:none;border-radius:999px;background:#dc2626;color:#ffffff;font-size:20px;font-weight:500;padding:7px 40px;font-family:\'Microsoft YaHei\',system-ui,sans-serif;letter-spacing:1.4px;box-shadow:0 4px 12px rgba(220,38,38,0.25);';
+      badgeBtn.addEventListener('click', (ev) => {
         ev.preventDefault();
         ev.stopPropagation();
         try {
@@ -1712,6 +1875,8 @@
           });
         } catch (_) {}
       }, true);
+      badge.appendChild(badgeRow);
+      badge.appendChild(badgeBtn);
       document.body.appendChild(badge);
       loginBadgeMode = mode;
       try { lockLoginPage(); } catch (_) {}
@@ -1721,11 +1886,26 @@
       timer = null;
       let login = false;
       let pageError = false;
+      let provider = null;
+      try {
+        provider = detectProvider();
+      } catch (_) {
+        provider = null;
+      }
       try {
         login = detectLogin();
+      } catch (_) {
+        login = false;
+      }
+      try {
         pageError = detectPageError();
       } catch (_) {
-        return;
+        pageError = false;
+      }
+      try {
+        if (!pageError) pageError = detectBlankWhitePage(provider);
+      } catch (_) {
+        // Blank-page probe is best effort; never suppress normal alert reporting.
       }
       const forcedLogin = Boolean(ikunSyncLoginForceState.show);
       try { syncLoginIndicator(login || forcedLogin, forcedLogin); } catch (_) {}
@@ -1735,7 +1915,7 @@
       postToMultiPanelHost({
         context: MULTI_PANEL_PROVIDER_STATUS_CONTEXT,
         type: IKUNCHAT_PROVIDER_ALERT_STATE,
-        provider: detectProvider(),
+        provider,
         login,
         pageError
       });
