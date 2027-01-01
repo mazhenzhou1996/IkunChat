@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "IkunChat 登录同步",
+  "short_name": "IkunChat同步",
+  "version": "1.1.0",
+  "description": "将 Chrome 中已登录的 AI 平台 Cookie 与网页令牌安全同步到本机 IkunChat 桌面端。",
+  "permissions": ["cookies", "tabs", "alarms", "scripting", "storage"],
+  "host_permissions": ["<all_urls>", "http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "同步登录信息到 IkunChat",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon-16.png",
+      "48": "icon-48.png",
+      "128": "icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icon-16.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  }
+}

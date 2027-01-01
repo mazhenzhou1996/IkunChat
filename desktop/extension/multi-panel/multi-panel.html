@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>IkunChat</title>
+  <link rel="stylesheet" href="multi-panel.css?v=20270101-01">
+
+  <!-- Material Symbols font, bundled so icons never depend on Google Fonts -->
+  <link rel="stylesheet" href="../libs/material-symbols/material-symbols-outlined.css">
+
+  <!-- DNS prefetch and preconnect for faster loading -->
+  <link rel="dns-prefetch" href="https://chatgpt.com">
+  <link rel="dns-prefetch" href="https://www.perplexity.ai">
+  <link rel="dns-prefetch" href="https://gemini.google.com">
+  <link rel="dns-prefetch" href="https://grok.com">
+  <link rel="dns-prefetch" href="https://chat.deepseek.com">
+  <link rel="dns-prefetch" href="https://www.doubao.com">
+
+  <link rel="preconnect" href="https://chatgpt.com">
+  <link rel="preconnect" href="https://www.perplexity.ai">
+  <link rel="preconnect" href="https://gemini.google.com">
+  <link rel="preconnect" href="https://grok.com">
+  <link rel="preconnect" href="https://chat.deepseek.com">
+  <link rel="preconnect" href="https://www.doubao.com">
+</head>
+<body data-theme="auto">
+  <div id="app">
+    <!-- Top Toolbar -->
+    <header id="toolbar">
+      <div class="toolbar-left">
+        <span class="app-title">IkunChat</span>
+        <span id="completion-progress" class="completion-progress" role="status" aria-live="polite" title="AI answer completion progress" data-i18n-title="completionProgressTitle">0% Done</span>
+      </div>
+
+      <div class="toolbar-center">
+        <div id="panel-selectors">
+          <!-- Panel provider selectors will be dynamically generated -->
+        </div>
+        <button id="add-panel-btn" class="toolbar-btn" title="Add Panel" data-i18n-title="btnAddPanelTitle" aria-label="Add Panel" data-i18n-aria="btnAddPanelTitle">
+          <span class="material-symbols-outlined">add</span>
+        </button>
+      </div>
+
+      <div class="toolbar-right">
+        <button id="toggle-open-mode-btn" class="toolbar-btn" title="Switch Mode" data-i18n-title="switchToTabModeTitle">
+          <span class="material-symbols-outlined">open_in_new</span>
+          <span class="btn-text" data-i18n="switchToPopupMode">Mode</span>
+        </button>
+        <button id="export-all-btn" class="toolbar-btn" title="Export all conversations" data-i18n-title="btnExportAllTitle" aria-label="Export all conversations" data-i18n-aria="btnExportAllTitle">
+          <span class="material-symbols-outlined" aria-hidden="true">download</span>
+        </button>
+        <button id="refresh-login-btn" class="toolbar-btn" title="Refresh login status and sync" data-i18n-title="btnRefreshLoginTitle" aria-label="Refresh login status and sync" data-i18n-aria="btnRefreshLoginTitle">
+          <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+        </button>
+        <button id="new-chat-btn" class="toolbar-btn" title="New Chat for All" data-i18n-title="btnNewChatAllTitle" aria-label="New Chat for All" data-i18n-aria="btnNewChatAllTitle">
+          <span class="material-symbols-outlined">add_comment</span>
+        </button>
+        <button id="layout-btn" class="toolbar-btn" title="Change Layout" data-i18n-title="btnLayoutTitle" aria-label="Change Layout" data-i18n-aria="btnLayoutTitle">
+          <span class="material-symbols-outlined">grid_view</span>
+        </button>
+        <button id="settings-btn" class="toolbar-btn" title="Settings" data-i18n-title="btnSettingsTitle" aria-label="Settings" data-i18n-aria="btnSettingsTitle">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div id="main-content">
+      <!-- Panel Grid Container -->
+      <div id="panel-grid" class="layout-2x2">
+        <!-- Panels will be dynamically generated -->
+      </div>
+    </div>
+
+    <!-- Store rating prompt (shown after enough successful sends) -->
+    <div id="rating-banner" class="rating-banner" role="status" hidden>
+      <span class="material-symbols-outlined rating-banner-icon" aria-hidden="true">star</span>
+      <span class="rating-banner-text" data-i18n="ratingPromptMessage">Enjoying IkunChat? Leave a quick rating</span>
+      <div class="rating-banner-actions">
+        <button id="rating-rate-btn" class="rating-banner-btn primary" data-i18n="ratingPromptRate">Rate</button>
+        <button id="rating-later-btn" class="rating-banner-btn" data-i18n="ratingPromptLater">Later</button>
+        <button id="rating-never-btn" class="rating-banner-btn" data-i18n="ratingPromptNever">Don't ask again</button>
+      </div>
+    </div>
+
+    <!-- Bottom Input Bar -->
+    <footer id="input-bar">
+      <div id="pending-submit-hint" class="pending-submit-hint" role="status" hidden></div>
+      <div class="input-container">
+        <button id="prompt-library-btn" class="input-btn" title="Prompt Library" data-i18n-title="btnPromptLibraryTitle" aria-label="Prompt Library" data-i18n-aria="btnPromptLibraryTitle">
+          <span class="material-symbols-outlined">auto_awesome</span>
+        </button>
+        <button id="image-upload-btn" class="input-btn" data-i18n-title="btnAttachFilesTitle" title="Attach images or documents" data-i18n-aria="btnAttachFilesTitle" aria-label="Attach images or documents">
+          <span class="material-symbols-outlined">attach_file</span>
+        </button>
+        <input type="file" id="image-file-input" accept="image/*,.pdf,.docx,.txt,.md,.markdown,.csv,.json,.yaml,.yml,.xml,.tsv,.log" multiple style="display: none;">
+        <div class="input-wrapper">
+          <div id="image-preview-container" class="image-preview-container"></div>
+          <textarea id="unified-input" placeholder="Enter your question to send to all AI providers..." data-i18n-placeholder="placeholderUnifiedInput" rows="1"></textarea>
+        </div>
+        <div class="input-actions">
+          <span id="send-status" class="send-status"></span>
+          <!-- Clear All Inputs Button -->
+          <button id="clear-all-btn" class="clear-btn" title="Clear All Inputs" data-i18n-title="btnClearAllTitle" aria-label="Clear All Inputs" data-i18n-aria="btnClearAllTitle">
+            <span class="material-symbols-outlined">backspace</span>
+          </button>
+          <!-- Fill Input Boxes Button (no auto-send) -->
+          <button id="fill-input-btn" class="fill-btn" title="Fill Input Boxes" data-i18n-title="btnFillInputBoxes" aria-label="Fill Input Boxes" data-i18n-aria="btnFillInputBoxes">
+            <span class="material-symbols-outlined" aria-hidden="true">input</span>
+            <span class="btn-text" data-i18n="btnFill">Fill</span>
+          </button>
+          <!-- Send All Button (fill + auto-send) -->
+          <button id="send-all-btn" class="send-btn" title="Send to All" data-i18n-title="btnSendAll" aria-label="Send to All" data-i18n-aria="btnSendAll">
+            <span class="material-symbols-outlined" aria-hidden="true">send</span>
+            <span class="btn-text" data-i18n="btnSendAllShort">Send All</span>
+          </button>
+        </div>
+      </div>
+      <div id="snapshot-progress" class="snapshot-progress" role="status" hidden>
+        <span class="material-symbols-outlined snapshot-progress-icon" aria-hidden="true">photo_camera</span>
+        <span id="snapshot-progress-text" class="snapshot-progress-text"></span>
+        <progress id="snapshot-progress-bar" class="snapshot-progress-bar"></progress>
+        <button id="snapshot-cancel-btn" type="button" class="btn-secondary snapshot-cancel-btn" data-i18n="shareProgressCancel">Cancel</button>
+      </div>
+    </footer>
+
+    <!-- Layout Selector Modal -->
+    <div id="layout-modal" class="modal" style="display: none;">
+      <div class="modal-content modal-small">
+        <div class="modal-header">
+          <h3 data-i18n="layoutModalTitle">Select Layout</h3>
+          <button class="close-btn" id="close-layout-modal" title="Close" data-i18n-title="btnClose" aria-label="Close" data-i18n-aria="btnClose">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="layout-width-section">
+            <div class="layout-width-control" id="layout-width-control" title="Choose how many AI panels to show per page" data-i18n-title="descPanelWidth">
+              <div class="layout-width-row">
+                <span class="layout-width-label" data-i18n="labelPanelWidth">Panels per page</span>
+                <input type="range" id="layout-width-slider" min="1" max="20" step="1" value="2" aria-label="Panels per page" data-i18n-aria="labelPanelWidth">
+                <span class="layout-width-value" id="layout-width-value">50% (2 panels)</span>
+              </div>
+              <button type="button" class="layout-width-reset" id="layout-width-reset" title="Reset" data-i18n-title="btnPanelWidthReset" data-i18n="btnPanelWidthReset">Reset</button>
+            </div>
+          </div>
+          <div class="layout-options">
+            <button class="layout-option" data-layout="1x1" title="Single Panel">
+              <div class="layout-preview layout-1x1-preview">
+                <div></div>
+              </div>
+              <span>1x1</span>
+            </button>
+            <button class="layout-option" data-layout="1x2" title="1x2 Column">
+              <div class="layout-preview layout-1x2-preview">
+                <div></div><div></div>
+              </div>
+              <span>1x2</span>
+            </button>
+            <button class="layout-option" data-layout="1x3" title="1x3 Row">
+              <div class="layout-preview layout-1x3-preview">
+                <div></div><div></div><div></div>
+              </div>
+              <span>1x3</span>
+            </button>
+            <button class="layout-option" data-layout="1x4" title="1x4 Row">
+              <div class="layout-preview layout-1x4-preview">
+                <div></div><div></div><div></div><div></div>
+              </div>
+              <span>1x4</span>
+            </button>
+            <button class="layout-option" data-layout="1x5" title="1x5 Row">
+              <div class="layout-preview layout-1x5-preview">
+                <div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>1x5</span>
+            </button>
+            <button class="layout-option" data-layout="1x6" title="1x6 Row">
+              <div class="layout-preview layout-1x6-preview">
+                <div></div><div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>1x6</span>
+            </button>
+            <button class="layout-option" data-layout="1x7" title="1x7 Row">
+              <div class="layout-preview layout-1x7-preview">
+                <div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>1x7</span>
+            </button>
+            <button class="layout-option" data-layout="1x8" title="1x8 Row">
+              <div class="layout-preview layout-1x8-preview">
+                <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>1x8</span>
+            </button>
+            <button class="layout-option" data-layout="1x9" title="1x9 Row">
+              <div class="layout-preview layout-1x9-preview">
+                <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>1x9</span>
+            </button>
+            <button class="layout-option" data-layout="1x10" title="1x10 Row">
+              <div class="layout-preview layout-1x10-preview">
+                <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>1x10</span>
+            </button>
+            <button class="layout-option" data-layout="1x11" title="1x11 Row">
+              <div class="layout-preview layout-1x11-preview">
+                <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>1x11</span>
+            </button>
+            <button class="layout-option" data-layout="1x12" title="1x12 Row">
+              <div class="layout-preview layout-1x12-preview">
+                <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>1x12</span>
+            </button>
+            <button class="layout-option" data-layout="1x20" title="1x20 Row">
+              <div class="layout-preview layout-1x20-preview">
+                <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>1x20</span>
+            </button>
+            <button class="layout-option" data-layout="2x1" title="2x1 Column">
+              <div class="layout-preview layout-2x1-preview">
+                <div></div><div></div>
+              </div>
+              <span>2x1</span>
+            </button>
+            <button class="layout-option" data-layout="2x2" title="2x2 Grid">
+              <div class="layout-preview layout-2x2-preview">
+                <div></div><div></div><div></div><div></div>
+              </div>
+              <span>2x2</span>
+            </button>
+            <button class="layout-option" data-layout="2x3" title="2x3 Grid">
+              <div class="layout-preview layout-2x3-preview">
+                <div></div><div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>2x3</span>
+            </button>
+            <button class="layout-option" data-layout="2x4" title="2x4 Grid">
+              <div class="layout-preview layout-2x4-preview">
+                <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>2x4</span>
+            </button>
+            <button class="layout-option" data-layout="2x5" title="2x5 Grid">
+              <div class="layout-preview layout-2x5-preview">
+                <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>2x5</span>
+            </button>
+            <button class="layout-option" data-layout="2x6" title="2x6 Grid">
+              <div class="layout-preview layout-2x6-preview">
+                <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>2x6</span>
+            </button>
+            <button class="layout-option" data-layout="3x1" title="3x1 Row">
+              <div class="layout-preview layout-3x1-preview">
+                <div></div><div></div><div></div>
+              </div>
+              <span>3x1</span>
+            </button>
+            <button class="layout-option" data-layout="3x2" title="3x2 Grid">
+              <div class="layout-preview layout-3x2-preview">
+                <div></div><div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>3x2</span>
+            </button>
+            <button class="layout-option" data-layout="3x3" title="3x3 Grid">
+              <div class="layout-preview layout-3x3-preview">
+                <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>3x3</span>
+            </button>
+            <button class="layout-option" data-layout="4x2" title="4x2 Grid">
+              <div class="layout-preview layout-4x2-preview">
+                <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+              </div>
+              <span>4x2</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prompt Library Modal -->
+    <div id="prompt-modal" class="modal" style="display: none;">
+      <div class="modal-content modal-large">
+        <div class="modal-header">
+          <h3 data-i18n="sectionPromptLibrary">Prompt Library</h3>
+          <div class="modal-header-actions">
+            <button id="new-prompt-btn" class="header-action-btn" title="New Prompt" data-i18n-title="btnNewPromptTitle" aria-label="New Prompt" data-i18n-aria="btnNewPromptTitle">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+            <button class="close-btn" id="close-prompt-modal" title="Close" data-i18n-title="btnClose" aria-label="Close" data-i18n-aria="btnClose">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <div class="prompt-filters">
+            <div class="prompt-search-wrapper">
+              <input type="text" id="prompt-search" placeholder="Search prompts..." data-i18n-placeholder="placeholderSearchPrompts">
+            </div>
+            <div class="prompt-filter-buttons">
+              <select id="prompt-category-filter">
+                <option value="" data-i18n="labelAllCategories">All Categories</option>
+              </select>
+              <button id="prompt-favorites-btn" class="filter-btn" title="Show favorites only" data-i18n-title="tooltipShowFavorites" aria-label="Show favorites only" data-i18n-aria="tooltipShowFavorites">
+                <span class="material-symbols-outlined">star</span>
+              </button>
+              <button id="prompt-recent-btn" class="filter-btn active" title="Recently used" data-i18n-title="tooltipRecentlyUsed" aria-label="Recently used" data-i18n-aria="tooltipRecentlyUsed">
+                <span class="material-symbols-outlined">schedule</span>
+              </button>
+            </div>
+          </div>
+          <div id="prompt-list-modal">
+            <!-- Prompts will be dynamically rendered -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prompt Editor Modal (新增/编辑提示词) -->
+    <div id="prompt-editor-modal" class="modal" style="display: none;">
+      <div class="modal-content modal-large">
+        <div class="modal-header">
+          <h3 id="prompt-editor-title" data-i18n="btnNewPromptTitle">New Prompt</h3>
+          <button class="close-btn" id="close-prompt-editor" title="Close" data-i18n-title="btnClose" aria-label="Close" data-i18n-aria="btnClose">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="prompt-title-input" data-i18n="labelPromptTitle">Title</label>
+            <input type="text" id="prompt-title-input" placeholder="Enter prompt title..." data-i18n-placeholder="placeholderPromptTitle">
+          </div>
+          <div class="form-group">
+            <label for="prompt-content-input" data-i18n="labelPromptContent">Content</label>
+            <textarea id="prompt-content-input" rows="8" placeholder="Enter prompt content... Use {variable} for variables" data-i18n-placeholder="placeholderPromptContent"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="prompt-category-input" data-i18n="labelPromptCategory">Category</label>
+            <input type="text" id="prompt-category-input" placeholder="e.g., Writing, Coding, Research" data-i18n-placeholder="placeholderPromptCategory">
+          </div>
+          <div class="form-group">
+            <label for="prompt-tags-input" data-i18n="labelPromptTags">Tags (comma separated)</label>
+            <input type="text" id="prompt-tags-input" placeholder="e.g., writing, creative, blog" data-i18n-placeholder="placeholderPromptTags">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="delete-prompt-btn" class="btn-danger" style="margin-right: auto; display: none;" data-i18n="btnDelete">Delete</button>
+          <button id="cancel-prompt-editor" class="btn-secondary" data-i18n="btnCancel">Cancel</button>
+          <button id="save-prompt-btn" class="btn-primary" data-i18n="btnSave">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Variable Input Modal -->
+    <div id="variable-modal" class="modal" style="display: none;">
+      <div class="modal-content modal-small">
+        <div class="modal-header">
+          <h3 data-i18n="variableModalTitle">Fill in Variables</h3>
+          <button class="close-btn" id="close-variable-modal" title="Close" data-i18n-title="btnClose" aria-label="Close" data-i18n-aria="btnClose">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="variable-instruction" data-i18n="variableInstruction">This prompt contains variables. Please fill in the values:</p>
+          <div id="variable-inputs">
+            <!-- Variable inputs will be dynamically generated -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="cancel-variable-btn" class="btn-secondary" data-i18n="btnCancel">Cancel</button>
+          <button id="apply-variable-btn" class="btn-primary" data-i18n="btnApply">Apply</button>
+        </div>
+      </div>
+    </div>
+
+    </div>
+
+  <script type="module" src="multi-panel.js?v=20261230-12"></script>
+</body>
+</html>

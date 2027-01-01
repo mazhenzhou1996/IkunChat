@@ -1,0 +1,1597 @@
+{
+  "extensionName": {
+    "message": "IkunChat - 多个 AI 并排对比"
+  },
+  "extensionDescription": {
+    "message": "一次提问，并排对比多个AI聊天助手。内置平台直连自有账号、免费开源、免API Key，并支持添加自定义AI网站与API接口。"
+  },
+  "commandOpenSidebar": {
+    "message": "打开 IkunChat"
+  },
+  "commandOpenPromptLibrary": {
+    "message": "打开提示词库"
+  },
+  "actionDefaultTitle": {
+    "message": "打开 IkunChat"
+  },
+  "settingsTitle": {
+    "message": "设置： IkunChat"
+  },
+  "settingsSubtitle": {
+    "message": "自定义您的多 AI 比较体验"
+  },
+  "sectionAppearance": {
+    "message": "外观"
+  },
+  "labelTheme": {
+    "message": "主题"
+  },
+  "descTheme": {
+    "message": "选择您喜欢的配色方案"
+  },
+  "themeAuto": {
+    "message": "自动（系统）"
+  },
+  "themeLight": {
+    "message": "浅色"
+  },
+  "themeDark": {
+    "message": "深色"
+  },
+  "labelLanguage": {
+    "message": "语言"
+  },
+  "descLanguage": {
+    "message": "选择您喜欢的界面语言"
+  },
+  "langEnglish": {
+    "message": "英语"
+  },
+  "langSimplifiedChinese": {
+    "message": "简体中文"
+  },
+  "langTraditionalChinese": {
+    "message": "繁體中文"
+  },
+  "langKorean": {
+    "message": "韩语"
+  },
+  "langJapanese": {
+    "message": "日语"
+  },
+  "langSpanish": {
+    "message": "西班牙语"
+  },
+  "langFrench": {
+    "message": "法语"
+  },
+  "langGerman": {
+    "message": "德语"
+  },
+  "langItalian": {
+    "message": "意大利语"
+  },
+  "langRussian": {
+    "message": "俄语"
+  },
+  "msgLanguageUpdated": {
+    "message": "语言更新成功"
+  },
+  "sectionProviders": {
+    "message": "AI 提供商"
+  },
+  "labelEnabledProviders": {
+    "message": "已启用的提供商"
+  },
+  "descEnabledProviders": {
+    "message": "启用或拖拽排序内置平台，也可在下方添加几乎任意AI网站（如Perplexity、秘塔、Poe）或OpenAI兼容API。"
+  },
+  "sectionKeyboardShortcuts": {
+    "message": "键盘快捷键"
+  },
+  "sectionKeyboard": {
+    "message": "键盘"
+  },
+  "labelEnableShortcut": {
+    "message": "启用键盘快捷键"
+  },
+  "descEnableShortcut": {
+    "message": "切换可在浏览器任何位置打开 IkunChat 的全局快捷键。"
+  },
+  "labelDefaultShortcuts": {
+    "message": "默认快捷键"
+  },
+  "descDefaultShortcuts": {
+    "message": "Command+Shift+E（Windows/Linux 上为 Ctrl+Shift+E）打开 IkunChat。<br>Command+Shift+L（Windows/Linux 上为 Ctrl+Shift+L）打开提示词库。<br>安装后可能需要在 chrome://extensions/shortcuts 中确认或设置快捷键。"
+  },
+  "btnOpenShortcuts": {
+    "message": "打开快捷键设置"
+  },
+  "labelEdgeConfirm": {
+    "message": "在 Microsoft Edge 中确认"
+  },
+  "descEdgeConfirm": {
+    "message": "Edge 需要您确认一次快捷键。点击配置可直接跳转到 Edge 快捷键页面。"
+  },
+  "btnConfigureEdge": {
+    "message": "在 Edge 中配置"
+  },
+  "sectionContentSending": {
+    "message": "内容发送"
+  },
+  "labelSourceUrlPlacement": {
+    "message": "来源网址位置"
+  },
+  "descSourceUrlPlacement": {
+    "message": "选择向 AI 提供商发送选定文本或页面内容时来源网址的放置位置"
+  },
+  "urlPlacementEnd": {
+    "message": "在末尾（内容之后）"
+  },
+  "urlPlacementBeginning": {
+    "message": "在开头（内容之前）"
+  },
+  "urlPlacementNone": {
+    "message": "不包含网址"
+  },
+  "sectionEnterBehavior": {
+    "message": "回车键行为"
+  },
+  "descEnterBehavior1": {
+    "message": "自定义在 AI 提供商输入字段中输入时回车键和修饰键的工作方式。"
+  },
+  "descEnterBehavior2": {
+    "message": "<strong>适用于:</strong> ChatGPT、Perplexity、Gemini、Grok、DeepSeek、Kimi、Doubao、千问、智谱、Yuanbao、Google(AI 模式)。"
+  },
+  "labelEnableEnterCustomization": {
+    "message": "启用回车键自定义"
+  },
+  "descEnableEnterCustomization": {
+    "message": "启用后，将修改所有支持的 AI 提供商的回车键行为"
+  },
+  "labelPreset": {
+    "message": "预设"
+  },
+  "descPreset": {
+    "message": "选择常见的按键组合模式"
+  },
+  "presetDefault": {
+    "message": "默认（回车 = 发送，Shift + 回车 = 换行）"
+  },
+  "presetSwapped": {
+    "message": "交换（回车 = 换行，Shift + 回车 = 发送）"
+  },
+  "presetSlack": {
+    "message": "Slack 风格（回车 = 发送，Ctrl + 回车 = 换行）"
+  },
+  "presetDiscord": {
+    "message": "Discord 风格（回车 = 换行，Ctrl + 回车 = 发送）"
+  },
+  "presetCustom": {
+    "message": "自定义"
+  },
+  "labelInsertNewline": {
+    "message": "插入换行"
+  },
+  "labelSendMessage": {
+    "message": "发送消息"
+  },
+  "sectionPromptLibrary": {
+    "message": "提示词库"
+  },
+  "descPromptLibrary": {
+    "message": "导入为 AI 工作流、研究、编码和分析精心挑选的元提示"
+  },
+  "labelDefaultLibrary": {
+    "message": "默认提示词库"
+  },
+  "descDefaultLibrary": {
+    "message": "用于提示词优化、规划、编码、测试、研究、写作等的元提示。包含对动态模板的变量支持。"
+  },
+  "btnImportDefault": {
+    "message": "导入默认提示词"
+  },
+  "btnImportCustom": {
+    "message": "导入自定义提示词"
+  },
+  "descCustomPromptGuide": {
+    "message": "需要帮助格式化自定义提示词？打开指南或下载 JSON 模板。"
+  },
+  "btnOpenPromptGuide": {
+    "message": "打开指南"
+  },
+  "btnDownloadPromptTemplate": {
+    "message": "下载模板"
+  },
+  "msgPromptGuideTip": {
+    "message": "提示：在“设置 > Prompt Library”中打开指南或下载 JSON 模板。"
+  },
+  "noteCustomImport": {
+    "message": "导入自定义提示词前，请先阅读： <code style = \"background: #f5f5f5; padding: 2px 6px; border - radius: 3px;\">data/prompt - libraries/Generate_a_Basic_Prompt_Library.md</code>"
+  },
+  "sectionDataManagement": {
+    "message": "数据管理"
+  },
+  "statPrompts": {
+    "message": "提示词"
+  },
+  "statStorage": {
+    "message": "已用存储"
+  },
+  "labelExport": {
+    "message": "导出数据"
+  },
+  "descExport": {
+    "message": "将所有提示词和设置下载为 JSON"
+  },
+  "btnExport": {
+    "message": "导出"
+  },
+  "labelImport": {
+    "message": "导入数据"
+  },
+  "descImport": {
+    "message": "从 JSON 文件恢复提示词和设置"
+  },
+  "btnImport": {
+    "message": "导入"
+  },
+  "sectionDangerZone": {
+    "message": "危险区域"
+  },
+  "descDangerZone": {
+    "message": "这些操作无法撤销。请谨慎使用。"
+  },
+  "labelClearPrompts": {
+    "message": "清空提示词"
+  },
+  "descClearPrompts": {
+    "message": "从您的库中删除所有提示词"
+  },
+  "labelResetSettings": {
+    "message": "重置设置"
+  },
+  "descResetSettings": {
+    "message": "将所有设置重置为默认值"
+  },
+  "btnClear": {
+    "message": "清空"
+  },
+  "btnReset": {
+    "message": "重置"
+  },
+  "sectionAbout": {
+    "message": "关于"
+  },
+  "labelVersion": {
+    "message": "版本 $1"
+  },
+  "labelBuild": {
+    "message": "构建"
+  },
+  "btnCheckUpdates": {
+    "message": "检查更新"
+  },
+  "linkDownloadLatest": {
+    "message": "下载最新版本"
+  },
+  "linkSupportIkunChat": {
+    "message": "请作者喝杯咖啡 ↗"
+  },
+  "descAbout1": {
+    "message": "IkunChat 让您在一个窗口中并排比较多个 AI 聊天机器人。"
+  },
+  "descAbout2": {
+    "message": "采用隐私优先架构构建。所有数据本地存储。"
+  },
+  "msgThemeUpdated": {
+    "message": "主题已更新"
+  },
+  "msgProviderUpdated": {
+    "message": "默认提供商已更新"
+  },
+  "msgProviderSettingsUpdated": {
+    "message": "提供商设置已更新"
+  },
+  "msgProviderPermissionRequired": {
+    "message": "需要网站访问权限才能启用 $PROVIDER$。",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "msgProviderPermissionRequestFailed": {
+    "message": "无法为 $PROVIDER$ 请求网站访问权限。",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "msgShortcutEnabled": {
+    "message": "键盘快捷键已启用"
+  },
+  "msgShortcutDisabled": {
+    "message": "键盘快捷键已禁用"
+  },
+  "msgEnterCustomizationEnabled": {
+    "message": "回车键自定义已启用"
+  },
+  "msgEnterCustomizationDisabled": {
+    "message": "回车键自定义已禁用"
+  },
+  "msgSourceUrlPlacementUpdated": {
+    "message": "来源网址位置已更新"
+  },
+  "msgPresetChanged": {
+    "message": "预设已更改为： $PRESET$",
+    "placeholders": {
+      "preset": {
+        "content": "$1"
+      }
+    }
+  },
+  "msgCustomKeyMappingSaved": {
+    "message": "自定义键映射已保存"
+  },
+  "msgDataExported": {
+    "message": "数据导出成功"
+  },
+  "msgDataImported": {
+    "message": "数据导入成功"
+  },
+  "msgDataImportedDetails": {
+    "message": "数据导入成功 — $DETAILS$。",
+    "placeholders": {
+      "details": {
+        "content": "$1"
+      }
+    }
+  },
+  "msgPromptsImported": {
+    "message": "成功导入 $COUNT$ 个提示词",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "msgPromptsImportedWithSkipped": {
+    "message": "成功导入 $IMPORTED$ 个提示词 ($SKIPPED$ 个已存在)",
+    "placeholders": {
+      "imported": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
+  },
+  "msgPromptsAlreadyExist": {
+    "message": "所有提示词已存在于您的库中"
+  },
+  "msgAlreadyImported": {
+    "message": "已导入"
+  },
+  "msgCustomPromptsImported": {
+    "message": "成功导入 $IMPORTED$ 个自定义提示词",
+    "placeholders": {
+      "imported": {
+        "content": "$1"
+      }
+    }
+  },
+  "msgPromptsCleared": {
+    "message": "所有提示词已被删除"
+  },
+  "msgSettingsReset": {
+    "message": "所有设置已重置为默认值"
+  },
+  "msgUpdateAvailable": {
+    "message": "有可用更新 - 点击下载最新版本链接"
+  },
+  "msgUpToDate": {
+    "message": "您已是最新版本！"
+  },
+  "msgCheckingUpdates": {
+    "message": "正在检查..."
+  },
+  "msgUpdateCheckFailed": {
+    "message": "检查更新失败"
+  },
+  "msgVersionUnknown": {
+    "message": "版本未知"
+  },
+  "msgCommitHashUnavailable": {
+    "message": "提交哈希不可用"
+  },
+  "msgBuildInfo": {
+    "message": "构建： $HASH$ ($DATE$)",
+    "placeholders": {
+      "hash": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "msgUpdateStatusAvailable": {
+    "message": "<strong>有可用更新!</strong><br>最新版本： $LATEST$<br>当前版本： $CURRENT$",
+    "placeholders": {
+      "latest": {
+        "content": "$1"
+      },
+      "current": {
+        "content": "$2"
+      }
+    }
+  },
+  "msgUpdateStatusCurrent": {
+    "message": "您已是最新版本！"
+  },
+  "msgUpdateStatusError": {
+    "message": "检查更新失败"
+  },
+  "errAtLeastOneProvider": {
+    "message": "至少需要启用一个提供商"
+  },
+  "errExportFailed": {
+    "message": "导出数据失败"
+  },
+  "errImportFailed": {
+    "message": "导入数据失败。请检查文件格式。"
+  },
+  "errClearPromptsFailed": {
+    "message": "清空提示词失败"
+  },
+  "errResetSettingsFailed": {
+    "message": "重置设置失败"
+  },
+  "errImportDefaultLibrary": {
+    "message": "导入默认库失败"
+  },
+  "errImportCustomLibrary": {
+    "message": "导入自定义提示词失败"
+  },
+  "errInvalidFormat": {
+    "message": "无效格式： 文件必须包含提示词的 JSON 数组"
+  },
+  "errInvalidPromptStructure": {
+    "message": "无效的提示词结构 - 查看警告了解详情"
+  },
+  "errInvalidJSON": {
+    "message": "无效的 JSON 文件格式"
+  },
+  "errValidationErrors": {
+    "message": "$COUNT$ 个提示词存在验证错误",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmImportData": {
+    "message": "从 $DATE$ 导入数据？\n\n这将添加：\n- $PROMPTS$ 个提示词\n- $CONVERSATIONS$ 个对话\n- 设置配置\n\n除非发现重复项，否则现有数据将被保留。",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "prompts": {
+        "content": "$2"
+      },
+      "conversations": {
+        "content": "$3"
+      }
+    }
+  },
+  "confirmClearPrompts": {
+    "message": "您确定要删除所有提示词吗？\n\n这将永久删除您库中的所有提示词。\n\n此操作无法撤销！"
+  },
+  "confirmResetSettings": {
+    "message": "您确定要将所有设置重置为默认值吗？\n\n这将重置：\n- 主题设置\n- 默认提供商\n- 键盘快捷键\n- 所有其他首选项\n\n您的提示词不会受到影响。\n\n此操作无法撤销！"
+  },
+  "contextMenuSendTo": {
+    "message": "发送到 IkunChat"
+  },
+  "sidebarPromptGenie": {
+    "message": "提示词精灵"
+  },
+  "sidebarEditingPrompt": {
+    "message": "编辑提示词"
+  },
+  "placeholderSearch": {
+    "message": "搜索..."
+  },
+  "placeholderSearchConversations": {
+    "message": "搜索对话..."
+  },
+  "placeholderSearchPrompts": {
+    "message": "搜索提示词..."
+  },
+  "btnSave": {
+    "message": "保存"
+  },
+  "btnCancel": {
+    "message": "取消"
+  },
+  "btnClose": {
+    "message": "关闭"
+  },
+  "btnDelete": {
+    "message": "删除"
+  },
+  "btnEdit": {
+    "message": "编辑"
+  },
+  "btnCopy": {
+    "message": "复制"
+  },
+  "tooltipSaveNew": {
+    "message": "保存为新提示词"
+  },
+  "tooltipCopyClipboard": {
+    "message": "复制到剪贴板"
+  },
+  "tooltipClear": {
+    "message": "清空"
+  },
+  "tooltipSelectProvider": {
+    "message": "选择提供商"
+  },
+  "tooltipSendProvider": {
+    "message": "发送到选定的提供商"
+  },
+  "tooltipFilterProvider": {
+    "message": "按提供商筛选"
+  },
+  "tooltipShowSearchTips": {
+    "message": "显示搜索提示"
+  },
+  "tooltipShowFavorites": {
+    "message": "仅显示收藏"
+  },
+  "tooltipFilterCategory": {
+    "message": "按类别筛选"
+  },
+  "tooltipRecentlyUsed": {
+    "message": "最近使用"
+  },
+  "tooltipMostUsed": {
+    "message": "最常使用"
+  },
+  "tooltipAlphabetical": {
+    "message": "A - Z"
+  },
+  "tooltipNewestFirst": {
+    "message": "最新优先"
+  },
+  "tooltipToggleSection": {
+    "message": "切换部分"
+  },
+  "tooltipCopyContent": {
+    "message": "复制内容"
+  },
+  "tooltipInsertBeginning": {
+    "message": "插入到开头"
+  },
+  "tooltipInsertEnd": {
+    "message": "插入到末尾"
+  },
+  "tooltipReplaceAll": {
+    "message": "全部替换"
+  },
+  "labelAllProviders": {
+    "message": "所有提供商"
+  },
+  "labelAllCategories": {
+    "message": "所有类别"
+  },
+  "labelRecentlyUsed": {
+    "message": "最近使用"
+  },
+  "labelTopFavorites": {
+    "message": "热门收藏"
+  },
+  "loadingText": {
+    "message": "加载中..."
+  },
+  "optionsPageTitle": {
+    "message": "IkunChat - 设置"
+  },
+  "headerSettingsTitle": {
+    "message": "设置： IkunChat"
+  },
+  "headerSettingsSubtitle": {
+    "message": "自定义您的多 AI 比较体验"
+  },
+  "labelEnableKeyboardShortcut": {
+    "message": "启用键盘快捷键"
+  },
+  "descEnableKeyboardShortcut": {
+    "message": "切换可在浏览器任何位置打开 IkunChat 的全局快捷键。"
+  },
+  "labelEdgeShortcutHelper": {
+    "message": "在 Microsoft Edge 中确认"
+  },
+  "descEdgeShortcutHelper": {
+    "message": "Edge 需要您确认一次快捷键。点击配置可直接跳转到 Edge 快捷键页面。"
+  },
+  "labelEnableEnterCustom": {
+    "message": "启用回车键自定义"
+  },
+  "descEnableEnterCustom": {
+    "message": "启用后，将修改所有支持的 AI 提供商的回车键行为"
+  },
+  "keyShift": {
+    "message": "Shift"
+  },
+  "keyCtrl": {
+    "message": "Ctrl"
+  },
+  "keyAlt": {
+    "message": "Alt"
+  },
+  "keyMeta": {
+    "message": "⌘/Win"
+  },
+  "keyPlusEnter": {
+    "message": "+ Enter"
+  },
+  "labelDefaultPromptLibrary": {
+    "message": "默认提示词库"
+  },
+  "descDefaultPromptLibrary": {
+    "message": "用于提示词优化、规划、编码、测试、研究、写作等的元提示。包含对动态模板的变量支持。"
+  },
+  "statStorageUsed": {
+    "message": "已用存储"
+  },
+  "labelExportData": {
+    "message": "导出数据"
+  },
+  "descExportData": {
+    "message": "将所有提示词和设置下载为 JSON"
+  },
+  "labelImportData": {
+    "message": "导入数据"
+  },
+  "descImportData": {
+    "message": "从 JSON 文件恢复提示词和设置"
+  },
+  "labelLoading": {
+    "message": "加载中..."
+  },
+  "msgAllPromptsExist": {
+    "message": "所有提示词已存在"
+  },
+  "msgChecking": {
+    "message": "检查中..."
+  },
+  "msgCheckUpdatesFailed": {
+    "message": "检查更新失败"
+  },
+  "msgClearHistoryFailed": {
+    "message": "清空历史失败"
+  },
+  "msgClearPromptsFailed": {
+    "message": "清空提示词失败"
+  },
+  "msgCustomImportFailed": {
+    "message": "导入自定义提示词失败"
+  },
+  "msgDataExportFailed": {
+    "message": "导出数据失败"
+  },
+  "msgDataImportFailed": {
+    "message": "导入数据失败"
+  },
+  "msgDefaultImportFailed": {
+    "message": "导入默认提示词失败"
+  },
+  "msgDefaultProviderUpdated": {
+    "message": "默认提供商已更新"
+  },
+  "msgEnterCustomDisabled": {
+    "message": "回车键自定义已禁用"
+  },
+  "msgEnterCustomEnabled": {
+    "message": "回车键自定义已启用"
+  },
+  "msgImported": {
+    "message": "已导入"
+  },
+  "msgImporting": {
+    "message": "导入中..."
+  },
+  "msgInvalidFormat": {
+    "message": "格式无效"
+  },
+  "msgInvalidJSON": {
+    "message": "JSON 格式无效"
+  },
+  "msgInvalidPromptFormat": {
+    "message": "提示词格式无效"
+  },
+  "msgInvalidPromptStructure": {
+    "message": "提示词结构无效"
+  },
+  "msgJSONParseError": {
+    "message": "JSON 解析错误"
+  },
+  "msgLatestVersion": {
+    "message": "最新版本"
+  },
+  "msgOneProviderRequired": {
+    "message": "至少需要一个提供商"
+  },
+  "msgResetSettingsFailed": {
+    "message": "重置设置失败"
+  },
+  "msgUnknownCount": {
+    "message": "未知数量"
+  },
+  "msgDefaultPromptsImported": {
+    "message": "已导入默认提示词"
+  },
+  "msgConversationsImported": {
+    "message": "已导入对话"
+  },
+  "msgPromptsCount": {
+    "message": "$COUNT$ 个提示词",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "errVersionInfoFailed": {
+    "message": "加载版本信息失败"
+  },
+  "errGitHubFetchFailed": {
+    "message": "从 GitHub 获取最新提交失败"
+  },
+  "dlgDuplicateTitle": {
+    "message": "对话已保存"
+  },
+  "dlgDuplicateDesc": {
+    "message": "此对话先前已保存："
+  },
+  "dlgDuplicateSaved": {
+    "message": "保存时间：$DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "dlgDuplicateQuestion": {
+    "message": "是否用当前版本覆盖？"
+  },
+  "btnOverwrite": {
+    "message": "覆盖"
+  },
+  "errExtensionAPI": {
+    "message": "扩展 API 不可用。请尝试重新加载页面。"
+  },
+  "errExtensionReloaded": {
+    "message": "扩展已重新加载。请重新加载此页面并重试保存。"
+  },
+  "errSaveFailed": {
+    "message": "保存失败：$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "errExtractFailed": {
+    "message": "提取对话失败：$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "labelOpenMode": {
+    "message": "打开模式"
+  },
+  "descOpenMode": {
+    "message": "选择点击图标或使用快捷键时如何打开 IkunChat"
+  },
+  "optionTabMode": {
+    "message": "标签页（新标签页）"
+  },
+  "optionPopupMode": {
+    "message": "弹出窗口"
+  },
+  "switchToTabMode": {
+    "message": "标签页模式"
+  },
+  "switchToTabModeTitle": {
+    "message": "切换到标签页模式"
+  },
+  "switchToPopupMode": {
+    "message": "弹窗模式"
+  },
+  "switchToPopupModeTitle": {
+    "message": "切换到弹出窗口模式"
+  },
+  "openProviderTopLevelTitle": {
+    "message": "在新标签页中打开"
+  },
+  "msgOpenModeUpdated": {
+    "message": "打开模式已更新"
+  },
+  "msgLayoutUpdated": {
+    "message": "布局已更新"
+  },
+  "msgDataImportedWithCount": {
+    "message": "成功导入 $COUNT$ 个提示词",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "ratingPromptMessage": {
+    "message": "喜欢 IkunChat 吗？欢迎给它评个分"
+  },
+  "ratingPromptRate": {
+    "message": "去评分"
+  },
+  "ratingPromptLater": {
+    "message": "以后再说"
+  },
+  "ratingPromptNever": {
+    "message": "不再询问"
+  },
+  "shareButtonText": {
+    "message": "分享"
+  },
+  "shareButtonTitle": {
+    "message": "分享当前对比的截图，图片只保存在你的设备上。"
+  },
+  "shareDialogTitle": {
+    "message": "分享对比截图"
+  },
+  "shareDialogClose": {
+    "message": "关闭"
+  },
+  "sharePrivacyWarning": {
+    "message": "分享前请检查图片：其中可能包含侧边栏的聊天记录、账号名称或头像。"
+  },
+  "shareCopyButton": {
+    "message": "复制到剪贴板"
+  },
+  "shareDownloadButton": {
+    "message": "下载 PNG"
+  },
+  "shareCopied": {
+    "message": "图片已复制到剪贴板"
+  },
+  "shareCopyFailed": {
+    "message": "无法复制图片，请改用“下载 PNG”。"
+  },
+  "shareCaptureCancelled": {
+    "message": "已取消截图"
+  },
+  "shareCaptureWrongSurface": {
+    "message": "要截图，请选择共享当前 IkunChat 标签页"
+  },
+  "shareCaptureTabHidden": {
+    "message": "截图已停止：完成前请保持在此 IkunChat 标签页"
+  },
+  "shareCaptureFailed": {
+    "message": "无法截取对比画面"
+  },
+  "shareCaptureLayoutChanged": {
+    "message": "窗口或面板大小一直在变，无法截取对比画面，请再试一次"
+  },
+  "shareModeLabel": {
+    "message": "截图范围"
+  },
+  "shareModeCurrent": {
+    "message": "当前视图"
+  },
+  "shareModeFull": {
+    "message": "完整回答"
+  },
+  "shareTitleLabel": {
+    "message": "标题"
+  },
+  "shareTitlePlaceholder": {
+    "message": "添加标题（可选）"
+  },
+  "shareSnapshotTagline": {
+    "message": "并排对比 AI"
+  },
+  "shareSnapshotPromptLabel": {
+    "message": "提示词"
+  },
+  "shareSnapshotCaption": {
+    "message": "免费 Chrome 扩展"
+  },
+  "shareSnapshotSubline": {
+    "message": "同一提示词 · $1 · 并排对比"
+  },
+  "shareTruncatedNote": {
+    "message": "回答太长，图片中只显示了开头部分：$1"
+  },
+  "shareInterruptedNote": {
+    "message": "页面未能截到结尾，只显示了开头部分：$1"
+  },
+  "shareCurrentViewOnly": {
+    "message": "仅当前视图：$1"
+  },
+  "panelResizeHandle": {
+    "message": "拖动可调整面板宽度，双击恢复默认"
+  },
+  "shareOutOfViewNote": {
+    "message": "未完整显示，未截入：$1 — 左右滚动后重新截图即可包含"
+  },
+  "shareShortcutHint": {
+    "message": "提示：在此页面按 $1 即可跳过 Chrome 的确认"
+  },
+  "shareToolbarHint": {
+    "message": "提示：在此页面点击工具栏中的 IkunChat 图标即可跳过 Chrome 的确认"
+  },
+  "shareProgressPreparing": {
+    "message": "正在准备截图…"
+  },
+  "shareProgressStep": {
+    "message": "正在截取第 $1 屏，共 $2 屏…"
+  },
+  "shareStreamStatus": {
+    "message": "正在共享此标签页，用于截图"
+  },
+  "shareStreamStop": {
+    "message": "停止"
+  },
+  "shareProgressHoldPointer": {
+    "message": "请保持鼠标不动片刻…"
+  },
+  "shareProgressCancel": {
+    "message": "取消"
+  },
+  "labelShareWatermark": {
+    "message": "在分享图片上显示水印"
+  },
+  "descShareWatermark": {
+    "message": "在“分享”按钮生成的截图上显示 IkunChat 名称、IkunChat 和日期。标题和外框始终保留。"
+  },
+  "msgShareWatermarkEnabled": {
+    "message": "已开启分享图片水印"
+  },
+  "msgShareWatermarkDisabled": {
+    "message": "已关闭分享图片水印"
+  },
+  "msgImagesSkippedForPanels": {
+    "message": "未向以下面板发送图片：$1"
+  },
+  "headingAddCustomProvider": {
+    "message": "添加自定义AI"
+  },
+  "labelCustomProviderName": {
+    "message": "名称（最多40个字符）"
+  },
+  "placeholderCustomProviderName": {
+    "message": "我的AI助手"
+  },
+  "labelCustomProviderUrl": {
+    "message": "网址（URL）"
+  },
+  "placeholderCustomProviderUrl": {
+    "message": "https://chat.example.com或http://localhost:3000"
+  },
+  "btnAddCustomProvider": {
+    "message": "添加"
+  },
+  "msgCustomProviderOriginPreview": {
+    "message": "IkunChat将请求访问$1的权限"
+  },
+  "msgCustomProviderUnsupportedChrome": {
+    "message": "添加或启用自定义AI网站需要Chrome 145或更高版本。"
+  },
+  "errCustomNameRequired": {
+    "message": "请输入自定义AI的名称。"
+  },
+  "errCustomNameTooLong": {
+    "message": "名称不能超过40个字符。"
+  },
+  "errCustomUrlInvalid": {
+    "message": "请输入有效的网址（例如https://chat.example.com或http://localhost:3000）。"
+  },
+  "errCustomUrlUnsupportedScheme": {
+    "message": "仅支持https://和本地http://网址。"
+  },
+  "errCustomUrlEmptyHost": {
+    "message": "网址必须包含主机名。"
+  },
+  "errCustomUrlCredentials": {
+    "message": "请移除网址中的用户名和密码。"
+  },
+  "errCustomUrlInsecureHttp": {
+    "message": "明文http://仅支持localhost和局域网私有IP（192.168.x、10.x、172.16-31.x）；.local、Tailscale或自定义域名请改填局域网IP或使用https://。"
+  },
+  "errCustomUrlBuiltinOrigin": {
+    "message": "该网站已作为内置服务商提供。"
+  },
+  "errCustomUrlDuplicateOrigin": {
+    "message": "该来源（Origin）的自定义AI已存在。"
+  },
+  "msgCustomProviderPermissionDenied": {
+    "message": "未授予对$1的网站访问权限。"
+  },
+  "errCustomProviderSaveFailed": {
+    "message": "保存自定义AI失败，请重试。"
+  },
+  "msgCustomProviderAdded": {
+    "message": "已添加自定义AI：$1"
+  },
+  "msgCustomProviderDeleted": {
+    "message": "已移除自定义AI：$1"
+  },
+  "msgConfirmDeleteCustomInline": {
+    "message": "确定移除？"
+  },
+  "btnConfirmDeleteCustom": {
+    "message": "确认"
+  },
+  "ariaDeleteCustomProvider": {
+    "message": "删除$1"
+  },
+  "labelCustomProviderKind": {
+    "message": "接入方式"
+  },
+  "optionCustomProviderKindWeb": {
+    "message": "网页版（嵌入聊天站点）"
+  },
+  "optionCustomProviderKindApi": {
+    "message": "OpenAI兼容API"
+  },
+  "labelCustomApiEndpointUrl": {
+    "message": "基础URL或Chat Completions接口地址"
+  },
+  "placeholderCustomApiEndpointUrl": {
+    "message": "https://openrouter.ai/api/v1或http://localhost:11434/v1"
+  },
+  "labelCustomProviderModel": {
+    "message": "模型ID"
+  },
+  "placeholderCustomProviderModel": {
+    "message": "gpt-4o-mini或qwen2.5:14b"
+  },
+  "labelCustomProviderApiKey": {
+    "message": "API密钥（本地接口可留空）"
+  },
+  "placeholderCustomProviderApiKey": {
+    "message": "sk-...（仅保存在当前设备）"
+  },
+  "btnShowApiKey": {
+    "message": "显示"
+  },
+  "btnHideApiKey": {
+    "message": "隐藏"
+  },
+  "msgCustomApiEndpointPreview": {
+    "message": "IkunChat将请求访问$1 · 接口：$2"
+  },
+  "noteCustomApiLocalOnly": {
+    "message": "API密钥仅保存在本机设备，不会同步或导出，且仅发送至你配置的接口地址。"
+  },
+  "errCustomModelRequired": {
+    "message": "请输入模型ID（例如gpt-4o-mini或qwen2.5:14b）。"
+  },
+  "errCustomModelTooLong": {
+    "message": "模型ID不能超过200个字符。"
+  },
+  "errCustomApiKeyTooLong": {
+    "message": "API密钥超出允许的最大长度。"
+  },
+  "ariaEditCustomProvider": {
+    "message": "编辑$1"
+  },
+  "headingEditCustomProvider": {
+    "message": "编辑自定义AI"
+  },
+  "btnSaveCustomProvider": {
+    "message": "保存修改"
+  },
+  "placeholderCustomProviderApiKeyKeepExisting": {
+    "message": "留空保持现有Key不变，或输入新Key替换"
+  },
+  "labelClearSavedApiKey": {
+    "message": "清除已保存的API Key"
+  },
+  "msgCustomProviderUpdated": {
+    "message": "已更新自定义AI：$1"
+  },
+  "btnLoadModels": {
+    "message": "加载模型"
+  },
+  "btnRefreshModels": {
+    "message": "刷新"
+  },
+  "msgModelsLoading": {
+    "message": "加载中…"
+  },
+  "msgModelsLoadedCount": {
+    "message": "$1个模型"
+  },
+  "msgModelsNoMatch": {
+    "message": "无匹配模型，可直接保存当前输入的模型ID"
+  },
+  "errModelsLoadFailed": {
+    "message": "无法加载模型列表（$1），你仍可直接手动输入模型ID。"
+  },
+  "descAddCustomProviderIntro": {
+    "message": "上面没有你想用的AI？绝大多数AI网站和OpenAI兼容API都可以在这里直接添加。"
+  },
+  "linkCustomProviderGuide": {
+    "message": "查看接入指南 ↗"
+  },
+  "optionCustomProviderKindWebSite": {
+    "message": "AI网站"
+  },
+  "optionCustomProviderKindWebLocal": {
+    "message": "本地/自建网页端"
+  },
+  "placeholderCustomProviderNameWebSite": {
+    "message": "Perplexity"
+  },
+  "placeholderCustomProviderNameWebLocal": {
+    "message": "Open WebUI"
+  },
+  "placeholderCustomProviderNameApi": {
+    "message": "Ollama / OpenRouter"
+  },
+  "labelCustomProviderUrlWebSite": {
+    "message": "AI网站地址"
+  },
+  "labelCustomProviderUrlWebLocal": {
+    "message": "本地或自建地址"
+  },
+  "placeholderCustomProviderUrlWebSite": {
+    "message": "https://www.perplexity.ai"
+  },
+  "placeholderCustomProviderUrlWebLocal": {
+    "message": "http://localhost:3000或http://127.0.0.1:8080"
+  },
+  "hintCustomProviderModeWebSite": {
+    "message": "直接粘贴几乎任意AI对话网站地址（如https://www.perplexity.ai、https://metaso.cn、https://poe.com、https://muse.ai），无需等待内置更新即可并排对比。"
+  },
+  "hintCustomProviderModeWebLocal": {
+    "message": "嵌入自部署聊天界面（Open WebUI、LibreChat、LobeChat、Dify）：明文http://支持localhost与局域网私有IP（192.168.x、10.x、172.16-31.x）；.local主机名、Tailscale或团队域名请改填局域网IP或使用https://。"
+  },
+  "hintCustomProviderModeApi": {
+    "message": "连接本地模型服务（Ollama免配跨域直连、LM Studio、vLLM）或云端接口（OpenRouter、DeepSeek、硅基流动等），可点「加载模型」自动拉取列表。"
+  },
+  "labelCustomProviderExamples": {
+    "message": "快速填入："
+  },
+  "chipCustomExampleOllamaLocal": {
+    "message": "Ollama（本地）"
+  },
+  "menuAddCustomProvider": {
+    "message": "添加自定义AI / 更多平台…"
+  },
+  "menuAddCustomProviderHint": {
+    "message": "Perplexity、秘塔、Ollama、API…"
+  },
+  "menuAllEnabledProvidersOpen": {
+    "message": "已启用的AI均已打开"
+  },
+  "btnAttachFilesTitle": {
+    "message": "添加图片或文档"
+  },
+  "msgDocumentsSkippedForPanels": {
+    "message": "以下面板已跳过文档：$1"
+  },
+  "msgAllPanelsSkippedDocuments": {
+    "message": "当前打开的面板均不支持所选文档格式。"
+  },
+  "msgAttachmentUnsupportedType": {
+    "message": "不支持的文件格式：$1"
+  },
+  "msgAttachmentInvalidContent": {
+    "message": "文件内容与格式不符：$1"
+  },
+  "msgDocumentTooLarge": {
+    "message": "单个文档大小不能超过10MB"
+  },
+  "msgAttachmentTotalSizeExceeded": {
+    "message": "附件总大小不能超过25MB"
+  },
+  "msgAttachmentMaxCount": {
+    "message": "最多可添加$1个附件"
+  },
+  "msgDocumentMaxCount": {
+    "message": "最多可添加$1个文档"
+  },
+  "msgAttachmentsOmittedOnModeSwitch": {
+    "message": "切换视图模式时未保留大文档或二进制文档，请重新附加。"
+  },
+  "msgEnterMessageOrAttachment": {
+    "message": "请输入消息或添加附件"
+  },
+  "ariaRemoveAttachment": {
+    "message": "移除 $1"
+  },
+  "btnSubmitFilled": {
+    "message": "提交"
+  },
+  "btnSubmitFilledPartial": {
+    "message": "提交 ($1/$2)"
+  },
+  "btnSubmitFilledTitle": {
+    "message": "提交已填充的面板"
+  },
+  "btnSubmitFilledPartialTitle": {
+    "message": "提交已填充的 $1/$2 个面板"
+  },
+  "pendingSubmitHintAll": {
+    "message": "已填充 — 请确认各面板附件上传完成，然后点击提交"
+  },
+  "pendingSubmitHintPartial": {
+    "message": "已填充 $1/$2 — 可点击提交发送已就绪面板，或重试失败面板"
+  },
+  "pendingSubmitHintReadyOnly": {
+    "message": "$1/$2 个面板已就绪 — 点击提交发送已填充面板"
+  },
+  "btnClearFailedAndDraftTitle": {
+    "message": "清空草稿与失败面板（保留已填充面板）"
+  },
+  "msgClearedDraftAndFailedPanels": {
+    "message": "已清空草稿与失败面板，已保留填充成功的面板"
+  },
+  "panelMuteTitle": {
+    "message": "屏蔽面板（排除出群发与分享）"
+  },
+  "panelUnmuteTitle": {
+    "message": "取消屏蔽（恢复参与群发与分享）"
+  },
+  "panelMuteChipTitle": {
+    "message": "屏蔽 $1（点击排除出群发与分享）"
+  },
+  "panelUnmuteChipTitle": {
+    "message": "取消屏蔽 $1（点击恢复参与群发与分享）"
+  },
+  "panelSwitchChipTitle": {
+    "message": "切换到 $1"
+  },
+  "panelMutedBadge": {
+    "message": "已屏蔽"
+  },
+  "panelVerificationBadge": {
+    "message": "需验证"
+  },
+  "panelVerificationTitle": {
+    "message": "千问要求滑块验证，点击在新标签页完成验证，然后刷新面板"
+  },
+  "qwenVerificationRequired": {
+    "message": "千问触发了滑块验证：请在面板内拖动滑块，或点标题“需验证”在新标签页完成验证后刷新面板"
+  },
+  "panelMaximizeTitle": {
+    "message": "最大化面板"
+  },
+  "panelRestoreTitle": {
+    "message": "还原面板"
+  },
+  "panelDragHandleTitle": {
+    "message": "拖动以调整面板顺序"
+  },
+  "msgAllPanelsMutedStatus": {
+    "message": "所有面板均已屏蔽"
+  },
+  "msgAllPanelsMuted": {
+    "message": "所有面板均已屏蔽，请至少取消屏蔽一个面板后再发送。"
+  },
+  "msgAllPanelsMutedShare": {
+    "message": "所有面板均已屏蔽，请至少取消屏蔽一个面板后再分享快照。"
+  },
+  "sectionMultiPanel": {
+    "message": "多面板对比"
+  },
+  "descMultiPanel": {
+    "message": "在一个窗口里并排对比多个 AI 的回答"
+  },
+  "labelOpenMultiPanel": {
+    "message": "打开多面板视图"
+  },
+  "descOpenMultiPanel": {
+    "message": "在新标签页中打开多面板对比界面（Cmd/Ctrl+Shift+M）"
+  },
+  "btnOpenMultiPanel": {
+    "message": "打开多面板"
+  },
+  "labelDefaultLayout": {
+    "message": "默认布局"
+  },
+  "descDefaultLayout": {
+    "message": "选择默认的面板排列方式"
+  },
+  "labelPanelWidth": {
+    "message": "每页显示"
+  },
+  "descPanelWidth": {
+    "message": "按固定比例调整每页显示的 AI 数量，从 1 个到全部（不出现半个面板）"
+  },
+  "btnPanelWidthReset": {
+    "message": "重置"
+  },
+  "valuePanelWidthAuto": {
+    "message": "自适应"
+  },
+  "msgPanelWidthUpdated": {
+    "message": "面板宽度已更新"
+  },
+  "msgPanelWidthReset": {
+    "message": "面板宽度已恢复自适应"
+  },
+  "sectionDesktop": {
+    "message": "桌面端"
+  },
+  "labelMinimizeToTray": {
+    "message": "退回到系统托盘"
+  },
+  "descMinimizeToTray": {
+    "message": "开启后，关闭窗口时会隐藏到系统托盘，点击托盘图标可重新打开。"
+  },
+  "msgMinimizeToTrayEnabled": {
+    "message": "已开启：关闭窗口时将退回到系统托盘"
+  },
+  "msgMinimizeToTrayDisabled": {
+    "message": "已关闭：关闭窗口时将退出 IkunChat"
+  },
+  "btnAddPanelTitle": {
+    "message": "添加面板"
+  },
+  "btnExportAllTitle": {
+    "message": "导出全部对话"
+  },
+  "btnRefreshLoginTitle": {
+    "message": "刷新登录状态并同步登录信息"
+  },
+  "msgRefreshLoginNoPlugin": {
+    "message": "未检测到 Chrome 登录同步插件，已刷新登录状态识别；请先在 Chrome 中启用“IkunChat 登录同步”插件后再同步。"
+  },
+  "btnNewChatAllTitle": {
+    "message": "全部新建对话"
+  },
+  "btnLayoutTitle": {
+    "message": "切换布局"
+  },
+  "btnSettingsTitle": {
+    "message": "设置"
+  },
+  "btnPromptLibraryTitle": {
+    "message": "提示词库"
+  },
+  "placeholderUnifiedInput": {
+    "message": "输入要发送给所有 AI 的问题..."
+  },
+  "btnClearAllTitle": {
+    "message": "清空全部输入"
+  },
+  "btnFillInputBoxes": {
+    "message": "填充输入框"
+  },
+  "btnFill": {
+    "message": "填充"
+  },
+  "btnSendAll": {
+    "message": "发送给全部"
+  },
+  "btnSendAllShort": {
+    "message": "全部发送"
+  },
+  "btnRetryFailedPanels": {
+    "message": "重试失败的面板"
+  },
+  "btnRetryFailed": {
+    "message": "重试失败项"
+  },
+  "layoutModalTitle": {
+    "message": "选择布局"
+  },
+  "layoutOptionSinglePanel": {
+    "message": "单面板"
+  },
+  "layoutOptionRowTitle": {
+    "message": "$1 行"
+  },
+  "layoutOptionColumnTitle": {
+    "message": "$1 列"
+  },
+  "layoutOptionGridTitle": {
+    "message": "$1 网格"
+  },
+  "layoutWidthValue": {
+    "message": "$1（$2 个）"
+  },
+  "btnNewPromptTitle": {
+    "message": "新建提示词"
+  },
+  "promptEditorEditTitle": {
+    "message": "编辑提示词"
+  },
+  "labelPromptTitle": {
+    "message": "标题"
+  },
+  "placeholderPromptTitle": {
+    "message": "输入提示词标题..."
+  },
+  "labelPromptContent": {
+    "message": "内容"
+  },
+  "placeholderPromptContent": {
+    "message": "输入提示词内容... 使用 {variable} 表示变量"
+  },
+  "labelPromptCategory": {
+    "message": "分类"
+  },
+  "placeholderPromptCategory": {
+    "message": "例如：写作、编程、研究"
+  },
+  "labelPromptTags": {
+    "message": "标签（用逗号分隔）"
+  },
+  "placeholderPromptTags": {
+    "message": "例如：writing, creative, blog"
+  },
+  "variableModalTitle": {
+    "message": "填写变量"
+  },
+  "variableInstruction": {
+    "message": "这个提示词包含变量，请填写对应的值："
+  },
+  "btnApply": {
+    "message": "应用"
+  },
+  "placeholderVariableValue": {
+    "message": "输入 $1 的值"
+  },
+  "promptNoMatch": {
+    "message": "没有匹配的提示词"
+  },
+  "promptNoAvailable": {
+    "message": "暂无可用的提示词"
+  },
+  "promptLoadFailed": {
+    "message": "加载提示词失败"
+  },
+  "msgPromptRequired": {
+    "message": "标题和内容为必填项"
+  },
+  "msgPromptUpdated": {
+    "message": "提示词更新成功"
+  },
+  "msgPromptSaved": {
+    "message": "提示词保存成功"
+  },
+  "msgPromptSaveFailed": {
+    "message": "保存提示词失败"
+  },
+  "confirmDeletePrompt": {
+    "message": "确定要删除这个提示词吗？"
+  },
+  "msgPromptDeleted": {
+    "message": "提示词已删除"
+  },
+  "msgPromptDeleteFailed": {
+    "message": "删除提示词失败"
+  },
+  "msgPromptLoadFailed": {
+    "message": "加载提示词失败"
+  },
+  "googleModeTitle": {
+    "message": "Google 模式"
+  },
+  "googleModeAi": {
+    "message": "AI 模式"
+  },
+  "googleModeSearch": {
+    "message": "搜索"
+  },
+  "googleAccountTitle": {
+    "message": "Google 账号（/u/0、/u/1、…）"
+  },
+  "btnRefreshPanelTitle": {
+    "message": "刷新"
+  },
+  "btnSwitchProviderTitle": {
+    "message": "切换 AI"
+  },
+  "btnRemovePanelTitle": {
+    "message": "移除面板"
+  },
+  "msgMaxPanelsReached": {
+    "message": "已达到面板数量上限（$1）"
+  },
+  "msgAtLeastOnePanelRequired": {
+    "message": "至少需要一个面板"
+  },
+  "msgImageTooLarge": {
+    "message": "图片大小必须小于 20MB"
+  },
+  "msgAttachmentAddFailed": {
+    "message": "添加附件失败"
+  },
+  "msgNewChatAllCreated": {
+    "message": "已为全部 AI 新建对话"
+  },
+  "msgTempChatDisabled": {
+    "message": "已关闭临时对话"
+  },
+  "msgTempChatEnabled": {
+    "message": "已在支持的 AI 中开启临时对话"
+  },
+  "panelLoadingProvider": {
+    "message": "正在加载 $1..."
+  },
+  "panelLoadFailed": {
+    "message": "加载 $1 失败"
+  },
+  "completionProgressTitle": {
+    "message": "AI 回答完成进度"
+  },
+  "completionProgressWorking": {
+    "message": "进行中"
+  },
+  "completionProgressPending": {
+    "message": "待定"
+  },
+  "completionProgressDone": {
+    "message": "已完成"
+  },
+  "completionProgressLabel": {
+    "message": "AI 回答完成进度：$1%"
+  },
+  "completionProgressNoPanels": {
+    "message": "AI 回答完成进度：当前没有可监控的面板"
+  },
+  "completionProgressCount": {
+    "message": "AI 回答完成进度：$1/$2 个已完成"
+  },
+  "completionProgressCountGenerating": {
+    "message": "AI 回答完成进度：$1/$2 个已完成，$3 个正在生成"
+  },
+  "completionProgressWaiting": {
+    "message": "AI 回答完成进度：等待发送"
+  },
+  "completionProgressStart": {
+    "message": "AI 回答完成进度：0/$1 个已完成"
+  },
+  "completionProgressZero": {
+    "message": "AI 回答完成进度：0%"
+  },
+  "toastNoPanelsToExport": {
+    "message": "当前没有可导出的 AI 面板"
+  },
+  "toastReadingConversations": {
+    "message": "正在读取所有 AI 的对话…"
+  },
+  "toastExportedConversations": {
+    "message": "已导出 $1 个 AI 的对话"
+  },
+  "toastExportFailed": {
+    "message": "导出对话失败，请重试"
+  },
+  "msgOpenModeSwitchFailed": {
+    "message": "暂时无法切换窗口模式，请重试。"
+  },
+  "panelSelectorsShowMore": {
+    "message": "展开其余标签"
+  },
+  "panelSelectorsShowLess": {
+    "message": "收起其余标签"
+  },
+  "labelFocusInputShortcut": {
+    "message": "快捷回到输入框"
+  },
+  "descFocusInputShortcut": {
+    "message": "按 Alt + Q 快速聚焦底部输入框并直接输入"
+  }
+}

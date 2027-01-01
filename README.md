@@ -17,17 +17,17 @@ IkunChat 把 ChatGPT、Gemini、Grok、DeepSeek、Kimi、豆包、千问、智�
 
 | 版本 | 安装包 | 说明 |
 | --- | --- | --- |
-| Windows 桌面版 | [IkunChat-2.4.5-win32-x64.zip](https://github.com/mazhenzhou1996/IkunChat/releases/download/v2.4.5-ikunchat/IkunChat-2.4.5-win32-x64.zip) | 免安装，解压后运行 `IkunChat.exe` |
-| Chrome 扩展 | [IkunChat-2.4.5-chrome-extension.zip](https://github.com/mazhenzhou1996/IkunChat/releases/download/v2.4.5-ikunchat/IkunChat-2.4.5-chrome-extension.zip) | 解压后在 `chrome://extensions/` 加载已解压的扩展程序 |
-| 源码 | [IkunChat-2.4.5-source.zip](https://github.com/mazhenzhou1996/IkunChat/releases/download/v2.4.5-ikunchat/IkunChat-2.4.5-source.zip) | 桌面版与扩展源码 |
+| Windows 桌面版 | [IkunChat-2.4.6-win32-x64.zip](https://github.com/silencesilme69/IkunChat/releases/download/v2.4.6-ikunchat/IkunChat-2.4.6-win32-x64.zip) | 免安装，解压后运行 `IkunChat.exe` |
+| Chrome 扩展 | [IkunChat-2.4.5-chrome-extension.zip](https://github.com/silencesilme69/IkunChat/releases/download/v2.4.5-ikunchat/IkunChat-2.4.5-chrome-extension.zip) | 解压后在 `chrome://extensions/` 加载已解压的扩展程序 |
+| 桌面版源码 | [IkunChat-2.4.6-desktop-source.zip](https://github.com/silencesilme69/IkunChat/releases/download/v2.4.6-ikunchat/IkunChat-2.4.6-desktop-source.zip) | 桌面版源码（位于仓库 `desktop/` 目录） |
 
-全部版本见 [Releases](https://github.com/mazhenzhou1996/IkunChat/releases)。
+全部版本见 [Releases](https://github.com/silencesilme69/IkunChat/releases)。
 
 ## 安装
 
 ### Windows 桌面版
 
-1. 下载并解压 `IkunChat-2.4.5-win32-x64.zip`。
+1. 下载并解压 `IkunChat-2.4.6-win32-x64.zip`。
 2. 双击 `IkunChat.exe` 运行，数据保存在 `%APPDATA%\IkunChat`。
 
 ### Chrome / Edge 扩展
@@ -65,7 +65,7 @@ icons/                 # 应用与 AI 提供商图标
 tests/                 # 单元测试与端到端测试
 ```
 
-桌面版源码包含 `main.js`（Electron 主进程）、`preload.js`（`chrome.*` 桥接层）与 `zh-dictionary.js`（中文界面词典）。
+桌面版源码位于 `desktop/` 目录，包含 `main.js`（Electron 主进程）、`preload.js`（`chrome.*` 桥接层）、`chrome-login-sync.js` 与 `zh-dictionary.js`（中文界面词典）。
 
 ## 许可与隐私
 

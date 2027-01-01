@@ -1,0 +1,1603 @@
+{
+  "extensionName": {
+    "message": "IkunChat - сравнивайте ИИ-чатботы рядом"
+  },
+  "extensionDescription": {
+    "message": "Спросите сразу несколько ИИ-чатботов и сравните ответы в своих аккаунтах. Бесплатно, открытый код, без API-ключей. Свои сайты и API."
+  },
+  "commandOpenSidebar": {
+    "message": "Открыть IkunChat с провайдером по умолчанию"
+  },
+  "commandOpenPromptLibrary": {
+    "message": "Открыть библиотеку промптов IkunChat"
+  },
+  "actionDefaultTitle": {
+    "message": "Открыть IkunChat"
+  },
+  "settingsTitle": {
+    "message": "Настройки: IkunChat"
+  },
+  "settingsSubtitle": {
+    "message": "Настройте вашу боковую панель с несколькими ИИ"
+  },
+  "sectionAppearance": {
+    "message": "Внешний вид"
+  },
+  "labelTheme": {
+    "message": "Тема"
+  },
+  "descTheme": {
+    "message": "Выберите предпочтительную цветовую схему"
+  },
+  "themeAuto": {
+    "message": "Авто (Система)"
+  },
+  "themeLight": {
+    "message": "Светлая"
+  },
+  "themeDark": {
+    "message": "Тёмная"
+  },
+  "labelLanguage": {
+    "message": "Язык"
+  },
+  "descLanguage": {
+    "message": "Выберите предпочтительный язык интерфейса"
+  },
+  "langEnglish": {
+    "message": "English (Английский)"
+  },
+  "langSimplifiedChinese": {
+    "message": "简体中文 (Китайский упрощённый)"
+  },
+  "langTraditionalChinese": {
+    "message": "繁體中文 (Китайский традиционный)"
+  },
+  "langKorean": {
+    "message": "한국어 (Корейский)"
+  },
+  "langJapanese": {
+    "message": "日本語 (Японский)"
+  },
+  "langSpanish": {
+    "message": "Español (Испанский)"
+  },
+  "langFrench": {
+    "message": "Français (Французский)"
+  },
+  "langGerman": {
+    "message": "Deutsch (Немецкий)"
+  },
+  "langItalian": {
+    "message": "Italiano (Итальянский)"
+  },
+  "langRussian": {
+    "message": "Русский (Russian)"
+  },
+  "msgLanguageUpdated": {
+    "message": "Язык успешно обновлён"
+  },
+  "sectionProviders": {
+    "message": "Провайдеры ИИ"
+  },
+  "labelEnabledProviders": {
+    "message": "Включённые провайдеры"
+  },
+  "descEnabledProviders": {
+    "message": "Включайте и сортируйте встроенные провайдеры или добавьте ниже почти любой ИИ-сайт (например, Perplexity, Poe) либо OpenAI-совместимый API."
+  },
+  "sectionKeyboardShortcuts": {
+    "message": "Горячие клавиши"
+  },
+  "sectionKeyboard": {
+    "message": "Клавиатура"
+  },
+  "labelEnableShortcut": {
+    "message": "Включить горячие клавиши"
+  },
+  "descEnableShortcut": {
+    "message": "Переключить глобальное сочетание клавиш для открытия IkunChat из любого места браузера."
+  },
+  "labelDefaultShortcuts": {
+    "message": "Горячие клавиши по умолчанию"
+  },
+  "descDefaultShortcuts": {
+    "message": "Command+Shift+E (Ctrl+Shift+E в Windows/Linux) открывает боковую панель с провайдером по умолчанию.<br>Command+Shift+L (Ctrl+Shift+L в Windows/Linux) открывает библиотеку промптов.<br>Вы можете настроить их в настройках горячих клавиш браузера.<br>После установки возможно потребуется подтвердить или назначить сочетания в chrome://extensions/shortcuts."
+  },
+  "btnOpenShortcuts": {
+    "message": "Открыть горячие клавиши"
+  },
+  "labelEdgeConfirm": {
+    "message": "Подтвердить в Microsoft Edge"
+  },
+  "descEdgeConfirm": {
+    "message": "Edge требует подтверждения горячих клавиш один раз. Нажмите «Настроить», чтобы перейти на страницу горячих клавиш Edge."
+  },
+  "btnConfigureEdge": {
+    "message": "Настроить в Edge"
+  },
+  "sectionContentSending": {
+    "message": "Отправка содержимого"
+  },
+  "labelSourceUrlPlacement": {
+    "message": "Размещение исходного URL"
+  },
+  "descSourceUrlPlacement": {
+    "message": "Выберите, где размещать исходный URL при отправке выделенного текста или содержимого страницы провайдерам ИИ"
+  },
+  "urlPlacementEnd": {
+    "message": "В конце (после содержимого)"
+  },
+  "urlPlacementBeginning": {
+    "message": "В начале (перед содержимым)"
+  },
+  "urlPlacementNone": {
+    "message": "Не включать URL"
+  },
+  "sectionEnterBehavior": {
+    "message": "Поведение клавиши Enter"
+  },
+  "descEnterBehavior1": {
+    "message": "Настройте, как работают клавиша Enter и модификаторы при вводе в полях ввода провайдеров ИИ."
+  },
+  "descEnterBehavior2": {
+    "message": "<strong>Применяется к:</strong> ChatGPT, Perplexity, Gemini, Grok, DeepSeek, Kimi, Doubao, 千问, 智谱, Yuanbao, Google (AI Mode)."
+  },
+  "labelEnableEnterCustomization": {
+    "message": "Включить настройку клавиши Enter"
+  },
+  "descEnableEnterCustomization": {
+    "message": "При включении изменяет поведение клавиши Enter для всех поддерживаемых провайдеров ИИ"
+  },
+  "labelPreset": {
+    "message": "Предустановка"
+  },
+  "descPreset": {
+    "message": "Выберите распространённую комбинацию клавиш"
+  },
+  "presetDefault": {
+    "message": "По умолчанию (Enter=Отправить, Shift+Enter=Новая строка)"
+  },
+  "presetSwapped": {
+    "message": "Обратный (Enter=Новая строка, Shift+Enter=Отправить)"
+  },
+  "presetSlack": {
+    "message": "Стиль Slack (Enter=Отправить, Ctrl+Enter=Новая строка)"
+  },
+  "presetDiscord": {
+    "message": "Стиль Discord (Enter=Новая строка, Ctrl+Enter=Отправить)"
+  },
+  "presetCustom": {
+    "message": "Пользовательский"
+  },
+  "labelInsertNewline": {
+    "message": "Вставить новую строку"
+  },
+  "labelSendMessage": {
+    "message": "Отправить сообщение"
+  },
+  "sectionPromptLibrary": {
+    "message": "Библиотека промптов"
+  },
+  "descPromptLibrary": {
+    "message": "Импортируйте готовые мета-промпты для работы с ИИ, исследований, программирования и анализа"
+  },
+  "labelDefaultLibrary": {
+    "message": "Стандартная библиотека промптов"
+  },
+  "descDefaultLibrary": {
+    "message": "Мета-промпты для улучшения промптов, планирования, программирования, тестирования, исследований, написания текстов и многого другого. Включает поддержку переменных для динамических шаблонов."
+  },
+  "btnImportDefault": {
+    "message": "Импортировать стандартные промпты"
+  },
+  "btnImportCustom": {
+    "message": "Импортировать пользовательские промпты"
+  },
+  "descCustomPromptGuide": {
+    "message": "Нужна помощь с форматированием пользовательских промптов? Откройте руководство или скачайте JSON-шаблон."
+  },
+  "btnOpenPromptGuide": {
+    "message": "Открыть руководство"
+  },
+  "btnDownloadPromptTemplate": {
+    "message": "Скачать шаблон"
+  },
+  "msgPromptGuideTip": {
+    "message": "Подсказка: в «Настройки > Prompt Library» откройте руководство или скачайте JSON-шаблон."
+  },
+  "noteCustomImport": {
+    "message": "Перед импортом пользовательских промптов прочитайте: <code style=\"background: #f5f5f5; padding: 2px 6px; border-radius: 3px;\">data/prompt-libraries/Generate_a_Basic_Prompt_Library.md</code>"
+  },
+  "sectionDataManagement": {
+    "message": "Управление данными"
+  },
+  "statPrompts": {
+    "message": "Промпты"
+  },
+  "statStorage": {
+    "message": "Использовано хранилища"
+  },
+  "labelExport": {
+    "message": "Экспорт данных"
+  },
+  "descExport": {
+    "message": "Скачать все промпты и настройки в формате JSON"
+  },
+  "btnExport": {
+    "message": "Экспортировать"
+  },
+  "labelImport": {
+    "message": "Импорт данных"
+  },
+  "descImport": {
+    "message": "Восстановить промпты и настройки из файла JSON"
+  },
+  "btnImport": {
+    "message": "Импортировать"
+  },
+  "sectionDangerZone": {
+    "message": "Опасная зона"
+  },
+  "descDangerZone": {
+    "message": "Эти действия нельзя отменить. Используйте с осторожностью."
+  },
+  "labelClearPrompts": {
+    "message": "Очистить промпты"
+  },
+  "descClearPrompts": {
+    "message": "Удалить все промпты из библиотеки"
+  },
+  "labelResetSettings": {
+    "message": "Сбросить настройки"
+  },
+  "descResetSettings": {
+    "message": "Сбросить все настройки на значения по умолчанию"
+  },
+  "btnClear": {
+    "message": "Очистить"
+  },
+  "btnReset": {
+    "message": "Сбросить"
+  },
+  "sectionAbout": {
+    "message": "О расширении"
+  },
+  "labelVersion": {
+    "message": "Версия $1"
+  },
+  "labelBuild": {
+    "message": "Сборка"
+  },
+  "btnCheckUpdates": {
+    "message": "Проверить обновления"
+  },
+  "linkDownloadLatest": {
+    "message": "Скачать последнюю версию"
+  },
+  "linkSupportIkunChat": {
+    "message": "Угостить кофе ↗"
+  },
+  "descAbout1": {
+    "message": "IkunChat предоставляет быстрый доступ к нескольким ИИ-помощникам в одной удобной боковой панели."
+  },
+  "descAbout2": {
+    "message": "Создан с приоритетом конфиденциальности. Все данные хранятся локально."
+  },
+  "msgThemeUpdated": {
+    "message": "Тема обновлена"
+  },
+  "msgProviderUpdated": {
+    "message": "Провайдер по умолчанию обновлён"
+  },
+  "msgProviderSettingsUpdated": {
+    "message": "Настройки провайдера обновлены"
+  },
+  "msgProviderPermissionRequired": {
+    "message": "Для включения $PROVIDER$ требуется доступ к сайту.",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "msgProviderPermissionRequestFailed": {
+    "message": "Не удалось запросить доступ к сайту для $PROVIDER$.",
+    "placeholders": {
+      "provider": {
+        "content": "$1"
+      }
+    }
+  },
+  "msgShortcutEnabled": {
+    "message": "Горячие клавиши включены"
+  },
+  "msgShortcutDisabled": {
+    "message": "Горячие клавиши отключены"
+  },
+  "msgEnterCustomizationEnabled": {
+    "message": "Настройка клавиши Enter включена"
+  },
+  "msgEnterCustomizationDisabled": {
+    "message": "Настройка клавиши Enter отключена"
+  },
+  "msgSourceUrlPlacementUpdated": {
+    "message": "Размещение исходного URL обновлено"
+  },
+  "msgPresetChanged": {
+    "message": "Предустановка изменена на: $PRESET$",
+    "placeholders": {
+      "preset": {
+        "content": "$1"
+      }
+    }
+  },
+  "msgCustomKeyMappingSaved": {
+    "message": "Пользовательское назначение клавиш сохранено"
+  },
+  "msgDataExported": {
+    "message": "Данные успешно экспортированы"
+  },
+  "msgDataImported": {
+    "message": "Данные успешно импортированы"
+  },
+  "msgDataImportedDetails": {
+    "message": "Данные успешно импортированы — $DETAILS$.",
+    "placeholders": {
+      "details": {
+        "content": "$1"
+      }
+    }
+  },
+  "msgPromptsImported": {
+    "message": "Успешно импортировано промптов: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "msgPromptsImportedWithSkipped": {
+    "message": "Успешно импортировано промптов: $IMPORTED$ (уже существовало: $SKIPPED$)",
+    "placeholders": {
+      "imported": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      }
+    }
+  },
+  "msgPromptsAlreadyExist": {
+    "message": "Все промпты уже существуют в вашей библиотеке"
+  },
+  "msgAlreadyImported": {
+    "message": "Уже импортировано"
+  },
+  "msgCustomPromptsImported": {
+    "message": "Успешно импортировано пользовательских промптов: $IMPORTED$",
+    "placeholders": {
+      "imported": {
+        "content": "$1"
+      }
+    }
+  },
+  "msgPromptsCleared": {
+    "message": "Все промпты удалены"
+  },
+  "msgSettingsReset": {
+    "message": "Все настройки сброшены на значения по умолчанию"
+  },
+  "msgUpdateAvailable": {
+    "message": "Доступно обновление — нажмите на ссылку «Скачать последнюю версию»"
+  },
+  "msgUpToDate": {
+    "message": "У вас последняя версия!"
+  },
+  "msgCheckingUpdates": {
+    "message": "Проверка..."
+  },
+  "msgUpdateCheckFailed": {
+    "message": "Не удалось проверить обновления"
+  },
+  "msgVersionUnknown": {
+    "message": "Версия неизвестна"
+  },
+  "msgCommitHashUnavailable": {
+    "message": "Хеш коммита недоступен"
+  },
+  "msgBuildInfo": {
+    "message": "Сборка: $HASH$ ($DATE$)",
+    "placeholders": {
+      "hash": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "msgUpdateStatusAvailable": {
+    "message": "<strong>Доступно обновление!</strong><br>Последняя: $LATEST$ ($DATE$)<br>Текущая: $CURRENT$<br><small>$MESSAGE$</small>",
+    "placeholders": {
+      "latest": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      },
+      "current": {
+        "content": "$3"
+      },
+      "message": {
+        "content": "$4"
+      }
+    }
+  },
+  "msgUpdateStatusCurrent": {
+    "message": "У вас последняя версия!"
+  },
+  "msgUpdateStatusError": {
+    "message": "Не удалось проверить обновления"
+  },
+  "errAtLeastOneProvider": {
+    "message": "Должен быть включён хотя бы один провайдер"
+  },
+  "errExportFailed": {
+    "message": "Не удалось экспортировать данные"
+  },
+  "errImportFailed": {
+    "message": "Не удалось импортировать данные. Проверьте формат файла."
+  },
+  "errClearPromptsFailed": {
+    "message": "Не удалось очистить промпты"
+  },
+  "errResetSettingsFailed": {
+    "message": "Не удалось сбросить настройки"
+  },
+  "errImportDefaultLibrary": {
+    "message": "Не удалось импортировать стандартную библиотеку"
+  },
+  "errImportCustomLibrary": {
+    "message": "Не удалось импортировать пользовательские промпты"
+  },
+  "errInvalidFormat": {
+    "message": "Неверный формат: файл должен содержать JSON-массив промптов"
+  },
+  "errInvalidPromptStructure": {
+    "message": "Неверная структура промпта — см. подробности в уведомлении"
+  },
+  "errInvalidJSON": {
+    "message": "Неверный формат файла JSON"
+  },
+  "errValidationErrors": {
+    "message": "Промптов с ошибками валидации: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmImportData": {
+    "message": "Импортировать данные от $DATE$?\n\nБудет добавлено:\n- Промптов: $PROMPTS$\n- Бесед: $CONVERSATIONS$\n- Конфигурация настроек\n\nСуществующие данные будут сохранены, если не обнаружены дубликаты.",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "prompts": {
+        "content": "$2"
+      },
+      "conversations": {
+        "content": "$3"
+      }
+    }
+  },
+  "confirmClearPrompts": {
+    "message": "Вы уверены, что хотите удалить ВСЕ промпты?\n\nЭто навсегда удалит все промпты из вашей библиотеки.\n\nЭто действие НЕЛЬЗЯ отменить!"
+  },
+  "confirmResetSettings": {
+    "message": "Вы уверены, что хотите сбросить ВСЕ настройки на значения по умолчанию?\n\nБудет сброшено:\n- Настройки темы\n- Провайдер по умолчанию\n- Горячие клавиши\n- Все остальные параметры\n\nВаши промпты НЕ будут затронуты.\n\nЭто действие НЕЛЬЗЯ отменить!"
+  },
+  "contextMenuSendTo": {
+    "message": "Отправить в IkunChat"
+  },
+  "sidebarPromptGenie": {
+    "message": "Мастер промптов"
+  },
+  "sidebarEditingPrompt": {
+    "message": "Редактирование промпта"
+  },
+  "placeholderSearch": {
+    "message": "Поиск..."
+  },
+  "placeholderSearchConversations": {
+    "message": "Поиск бесед..."
+  },
+  "placeholderSearchPrompts": {
+    "message": "Поиск промптов..."
+  },
+  "btnSave": {
+    "message": "Сохранить"
+  },
+  "btnCancel": {
+    "message": "Отменить"
+  },
+  "btnClose": {
+    "message": "Закрыть"
+  },
+  "btnDelete": {
+    "message": "Удалить"
+  },
+  "btnEdit": {
+    "message": "Редактировать"
+  },
+  "btnCopy": {
+    "message": "Копировать"
+  },
+  "tooltipSaveNew": {
+    "message": "Сохранить как новый промпт"
+  },
+  "tooltipCopyClipboard": {
+    "message": "Копировать в буфер обмена"
+  },
+  "tooltipClear": {
+    "message": "Очистить"
+  },
+  "tooltipSelectProvider": {
+    "message": "Выбрать провайдер"
+  },
+  "tooltipSendProvider": {
+    "message": "Отправить выбранному провайдеру"
+  },
+  "tooltipFilterProvider": {
+    "message": "Фильтр по провайдеру"
+  },
+  "tooltipShowSearchTips": {
+    "message": "Показать советы по поиску"
+  },
+  "tooltipShowFavorites": {
+    "message": "Показать только избранное"
+  },
+  "tooltipFilterCategory": {
+    "message": "Фильтр по категории"
+  },
+  "tooltipRecentlyUsed": {
+    "message": "Недавно использованные"
+  },
+  "tooltipMostUsed": {
+    "message": "Наиболее используемые"
+  },
+  "tooltipAlphabetical": {
+    "message": "А-Я"
+  },
+  "tooltipNewestFirst": {
+    "message": "Сначала новые"
+  },
+  "tooltipToggleSection": {
+    "message": "Переключить раздел"
+  },
+  "tooltipCopyContent": {
+    "message": "Копировать содержимое"
+  },
+  "tooltipInsertBeginning": {
+    "message": "Вставить в начало"
+  },
+  "tooltipInsertEnd": {
+    "message": "Вставить в конец"
+  },
+  "tooltipReplaceAll": {
+    "message": "Заменить всё"
+  },
+  "labelAllProviders": {
+    "message": "Все провайдеры"
+  },
+  "labelAllCategories": {
+    "message": "Все категории"
+  },
+  "labelRecentlyUsed": {
+    "message": "Недавно использованные"
+  },
+  "labelTopFavorites": {
+    "message": "Топ избранного"
+  },
+  "loadingText": {
+    "message": "Загрузка..."
+  },
+  "optionsPageTitle": {
+    "message": "IkunChat — Настройки"
+  },
+  "headerSettingsTitle": {
+    "message": "Настройки: IkunChat"
+  },
+  "headerSettingsSubtitle": {
+    "message": "Настройте вашу боковую панель с несколькими ИИ"
+  },
+  "labelEnableKeyboardShortcut": {
+    "message": "Включить горячие клавиши"
+  },
+  "descEnableKeyboardShortcut": {
+    "message": "Переключить глобальное сочетание клавиш для открытия IkunChat из любого места браузера."
+  },
+  "labelEdgeShortcutHelper": {
+    "message": "Подтвердить в Microsoft Edge"
+  },
+  "descEdgeShortcutHelper": {
+    "message": "Edge требует подтверждения горячих клавиш один раз. Нажмите «Настроить», чтобы перейти на страницу горячих клавиш Edge."
+  },
+  "labelEnableEnterCustom": {
+    "message": "Включить настройку клавиши Enter"
+  },
+  "descEnableEnterCustom": {
+    "message": "При включении изменяет поведение клавиши Enter для всех поддерживаемых провайдеров ИИ"
+  },
+  "keyShift": {
+    "message": "Shift"
+  },
+  "keyCtrl": {
+    "message": "Ctrl"
+  },
+  "keyAlt": {
+    "message": "Alt"
+  },
+  "keyMeta": {
+    "message": "⌘/Win"
+  },
+  "keyPlusEnter": {
+    "message": "+ Enter"
+  },
+  "labelDefaultPromptLibrary": {
+    "message": "Стандартная библиотека промптов"
+  },
+  "descDefaultPromptLibrary": {
+    "message": "Мета-промпты для улучшения промптов, планирования, программирования, тестирования, исследований, написания текстов и многого другого. Включает поддержку переменных для динамических шаблонов."
+  },
+  "statStorageUsed": {
+    "message": "Использовано хранилища"
+  },
+  "labelExportData": {
+    "message": "Экспорт данных"
+  },
+  "descExportData": {
+    "message": "Скачать все промпты и настройки в формате JSON"
+  },
+  "labelImportData": {
+    "message": "Импорт данных"
+  },
+  "descImportData": {
+    "message": "Восстановить промпты и настройки из файла JSON"
+  },
+  "labelLoading": {
+    "message": "Загрузка..."
+  },
+  "msgAllPromptsExist": {
+    "message": "Все промпты уже существуют"
+  },
+  "msgChecking": {
+    "message": "Проверка..."
+  },
+  "msgCheckUpdatesFailed": {
+    "message": "Не удалось проверить обновления"
+  },
+  "msgClearHistoryFailed": {
+    "message": "Не удалось очистить историю"
+  },
+  "msgClearPromptsFailed": {
+    "message": "Не удалось очистить промпты"
+  },
+  "msgCustomImportFailed": {
+    "message": "Не удалось импортировать пользовательские промпты"
+  },
+  "msgDataExportFailed": {
+    "message": "Не удалось экспортировать данные"
+  },
+  "msgDataImportFailed": {
+    "message": "Не удалось импортировать данные"
+  },
+  "msgDefaultImportFailed": {
+    "message": "Не удалось импортировать стандартные промпты"
+  },
+  "msgDefaultProviderUpdated": {
+    "message": "Провайдер по умолчанию обновлён"
+  },
+  "msgEnterCustomDisabled": {
+    "message": "Настройка клавиши Enter отключена"
+  },
+  "msgEnterCustomEnabled": {
+    "message": "Настройка клавиши Enter включена"
+  },
+  "msgImported": {
+    "message": "Импортировано"
+  },
+  "msgImporting": {
+    "message": "Импорт..."
+  },
+  "msgInvalidFormat": {
+    "message": "Неверный формат"
+  },
+  "msgInvalidJSON": {
+    "message": "Неверный JSON"
+  },
+  "msgInvalidPromptFormat": {
+    "message": "Неверный формат промпта"
+  },
+  "msgInvalidPromptStructure": {
+    "message": "Неверная структура промпта"
+  },
+  "msgJSONParseError": {
+    "message": "Ошибка парсинга JSON"
+  },
+  "msgLatestVersion": {
+    "message": "Последняя версия"
+  },
+  "msgOneProviderRequired": {
+    "message": "Требуется хотя бы один провайдер"
+  },
+  "msgResetSettingsFailed": {
+    "message": "Не удалось сбросить настройки"
+  },
+  "msgUnknownCount": {
+    "message": "Неизвестное количество"
+  },
+  "msgDefaultPromptsImported": {
+    "message": "Стандартные промпты импортированы"
+  },
+  "msgConversationsImported": {
+    "message": "Беседы импортированы"
+  },
+  "msgPromptsCount": {
+    "message": "$COUNT$ промптов",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "errVersionInfoFailed": {
+    "message": "Не удалось загрузить информацию о версии"
+  },
+  "errGitHubFetchFailed": {
+    "message": "Не удалось получить последний коммит с GitHub"
+  },
+  "dlgDuplicateTitle": {
+    "message": "Разговор уже сохранён"
+  },
+  "dlgDuplicateDesc": {
+    "message": "Этот разговор был сохранён ранее:"
+  },
+  "dlgDuplicateSaved": {
+    "message": "Сохранено: $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "dlgDuplicateQuestion": {
+    "message": "Хотите перезаписать его текущей версией?"
+  },
+  "btnOverwrite": {
+    "message": "Перезаписать"
+  },
+  "errExtensionAPI": {
+    "message": "API расширения недоступен. Попробуйте перезагрузить страницу."
+  },
+  "errExtensionReloaded": {
+    "message": "Расширение было перезагружено. Перезагрузите эту страницу и попробуйте сохранить снова."
+  },
+  "errSaveFailed": {
+    "message": "Ошибка сохранения: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "errExtractFailed": {
+    "message": "Ошибка извлечения разговора: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "labelOpenMode": {
+    "message": "Режим открытия"
+  },
+  "descOpenMode": {
+    "message": "Выберите, как открывать IkunChat при нажатии на значок или использовании ярлыков"
+  },
+  "optionTabMode": {
+    "message": "Вкладка (Новая вкладка)"
+  },
+  "optionPopupMode": {
+    "message": "Всплывающее окно"
+  },
+  "switchToTabMode": {
+    "message": "Режим вкладки"
+  },
+  "switchToTabModeTitle": {
+    "message": "Переключиться в режим вкладки"
+  },
+  "switchToPopupMode": {
+    "message": "Режим всплывающего окна"
+  },
+  "switchToPopupModeTitle": {
+    "message": "Переключиться в режим всплывающего окна"
+  },
+  "openProviderTopLevelTitle": {
+    "message": "Открыть в новой вкладке"
+  },
+  "msgOpenModeUpdated": {
+    "message": "Режим открытия обновлен"
+  },
+  "msgLayoutUpdated": {
+    "message": "Макет обновлен"
+  },
+  "msgDataImportedWithCount": {
+    "message": "Импортировано $COUNT$ подсказок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "ratingPromptMessage": {
+    "message": "Нравится IkunChat? Оставьте короткую оценку"
+  },
+  "ratingPromptRate": {
+    "message": "Оценить"
+  },
+  "ratingPromptLater": {
+    "message": "Позже"
+  },
+  "ratingPromptNever": {
+    "message": "Больше не спрашивать"
+  },
+  "shareButtonText": {
+    "message": "Поделиться"
+  },
+  "shareButtonTitle": {
+    "message": "Поделитесь снимком этого сравнения. Изображение остаётся на вашем устройстве."
+  },
+  "shareDialogTitle": {
+    "message": "Поделиться сравнением"
+  },
+  "shareDialogClose": {
+    "message": "Закрыть"
+  },
+  "sharePrivacyWarning": {
+    "message": "Проверьте изображение перед отправкой: на нём может быть история чатов в боковых панелях, имена аккаунтов или аватары."
+  },
+  "shareCopyButton": {
+    "message": "Копировать в буфер обмена"
+  },
+  "shareDownloadButton": {
+    "message": "Скачать PNG"
+  },
+  "shareCopied": {
+    "message": "Изображение скопировано в буфер обмена"
+  },
+  "shareCopyFailed": {
+    "message": "Не удалось скопировать изображение. Используйте «Скачать PNG»."
+  },
+  "shareCaptureCancelled": {
+    "message": "Снимок отменён"
+  },
+  "shareCaptureWrongSurface": {
+    "message": "Чтобы сделать снимок, выберите эту вкладку IkunChat"
+  },
+  "shareCaptureTabHidden": {
+    "message": "Снимок прерван: не уходите с этой вкладки IkunChat, пока он не будет готов"
+  },
+  "shareCaptureFailed": {
+    "message": "Не удалось сделать снимок сравнения"
+  },
+  "shareCaptureLayoutChanged": {
+    "message": "Размер окна или панелей всё время менялся, поэтому снимок сравнения не удался. Попробуйте ещё раз."
+  },
+  "shareModeLabel": {
+    "message": "Область снимка"
+  },
+  "shareModeCurrent": {
+    "message": "Текущий вид"
+  },
+  "shareModeFull": {
+    "message": "Полные ответы"
+  },
+  "shareTitleLabel": {
+    "message": "Заголовок"
+  },
+  "shareTitlePlaceholder": {
+    "message": "Добавьте заголовок (необязательно)"
+  },
+  "shareSnapshotTagline": {
+    "message": "Сравнивайте ИИ бок о бок"
+  },
+  "shareSnapshotPromptLabel": {
+    "message": "Промпт"
+  },
+  "shareSnapshotCaption": {
+    "message": "Бесплатное расширение для Chrome"
+  },
+  "shareSnapshotSubline": {
+    "message": "Один промпт · $1 · бок о бок"
+  },
+  "shareTruncatedNote": {
+    "message": "Слишком длинный ответ, на изображении показано только начало: $1"
+  },
+  "shareInterruptedNote": {
+    "message": "Не удалось захватить до конца, показано только начало: $1"
+  },
+  "shareCurrentViewOnly": {
+    "message": "Только текущий вид: $1"
+  },
+  "panelResizeHandle": {
+    "message": "Перетащите, чтобы изменить ширину панелей. Двойной щелчок — сброс."
+  },
+  "shareOutOfViewNote": {
+    "message": "Не видны целиком, пропущены: $1 — прокрутите вбок и поделитесь снова, чтобы их добавить"
+  },
+  "shareShortcutHint": {
+    "message": "Совет: нажмите $1 на этой странице, чтобы пропустить подтверждение Chrome"
+  },
+  "shareToolbarHint": {
+    "message": "Совет: нажмите на значок IkunChat на панели инструментов на этой странице, чтобы пропустить подтверждение Chrome"
+  },
+  "shareProgressPreparing": {
+    "message": "Подготовка снимка…"
+  },
+  "shareProgressStep": {
+    "message": "Снимаем экран $1 из $2…"
+  },
+  "shareStreamStatus": {
+    "message": "Эта вкладка транслируется для снимков"
+  },
+  "shareStreamStop": {
+    "message": "Остановить"
+  },
+  "shareProgressHoldPointer": {
+    "message": "Не двигайте мышь несколько секунд…"
+  },
+  "shareProgressCancel": {
+    "message": "Отмена"
+  },
+  "labelShareWatermark": {
+    "message": "Показывать водяной знак на изображениях"
+  },
+  "descShareWatermark": {
+    "message": "Показывать название IkunChat, IkunChat и дату на снимках, созданных кнопкой «Поделиться». Заголовок и рамка остаются всегда."
+  },
+  "msgShareWatermarkEnabled": {
+    "message": "Водяной знак на изображениях включён"
+  },
+  "msgShareWatermarkDisabled": {
+    "message": "Водяной знак на изображениях выключен"
+  },
+  "msgImagesSkippedForPanels": {
+    "message": "Изображения не были отправлены в: $1"
+  },
+  "headingAddCustomProvider": {
+    "message": "Добавить свой ИИ"
+  },
+  "labelCustomProviderName": {
+    "message": "Название (до 40 символов)"
+  },
+  "placeholderCustomProviderName": {
+    "message": "Мой ИИ-ассистент"
+  },
+  "labelCustomProviderUrl": {
+    "message": "URL"
+  },
+  "placeholderCustomProviderUrl": {
+    "message": "https://chat.example.com или http://localhost:3000"
+  },
+  "btnAddCustomProvider": {
+    "message": "Добавить"
+  },
+  "msgCustomProviderOriginPreview": {
+    "message": "IkunChat запросит доступ к $1"
+  },
+  "msgCustomProviderUnsupportedChrome": {
+    "message": "Для добавления или включения пользовательских сайтов ИИ требуется Chrome 145 или новее."
+  },
+  "errCustomNameRequired": {
+    "message": "Введите название для этого пользовательского ИИ."
+  },
+  "errCustomNameTooLong": {
+    "message": "Название не должно превышать 40 символов."
+  },
+  "errCustomUrlInvalid": {
+    "message": "Введите корректный URL (например, https://chat.example.com или http://localhost:3000)."
+  },
+  "errCustomUrlUnsupportedScheme": {
+    "message": "Поддерживаются только https:// и локальные http:// URL."
+  },
+  "errCustomUrlEmptyHost": {
+    "message": "URL должен содержать имя хоста."
+  },
+  "errCustomUrlCredentials": {
+    "message": "Удалите имя пользователя и пароль из URL."
+  },
+  "errCustomUrlInsecureHttp": {
+    "message": "Открытый http:// разрешён только для localhost и частных IP в LAN (192.168.x, 10.x, 172.16-31.x). Для .local, Tailscale или собственных доменов укажите LAN IP или https://."
+  },
+  "errCustomUrlBuiltinOrigin": {
+    "message": "Этот сайт уже доступен как встроенный провайдер."
+  },
+  "errCustomUrlDuplicateOrigin": {
+    "message": "Пользовательский ИИ для этого источника уже добавлен."
+  },
+  "msgCustomProviderPermissionDenied": {
+    "message": "Доступ к сайту $1 не был предоставлен."
+  },
+  "errCustomProviderSaveFailed": {
+    "message": "Не удалось сохранить пользовательский ИИ. Попробуйте снова."
+  },
+  "msgCustomProviderAdded": {
+    "message": "Добавлен пользовательский ИИ: $1"
+  },
+  "msgCustomProviderDeleted": {
+    "message": "Удалён пользовательский ИИ: $1"
+  },
+  "msgConfirmDeleteCustomInline": {
+    "message": "Удалить?"
+  },
+  "btnConfirmDeleteCustom": {
+    "message": "Подтвердить"
+  },
+  "ariaDeleteCustomProvider": {
+    "message": "Удалить $1"
+  },
+  "labelCustomProviderKind": {
+    "message": "Тип подключения"
+  },
+  "optionCustomProviderKindWeb": {
+    "message": "Веб-интерфейс (встроить сайт чата)"
+  },
+  "optionCustomProviderKindApi": {
+    "message": "OpenAI-совместимый API"
+  },
+  "labelCustomApiEndpointUrl": {
+    "message": "Базовый URL или URL Chat Completions"
+  },
+  "placeholderCustomApiEndpointUrl": {
+    "message": "https://openrouter.ai/api/v1 или http://localhost:11434/v1"
+  },
+  "labelCustomProviderModel": {
+    "message": "ID модели"
+  },
+  "placeholderCustomProviderModel": {
+    "message": "gpt-4o-mini или qwen2.5:14b"
+  },
+  "labelCustomProviderApiKey": {
+    "message": "API-ключ (необязательно для локальных серверов)"
+  },
+  "placeholderCustomProviderApiKey": {
+    "message": "sk-... (хранится только на этом устройстве)"
+  },
+  "btnShowApiKey": {
+    "message": "Показать"
+  },
+  "btnHideApiKey": {
+    "message": "Скрыть"
+  },
+  "msgCustomApiEndpointPreview": {
+    "message": "IkunChat запросит доступ к $1 · Эндпоинт: $2"
+  },
+  "noteCustomApiLocalOnly": {
+    "message": "API-ключи хранятся локально только на этом устройстве, никогда не синхронизируются и не экспортируются, и отправляются исключительно на указанный вами адрес."
+  },
+  "errCustomModelRequired": {
+    "message": "Введите ID модели (например, gpt-4o-mini или qwen2.5:14b)."
+  },
+  "errCustomModelTooLong": {
+    "message": "ID модели должен содержать не более 200 символов."
+  },
+  "errCustomApiKeyTooLong": {
+    "message": "API-ключ превышает максимально допустимую длину."
+  },
+  "ariaEditCustomProvider": {
+    "message": "Редактировать $1"
+  },
+  "headingEditCustomProvider": {
+    "message": "Редактировать пользовательский ИИ"
+  },
+  "btnSaveCustomProvider": {
+    "message": "Сохранить изменения"
+  },
+  "placeholderCustomProviderApiKeyKeepExisting": {
+    "message": "Оставьте пустым, чтобы сохранить текущий ключ, или введите новый"
+  },
+  "labelClearSavedApiKey": {
+    "message": "Удалить сохранённый API-ключ"
+  },
+  "msgCustomProviderUpdated": {
+    "message": "Пользовательский ИИ обновлён: $1"
+  },
+  "btnLoadModels": {
+    "message": "Загрузить модели"
+  },
+  "btnRefreshModels": {
+    "message": "Обновить"
+  },
+  "msgModelsLoading": {
+    "message": "Загрузка…"
+  },
+  "msgModelsLoadedCount": {
+    "message": "Моделей: $1"
+  },
+  "msgModelsNoMatch": {
+    "message": "Совпадений нет — будет использован введённый ID модели"
+  },
+  "errModelsLoadFailed": {
+    "message": "Не удалось загрузить список моделей ($1). Вы можете ввести ID модели вручную."
+  },
+  "descAddCustomProviderIntro": {
+    "message": "Не нашли нужный ИИ выше? Добавьте почти любой сайт ИИ-чата или OpenAI-совместимый API прямо здесь."
+  },
+  "linkCustomProviderGuide": {
+    "message": "Руководство по настройке ↗"
+  },
+  "optionCustomProviderKindWebSite": {
+    "message": "Сайт ИИ"
+  },
+  "optionCustomProviderKindWebLocal": {
+    "message": "Локальный / свой веб-интерфейс"
+  },
+  "placeholderCustomProviderNameWebSite": {
+    "message": "Perplexity"
+  },
+  "placeholderCustomProviderNameWebLocal": {
+    "message": "Open WebUI"
+  },
+  "placeholderCustomProviderNameApi": {
+    "message": "Ollama / OpenRouter"
+  },
+  "labelCustomProviderUrlWebSite": {
+    "message": "URL сайта ИИ"
+  },
+  "labelCustomProviderUrlWebLocal": {
+    "message": "Локальный или корпоративный URL"
+  },
+  "placeholderCustomProviderUrlWebSite": {
+    "message": "https://www.perplexity.ai"
+  },
+  "placeholderCustomProviderUrlWebLocal": {
+    "message": "http://localhost:3000 или http://127.0.0.1:8080"
+  },
+  "hintCustomProviderModeWebSite": {
+    "message": "Вставьте адрес почти любого ИИ-чата (например, https://www.perplexity.ai, https://chat.mistral.ai, https://poe.com, https://muse.ai) для сравнения рядом."
+  },
+  "hintCustomProviderModeWebLocal": {
+    "message": "Встраивайте собственные чат-приложения (Open WebUI, LibreChat, LobeChat, Dify): открытый http:// работает для localhost и частных IP в LAN (192.168.x, 10.x, 172.16-31.x); для .local, Tailscale или домена команды укажите LAN IP или https://."
+  },
+  "hintCustomProviderModeApi": {
+    "message": "Подключайте локальные серверы (Ollama работает без настройки CORS, LM Studio, vLLM) или облачные API (OpenRouter, DeepSeek, OpenAI) и нажмите «Загрузить модели»."
+  },
+  "labelCustomProviderExamples": {
+    "message": "Быстрое заполнение:"
+  },
+  "chipCustomExampleOllamaLocal": {
+    "message": "Ollama (локально)"
+  },
+  "menuAddCustomProvider": {
+    "message": "Добавить свой ИИ / Ещё провайдеры…"
+  },
+  "menuAddCustomProviderHint": {
+    "message": "Perplexity, Poe, Ollama, API…"
+  },
+  "menuAllEnabledProvidersOpen": {
+    "message": "Все включённые ИИ уже открыты"
+  },
+  "btnAttachFilesTitle": {
+    "message": "Прикрепить изображения или документы"
+  },
+  "msgDocumentsSkippedForPanels": {
+    "message": "Документы пропущены для: $1"
+  },
+  "msgAllPanelsSkippedDocuments": {
+    "message": "Ни одна из открытых панелей не поддерживает прикреплённые документы."
+  },
+  "msgAttachmentUnsupportedType": {
+    "message": "Неподдерживаемый тип файла: $1"
+  },
+  "msgAttachmentInvalidContent": {
+    "message": "Содержимое файла не соответствует его формату: $1"
+  },
+  "msgDocumentTooLarge": {
+    "message": "Размер документа не должен превышать 10 МБ"
+  },
+  "msgAttachmentTotalSizeExceeded": {
+    "message": "Общий размер вложений не должен превышать 25 МБ"
+  },
+  "msgAttachmentMaxCount": {
+    "message": "Можно прикрепить не более $1 вложений"
+  },
+  "msgDocumentMaxCount": {
+    "message": "Можно прикрепить не более $1 документов"
+  },
+  "msgAttachmentsOmittedOnModeSwitch": {
+    "message": "Крупные или бинарные документы не были сохранены при переключении режима просмотра."
+  },
+  "msgEnterMessageOrAttachment": {
+    "message": "Введите сообщение или прикрепите файл"
+  },
+  "ariaRemoveAttachment": {
+    "message": "Удалить $1"
+  },
+  "btnSubmitFilled": {
+    "message": "Отправить"
+  },
+  "btnSubmitFilledPartial": {
+    "message": "Отправить ($1/$2)"
+  },
+  "btnSubmitFilledTitle": {
+    "message": "Отправить заполненные панели"
+  },
+  "btnSubmitFilledPartialTitle": {
+    "message": "Отправить $1 из $2 заполненных панелей"
+  },
+  "pendingSubmitHintAll": {
+    "message": "Заполнено — проверьте загрузку в каждой панели и нажмите «Отправить»"
+  },
+  "pendingSubmitHintPartial": {
+    "message": "Заполнено $1/$2 — нажмите «Отправить» для готовых панелей или повторите для ошибок"
+  },
+  "pendingSubmitHintReadyOnly": {
+    "message": "Готово панелей: $1/$2 — нажмите «Отправить»"
+  },
+  "btnClearFailedAndDraftTitle": {
+    "message": "Очистить черновик и панели с ошибкой (сохранить заполненные)"
+  },
+  "msgClearedDraftAndFailedPanels": {
+    "message": "Черновик и панели с ошибкой очищены; заполненные панели сохранены"
+  },
+  "panelMuteTitle": {
+    "message": "Отключить панель (исключить из отправки всем и скриншота)"
+  },
+  "panelUnmuteTitle": {
+    "message": "Включить панель (вернуть в отправку всем и скриншот)"
+  },
+  "panelMuteChipTitle": {
+    "message": "Отключить $1 (нажмите, чтобы исключить)"
+  },
+  "panelUnmuteChipTitle": {
+    "message": "Включить $1 (нажмите, чтобы вернуть)"
+  },
+  "panelSwitchChipTitle": {
+    "message": "Переключиться на $1"
+  },
+  "panelMutedBadge": {
+    "message": "Исключена"
+  },
+  "panelMaximizeTitle": {
+    "message": "Развернуть панель"
+  },
+  "panelRestoreTitle": {
+    "message": "Свернуть панель"
+  },
+  "panelDragHandleTitle": {
+    "message": "Перетащите для изменения порядка панели"
+  },
+  "msgAllPanelsMutedStatus": {
+    "message": "Все панели исключены"
+  },
+  "msgAllPanelsMuted": {
+    "message": "Все панели исключены. Включите хотя бы одну панель для отправки."
+  },
+  "msgAllPanelsMutedShare": {
+    "message": "Все панели исключены. Включите хотя бы одну панель, чтобы поделиться снимком."
+  },
+  "sectionDesktop": {
+    "message": "Desktop"
+  },
+  "labelMinimizeToTray": {
+    "message": "Minimize to system tray"
+  },
+  "descMinimizeToTray": {
+    "message": "When enabled, closing the window hides IkunChat in the system tray. Click the tray icon to show it again."
+  },
+  "msgMinimizeToTrayEnabled": {
+    "message": "Enabled: closing the window will minimize to the system tray"
+  },
+  "msgMinimizeToTrayDisabled": {
+    "message": "Disabled: closing the window will exit IkunChat"
+  },
+  "sectionMultiPanel": {
+    "message": "Сравнение в нескольких панелях"
+  },
+  "descMultiPanel": {
+    "message": "Сравнивайте ответы нескольких ИИ-чатботов бок о бок в одном окне"
+  },
+  "labelOpenMultiPanel": {
+    "message": "Открыть многопанельный вид"
+  },
+  "descOpenMultiPanel": {
+    "message": "Открыть многопанельное сравнение в новой вкладке (Cmd/Ctrl+Shift+M)"
+  },
+  "btnOpenMultiPanel": {
+    "message": "Открыть мультипанель"
+  },
+  "labelDefaultLayout": {
+    "message": "Макет по умолчанию"
+  },
+  "descDefaultLayout": {
+    "message": "Выберите расположение панелей по умолчанию"
+  },
+  "panelVerificationBadge": {
+    "message": "Подтвердить"
+  },
+  "panelVerificationTitle": {
+    "message": "Qwen требует проверки ползунком. Нажмите, чтобы пройти её в новой вкладке, затем обновите панель."
+  },
+  "qwenVerificationRequired": {
+    "message": "Qwen требует проверки ползунком. Пройдите её в панели или нажмите «Подтвердить» в заголовке, чтобы завершить в новой вкладке, затем обновите панель."
+  },
+  "labelPanelWidth": {
+    "message": "Панелей на странице"
+  },
+  "descPanelWidth": {
+    "message": "Выберите, сколько панелей ИИ показывать на странице: 1 = 100 %, 2 = 50 %, до всех; привязка к целым панелям; двойной клик возвращает 2 на страницу"
+  },
+  "btnPanelWidthReset": {
+    "message": "Сбросить"
+  },
+  "valuePanelWidthAuto": {
+    "message": "Авто"
+  },
+  "msgPanelWidthUpdated": {
+    "message": "Ширина панели обновлена"
+  },
+  "msgPanelWidthReset": {
+    "message": "Ширина панели сброшена на авто"
+  },
+  "btnAddPanelTitle": {
+    "message": "Добавить панель"
+  },
+  "btnExportAllTitle": {
+    "message": "Экспортировать все диалоги"
+  },
+  "btnRefreshLoginTitle": {
+    "message": "Обновить статус входа и синхронизировать"
+  },
+  "msgRefreshLoginNoPlugin": {
+    "message": "Расширение синхронизации входа Chrome не обнаружено. Статус входа обновлён; включите расширение «IkunChat Login Sync» в Chrome и повторите синхронизацию."
+  },
+  "btnNewChatAllTitle": {
+    "message": "Новый чат для всех"
+  },
+  "btnLayoutTitle": {
+    "message": "Изменить макет"
+  },
+  "btnSettingsTitle": {
+    "message": "Настройки"
+  },
+  "btnPromptLibraryTitle": {
+    "message": "Библиотека промптов"
+  },
+  "placeholderUnifiedInput": {
+    "message": "Введите вопрос для отправки всем AI-провайдерам..."
+  },
+  "btnClearAllTitle": {
+    "message": "Очистить все поля ввода"
+  },
+  "btnFillInputBoxes": {
+    "message": "Заполнить поля ввода"
+  },
+  "btnFill": {
+    "message": "Заполнить"
+  },
+  "btnSendAll": {
+    "message": "Отправить всем"
+  },
+  "btnSendAllShort": {
+    "message": "Отправить всем"
+  },
+  "btnRetryFailedPanels": {
+    "message": "Повторить неудавшиеся панели"
+  },
+  "btnRetryFailed": {
+    "message": "Повторить неудачные"
+  },
+  "layoutModalTitle": {
+    "message": "Выберите макет"
+  },
+  "layoutOptionSinglePanel": {
+    "message": "Одна панель"
+  },
+  "layoutOptionRowTitle": {
+    "message": "Строка $1"
+  },
+  "layoutOptionColumnTitle": {
+    "message": "Столбец $1"
+  },
+  "layoutOptionGridTitle": {
+    "message": "Сетка $1"
+  },
+  "layoutWidthValue": {
+    "message": "$1 ($2 панелей)"
+  },
+  "btnNewPromptTitle": {
+    "message": "Новый промпт"
+  },
+  "promptEditorEditTitle": {
+    "message": "Редактировать промпт"
+  },
+  "labelPromptTitle": {
+    "message": "Название"
+  },
+  "placeholderPromptTitle": {
+    "message": "Введите название промпта..."
+  },
+  "labelPromptContent": {
+    "message": "Содержимое"
+  },
+  "placeholderPromptContent": {
+    "message": "Введите содержимое промпта... Используйте {variable} для переменных"
+  },
+  "labelPromptCategory": {
+    "message": "Категория"
+  },
+  "placeholderPromptCategory": {
+    "message": "например: Тексты, Программирование, Исследования"
+  },
+  "labelPromptTags": {
+    "message": "Теги (через запятую)"
+  },
+  "placeholderPromptTags": {
+    "message": "например: writing, creative, blog"
+  },
+  "variableModalTitle": {
+    "message": "Заполните переменные"
+  },
+  "variableInstruction": {
+    "message": "Этот промпт содержит переменные. Заполните значения:"
+  },
+  "btnApply": {
+    "message": "Применить"
+  },
+  "placeholderVariableValue": {
+    "message": "Введите значение для $1"
+  },
+  "promptNoMatch": {
+    "message": "Подходящих промптов нет"
+  },
+  "promptNoAvailable": {
+    "message": "Промпты недоступны"
+  },
+  "promptLoadFailed": {
+    "message": "Не удалось загрузить промпты"
+  },
+  "msgPromptRequired": {
+    "message": "Введите название и содержимое"
+  },
+  "msgPromptUpdated": {
+    "message": "Промпт обновлён"
+  },
+  "msgPromptSaved": {
+    "message": "Промпт сохранён"
+  },
+  "msgPromptSaveFailed": {
+    "message": "Не удалось сохранить промпт"
+  },
+  "confirmDeletePrompt": {
+    "message": "Удалить этот промпт?"
+  },
+  "msgPromptDeleted": {
+    "message": "Промпт удалён"
+  },
+  "msgPromptDeleteFailed": {
+    "message": "Не удалось удалить промпт"
+  },
+  "msgPromptLoadFailed": {
+    "message": "Не удалось загрузить промпт"
+  },
+  "googleModeTitle": {
+    "message": "Режим Google"
+  },
+  "googleModeAi": {
+    "message": "Режим ИИ"
+  },
+  "googleModeSearch": {
+    "message": "Поиск"
+  },
+  "googleAccountTitle": {
+    "message": "Аккаунт Google (/u/0, /u/1, …)"
+  },
+  "btnRefreshPanelTitle": {
+    "message": "Обновить"
+  },
+  "btnSwitchProviderTitle": {
+    "message": "Сменить провайдера"
+  },
+  "btnRemovePanelTitle": {
+    "message": "Удалить панель"
+  },
+  "msgMaxPanelsReached": {
+    "message": "Достигнут лимит панелей ($1)"
+  },
+  "msgAtLeastOnePanelRequired": {
+    "message": "Требуется хотя бы одна панель"
+  },
+  "msgImageTooLarge": {
+    "message": "Размер изображения должен быть меньше 20 МБ"
+  },
+  "msgAttachmentAddFailed": {
+    "message": "Не удалось добавить вложение"
+  },
+  "msgNewChatAllCreated": {
+    "message": "Новый чат создан для всех ИИ"
+  },
+  "msgTempChatDisabled": {
+    "message": "Временный чат отключён"
+  },
+  "msgTempChatEnabled": {
+    "message": "Временный чат включён там, где поддерживается"
+  },
+  "panelLoadingProvider": {
+    "message": "Загрузка $1..."
+  },
+  "panelLoadFailed": {
+    "message": "Не удалось загрузить $1"
+  },
+  "completionProgressTitle": {
+    "message": "Прогресс завершения ответов ИИ"
+  },
+  "completionProgressWorking": {
+    "message": "Выполняется"
+  },
+  "completionProgressPending": {
+    "message": "Ожидание"
+  },
+  "completionProgressDone": {
+    "message": "Готово"
+  },
+  "completionProgressLabel": {
+    "message": "Прогресс завершения ответов ИИ: $1%"
+  },
+  "completionProgressNoPanels": {
+    "message": "Прогресс завершения ответов ИИ: нет панелей для отслеживания"
+  },
+  "completionProgressCount": {
+    "message": "Прогресс завершения ответов ИИ: $1/$2 готово"
+  },
+  "completionProgressCountGenerating": {
+    "message": "Прогресс завершения ответов ИИ: $1/$2 готово, $3 генерируется"
+  },
+  "completionProgressWaiting": {
+    "message": "Прогресс завершения ответов ИИ: ожидание отправки"
+  },
+  "completionProgressStart": {
+    "message": "Прогресс завершения ответов ИИ: 0/$1 готово"
+  },
+  "completionProgressZero": {
+    "message": "Прогресс завершения ответов ИИ: 0%"
+  },
+  "toastNoPanelsToExport": {
+    "message": "Нет панелей ИИ для экспорта"
+  },
+  "toastReadingConversations": {
+    "message": "Чтение диалогов всех ИИ…"
+  },
+  "toastExportedConversations": {
+    "message": "Экспортированы диалоги $1 ИИ"
+  },
+  "toastExportFailed": {
+    "message": "Не удалось экспортировать диалоги. Попробуйте снова."
+  },
+  "msgOpenModeSwitchFailed": {
+    "message": "Сейчас не удалось переключить режим окна. Попробуйте ещё раз."
+  },
+  "panelSelectorsShowMore": {
+    "message": "Показать остальные панели"
+  },
+  "panelSelectorsShowLess": {
+    "message": "Свернуть панели"
+  },
+  "labelFocusInputShortcut": {
+    "message": "Вернуться к полю ввода"
+  },
+  "descFocusInputShortcut": {
+    "message": "Нажмите Alt + Q, чтобы перейти к полю ввода и сразу печатать"
+  }
+}
