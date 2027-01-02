@@ -1359,6 +1359,15 @@ export const BUILTIN_PROVIDER_DESCRIPTORS = Object.freeze([
       icon: '/icons/providers/sakana.png',
       frameRuleId: 1037,
       capabilities: GENERIC_OPTIONAL_CAPABILITIES
+    },
+    {
+      id: 'indus',
+      name: 'Indus by Sarvam',
+      url: 'https://indus.sarvam.ai/',
+      hosts: ['indus.sarvam.ai'],
+      icon: '/icons/providers/sarvam.png',
+      frameRuleId: 1038,
+      capabilities: GENERIC_OPTIONAL_CAPABILITIES
     }
   ].map(createOptionalProviderDescriptor)
 ]);

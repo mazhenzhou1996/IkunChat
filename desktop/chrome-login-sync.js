@@ -60,7 +60,11 @@ const COOKIE_QUERIES = [
   { domain: 'xfyun.cn' },
   { url: 'https://xinghuo.xfyun.cn/' },
   { domain: 'stepfun.com' },
-  { url: 'https://studio.stepfun.com/' }
+  { url: 'https://studio.stepfun.com/' },
+  { domain: 'sarvam.ai' },
+  { url: 'https://indus.sarvam.ai/' },
+  { domain: 'sakana.ai' },
+  { url: 'https://chat.sakana.ai/' }
 ];
 
 const STORAGE_ORIGINS = [
@@ -78,7 +82,9 @@ const STORAGE_ORIGINS = [
   'https://xiaohuanxiong.com',
   'https://agent.minimax.cn',
   'https://xinghuo.xfyun.cn',
-  'https://studio.stepfun.com'
+  'https://studio.stepfun.com',
+  'https://indus.sarvam.ai',
+  'https://chat.sakana.ai'
 ];
 
 const PLUGIN_FILES = ['manifest.json', 'background.js', 'popup.html', 'popup.js', 'icon-16.png', 'icon-48.png', 'icon-128.png'];
@@ -103,7 +109,9 @@ const PROVIDER_SYNC_DOMAINS = {
   xiaohuanxiong: ['xiaohuanxiong.com'],
   'minimax-ai': ['minimax.cn', 'agent.minimax.cn'],
   xinghuo: ['xfyun.cn'],
-  'stepfun-studio': ['stepfun.com']
+  'stepfun-studio': ['stepfun.com'],
+  indus: ['sarvam.ai', 'indus.sarvam.ai'],
+  sakana: ['sakana.ai', 'chat.sakana.ai']
 };
 
 function normalizeScopeDomain(value) {

@@ -37,6 +37,10 @@ try {
 try {
   app.commandLine.appendSwitch('disable-features', 'ThirdPartyStoragePartitioning');
   app.commandLine.appendSwitch('disable-blink-features', 'AutomationControlled');
+  // Some provider CDNs (e.g. cdn.sarvam.ai) reset multiplexed HTTP/2 streams
+  // through local proxies, leaving the embedded page half-rendered. HTTP/1.1
+  // fallback loads those assets reliably without changing provider behavior.
+  app.commandLine.appendSwitch('disable-http2');
 } catch {
   // ignore
 }
@@ -1234,15 +1238,17 @@ function registerProtocol() {
 // ---------------------------------------------------------------------------
 // Session configuration: allow provider pages to be framed
 // ---------------------------------------------------------------------------
-// Qwen sits behind Alibaba risk control. When the Windows system proxy sends
-// Qwen traffic through an overseas/proxy exit, the risk score spikes and the
-// baxia slider challenge appears. Keep the system proxy for overseas providers,
-// but bypass it for Qwen/Alibaba auth and CDN domains.
+// Domestic AI providers and their auth/CDN domains should connect directly
+// even when a system proxy is enabled for overseas sites. Routing them through
+// an overseas proxy exit causes risk-control challenges, "环境异常" warnings or
+// frequent network failures, so keep them in the direct bypass list alongside
+// Qwen/Alibaba domains.
 const QIANWEN_DIRECT_PROXY_BYPASS_RULES = [
   '<local>',
   'localhost',
   '127.0.0.1',
   '[::1]',
+  '*.cn',
   '*.qianwen.com',
   'qianwen.com',
   '*.alicdn.com',
@@ -1253,7 +1259,36 @@ const QIANWEN_DIRECT_PROXY_BYPASS_RULES = [
   '*.tmall.com',
   '*.aliapp.org',
   '*.mmstat.com',
-  '*.cnzz.com'
+  '*.cnzz.com',
+  '*.antgroup.com',
+  '*.alibaba-inc.com',
+  '*.deepseek.com',
+  'deepseek.com',
+  '*.doubao.com',
+  'doubao.com',
+  '*.bytedance.com',
+  '*.byteimg.com',
+  '*.bytecdn.cn',
+  '*.volces.com',
+  '*.volcengine.com',
+  '*.yuanbao.tencent.com',
+  '*.tencent.com',
+  '*.qq.com',
+  '*.gtimg.com',
+  '*.xiaohongshu.com',
+  '*.xhscdn.com',
+  '*.chatglm.cn',
+  '*.zhipuai.cn',
+  '*.bigmodel.cn',
+  '*.longcat.chat',
+  '*.lingguang.com',
+  '*.xfyun.cn',
+  '*.stepfun.com',
+  '*.xiaohuanxiong.com',
+  '*.sensetime.com',
+  '*.sensenova.cn',
+  '*.meituan.com',
+  '*.meituan.net'
 ].join(';');
 
 function getWindowsSystemProxyRules() {

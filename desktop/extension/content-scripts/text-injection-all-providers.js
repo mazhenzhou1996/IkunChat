@@ -188,7 +188,8 @@
     'www.xiaohuanxiong.com': 'xiaohuanxiong',
     'xinghuo.xfyun.cn': 'xinghuo',
     'studio.stepfun.com': 'stepfun-studio',
-    'chat.sakana.ai': 'sakana'
+    'chat.sakana.ai': 'sakana',
+    'indus.sarvam.ai': 'indus'
   });
   const GENERIC_OPTIONAL_PROVIDER_IDS = new Set(Object.values(GENERIC_OPTIONAL_PROVIDER_HOSTS));
   const GENERIC_OPTIONAL_HOME_URLS = Object.freeze({
@@ -209,7 +210,8 @@
     xiaohuanxiong: 'https://xiaohuanxiong.com/work',
     xinghuo: 'https://xinghuo.xfyun.cn/desk',
     'stepfun-studio': 'https://studio.stepfun.com/',
-    sakana: 'https://chat.sakana.ai/'
+    sakana: 'https://chat.sakana.ai/',
+    indus: 'https://indus.sarvam.ai/'
   });
   const GENERIC_OPTIONAL_INPUT_SELECTORS = [
     'div.ProseMirror[contenteditable="true"]',
@@ -358,6 +360,14 @@
       'textarea[data-slot="textarea"]',
       'form[aria-label="File dropzone"] textarea',
       'form[aria-label="File dropzone"] [contenteditable="true"]',
+      'textarea'
+    ],
+    indus: [
+      'textarea[placeholder*="Indus" i]',
+      'textarea[placeholder*="Ask" i]',
+      'textarea[placeholder*="message" i]',
+      'div[contenteditable="true"][role="textbox"]',
+      'div[contenteditable="true"]',
       'textarea'
     ]
   };
@@ -650,6 +660,16 @@
       'form[aria-label="File dropzone"] button[type="submit"]',
       'button[aria-label="Send message"]',
       'button[type="submit"]'
+    ],
+    indus: [
+      'button[data-testid*="send" i]',
+      'button[aria-label="Send message"]',
+      'button[aria-label="Send"]',
+      'button[aria-label*="Send" i]',
+      'button[aria-label*="发送"]',
+      'button[type="submit"]',
+      'button[class*="send" i]:not([disabled])',
+      '[role="button"][class*="send" i]:not([aria-disabled="true"])'
     ]
   };
 
@@ -746,6 +766,13 @@
     sakana: [
       'button[aria-label="New Chat"]',
       'button[aria-label="New chat"]'
+    ],
+    indus: [
+      'button[aria-label="New chat"]',
+      'a[aria-label="New chat"]',
+      'button[aria-label="New Chat"]',
+      'a[href="/"]',
+      'a[href="/indus"]'
     ]
   };
 
@@ -772,7 +799,8 @@
     xiaohuanxiong: 'https://xiaohuanxiong.com/work',
     xinghuo: 'https://xinghuo.xfyun.cn/desk',
     'stepfun-studio': 'https://studio.stepfun.com/',
-    sakana: 'https://chat.sakana.ai/'
+    sakana: 'https://chat.sakana.ai/',
+    indus: 'https://indus.sarvam.ai/'
   };
 
   const TEMP_CHAT_BUTTON_SELECTORS = {
@@ -3466,6 +3494,7 @@
               ? Boolean(findChatgptBusyButton())
               : false;
             console.log('[Text Injection] Clicking send button:', selector);
+            simulateHumanPointerApproach(targetElement);
             if (provider === 'chatglm' && !isChatGLMGlm54SendButton(targetElement)) {
               // Legacy ChatGLM submits from its mousedown handler; HTMLElement.click() skips it.
               targetElement.dispatchEvent(new MouseEvent('mousedown', {
@@ -3739,7 +3768,9 @@
   }
 
   function scheduleAutoSubmit(provider, providerMode = null, onComplete = null) {
-    const initialDelay = SLOW_COMPOSER_PROVIDERS.has(provider) ? 800 : 500;
+    const baseDelay = SLOW_COMPOSER_PROVIDERS.has(provider) ? 800 : 500;
+    // 模拟人工：输入完成后随机停顿再点发送，避免固定 500ms 的机器节奏。
+    const initialDelay = baseDelay + Math.round(650 + Math.random() * 1550);
     const extraRetryDelays = SLOW_COMPOSER_PROVIDERS.has(provider) ? [400, 800, 1200] : [];
     const verifySimpleSubmit = provider === 'qwen-cn' || provider === 'muse';
 
@@ -4912,6 +4943,76 @@
     }
   }
 
+  function humanPause(minMs, maxMs) {
+    const delay = Math.round(minMs + Math.random() * (maxMs - minMs));
+    return new Promise((resolve) => setTimeout(resolve, delay));
+  }
+
+  // Move a synthetic pointer/mouse trail onto the target before clicking, so
+  // pages do not only see a bare click event on the send button.
+  function simulateHumanPointerApproach(element) {
+    try {
+      const rect = element.getBoundingClientRect();
+      if (!rect || rect.width <= 0 || rect.height <= 0) return;
+      const startX = rect.left + rect.width * (0.15 + Math.random() * 0.2);
+      const startY = rect.top + rect.height * (0.15 + Math.random() * 0.2);
+      const endX = rect.left + rect.width * (0.35 + Math.random() * 0.3);
+      const endY = rect.top + rect.height * (0.35 + Math.random() * 0.3);
+      const base = { bubbles: true, cancelable: true, composed: true, view: window };
+      const midX = (startX + endX) / 2 + (Math.random() - 0.5) * 8;
+      const midY = (startY + endY) / 2 + (Math.random() - 0.5) * 8;
+      try { element.dispatchEvent(new PointerEvent('pointerover', { ...base, clientX: midX, clientY: midY, pointerType: 'mouse' })); } catch (_) {}
+      element.dispatchEvent(new MouseEvent('mouseover', { ...base, clientX: midX, clientY: midY }));
+      try { element.dispatchEvent(new PointerEvent('pointermove', { ...base, clientX: endX, clientY: endY, pointerType: 'mouse' })); } catch (_) {}
+      element.dispatchEvent(new MouseEvent('mousemove', { ...base, clientX: endX, clientY: endY }));
+    } catch (_) {}
+  }
+
+  function isPlainTextControl(element) {
+    return Boolean(element) && (element.tagName === 'TEXTAREA' || element.tagName === 'INPUT');
+  }
+
+  // Type into textarea/input in small chunks with randomized pauses, so the
+  // provider receives a gradual input sequence instead of one instant fill.
+  async function typeTextLikeHuman(element, text, provider = null) {
+    if (!element || !text || typeof text !== 'string') return false;
+    if (!isPlainTextControl(element)) {
+      return injectTextIntoElement(element, text, provider);
+    }
+    let baseValue = '';
+    try {
+      const beforeText = readInputTextForVerification(element);
+      baseValue = element.value || '';
+      const totalChunks = Math.max(6, Math.min(55, Math.ceil(text.length / 3)));
+      const chunkSize = Math.max(1, Math.ceil(text.length / totalChunks));
+      let index = 0;
+      safeFocusElement(element);
+      await humanPause(120, 420);
+      while (index < text.length) {
+        const step = Math.min(chunkSize, text.length - index);
+        index += step;
+        setFormControlValue(element, baseValue + text.slice(0, index));
+        const hasNaturalPause = Math.random() < 0.08;
+        await humanPause(hasNaturalPause ? 90 : 16, hasNaturalPause ? 240 : 52);
+      }
+      if (element.value !== baseValue + text) {
+        setFormControlValue(element, baseValue + text);
+      }
+      const persisted = didTextInjectionPersist(element, text, beforeText);
+      if (persisted) {
+        // Brief pause after typing before the caller clicks Send.
+        await humanPause(250, 750);
+      }
+      return persisted;
+    } catch (error) {
+      console.warn('[Text Injection] Human-like typing failed, falling back:', error);
+      try {
+        if (baseValue !== (element.value || '')) setFormControlValue(element, baseValue);
+      } catch (_) {}
+      return injectTextIntoElement(element, text, provider);
+    }
+  }
+
   function handleGoogleTextInjection(
     text,
     autoSubmit,
@@ -4928,7 +5029,7 @@
         setTimeout(() => {
           const submitted = clickGoogleSendButton(normalizedMode);
           onSubmitComplete?.(submitted);
-        }, 100);
+        }, Math.round(800 + Math.random() * 900));
       }
       return success;
     }
@@ -4944,7 +5045,7 @@
       setTimeout(() => {
         const submitted = clickGoogleSendButton(normalizedMode);
         onSubmitComplete?.(submitted);
-      }, 500);
+      }, Math.round(900 + Math.random() * 1300));
     }
     return success;
   }
@@ -10203,6 +10304,19 @@
 
     if (element) {
       const alreadyPresent = isRetry && inputEndsWithText(element, text);
+      if (!alreadyPresent && shouldAutoSubmit && isPlainTextControl(element)) {
+        console.log('[Text Injection] Typing like human into', provider);
+        void typeTextLikeHuman(element, text, provider).then((typed) => {
+          if (typed) {
+            console.log('[Text Injection] Text typed like human into', provider);
+            scheduleAutoSubmit(provider, providerMode, handleSubmitCompletion);
+          } else {
+            console.error(`[Text Injection] Failed to type text into ${provider}`);
+            reportTextActionResult({ ok: false, reason: IMAGE_INJECTION_REASONS.INJECTION_ERROR });
+          }
+        });
+        return;
+      }
       const success = alreadyPresent || injectTextIntoElement(element, text, provider);
       if (success) {
         console.log(
@@ -10237,6 +10351,20 @@
           const retryElement = findProviderInput(provider);
           if (retryElement) {
             const alreadyPresent = isRetry && inputEndsWithText(retryElement, text);
+            if (!alreadyPresent && shouldAutoSubmit && isPlainTextControl(retryElement)) {
+              retryInjected = true;
+              console.log('[Text Injection] Typing like human on retry into', provider);
+              void typeTextLikeHuman(retryElement, text, provider).then((typed) => {
+                if (typed) {
+                  console.log('[Text Injection] Text typed like human on retry into', provider);
+                  scheduleAutoSubmit(provider, providerMode, handleSubmitCompletion);
+                } else {
+                  console.error(`[Text Injection] Failed to type text on retry into ${provider}`);
+                  reportTextActionResult({ ok: false, reason: IMAGE_INJECTION_REASONS.INJECTION_ERROR });
+                }
+              });
+              return;
+            }
             const success = alreadyPresent || injectTextIntoElement(retryElement, text, provider);
             if (success) {
               retryInjected = true;
@@ -11341,8 +11469,55 @@
     window.addEventListener('pointercancel', notifyPointerUp, { passive: true, capture: true });
   }
 
+  // 讯飞星火在窄面板下偶尔触发 React error #185（Unexpected Application Error）整页崩溃。
+  // 捕获崩溃错误边界后自动重载恢复当前对话，并限制短时间内的重试次数避免死循环。
+  function setupXinghuoCrashRecovery() {
+    if (location.hostname !== 'xinghuo.xfyun.cn') return;
+    if (window.__ikunXinghuoCrashRecoveryInstalled) return;
+    window.__ikunXinghuoCrashRecoveryInstalled = true;
+    const STORAGE_KEY = '__ikun_xh_crash_recovery';
+    let recoveryScheduled = false;
+    const isCrashPage = () => {
+      try {
+        const text = (document.body && document.body.innerText) || '';
+        return text.includes('Unexpected Application Error') || text.includes('Minified React error #185');
+      } catch (_) {
+        return false;
+      }
+    };
+    const scheduleRecovery = () => {
+      if (recoveryScheduled || !isCrashPage()) return;
+      const now = Date.now();
+      let state = { count: 0, firstAt: now };
+      try {
+        const parsed = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null');
+        if (parsed && typeof parsed === 'object') state = parsed;
+      } catch (_) {}
+      if (!state.firstAt || now - state.firstAt > 120000) state = { count: 0, firstAt: now };
+      if (state.count >= 3) return;
+      state.count += 1;
+      try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      recoveryScheduled = true;
+      setTimeout(() => {
+        try { location.reload(); } catch (_) { recoveryScheduled = false; }
+      }, 300);
+    };
+    window.addEventListener('error', (event) => {
+      const message = String((event && (event.message || event.error)) || '');
+      if (/Minified React error #185|Maximum update depth/i.test(message)) {
+        setTimeout(scheduleRecovery, 150);
+      }
+    }, true);
+    setInterval(scheduleRecovery, 1200);
+    // 页面正常运行一段时间后重置连续崩溃计数
+    setTimeout(() => {
+      try { sessionStorage.removeItem(STORAGE_KEY); } catch (_) {}
+    }, 15000);
+  }
+
   // Listen for messages from the multi-panel host
   setupSameOriginAccountNavigation();
+  setupXinghuoCrashRecovery();
   setupProviderLocationReporting();
   setupDeepSeekInstantResize();
   setupPanelScrollIntentForwarding();

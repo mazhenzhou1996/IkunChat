@@ -5425,6 +5425,16 @@ function serializeLegacyImagesForMessage(items = []) {
     }));
 }
 
+// 模拟人工逐个发送：多面板自动提交时串行执行，并在两次提交之间加入随机停顿，
+// 避免所有面板在同一瞬间并发触达平台风控。
+function getHumanSendGapMs() {
+  return 900 + Math.floor(Math.random() * 1900);
+}
+
+function waitHumanSendGap(ms = getHumanSendGapMs()) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 export async function broadcastMessage(text, autoSubmit = true) {
   if (!broadcastGate.tryAcquire()) {
     return;
@@ -5537,79 +5547,95 @@ export async function broadcastMessage(text, autoSubmit = true) {
     }
 
     // Retry targeting reaches only failed panels; Send All in pending-submit state is handled above.
-    const panelResults = await Promise.allSettled(
-      targetPanels.map(panel => {
-        const wasPanelFailed = previousFailedPanelIds.has(panel.id);
-        const wasTextRetryPanel = Boolean(
-          isValidTextRetry && textRetryState?.failedPanelIds?.has(panel.id)
-        );
-        const isPanelRetry = wasPanelFailed || wasTextRetryPanel;
-        const panelSupportsAttachments = supportsImageUpload(panel.providerId);
-        let panelAttachments = [];
-        let fallbackAttachments = null;
-        if (hasAttachments && panelSupportsAttachments) {
-          if (wasPanelFailed && pendingFillAttachmentIdsByPanel.has(panel.id)) {
-            const pendingIds = new Set(pendingFillAttachmentIdsByPanel.get(panel.id));
-            panelAttachments = uploadedAttachments.filter(att => pendingIds.has(att.id));
-            fallbackAttachments = uploadedAttachments;
-          } else {
-            panelAttachments = uploadedAttachments;
-          }
+    const runPanelTask = (panel) => {
+      const wasPanelFailed = previousFailedPanelIds.has(panel.id);
+      const wasTextRetryPanel = Boolean(
+        isValidTextRetry && textRetryState?.failedPanelIds?.has(panel.id)
+      );
+      const isPanelRetry = wasPanelFailed || wasTextRetryPanel;
+      const panelSupportsAttachments = supportsImageUpload(panel.providerId);
+      let panelAttachments = [];
+      let fallbackAttachments = null;
+      if (hasAttachments && panelSupportsAttachments) {
+        if (wasPanelFailed && pendingFillAttachmentIdsByPanel.has(panel.id)) {
+          const pendingIds = new Set(pendingFillAttachmentIdsByPanel.get(panel.id));
+          panelAttachments = uploadedAttachments.filter(att => pendingIds.has(att.id));
+          fallbackAttachments = uploadedAttachments;
+        } else {
+          panelAttachments = uploadedAttachments;
         }
-        attemptedAttachmentsByPanel.set(panel.id, panelAttachments);
+      }
+      attemptedAttachmentsByPanel.set(panel.id, panelAttachments);
 
-        const releaseFocusTracking = () => {
-          // Uploads can outlast the restore timers; hold focus until each
-          // panel has finished filling.
-          if (activeSendFocusRequestId === requestId && sendFocusFillingPanelIds.delete(panel.id)) {
-            maybeStopSendFocusRestore();
-          }
-        };
-
-        if (hasAttachments && !panelSupportsAttachments && !text.trim()) {
-          return Promise.resolve({
-            ok: true,
-            skipped: true,
-            panelId: panel.id,
-            provider: panel.providerId,
-            reason: 'unsupported',
-            succeededImageIds: [],
-            succeededAttachmentIds: [],
-            skippedAttachments: uploadedAttachments.map(att => ({
-              id: att.id,
-              name: att.name,
-              reason: 'unsupported'
-            }))
-          }).finally(releaseFocusTracking);
+      const releaseFocusTracking = () => {
+        // Uploads can outlast the restore timers; hold focus until each
+        // panel has finished filling.
+        if (activeSendFocusRequestId === requestId && sendFocusFillingPanelIds.delete(panel.id)) {
+          maybeStopSendFocusRestore();
         }
+      };
 
-        const timeoutItems = fallbackAttachments && fallbackAttachments.length > panelAttachments.length
-          ? fallbackAttachments
-          : panelAttachments;
-        const counts = countAttachmentKinds(timeoutItems);
-        const panelTimeoutMs = isFillAction
-          ? getPanelActionResultTimeoutMs(counts)
-          : (shouldAutoSubmit
-            ? PANEL_TEXT_SEND_ACTION_RESULT_TIMEOUT_MS
-            : PANEL_TEXT_FILL_ACTION_RESULT_TIMEOUT_MS);
+      if (hasAttachments && !panelSupportsAttachments && !text.trim()) {
+        return Promise.resolve({
+          ok: true,
+          skipped: true,
+          panelId: panel.id,
+          provider: panel.providerId,
+          reason: 'unsupported',
+          succeededImageIds: [],
+          succeededAttachmentIds: [],
+          skippedAttachments: uploadedAttachments.map(att => ({
+            id: att.id,
+            name: att.name,
+            reason: 'unsupported'
+          }))
+        }).finally(releaseFocusTracking);
+      }
 
-        return sendToPanel(
-          panel,
-          text,
-          panelAttachments,
-          shouldAutoSubmit,
-          requestId,
-          isPanelRetry,
-          panelTimeoutMs,
-          {
-            isFillAction,
-            action: broadcastAction,
-            waitForActionResult,
-            fallbackAttachments
-          }
-        ).finally(releaseFocusTracking);
-      })
-    );
+      const timeoutItems = fallbackAttachments && fallbackAttachments.length > panelAttachments.length
+        ? fallbackAttachments
+        : panelAttachments;
+      const counts = countAttachmentKinds(timeoutItems);
+      const panelTimeoutMs = isFillAction
+        ? getPanelActionResultTimeoutMs(counts)
+        : (shouldAutoSubmit
+          ? PANEL_TEXT_SEND_ACTION_RESULT_TIMEOUT_MS
+          : PANEL_TEXT_FILL_ACTION_RESULT_TIMEOUT_MS);
+
+      return sendToPanel(
+        panel,
+        text,
+        panelAttachments,
+        shouldAutoSubmit,
+        requestId,
+        isPanelRetry,
+        panelTimeoutMs,
+        {
+          isFillAction,
+          action: broadcastAction,
+          waitForActionResult,
+          fallbackAttachments
+        }
+      ).finally(releaseFocusTracking);
+    };
+
+    let panelResults;
+    if (shouldAutoSubmit && targetPanels.length > 1) {
+      panelResults = [];
+      for (let index = 0; index < targetPanels.length; index += 1) {
+        if (index > 0) {
+          await waitHumanSendGap();
+        }
+        setSendStatus(`Sending... (${index + 1}/${targetPanels.length})`, 'send-status');
+        try {
+          panelResults.push({ status: 'fulfilled', value: await runPanelTask(targetPanels[index]) });
+        } catch (error) {
+          panelResults.push({ status: 'rejected', reason: error });
+        }
+      }
+    } else {
+      panelResults = await Promise.allSettled(targetPanels.map(panel => runPanelTask(panel)));
+    }
     const rawNormalizedResults = normalizePanelResults(panelResults, targetPanels);
     const runtimeSkippedPanels = [];
     rawNormalizedResults.forEach(result => {
@@ -7299,41 +7325,56 @@ async function triggerSendButtons({ targetPanels = null, fromPendingSubmit = fal
     fillBtn.disabled = true;
     setSendStatus('Sending...', 'send-status');
 
-    // Send TRIGGER_SEND message to targeted panels and collect real per-panel outcomes
-    const settledResults = await Promise.allSettled(
-      effectivePanels.map(panel => {
-        if (!panel.iframe || !panel.iframe.contentWindow) {
-          return Promise.resolve({
-            ok: false,
-            panelId: panel.id,
-            provider: panel.providerId,
-            reason: 'control-not-found'
-          });
-        }
-
-        const waiter = createPanelActionResultWaiter({
-          target: window,
-          panel,
-          requestId: sendFocusRequestId,
-          action: 'submit',
-          timeoutMs: PANEL_SUBMIT_ACTION_RESULT_TIMEOUT_MS
+    // Send TRIGGER_SEND message to targeted panels and collect real per-panel outcomes.
+    // Multiple panels are submitted one at a time with a randomized human-like gap.
+    const runSubmitTask = (panel) => {
+      if (!panel.iframe || !panel.iframe.contentWindow) {
+        return Promise.resolve({
+          ok: false,
+          panelId: panel.id,
+          provider: panel.providerId,
+          reason: 'control-not-found'
         });
+      }
 
+      const waiter = createPanelActionResultWaiter({
+        target: window,
+        panel,
+        requestId: sendFocusRequestId,
+        action: 'submit',
+        timeoutMs: PANEL_SUBMIT_ACTION_RESULT_TIMEOUT_MS
+      });
+
+      try {
+        postToPanelFrame(panel, {
+          type: 'TRIGGER_SEND',
+          requestId: sendFocusRequestId,
+          providerMode: getPanelProviderMode(panel),
+          context: 'multi-panel'
+        });
+        return waiter.promise;
+      } catch (error) {
+        console.error(`Error triggering send for ${panel.providerId}:`, error);
+        waiter.cancel('injection-error');
+        return waiter.promise;
+      }
+    };
+    let settledResults;
+    if (effectivePanels.length > 1) {
+      settledResults = [];
+      for (let index = 0; index < effectivePanels.length; index += 1) {
+        await waitHumanSendGap(index === 0 ? 350 + Math.floor(Math.random() * 650) : getHumanSendGapMs());
+        setSendStatus(`Sending... (${index + 1}/${effectivePanels.length})`, 'send-status');
         try {
-          postToPanelFrame(panel, {
-            type: 'TRIGGER_SEND',
-            requestId: sendFocusRequestId,
-            providerMode: getPanelProviderMode(panel),
-            context: 'multi-panel'
-          });
-          return waiter.promise;
+          settledResults.push({ status: 'fulfilled', value: await runSubmitTask(effectivePanels[index]) });
         } catch (error) {
-          console.error(`Error triggering send for ${panel.providerId}:`, error);
-          waiter.cancel('injection-error');
-          return waiter.promise;
+          settledResults.push({ status: 'rejected', reason: error });
         }
-      })
-    );
+      }
+    } else {
+      await waitHumanSendGap(350 + Math.floor(Math.random() * 650));
+      settledResults = await Promise.allSettled(effectivePanels.map(runSubmitTask));
+    }
 
     const normalizedResults = normalizePanelResults(settledResults, effectivePanels);
     const summary = summarizeSubmitResults(effectivePanels, normalizedResults);
