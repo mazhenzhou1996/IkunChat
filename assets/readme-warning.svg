@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="警告：本项目已不可行，请放弃。放弃原因：内嵌网页、同步登录态、伪装浏览器身份和自动群发容易触发平台风控，导致账号被禁言或封禁，且登录同步与页面报错问题无法稳定解决。">
+  <rect x="6" y="6" width="1188" height="408" rx="26" fill="#ffffff" stroke="#d32f2f" stroke-width="8"/>
+  <circle cx="160" cy="98" r="38" fill="#d32f2f"/>
+  <rect x="155" y="72" width="10" height="36" rx="5" fill="#ffffff"/>
+  <circle cx="160" cy="122" r="6" fill="#ffffff"/>
+  <text x="222" y="119" fill="#d32f2f" font-size="56" font-weight="800" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif">警告：本项目已不可行，请放弃。</text>
+  <text x="600" y="232" text-anchor="middle" fill="#e6a700" font-size="34" font-weight="700" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif">放弃原因：内嵌网页、同步登录态、伪装浏览器身份和自动群发</text>
+  <text x="600" y="296" text-anchor="middle" fill="#e6a700" font-size="34" font-weight="700" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif">容易触发平台风控，导致账号被禁言或封禁，</text>
+  <text x="600" y="360" text-anchor="middle" fill="#e6a700" font-size="34" font-weight="700" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Source Han Sans SC',sans-serif">且登录同步与页面报错问题无法稳定解决。</text>
+</svg>

@@ -1,6 +1,6 @@
-<p align="center" style="margin:18px auto;padding:20px 26px;border:5px solid #d32f2f;border-radius:12px;color:#d32f2f;font-size:2.2em;font-weight:800;line-height:1.5;">❗ 警告：本项目已不可行，请放弃。</p>
-
-<p align="center" style="color:#f0b400;font-size:1.6em;font-weight:700;line-height:1.8;margin:0 auto 64px;">放弃原因：内嵌网页、同步登录态、伪装浏览器身份和自动群发容易触发平台风控，导致账号被禁言或封禁，且登录同步与页面报错问题无法稳定解决。</p>
+<p align="center">
+  <img src="assets/readme-warning.svg" alt="❗ 警告：本项目已不可行，请放弃。放弃原因：内嵌网页、同步登录态、伪装浏览器身份和自动群发容易触发平台风控，导致账号被禁言或封禁，且登录同步与页面报错问题无法稳定解决。" width="100%">
+</p>
 
 <br>
 <br>
